@@ -449,7 +449,6 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
 		if (column && UTILITY_COLUMNS.has(column)) return
 		props.onRowClick(row)
 	}
-	const rowFocus = stylex.props(s.rowFocus).class
 	// Undo and redo from anywhere in the table, except inside a text field,
 	// whose own undo takes back its typing.
 	const onHistoryKeys = (event: KeyboardEvent) => {
@@ -711,7 +710,7 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
 															? 0
 															: -1
 													}
-													class={rowFocus}
+													styles={s.rowFocus}
 													// A selected block reads as one fill: the rule inside it
 													// takes the fill too, so no seam shows.
 													style={
@@ -1724,7 +1723,7 @@ export function DataTableSelectionBar<TData extends RowData>(
 			<Show when={items().length > 0}>
 				<Dialog open={menuOpen()} onOpenChange={setMenuOpen}>
 					<DialogContent closeButton={false} contentStyles={s.dialogBody}>
-						<DialogTitle {...stylex.props(s.srOnly)}>
+						<DialogTitle styles={s.srOnly}>
 							{props.table.labels.selectionActions}
 						</DialogTitle>
 						<Command

@@ -298,6 +298,8 @@ type CheckboxItemOwn = {
 	label: string
 	/** The row's position in the group (hover and focus order). */
 	index: number
+	/** StyleX overrides for the checkbox, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -317,13 +319,16 @@ export type CheckboxItemProps = Omit<
  * heads the group, semibold in every state.
  */
 export function CheckboxItem(props: CheckboxItemProps) {
-	const rest = omit(props, 'label', 'index', 'class', 'style')
+	const rest = omit(props, 'styles', 'label', 'index', 'class', 'style')
 	const group = useContext(GroupContext)
 	const active = () => group.active() === props.index
 	const c = () => checkboxStyle({ active: active() })
 	return (
 		<label data-fluid-hover-index={props.index} {...c().groupRow()}>
-			<Sdk.Checkbox {...rest} {...withStyleX(() => c().groupSquare(), props)}>
+			<Sdk.Checkbox
+				{...rest}
+				{...withStyleX(() => c().groupSquare(props.styles), props)}
+			>
 				{(state) => {
 					// Registered after mount: the group's version signal is written then.
 					createEffect(

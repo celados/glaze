@@ -68,13 +68,13 @@
 		"DrawerTitle": {
 			"props": "DrawerTitle",
 			"propsType": "DrawerTitleProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"DrawerDescription": {
 			"props": "DrawerDescription",
 			"propsType": "DrawerDescriptionProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		}
 	},

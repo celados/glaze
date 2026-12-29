@@ -128,12 +128,21 @@ export function Tabs<T extends string = string>(props: TabsProps<T>) {
 	)
 }
 
+type TabsListOwn = {
+	/** StyleX overrides for the list, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `TabsList` props verbatim: name it with `aria-label` (or
  * `aria-labelledby`). Its `children` are the tabs; Glaze adds the selected
  * indicator (UI SDK's `TabsIndicator`) after them.
  */
-export type TabsListProps = ComponentProps<typeof Sdk.TabsList>
+export type TabsListProps = Omit<
+	ComponentProps<typeof Sdk.TabsList>,
+	keyof TabsListOwn
+> &
+	TabsListOwn
 
 function forwardRef<T>(ref: unknown, element: T) {
 	if (typeof ref === 'function') (ref as (el: T) => void)(element)
@@ -145,12 +154,12 @@ function forwardRef<T>(ref: unknown, element: T) {
 /** The tablist: a row of tabs (a column, vertical) with the indicator. */
 export function TabsList(props: TabsListProps) {
 	const look = useContext(TabsLookContext)
-	const rest = omit(props, 'class', 'style', 'children', 'ref')
+	const rest = omit(props, 'styles', 'class', 'style', 'children', 'ref')
 	const t = () => tabsStyle(look.options())
 	return (
 		<Sdk.TabsList
 			{...rest}
-			{...withStyleX(() => t().list(), props)}
+			{...withStyleX(() => t().list(props.styles), props)}
 			ref={[
 				(element: HTMLElement) => forwardRef(props.ref, element),
 				motion(
@@ -188,6 +197,8 @@ type TabsTabOwn = {
 	 * muted, then foreground with a heavier stroke on hover, focus or selection.
 	 */
 	icon?: IconComponent
+	/** StyleX overrides for the tab, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -206,7 +217,7 @@ export type TabsTabProps = Omit<
 /** A tab: an optional icon and a label that does not reflow when selected. */
 export function TabsTab(props: TabsTabProps) {
 	const look = useContext(TabsLookContext)
-	const rest = omit(props, 'label', 'icon', 'class', 'style')
+	const rest = omit(props, 'styles', 'label', 'icon', 'class', 'style')
 	const collapsed = () => look.activeLabel() && props.icon !== undefined
 	const t = () => tabsStyle(look.options())
 	const Icon = dynamic(() => props.icon)
@@ -219,7 +230,7 @@ export function TabsTab(props: TabsTabProps) {
 		</span>
 	)
 	return (
-		<Sdk.TabsTab {...rest} {...withStyleX(() => t().tab(), props)}>
+		<Sdk.TabsTab {...rest} {...withStyleX(() => t().tab(props.styles), props)}>
 			{props.icon && (
 				<Sdk.TabsTabIcon {...t().icon()}>
 					<Icon {...t().glyph()} />

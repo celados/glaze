@@ -332,85 +332,85 @@ export const sdkPropsGate: {
 		ReturnType<(typeof sdkPropsDefaults)['accordion#AccordionItem']['sdk']>,
 		ReturnType<(typeof sdkPropsDefaults)['accordion#AccordionItem']['glaze']>,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionItemProps': Gate<
 		ReturnType<(typeof sdkPropsDefaults)['accordion#AccordionItem']['sdk']>,
 		import('../../src/components/accordion').AccordionItemProps,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionItem<string>': Gate<
 		Props<typeof sdk_accordion.AccordionItem<string>>,
 		Props<typeof glaze_accordion.AccordionItem<string>>,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionItemProps<string>': Gate<
 		Props<typeof sdk_accordion.AccordionItem<string>>,
 		import('../../src/components/accordion').AccordionItemProps<string>,
 		never,
-		never
+		'styles'
 	>
 	"accordion#AccordionItem<'a' | 'b'>": Gate<
 		Props<typeof sdk_accordion.AccordionItem<'a' | 'b'>>,
 		Props<typeof glaze_accordion.AccordionItem<'a' | 'b'>>,
 		never,
-		never
+		'styles'
 	>
 	"accordion#AccordionItemProps<'a' | 'b'>": Gate<
 		Props<typeof sdk_accordion.AccordionItem<'a' | 'b'>>,
 		import('../../src/components/accordion').AccordionItemProps<'a' | 'b'>,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionItem<`week-${number}`>': Gate<
 		Props<typeof sdk_accordion.AccordionItem<`week-${number}`>>,
 		Props<typeof glaze_accordion.AccordionItem<`week-${number}`>>,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionItemProps<`week-${number}`>': Gate<
 		Props<typeof sdk_accordion.AccordionItem<`week-${number}`>>,
 		import('../../src/components/accordion').AccordionItemProps<`week-${number}`>,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionHeader': Gate<
 		Props<typeof sdk_accordion.AccordionHeader>,
 		Props<typeof glaze_accordion.AccordionHeader>,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionHeaderProps': Gate<
 		Props<typeof sdk_accordion.AccordionHeader>,
 		import('../../src/components/accordion').AccordionHeaderProps,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionTrigger': Gate<
 		Props<typeof sdk_accordion.AccordionTrigger>,
 		Props<typeof glaze_accordion.AccordionTrigger>,
 		'children',
-		'label' | 'icon'
+		'label' | 'icon' | 'styles'
 	>
 	'accordion#AccordionTriggerProps': Gate<
 		Props<typeof sdk_accordion.AccordionTrigger>,
 		import('../../src/components/accordion').AccordionTriggerProps,
 		'children',
-		'label' | 'icon'
+		'label' | 'icon' | 'styles'
 	>
 	'accordion#AccordionPanel': Gate<
 		Props<typeof sdk_accordion.AccordionPanel>,
 		Props<typeof glaze_accordion.AccordionPanel>,
 		never,
-		never
+		'styles'
 	>
 	'accordion#AccordionPanelProps': Gate<
 		Props<typeof sdk_accordion.AccordionPanel>,
 		import('../../src/components/accordion').AccordionPanelProps,
 		never,
-		never
+		'styles'
 	>
 	'alert-dialog#AlertDialog': Gate<
 		Props<typeof sdk_alert_dialog.AlertDialog>,
@@ -530,25 +530,25 @@ export const sdkPropsGate: {
 		Props<typeof sdk_alert_dialog.AlertDialogTitle>,
 		Props<typeof glaze_alert_dialog.AlertDialogTitle>,
 		never,
-		never
+		'styles'
 	>
 	'alert-dialog#AlertDialogTitleProps': Gate<
 		Props<typeof sdk_alert_dialog.AlertDialogTitle>,
 		import('../../src/components/alert-dialog').AlertDialogTitleProps,
 		never,
-		never
+		'styles'
 	>
 	'alert-dialog#AlertDialogDescription': Gate<
 		Props<typeof sdk_alert_dialog.AlertDialogDescription>,
 		Props<typeof glaze_alert_dialog.AlertDialogDescription>,
 		never,
-		never
+		'styles'
 	>
 	'alert-dialog#AlertDialogDescriptionProps': Gate<
 		Props<typeof sdk_alert_dialog.AlertDialogDescription>,
 		import('../../src/components/alert-dialog').AlertDialogDescriptionProps,
 		never,
-		never
+		'styles'
 	>
 	'autocomplete#Autocomplete': Gate<
 		Props<typeof sdk_autocomplete.Autocomplete>,
@@ -614,37 +614,37 @@ export const sdkPropsGate: {
 		Props<typeof sdk_autocomplete.AutocompleteGroup>,
 		Props<typeof glaze_autocomplete.AutocompleteGroup>,
 		never,
-		never
+		'styles'
 	>
 	'autocomplete#AutocompleteGroupProps': Gate<
 		Props<typeof sdk_autocomplete.AutocompleteGroup>,
 		import('../../src/components/autocomplete').AutocompleteGroupProps,
 		never,
-		never
+		'styles'
 	>
 	'autocomplete#AutocompleteGroupLabel': Gate<
 		Props<typeof sdk_autocomplete.AutocompleteGroupLabel>,
 		Props<typeof glaze_autocomplete.AutocompleteGroupLabel>,
 		never,
-		never
+		'styles'
 	>
 	'autocomplete#AutocompleteGroupLabelProps': Gate<
 		Props<typeof sdk_autocomplete.AutocompleteGroupLabel>,
 		import('../../src/components/autocomplete').AutocompleteGroupLabelProps,
 		never,
-		never
+		'styles'
 	>
 	'autocomplete#AutocompleteSeparator': Gate<
 		Props<typeof sdk_autocomplete.AutocompleteSeparator>,
 		Props<typeof glaze_autocomplete.AutocompleteSeparator>,
 		'children',
-		never
+		'styles'
 	>
 	'autocomplete#AutocompleteSeparatorProps': Gate<
 		Props<typeof sdk_autocomplete.AutocompleteSeparator>,
 		import('../../src/components/autocomplete').AutocompleteSeparatorProps,
 		'children',
-		never
+		'styles'
 	>
 	'avatar#Avatar': Gate<
 		Props<typeof sdk_avatar.Avatar>,
@@ -884,13 +884,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_checkbox.Checkbox>,
 		Props<typeof glaze_checkbox.CheckboxItem>,
 		'children',
-		'label' | 'index'
+		'label' | 'index' | 'styles'
 	>
 	'checkbox#CheckboxItemProps': Gate<
 		Props<typeof sdk_checkbox.Checkbox>,
 		import('../../src/components/checkbox').CheckboxItemProps,
 		'children',
-		'label' | 'index'
+		'label' | 'index' | 'styles'
 	>
 	'collapsible#Collapsible': Gate<
 		Props<typeof sdk_collapsible.Collapsible>,
@@ -908,13 +908,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_collapsible.CollapsibleTrigger>,
 		Props<typeof glaze_collapsible.CollapsibleTrigger>,
 		'children',
-		'label'
+		'label' | 'styles'
 	>
 	'collapsible#CollapsibleTriggerProps': Gate<
 		Props<typeof sdk_collapsible.CollapsibleTrigger>,
 		import('../../src/components/collapsible').CollapsibleTriggerProps,
 		'children',
-		'label'
+		'label' | 'styles'
 	>
 	'collapsible#CollapsiblePanel': Gate<
 		Props<typeof sdk_collapsible.CollapsiblePanel>,
@@ -1197,37 +1197,37 @@ export const sdkPropsGate: {
 		Props<typeof sdk_combobox.ComboboxGroup>,
 		Props<typeof glaze_combobox.ComboboxGroup>,
 		never,
-		never
+		'styles'
 	>
 	'combobox#ComboboxGroupProps': Gate<
 		Props<typeof sdk_combobox.ComboboxGroup>,
 		import('../../src/components/combobox').ComboboxGroupProps,
 		never,
-		never
+		'styles'
 	>
 	'combobox#ComboboxGroupLabel': Gate<
 		Props<typeof sdk_combobox.ComboboxGroupLabel>,
 		Props<typeof glaze_combobox.ComboboxGroupLabel>,
 		never,
-		never
+		'styles'
 	>
 	'combobox#ComboboxGroupLabelProps': Gate<
 		Props<typeof sdk_combobox.ComboboxGroupLabel>,
 		import('../../src/components/combobox').ComboboxGroupLabelProps,
 		never,
-		never
+		'styles'
 	>
 	'combobox#ComboboxSeparator': Gate<
 		Props<typeof sdk_combobox.ComboboxSeparator>,
 		Props<typeof glaze_combobox.ComboboxSeparator>,
 		'children',
-		never
+		'styles'
 	>
 	'combobox#ComboboxSeparatorProps': Gate<
 		Props<typeof sdk_combobox.ComboboxSeparator>,
 		import('../../src/components/combobox').ComboboxSeparatorProps,
 		'children',
-		never
+		'styles'
 	>
 	'command#Command': Gate<
 		Props<typeof sdk_command.Command>,
@@ -1293,37 +1293,37 @@ export const sdkPropsGate: {
 		Props<typeof sdk_command.CommandGroup>,
 		Props<typeof glaze_command.CommandGroup>,
 		never,
-		never
+		'styles'
 	>
 	'command#CommandGroupProps': Gate<
 		Props<typeof sdk_command.CommandGroup>,
 		import('../../src/components/command').CommandGroupProps,
 		never,
-		never
+		'styles'
 	>
 	'command#CommandGroupLabel': Gate<
 		Props<typeof sdk_command.CommandGroupLabel>,
 		Props<typeof glaze_command.CommandGroupLabel>,
 		never,
-		never
+		'styles'
 	>
 	'command#CommandGroupLabelProps': Gate<
 		Props<typeof sdk_command.CommandGroupLabel>,
 		import('../../src/components/command').CommandGroupLabelProps,
 		never,
-		never
+		'styles'
 	>
 	'command#CommandSeparator': Gate<
 		Props<typeof sdk_command.CommandSeparator>,
 		Props<typeof glaze_command.CommandSeparator>,
 		'children',
-		never
+		'styles'
 	>
 	'command#CommandSeparatorProps': Gate<
 		Props<typeof sdk_command.CommandSeparator>,
 		import('../../src/components/command').CommandSeparatorProps,
 		'children',
-		never
+		'styles'
 	>
 	'date-input#DateInput': Gate<
 		Props<typeof sdk_date_input.DateInput>,
@@ -1476,25 +1476,25 @@ export const sdkPropsGate: {
 		Props<typeof sdk_dialog.DialogTitle>,
 		Props<typeof glaze_dialog.DialogTitle>,
 		never,
-		never
+		'styles'
 	>
 	'dialog#DialogTitleProps': Gate<
 		Props<typeof sdk_dialog.DialogTitle>,
 		import('../../src/components/dialog').DialogTitleProps,
 		never,
-		never
+		'styles'
 	>
 	'dialog#DialogDescription': Gate<
 		Props<typeof sdk_dialog.DialogDescription>,
 		Props<typeof glaze_dialog.DialogDescription>,
 		never,
-		never
+		'styles'
 	>
 	'dialog#DialogDescriptionProps': Gate<
 		Props<typeof sdk_dialog.DialogDescription>,
 		import('../../src/components/dialog').DialogDescriptionProps,
 		never,
-		never
+		'styles'
 	>
 	'drawer#Drawer': Gate<
 		Props<typeof sdk_drawer.Drawer>,
@@ -1611,25 +1611,25 @@ export const sdkPropsGate: {
 		Props<typeof sdk_drawer.DrawerTitle>,
 		Props<typeof glaze_drawer.DrawerTitle>,
 		never,
-		never
+		'styles'
 	>
 	'drawer#DrawerTitleProps': Gate<
 		Props<typeof sdk_drawer.DrawerTitle>,
 		import('../../src/components/drawer').DrawerTitleProps,
 		never,
-		never
+		'styles'
 	>
 	'drawer#DrawerDescription': Gate<
 		Props<typeof sdk_drawer.DrawerDescription>,
 		Props<typeof glaze_drawer.DrawerDescription>,
 		never,
-		never
+		'styles'
 	>
 	'drawer#DrawerDescriptionProps': Gate<
 		Props<typeof sdk_drawer.DrawerDescription>,
 		import('../../src/components/drawer').DrawerDescriptionProps,
 		never,
-		never
+		'styles'
 	>
 	'field#Field': Gate<
 		Props<typeof sdk_field.Field>,
@@ -2053,37 +2053,37 @@ export const sdkPropsGate: {
 		Props<typeof sdk_listbox.ListboxGroup>,
 		Props<typeof glaze_listbox.ListboxGroup>,
 		never,
-		never
+		'styles'
 	>
 	'listbox#ListboxGroupProps': Gate<
 		Props<typeof sdk_listbox.ListboxGroup>,
 		import('../../src/components/listbox').ListboxGroupProps,
 		never,
-		never
+		'styles'
 	>
 	'listbox#ListboxGroupLabel': Gate<
 		Props<typeof sdk_listbox.ListboxGroupLabel>,
 		Props<typeof glaze_listbox.ListboxGroupLabel>,
 		never,
-		never
+		'styles'
 	>
 	'listbox#ListboxGroupLabelProps': Gate<
 		Props<typeof sdk_listbox.ListboxGroupLabel>,
 		import('../../src/components/listbox').ListboxGroupLabelProps,
 		never,
-		never
+		'styles'
 	>
 	'listbox#ListboxSeparator': Gate<
 		Props<typeof sdk_listbox.ListboxSeparator>,
 		Props<typeof glaze_listbox.ListboxSeparator>,
 		'children',
-		never
+		'styles'
 	>
 	'listbox#ListboxSeparatorProps': Gate<
 		Props<typeof sdk_listbox.ListboxSeparator>,
 		import('../../src/components/listbox').ListboxSeparatorProps,
 		'children',
-		never
+		'styles'
 	>
 	'menu#Menu': Gate<
 		Props<typeof sdk_menu.Menu>,
@@ -2101,13 +2101,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_menu.MenuTrigger>,
 		Props<typeof glaze_menu.MenuTrigger>,
 		never,
-		never
+		'styles'
 	>
 	'menu#MenuTriggerProps': Gate<
 		Props<typeof sdk_menu.MenuTrigger>,
 		import('../../src/components/menu').MenuTriggerProps,
 		never,
-		never
+		'styles'
 	>
 	'menu#MenuContextTrigger': Gate<
 		Props<typeof sdk_menu.MenuContextTrigger>,
@@ -2311,37 +2311,37 @@ export const sdkPropsGate: {
 		Props<typeof sdk_menu.MenuGroup>,
 		Props<typeof glaze_menu.MenuGroup>,
 		never,
-		never
+		'styles'
 	>
 	'menu#MenuGroupProps': Gate<
 		Props<typeof sdk_menu.MenuGroup>,
 		import('../../src/components/menu').MenuGroupProps,
 		never,
-		never
+		'styles'
 	>
 	'menu#MenuGroupLabel': Gate<
 		Props<typeof sdk_menu.MenuGroupLabel>,
 		Props<typeof glaze_menu.MenuGroupLabel>,
 		never,
-		never
+		'styles'
 	>
 	'menu#MenuGroupLabelProps': Gate<
 		Props<typeof sdk_menu.MenuGroupLabel>,
 		import('../../src/components/menu').MenuGroupLabelProps,
 		never,
-		never
+		'styles'
 	>
 	'menu#MenuSeparator': Gate<
 		Props<typeof sdk_menu.MenuSeparator>,
 		Props<typeof glaze_menu.MenuSeparator>,
 		'children',
-		never
+		'styles'
 	>
 	'menu#MenuSeparatorProps': Gate<
 		Props<typeof sdk_menu.MenuSeparator>,
 		import('../../src/components/menu').MenuSeparatorProps,
 		'children',
-		never
+		'styles'
 	>
 	'menubar#Menubar': Gate<
 		Props<typeof sdk_menubar.Menubar>,
@@ -2463,37 +2463,37 @@ export const sdkPropsGate: {
 		Props<typeof sdk_navigation_menu.NavigationMenuList>,
 		Props<typeof glaze_navigation_menu.NavigationMenuList>,
 		never,
-		never
+		'styles'
 	>
 	'navigation-menu#NavigationMenuListProps': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuList>,
 		import('../../src/components/navigation-menu').NavigationMenuListProps,
 		never,
-		never
+		'styles'
 	>
 	'navigation-menu#NavigationMenuItem': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuItem>,
 		Props<typeof glaze_navigation_menu.NavigationMenuItem>,
 		never,
-		never
+		'styles'
 	>
 	'navigation-menu#NavigationMenuItemProps': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuItem>,
 		import('../../src/components/navigation-menu').NavigationMenuItemProps,
 		never,
-		never
+		'styles'
 	>
 	'navigation-menu#NavigationMenuTrigger': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuTrigger>,
 		Props<typeof glaze_navigation_menu.NavigationMenuTrigger>,
 		'children',
-		'label' | 'currentSection'
+		'label' | 'currentSection' | 'styles'
 	>
 	'navigation-menu#NavigationMenuTriggerProps': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuTrigger>,
 		import('../../src/components/navigation-menu').NavigationMenuTriggerProps,
 		'children',
-		'label' | 'currentSection'
+		'label' | 'currentSection' | 'styles'
 	>
 	'navigation-menu#NavigationMenuContent': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuContent>,
@@ -2511,25 +2511,25 @@ export const sdkPropsGate: {
 		Props<typeof sdk_navigation_menu.NavigationMenuLink>,
 		Props<typeof glaze_navigation_menu.NavigationMenuLink>,
 		'children',
-		'label' | 'description' | 'icon' | 'currentSection'
+		'label' | 'description' | 'icon' | 'currentSection' | 'styles'
 	>
 	'navigation-menu#NavigationMenuLinkProps': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuLink>,
 		import('../../src/components/navigation-menu').NavigationMenuLinkProps,
 		'children',
-		'label' | 'description' | 'icon' | 'currentSection'
+		'label' | 'description' | 'icon' | 'currentSection' | 'styles'
 	>
 	'navigation-menu#NavigationMenuViewport': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuViewport>,
 		Props<typeof glaze_navigation_menu.NavigationMenuViewport>,
 		never,
-		never
+		'styles'
 	>
 	'navigation-menu#NavigationMenuViewportProps': Gate<
 		Props<typeof sdk_navigation_menu.NavigationMenuViewport>,
 		import('../../src/components/navigation-menu').NavigationMenuViewportProps,
 		never,
-		never
+		'styles'
 	>
 	'number-input#NumberInput': Gate<
 		Props<typeof sdk_number_input.NumberInput>,
@@ -2631,49 +2631,49 @@ export const sdkPropsGate: {
 		Props<typeof sdk_pagination.PaginationList>,
 		Props<typeof glaze_pagination.PaginationList>,
 		never,
-		never
+		'styles'
 	>
 	'pagination#PaginationListProps': Gate<
 		Props<typeof sdk_pagination.PaginationList>,
 		import('../../src/components/pagination').PaginationListProps,
 		never,
-		never
+		'styles'
 	>
 	'pagination#PaginationItem': Gate<
 		Props<typeof sdk_pagination.PaginationItem>,
 		Props<typeof glaze_pagination.PaginationItem>,
 		never,
-		never
+		'styles'
 	>
 	'pagination#PaginationItemProps': Gate<
 		Props<typeof sdk_pagination.PaginationItem>,
 		import('../../src/components/pagination').PaginationItemProps,
 		never,
-		never
+		'styles'
 	>
 	'pagination#PaginationLink': Gate<
 		Props<typeof sdk_pagination.PaginationLink>,
 		Props<typeof glaze_pagination.PaginationLink>,
 		'children',
-		never
+		'styles'
 	>
 	'pagination#PaginationLinkProps': Gate<
 		Props<typeof sdk_pagination.PaginationLink>,
 		import('../../src/components/pagination').PaginationLinkProps,
 		'children',
-		never
+		'styles'
 	>
 	'pagination#PaginationEllipsis': Gate<
 		Props<typeof sdk_pagination.PaginationEllipsis>,
 		Props<typeof glaze_pagination.PaginationEllipsis>,
 		'children',
-		never
+		'styles'
 	>
 	'pagination#PaginationEllipsisProps': Gate<
 		Props<typeof sdk_pagination.PaginationEllipsis>,
 		import('../../src/components/pagination').PaginationEllipsisProps,
 		'children',
-		never
+		'styles'
 	>
 	'pagination#PaginationPrevious': Gate<
 		Props<typeof sdk_pagination.PaginationPrevious>,
@@ -2727,13 +2727,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_pagination.PaginationItem>,
 		Props<typeof glaze_pagination.PaginationPageText>,
 		never,
-		never
+		'styles'
 	>
 	'pagination#PaginationPageTextProps': Gate<
 		Props<typeof sdk_pagination.PaginationItem>,
 		import('../../src/components/pagination').PaginationPageTextProps,
 		never,
-		never
+		'styles'
 	>
 	'password-input#PasswordInput': Gate<
 		Props<typeof sdk_password_input.PasswordInput>,
@@ -2862,13 +2862,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_popover.PopoverTitle>,
 		Props<typeof glaze_popover.PopoverTitle>,
 		never,
-		never
+		'styles'
 	>
 	'popover#PopoverTitleProps': Gate<
 		Props<typeof sdk_popover.PopoverTitle>,
 		import('../../src/components/popover').PopoverTitleProps,
 		never,
-		never
+		'styles'
 	>
 	'popover#PopoverDescription': Gate<
 		Props<typeof sdk_popover.PopoverDescription>,
@@ -2994,13 +2994,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_radio.Radio>,
 		Props<typeof glaze_radio.Radio>,
 		'children',
-		'label' | 'index' | 'description' | 'badge' | 'shortcut'
+		'label' | 'index' | 'description' | 'badge' | 'shortcut' | 'styles'
 	>
 	'radio#RadioProps': Gate<
 		Props<typeof sdk_radio.Radio>,
 		import('../../src/components/radio').RadioProps,
 		'children',
-		'label' | 'index' | 'description' | 'badge' | 'shortcut'
+		'label' | 'index' | 'description' | 'badge' | 'shortcut' | 'styles'
 	>
 	'rating#Rating': Gate<
 		Props<typeof sdk_rating.Rating>,
@@ -3158,13 +3158,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_segmented_control.SegmentedControlItem>,
 		Props<typeof glaze_segmented_control.SegmentedControlItem>,
 		'children',
-		'label' | 'icon'
+		'label' | 'icon' | 'styles'
 	>
 	'segmented-control#SegmentedControlItemProps': Gate<
 		Props<typeof sdk_segmented_control.SegmentedControlItem>,
 		import('../../src/components/segmented-control').SegmentedControlItemProps,
 		'children',
-		'label' | 'icon'
+		'label' | 'icon' | 'styles'
 	>
 	'select#Select': Gate<
 		ReturnType<(typeof sdkPropsDefaults)['select#Select']['sdk']>,
@@ -3315,37 +3315,37 @@ export const sdkPropsGate: {
 		Props<typeof sdk_select.SelectGroup>,
 		Props<typeof glaze_select.SelectGroup>,
 		never,
-		never
+		'styles'
 	>
 	'select#SelectGroupProps': Gate<
 		Props<typeof sdk_select.SelectGroup>,
 		import('../../src/components/select').SelectGroupProps,
 		never,
-		never
+		'styles'
 	>
 	'select#SelectGroupLabel': Gate<
 		Props<typeof sdk_select.SelectGroupLabel>,
 		Props<typeof glaze_select.SelectGroupLabel>,
 		never,
-		never
+		'styles'
 	>
 	'select#SelectGroupLabelProps': Gate<
 		Props<typeof sdk_select.SelectGroupLabel>,
 		import('../../src/components/select').SelectGroupLabelProps,
 		never,
-		never
+		'styles'
 	>
 	'select#SelectSeparator': Gate<
 		Props<typeof sdk_select.SelectSeparator>,
 		Props<typeof glaze_select.SelectSeparator>,
 		'children',
-		never
+		'styles'
 	>
 	'select#SelectSeparatorProps': Gate<
 		Props<typeof sdk_select.SelectSeparator>,
 		import('../../src/components/select').SelectSeparatorProps,
 		'children',
-		never
+		'styles'
 	>
 	'separator#Separator': Gate<
 		Props<typeof sdk_separator.Separator>,
@@ -3623,25 +3623,25 @@ export const sdkPropsGate: {
 		Props<typeof sdk_tabs.TabsList>,
 		Props<typeof glaze_tabs.TabsList>,
 		never,
-		never
+		'styles'
 	>
 	'tabs#TabsListProps': Gate<
 		Props<typeof sdk_tabs.TabsList>,
 		import('../../src/components/tabs').TabsListProps,
 		never,
-		never
+		'styles'
 	>
 	'tabs#TabsTab': Gate<
 		Props<typeof sdk_tabs.TabsTab>,
 		Props<typeof glaze_tabs.TabsTab>,
 		'children',
-		'label' | 'icon'
+		'label' | 'icon' | 'styles'
 	>
 	'tabs#TabsTabProps': Gate<
 		Props<typeof sdk_tabs.TabsTab>,
 		import('../../src/components/tabs').TabsTabProps,
 		'children',
-		'label' | 'icon'
+		'label' | 'icon' | 'styles'
 	>
 	'tabs#TabsPanel': Gate<
 		Props<typeof sdk_tabs.TabsPanel>,
@@ -3683,13 +3683,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_timeline.TimelineItem>,
 		Props<typeof glaze_timeline.TimelineItem>,
 		'children',
-		'label' | 'time' | 'datetime' | 'description' | 'icon'
+		'label' | 'time' | 'datetime' | 'description' | 'icon' | 'styles'
 	>
 	'timeline#TimelineItemProps': Gate<
 		Props<typeof sdk_timeline.TimelineItem>,
 		import('../../src/components/timeline').TimelineItemProps,
 		'children',
-		'label' | 'time' | 'datetime' | 'description' | 'icon'
+		'label' | 'time' | 'datetime' | 'description' | 'icon' | 'styles'
 	>
 	'toast#ToastRegion': Gate<
 		Props<typeof sdk_toast.ToastRegion>,

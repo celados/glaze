@@ -190,7 +190,16 @@ export function PopoverContent<Payload = unknown>(
 	)
 }
 
-export type PopoverTitleProps = ComponentProps<typeof Sdk.PopoverTitle>
+type PopoverTitleOwn = {
+	/** StyleX overrides for the title, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type PopoverTitleProps = Omit<
+	ComponentProps<typeof Sdk.PopoverTitle>,
+	keyof PopoverTitleOwn
+> &
+	PopoverTitleOwn
 
 /**
  * The heading (`h2`) names the panel unless the content supplies its own
@@ -199,8 +208,8 @@ export type PopoverTitleProps = ComponentProps<typeof Sdk.PopoverTitle>
 export function PopoverTitle(props: PopoverTitleProps) {
 	return (
 		<Sdk.PopoverTitle
-			{...props}
-			{...withStyleX(() => popoverStyle().title(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => popoverStyle().title(props.styles), props)}
 		/>
 	)
 }

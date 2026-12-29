@@ -23,7 +23,7 @@
 		"TimelineItem": {
 			"props": "TimelineItem",
 			"propsType": "TimelineItemProps",
-			"own": ["label", "time", "datetime", "description", "icon"],
+			"own": ["label", "time", "datetime", "description", "icon", "styles"],
 			"withheld": {
 				"children": "row structure is Glaze's (marker, connector, title, time, description); free-form events use @ui-sdk/solid/timeline directly"
 			}

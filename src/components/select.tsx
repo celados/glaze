@@ -529,28 +529,51 @@ export function SelectItem<T = string>(props: SelectItemProps<T>) {
 	)
 }
 
-export type SelectGroupProps = ComponentProps<typeof Sdk.SelectGroup>
+type SelectGroupOwn = {
+	/** StyleX overrides for the group, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type SelectGroupProps = Omit<
+	ComponentProps<typeof Sdk.SelectGroup>,
+	keyof SelectGroupOwn
+> &
+	SelectGroupOwn
 
 /** A group of rows, named by its `SelectGroupLabel`. */
 export function SelectGroup(props: SelectGroupProps) {
 	return (
 		<Sdk.SelectGroup
-			{...props}
-			{...withStyleX(() => selectStyle().group(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => selectStyle().group(props.styles), props)}
 		/>
 	)
 }
 
-export type SelectGroupLabelProps = ComponentProps<typeof Sdk.SelectGroupLabel>
+type SelectGroupLabelOwn = {
+	/** StyleX overrides for the group label, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type SelectGroupLabelProps = Omit<
+	ComponentProps<typeof Sdk.SelectGroupLabel>,
+	keyof SelectGroupLabelOwn
+> &
+	SelectGroupLabelOwn
 
 /** The group's heading (muted caption), which names the group. */
 export function SelectGroupLabel(props: SelectGroupLabelProps) {
 	return (
 		<Sdk.SelectGroupLabel
-			{...props}
-			{...withStyleX(() => selectStyle().groupLabel(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => selectStyle().groupLabel(props.styles), props)}
 		/>
 	)
+}
+
+type SelectSeparatorOwn = {
+	/** StyleX overrides for the separator, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -559,15 +582,16 @@ export function SelectGroupLabel(props: SelectGroupLabelProps) {
  */
 export type SelectSeparatorProps = Omit<
 	ComponentProps<typeof Sdk.SelectSeparator>,
-	'children'
->
+	keyof SelectSeparatorOwn | 'children'
+> &
+	SelectSeparatorOwn
 
 /** A hairline between rows or groups, hidden from screen readers. */
 export function SelectSeparator(props: SelectSeparatorProps) {
 	return (
 		<Sdk.SelectSeparator
-			{...props}
-			{...withStyleX(() => selectStyle().separator(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => selectStyle().separator(props.styles), props)}
 		/>
 	)
 }

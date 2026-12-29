@@ -80,19 +80,26 @@ export function NavigationMenu<T extends string = string>(
 	)
 }
 
+type NavigationMenuListOwn = {
+	/** StyleX overrides for the list, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /** UI SDK's `NavigationMenuList` props verbatim: the bar's `<ul>`. */
-export type NavigationMenuListProps = ComponentProps<
-	typeof Sdk.NavigationMenuList
->
+export type NavigationMenuListProps = Omit<
+	ComponentProps<typeof Sdk.NavigationMenuList>,
+	keyof NavigationMenuListOwn
+> &
+	NavigationMenuListOwn
 
 /** The bar: a row of items (a column, vertical). */
 export function NavigationMenuList(props: NavigationMenuListProps) {
-	const rest = omit(props, 'class', 'style')
+	const rest = omit(props, 'styles', 'class', 'style')
 	const n = navigationMenuStyle()
 	return (
 		<Sdk.NavigationMenuList
 			{...rest}
-			{...withStyleX(() => n.list(), props)}
+			{...withStyleX(() => n.list(props.styles), props)}
 			ref={[
 				rest.ref,
 				// One hover surface slides between the bar's triggers and links,
@@ -115,20 +122,27 @@ export function NavigationMenuList(props: NavigationMenuListProps) {
 const barRows =
 	':scope > li > [data-slot="navigation-menu-trigger"], :scope > li > [data-slot="navigation-menu-link"]'
 
+type NavigationMenuItemOwn = {
+	/** StyleX overrides for the item, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `NavigationMenuItem` props verbatim (`value`, `children`: a trigger
  * and its content, or a link).
  */
-export type NavigationMenuItemProps = ComponentProps<
-	typeof Sdk.NavigationMenuItem
->
+export type NavigationMenuItemProps = Omit<
+	ComponentProps<typeof Sdk.NavigationMenuItem>,
+	keyof NavigationMenuItemOwn
+> &
+	NavigationMenuItemOwn
 
 /** One item of the bar. */
 export function NavigationMenuItem(props: NavigationMenuItemProps) {
 	return (
 		<Sdk.NavigationMenuItem
-			{...omit(props, 'class', 'style')}
-			{...withStyleX(() => navigationMenuStyle().item(), props)}
+			{...omit(props, 'styles', 'class', 'style')}
+			{...withStyleX(() => navigationMenuStyle().item(props.styles), props)}
 		/>
 	)
 }
@@ -143,6 +157,8 @@ type NavigationMenuTriggerOwn = {
 	 * (inline-start edge when vertical).
 	 */
 	currentSection?: boolean
+	/** StyleX overrides for the trigger, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -163,6 +179,7 @@ export function NavigationMenuTrigger(props: NavigationMenuTriggerProps) {
 		<Sdk.NavigationMenuTrigger
 			{...omit(
 				props,
+				'styles',
 				'label',
 				'currentSection',
 				'aria-current',
@@ -173,7 +190,7 @@ export function NavigationMenuTrigger(props: NavigationMenuTriggerProps) {
 				props['aria-current'] ?? (props.currentSection ? 'true' : undefined)
 			}
 			data-current-section={props.currentSection ? '' : undefined}
-			{...withStyleX(() => n.trigger(), props)}
+			{...withStyleX(() => n.trigger(props.styles), props)}
 		>
 			{props.label}
 			<IconChevronDown aria-hidden="true" {...n.chevron()} />
@@ -277,6 +294,8 @@ type NavigationMenuLinkOwn = {
 	 * set.
 	 */
 	currentSection?: boolean
+	/** StyleX overrides for the link, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -299,6 +318,7 @@ export function NavigationMenuLink(props: NavigationMenuLinkProps) {
 		<Sdk.NavigationMenuLink
 			{...omit(
 				props,
+				'styles',
 				'label',
 				'description',
 				'icon',
@@ -314,7 +334,7 @@ export function NavigationMenuLink(props: NavigationMenuLinkProps) {
 			data-current-section={
 				props.currentSection && !props.current ? '' : undefined
 			}
-			{...withStyleX(() => n.link(), props)}
+			{...withStyleX(() => n.link(props.styles), props)}
 		>
 			<Show when={props.icon}>
 				<Sdk.NavigationMenuLinkIcon {...n.linkIcon()}>
@@ -329,22 +349,29 @@ export function NavigationMenuLink(props: NavigationMenuLinkProps) {
 	)
 }
 
+type NavigationMenuViewportOwn = {
+	/** StyleX overrides for the viewport, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `NavigationMenuViewport` props verbatim (`side`, `align`,
  * `sideOffset`, `alignOffset`, `collisionPadding`, `anchor`, `container`).
  * Glaze defaults `sideOffset` to 6.
  */
-export type NavigationMenuViewportProps = ComponentProps<
-	typeof Sdk.NavigationMenuViewport
->
+export type NavigationMenuViewportProps = Omit<
+	ComponentProps<typeof Sdk.NavigationMenuViewport>,
+	keyof NavigationMenuViewportOwn
+> &
+	NavigationMenuViewportOwn
 
 /** The shared popup the open panel shows in, resizing between panels. */
 export function NavigationMenuViewport(props: NavigationMenuViewportProps) {
 	return (
 		<Sdk.NavigationMenuViewport
-			{...omit(props, 'class', 'style', 'sideOffset')}
+			{...omit(props, 'styles', 'class', 'style', 'sideOffset')}
 			sideOffset={props.sideOffset ?? 6}
-			{...withStyleX(() => navigationMenuStyle().viewport(), props)}
+			{...withStyleX(() => navigationMenuStyle().viewport(props.styles), props)}
 		/>
 	)
 }

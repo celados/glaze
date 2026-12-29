@@ -67,13 +67,13 @@
 		"DialogTitle": {
 			"props": "DialogTitle",
 			"propsType": "DialogTitleProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"DialogDescription": {
 			"props": "DialogDescription",
 			"propsType": "DialogDescriptionProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		}
 	},

@@ -350,7 +350,7 @@ export function SearchProvider(props: { children?: JSX.Element }) {
 					styles={inDialog.dialog}
 					contentStyles={inDialog.dialogBody}
 				>
-					<DialogTitle {...stylex.props(s.hidden)}>Site menu</DialogTitle>
+					<DialogTitle styles={s.hidden}>Site menu</DialogTitle>
 					<Command
 						items={items()}
 						styles={inDialog.dialogRoot}

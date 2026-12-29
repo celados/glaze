@@ -1,4 +1,5 @@
 import { dynamic } from '@solidjs/web'
+import * as stylex from '@stylexjs/stylex'
 import * as Sdk from '@ui-sdk/solid/menu'
 import { useShortcutHint } from '@ui-sdk/solid/shortcuts'
 import {
@@ -102,7 +103,16 @@ export function Menu(props: MenuProps) {
 	)
 }
 
-export type MenuTriggerProps = ComponentProps<typeof Sdk.MenuTrigger>
+type MenuTriggerOwn = {
+	/** StyleX styles for the trigger; in a Menubar, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type MenuTriggerProps = Omit<
+	ComponentProps<typeof Sdk.MenuTrigger>,
+	keyof MenuTriggerOwn
+> &
+	MenuTriggerOwn
 
 /**
  * The button that opens the menu; compose a Glaze button through function-form
@@ -115,10 +125,13 @@ export type MenuTriggerProps = ComponentProps<typeof Sdk.MenuTrigger>
 export function MenuTrigger(props: MenuTriggerProps) {
 	// Whether the menu is the bar's is fixed when it is created.
 	const bar = useContext(MenuContext)?.bar
-	const look = () => (bar ? menubarStyle({ size: bar.size() }).trigger() : {})
+	const look = () =>
+		bar
+			? menubarStyle({ size: bar.size() }).trigger(props.styles)
+			: stylex.props(props.styles)
 	return (
 		<Sdk.MenuTrigger
-			{...omit(props, 'class', 'style')}
+			{...omit(props, 'styles', 'class', 'style')}
 			{...withStyleX(look, props)}
 		/>
 	)
@@ -757,28 +770,51 @@ export function MenuSubTrigger(props: MenuSubTriggerProps) {
 	)
 }
 
-export type MenuGroupProps = ComponentProps<typeof Sdk.MenuGroup>
+type MenuGroupOwn = {
+	/** StyleX overrides for the group, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type MenuGroupProps = Omit<
+	ComponentProps<typeof Sdk.MenuGroup>,
+	keyof MenuGroupOwn
+> &
+	MenuGroupOwn
 
 /** A group of rows, named by its `MenuGroupLabel`. */
 export function MenuGroup(props: MenuGroupProps) {
 	return (
 		<Sdk.MenuGroup
-			{...props}
-			{...withStyleX(() => menuStyle().group(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => menuStyle().group(props.styles), props)}
 		/>
 	)
 }
 
-export type MenuGroupLabelProps = ComponentProps<typeof Sdk.MenuGroupLabel>
+type MenuGroupLabelOwn = {
+	/** StyleX overrides for the group label, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type MenuGroupLabelProps = Omit<
+	ComponentProps<typeof Sdk.MenuGroupLabel>,
+	keyof MenuGroupLabelOwn
+> &
+	MenuGroupLabelOwn
 
 /** The group's heading (muted caption), which names the group. */
 export function MenuGroupLabel(props: MenuGroupLabelProps) {
 	return (
 		<Sdk.MenuGroupLabel
-			{...props}
-			{...withStyleX(() => menuStyle().groupLabel(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => menuStyle().groupLabel(props.styles), props)}
 		/>
 	)
+}
+
+type MenuSeparatorOwn = {
+	/** StyleX overrides for the separator, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -787,15 +823,16 @@ export function MenuGroupLabel(props: MenuGroupLabelProps) {
  */
 export type MenuSeparatorProps = Omit<
 	ComponentProps<typeof Sdk.MenuSeparator>,
-	'children'
->
+	keyof MenuSeparatorOwn | 'children'
+> &
+	MenuSeparatorOwn
 
 /** A hairline between rows or groups; not a focus stop. */
 export function MenuSeparator(props: MenuSeparatorProps) {
 	return (
 		<Sdk.MenuSeparator
-			{...props}
-			{...withStyleX(() => menuStyle().separator(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => menuStyle().separator(props.styles), props)}
 		/>
 	)
 }

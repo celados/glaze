@@ -23,7 +23,7 @@
 		"MenuTrigger": {
 			"props": "MenuTrigger",
 			"propsType": "MenuTriggerProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"MenuContextTrigger": {
@@ -126,19 +126,19 @@
 		"MenuGroup": {
 			"props": "MenuGroup",
 			"propsType": "MenuGroupProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"MenuGroupLabel": {
 			"props": "MenuGroupLabel",
 			"propsType": "MenuGroupLabelProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"MenuSeparator": {
 			"props": "MenuSeparator",
 			"propsType": "MenuSeparatorProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {
 				"children": "a line has no content"
 			}

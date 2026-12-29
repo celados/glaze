@@ -538,30 +538,51 @@ export function CommandItem(props: CommandItemProps) {
 	)
 }
 
-export type CommandGroupProps = ComponentProps<typeof Sdk.CommandGroup>
+type CommandGroupOwn = {
+	/** StyleX overrides for the group, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type CommandGroupProps = Omit<
+	ComponentProps<typeof Sdk.CommandGroup>,
+	keyof CommandGroupOwn
+> &
+	CommandGroupOwn
 
 /** A group of commands, named by its `CommandGroupLabel`. */
 export function CommandGroup(props: CommandGroupProps) {
 	return (
 		<Sdk.CommandGroup
-			{...props}
-			{...withStyleX(() => commandStyle().group(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => commandStyle().group(props.styles), props)}
 		/>
 	)
 }
 
-export type CommandGroupLabelProps = ComponentProps<
-	typeof Sdk.CommandGroupLabel
->
+type CommandGroupLabelOwn = {
+	/** StyleX overrides for the group label, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type CommandGroupLabelProps = Omit<
+	ComponentProps<typeof Sdk.CommandGroupLabel>,
+	keyof CommandGroupLabelOwn
+> &
+	CommandGroupLabelOwn
 
 /** The group's heading (muted caption), which names the group. */
 export function CommandGroupLabel(props: CommandGroupLabelProps) {
 	return (
 		<Sdk.CommandGroupLabel
-			{...props}
-			{...withStyleX(() => commandStyle().groupLabel(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => commandStyle().groupLabel(props.styles), props)}
 		/>
 	)
+}
+
+type CommandSeparatorOwn = {
+	/** StyleX overrides for the separator, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -570,15 +591,16 @@ export function CommandGroupLabel(props: CommandGroupLabelProps) {
  */
 export type CommandSeparatorProps = Omit<
 	ComponentProps<typeof Sdk.CommandSeparator>,
-	'children'
->
+	keyof CommandSeparatorOwn | 'children'
+> &
+	CommandSeparatorOwn
 
 /** A hairline between commands or groups, hidden from screen readers. */
 export function CommandSeparator(props: CommandSeparatorProps) {
 	return (
 		<Sdk.CommandSeparator
-			{...props}
-			{...withStyleX(() => commandStyle().separator(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => commandStyle().separator(props.styles), props)}
 		/>
 	)
 }

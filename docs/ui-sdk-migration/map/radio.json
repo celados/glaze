@@ -36,7 +36,7 @@
 		"Radio": {
 			"props": "Radio",
 			"propsType": "RadioProps",
-			"own": ["label", "index", "description", "badge", "shortcut"],
+			"own": ["label", "index", "description", "badge", "shortcut", "styles"],
 			"withheld": {
 				"children": "row structure is Glaze's (the circle, its dot and the label); free-form content uses @ui-sdk/solid/radio directly"
 			}

@@ -166,6 +166,8 @@ type RadioOwn = {
 	 * set `aria-keyshortcuts`; wire key handling on the app side if desired.
 	 */
 	shortcut?: string
+	/** StyleX overrides for the radio, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -189,6 +191,7 @@ export type RadioProps = Omit<
 export function Radio(props: RadioProps) {
 	const rest = omit(
 		props,
+		'styles',
 		'label',
 		'index',
 		'description',
@@ -267,7 +270,7 @@ export function Radio(props: RadioProps) {
 				{...rest}
 				aria-labelledby={labelledBy()}
 				aria-describedby={describedBy()}
-				{...withStyleX(() => r().radio(), props)}
+				{...withStyleX(() => r().radio(props.styles), props)}
 			>
 				{(state) => {
 					// Registered after mount: the group's version signal is written then.

@@ -107,6 +107,8 @@ type SegmentedControlItemOwn = {
 	label: string
 	/** A leading glyph (out of the accessible name). */
 	icon?: IconComponent
+	/** StyleX overrides for the item, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -124,14 +126,14 @@ export type SegmentedControlItemProps = Omit<
 
 /** One option: an optional glyph and a label that does not reflow when checked. */
 export function SegmentedControlItem(props: SegmentedControlItemProps) {
-	const rest = omit(props, 'label', 'icon', 'class', 'style')
+	const rest = omit(props, 'styles', 'label', 'icon', 'class', 'style')
 	const look = useContext(LookContext)
 	const sc = () => segmentedControlStyle({ overflow: look.overflow() })
 	const Icon = dynamic(() => props.icon)
 	return (
 		<Sdk.SegmentedControlItem
 			{...rest}
-			{...withStyleX(() => sc().item(), props)}
+			{...withStyleX(() => sc().item(props.styles), props)}
 		>
 			<Show when={props.icon}>
 				<Icon aria-hidden="true" {...sc().glyph()} />

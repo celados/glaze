@@ -96,19 +96,19 @@
 		"SelectGroup": {
 			"props": "SelectGroup",
 			"propsType": "SelectGroupProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"SelectGroupLabel": {
 			"props": "SelectGroupLabel",
 			"propsType": "SelectGroupLabelProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"SelectSeparator": {
 			"props": "SelectSeparator",
 			"propsType": "SelectSeparatorProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {
 				"children": "a line has no content of its own"
 			}

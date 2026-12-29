@@ -110,21 +110,30 @@ export function Pagination(props: PaginationProps) {
 	)
 }
 
+type PaginationListOwn = {
+	/** StyleX overrides for the list, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `PaginationList` props verbatim: the `<ul>` of entries. Its
  * `children` are the entries, or a function of the pagination's state (`page`,
  * `pageCount`, `items`).
  */
-export type PaginationListProps = ComponentProps<typeof Sdk.PaginationList>
+export type PaginationListProps = Omit<
+	ComponentProps<typeof Sdk.PaginationList>,
+	keyof PaginationListOwn
+> &
+	PaginationListOwn
 
 /** The entries in one row, without bullets. */
 export function PaginationList(props: PaginationListProps) {
-	const rest = omit(props, 'class', 'style')
+	const rest = omit(props, 'styles', 'class', 'style')
 	const p = paginationStyle()
 	return (
 		<Sdk.PaginationList
 			{...rest}
-			{...withStyleX(() => p.list(), props)}
+			{...withStyleX(() => p.list(props.styles), props)}
 			ref={[
 				rest.ref,
 				// Hover and keyboard focus: one surface sliding between the pages.
@@ -140,20 +149,34 @@ export function PaginationList(props: PaginationListProps) {
 	)
 }
 
+type PaginationItemOwn = {
+	/** StyleX overrides for the item, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `PaginationItem` props verbatim: the `<li>` around one page, step or
  * ellipsis (its `children`).
  */
-export type PaginationItemProps = ComponentProps<typeof Sdk.PaginationItem>
+export type PaginationItemProps = Omit<
+	ComponentProps<typeof Sdk.PaginationItem>,
+	keyof PaginationItemOwn
+> &
+	PaginationItemOwn
 
 /** One entry, as large as the part it holds. */
 export function PaginationItem(props: PaginationItemProps) {
 	return (
 		<Sdk.PaginationItem
-			{...omit(props, 'class', 'style')}
-			{...withStyleX(() => paginationStyle().item(), props)}
+			{...omit(props, 'styles', 'class', 'style')}
+			{...withStyleX(() => paginationStyle().item(props.styles), props)}
 		/>
 	)
+}
+
+type PaginationLinkOwn = {
+	/** StyleX overrides for the cell, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -166,19 +189,20 @@ export function PaginationItem(props: PaginationItemProps) {
  */
 export type PaginationLinkProps = Omit<
 	ComponentProps<typeof Sdk.PaginationLink>,
-	'children'
->
+	keyof PaginationLinkOwn | 'children'
+> &
+	PaginationLinkOwn
 
 /**
  * A page: its number in a square cell that does not widen when it becomes
  * current. The current page has `aria-current="page"`.
  */
 export function PaginationLink(props: PaginationLinkProps) {
-	const rest = omit(props, 'class', 'style')
+	const rest = omit(props, 'styles', 'class', 'style')
 	return (
 		<Sdk.PaginationLink
 			{...rest}
-			{...withStyleX(() => paginationStyle().link(), props)}
+			{...withStyleX(() => paginationStyle().link(props.styles), props)}
 		>
 			<span
 				aria-hidden="true"
@@ -190,21 +214,27 @@ export function PaginationLink(props: PaginationLinkProps) {
 	)
 }
 
+type PaginationEllipsisOwn = {
+	/** StyleX overrides for the cell, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `PaginationEllipsis` props verbatim (`render`, the `<span>`'s
  * attributes). `children` is withheld: Glaze draws the dots glyph.
  */
 export type PaginationEllipsisProps = Omit<
 	ComponentProps<typeof Sdk.PaginationEllipsis>,
-	'children'
->
+	keyof PaginationEllipsisOwn | 'children'
+> &
+	PaginationEllipsisOwn
 
 /** A gap in the range, hidden from screen readers and out of the tab order. */
 export function PaginationEllipsis(props: PaginationEllipsisProps) {
 	return (
 		<Sdk.PaginationEllipsis
-			{...omit(props, 'class', 'style')}
-			{...withStyleX(() => paginationStyle().ellipsis(), props)}
+			{...omit(props, 'styles', 'class', 'style')}
+			{...withStyleX(() => paginationStyle().ellipsis(props.styles), props)}
 		>
 			<IconMoreHorizontal size={16} strokeWidth={1.5} />
 		</Sdk.PaginationEllipsis>
@@ -351,13 +381,22 @@ export function PaginationLast(props: PaginationLastProps) {
 	)
 }
 
+type PaginationPageTextOwn = {
+	/** StyleX overrides for the text, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `PaginationItem` props verbatim: the `<li>` whose `children` are the
  * app's text. A region the app fills, read from the list's state: `{(state) =>
  * <PaginationPageText>Page {state.page} of
  * {state.pageCount}</PaginationPageText>}`.
  */
-export type PaginationPageTextProps = ComponentProps<typeof Sdk.PaginationItem>
+export type PaginationPageTextProps = Omit<
+	ComponentProps<typeof Sdk.PaginationItem>,
+	keyof PaginationPageTextOwn
+> &
+	PaginationPageTextOwn
 
 /**
  * The page as text, for a compact pager (Previous, "Page 2 of 10", Next): a
@@ -367,8 +406,8 @@ export type PaginationPageTextProps = ComponentProps<typeof Sdk.PaginationItem>
 export function PaginationPageText(props: PaginationPageTextProps) {
 	return (
 		<Sdk.PaginationItem
-			{...omit(props, 'class', 'style')}
-			{...withStyleX(() => paginationStyle().text(), props)}
+			{...omit(props, 'styles', 'class', 'style')}
+			{...withStyleX(() => paginationStyle().text(props.styles), props)}
 		/>
 	)
 }

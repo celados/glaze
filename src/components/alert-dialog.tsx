@@ -209,28 +209,44 @@ export function AlertDialogContent<Payload = unknown>(
 	)
 }
 
-export type AlertDialogTitleProps = ComponentProps<typeof Sdk.AlertDialogTitle>
+type AlertDialogTitleOwn = {
+	/** StyleX overrides for the title, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type AlertDialogTitleProps = Omit<
+	ComponentProps<typeof Sdk.AlertDialogTitle>,
+	keyof AlertDialogTitleOwn
+> &
+	AlertDialogTitleOwn
 
 /** The question (an `h2`); the panel is labelled by it. */
 export function AlertDialogTitle(props: AlertDialogTitleProps) {
 	return (
 		<Sdk.AlertDialogTitle
-			{...props}
-			{...withStyleX(() => dialogStyle().title(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => dialogStyle().title(props.styles), props)}
 		/>
 	)
 }
 
-export type AlertDialogDescriptionProps = ComponentProps<
-	typeof Sdk.AlertDialogDescription
->
+type AlertDialogDescriptionOwn = {
+	/** StyleX overrides for the description, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type AlertDialogDescriptionProps = Omit<
+	ComponentProps<typeof Sdk.AlertDialogDescription>,
+	keyof AlertDialogDescriptionOwn
+> &
+	AlertDialogDescriptionOwn
 
 /** What agreeing does (a `p`); the panel is described by it. */
 export function AlertDialogDescription(props: AlertDialogDescriptionProps) {
 	return (
 		<Sdk.AlertDialogDescription
-			{...props}
-			{...withStyleX(() => dialogStyle().description(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => dialogStyle().description(props.styles), props)}
 		/>
 	)
 }

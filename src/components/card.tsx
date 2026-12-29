@@ -726,6 +726,8 @@ type CardFeatureOwn = {
 	icon?: IconComponent
 	title: string
 	description?: string
+	/** StyleX overrides for the row, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /** Native attributes and handlers land on the row's `<div>`. */
@@ -737,14 +739,16 @@ export type CardFeatureProps = Omit<
 
 /** An icon, title and description row for feature lists inside CardContent. */
 export function CardFeature(props: CardFeatureProps) {
-	const native = omit(props, 'icon', 'title', 'description')
+	const native = omit(props, 'icon', 'title', 'description', 'styles')
 	const Icon = dynamic(() => props.icon)
 	const parts = cardStyle()
+	const row = () => parts.feature(props.styles)
 	return (
 		<div
 			{...native}
-			{...parts.feature()}
-			style={mergeStyle(parts.feature().style, props.style)}
+			{...row()}
+			class={[row().class, props.class]}
+			style={mergeStyle(row().style, props.style)}
 		>
 			<Show when={props.icon}>
 				<Icon size={16} strokeWidth={1.5} {...parts.featureIcon()} />
