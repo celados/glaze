@@ -1,13 +1,11 @@
 // Interaction rules for StyleX recipes, as an ESLint/Oxlint JS plugin with no
 // imports so any consumer can load it (`jsPlugins: ['@celados/glaze/lint']`).
-// The rules and why they hold are in the stylex-authoring skill, "Hover, press
-// and focus": https://github.com/celados/agents/blob/main/skills/stylex-authoring/SKILL.md
+// The rules and why they hold are in the Glaze skill's references/system.md,
+// "Hover, press and focus".
 //
 // The hover gate must be a literal key (or a same-file `const` holding the
-// literal): an imported `defineConsts` query compiles to a `var(--hash)`
-// placeholder ranked +3000 instead of `@media`'s +200 and skips the
-// last-media-wins rewrite, so it outranks consumer overrides and overlaps its
-// siblings.
+// literal): a rule sees one file, so it cannot tell what an imported constant
+// holds.
 
 export const canHover = '@media (hover: hover) and (pointer: fine)'
 
@@ -246,13 +244,11 @@ const mediaSiblings = {
 		type: 'problem',
 		docs: {
 			description:
-				'Sibling media keys of one property do not cancel each other.',
+				'A hover gate does not silence a media query written before it.',
 		},
 		messages: {
 			sibling:
-				'StyleX rewrites `{{ query }}` to exclude the hover gate written after it, so it stops applying on hover devices: repeat it inside the gated branch.',
-			mixed:
-				'An imported media constant compiles to a var(--hash) placeholder ranked +3000, not @media +200, and skips the last-media-wins rewrite: do not mix it with literal @media keys on one property.',
+				'The last @media that holds decides, so `{{ query }}` stops applying on hover devices once the hover gate follows it: repeat it inside the gated branch.',
 		},
 	},
 	create(context) {
@@ -267,9 +263,6 @@ const mediaSiblings = {
 					keyOf(entry, strings),
 				])
 				const literal = entries.filter(([, info]) => isMedia(info))
-				const imported = entries.find(([, info]) => info.imported)
-				if (imported && literal.length > 0)
-					context.report({ node: imported[0].key, messageId: 'mixed' })
 				const gateAt = literal.findIndex(([, info]) => isGate(info))
 				if (gateAt < 0) return
 				const inside = new Set(
@@ -277,8 +270,8 @@ const mediaSiblings = {
 						(entry) => keyOf(entry, strings).text,
 					),
 				)
-				// Only a query written before the gate is rewritten to exclude it; one
-				// written after it is a deliberate override of the gate.
+				// Only a query written before the gate loses to it; one written after
+				// it is a deliberate override of the gate.
 				for (const [entry, info] of literal.slice(0, gateAt))
 					if (!inside.has(info.text))
 						context.report({

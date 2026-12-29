@@ -142,16 +142,12 @@ export function AgentCode(props: {
 		() => props.language ?? 'bash',
 	)
 	const lines = () => props.code.split('\n')
+	const pre = () => stylex.props(s.agentCodePre, props.styles)
 	return (
 		<ScrollArea>
 			<ScrollAreaViewport styles={s.agentCodeViewport}>
 				<ScrollAreaContent>
-					<pre
-						class={[
-							stylex.props(s.agentCodePre, props.styles).class,
-							props.class,
-						]}
-					>
+					<pre class={[pre().class, props.class]} style={pre().style}>
 						<code>
 							<For each={lines()} keyed={false}>
 								{(line, index) => (

@@ -16,8 +16,7 @@ import { isElement } from '../utils/dom'
 // layer them onto a UI SDK part of its own.
 //
 // - `stylex.props(...)`: StyleX's style object under Solid's names
-//   (`{ class, style }`). Every style function returns this form; it is never
-//   `stylex.props()`, whose `style` is CSS text.
+//   (`{ class, style }`). Every style function returns this form.
 // - `part` / `bindParts`: a component's parts as `(...styles) => props`
 //   functions, the app's styles last.
 // - `withStyleX` and `chain`: Glaze's class, style and handler beside the app's

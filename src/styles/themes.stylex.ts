@@ -144,7 +144,7 @@ const brandDefaultPalette = stylex.createTheme(brandPalette, {
 export const brandDefault = [brandDefaultPalette, ...pageRoles]
 
 /**
- * Region-level mode bundles. Spread into stylex.props/props on the document
+ * Region-level mode bundles. Spread into stylex.props on the document
  * root (portals render under <body>) or on any subtree:
  * `stylex.props(...themes.dark, ...violet.dark, ...sizes.compact)` with `import *
  * as violet from '@celados/glaze/tokens/brands/violet.stylex'`. A mode swaps

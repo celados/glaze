@@ -225,6 +225,7 @@ test('NativeProps: id, data-*, class, style and handlers land on the bar', async
 	await expect(bar).toHaveAttribute('data-testid', 'native-menubar')
 	await expect(bar).toHaveAttribute('data-slot', 'menubar')
 	await expect(bar).toHaveClass(/app-bar/)
+	await expect(bar).toHaveCSS('display', 'flex')
 	expect(
 		await bar.evaluate((node) => getComputedStyle(node).paddingInlineStart),
 	).toBe('4px')

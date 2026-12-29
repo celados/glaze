@@ -178,3 +178,51 @@ test('a native button under aria-busy draws the same loading state', async ({
 	expect(painted.spinner).toBeGreaterThan(12)
 	expect(painted.content).toBe(0)
 })
+
+for (const forcedColors of ['none', 'active'] as const)
+	test(`what a busy button() holds gives way to the spinner, and only there (forced colors ${forcedColors})`, async ({
+		page,
+	}) => {
+		await page.emulateMedia({ forcedColors })
+		await openStory(page, 'fluid-button--busy-children')
+		const opacity = (key: string) =>
+			page
+				.locator(`[data-key="${key}"] > *`)
+				.evaluateAll((nodes) =>
+					nodes.map((node) => getComputedStyle(node).opacity),
+				)
+		// A child with an opacity of its own is hidden all the same.
+		expect(await opacity('dimmed')).toEqual(['0'])
+		await holdSpinners(page)
+		const painted = await ink(page.locator('[data-key="dimmed"]'))
+		expect(painted.spinner).toBeGreaterThan(12)
+		expect(painted.content).toBe(0)
+		// Content that is the busy state, and a busy region, keep theirs.
+		expect(await opacity('busy-content')).toEqual(['0.6'])
+		expect(await opacity('region')).toEqual(['0.6', '1'])
+		expect(
+			(await ink(page.locator('[data-key="region"] button'))).content,
+		).toBeGreaterThan(0)
+	})
+
+test('<Button loading> hides its own parts without reset.css', async ({
+	page,
+}) => {
+	await openStory(page, 'fluid-button--busy-children')
+	const button = page.locator('[data-key="own-parts"]')
+	const removed = await page.evaluate(() => {
+		let count = 0
+		for (const sheet of document.styleSheets)
+			for (let i = sheet.cssRules.length - 1; i >= 0; i--)
+				if (sheet.cssRules[i]?.cssText.includes('revert-layer')) {
+					sheet.deleteRule(i)
+					count++
+				}
+		return count
+	})
+	expect(removed).toBe(1)
+	await holdSpinners(page)
+	const painted = await ink(button)
+	expect(painted.spinner).toBeGreaterThan(12)
+	expect(painted.content).toBe(0)
+})

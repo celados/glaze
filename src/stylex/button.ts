@@ -170,9 +170,10 @@ export function buttonStyleList(
 			options.wrap ? s.labelWrap : null,
 		] as StyleXStyles[],
 		icon: [s.icon] as StyleXStyles[],
-		shortcutCap: (solidCapVariants.has(variant)
-			? [s.shortcutCapSolid]
-			: []) as StyleXStyles[],
+		shortcutCap: [
+			s.shortcutCap,
+			solidCapVariants.has(variant) ? s.shortcutCapSolid : null,
+		] as StyleXStyles[],
 	}
 }
 
@@ -192,7 +193,8 @@ export const buttonStyle = (options?: ButtonStyleOptions) =>
  * `style` for a native `<button>`, an `<a>`, a router link, or a UI SDK trigger
  * (`MenuTrigger`, `PopoverTrigger`, `DialogTrigger`). Because the root is a
  * centered `inline-flex` row with `size.buttonGap`, bare glyph + label children
- * align automatically. For the full structured button (leading/trailing icons,
+ * align automatically. While the button is `aria-busy`, `@celados/glaze/reset.css`
+ * hides the elements you put in it, so the spinner stands alone. For the full structured button (leading/trailing icons,
  * shortcut keycaps, loading state, async `onClick`), prefer `<Button>` from
  * `@celados/glaze/button`.
  */

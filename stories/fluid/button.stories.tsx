@@ -39,6 +39,7 @@ const s = stylex.create({
 	row: { display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 8 },
 	column: { display: 'flex', flexDirection: 'column', gap: 12 },
 	narrow: { maxWidth: 120 },
+	dimmed: { opacity: 0.6 },
 	darkBand: {
 		display: 'flex',
 		flexWrap: 'wrap',
@@ -506,4 +507,45 @@ export const Pending = reviewStory(
 		)
 	},
 	{ case: 'fluid-button', mode: 'pending' },
+)
+
+/**
+ * What an app puts in a busy `button()` gives way to the spinner even with an
+ * `opacity` of its own; `busyContent` keeps it, and so does any other busy
+ * element.
+ */
+export const BusyChildren = reviewStory(
+	() => (
+		<div data-testid="busy-children" {...stylex.props(s.row)}>
+			<button
+				type="button"
+				aria-busy="true"
+				data-key="dimmed"
+				{...button({ variant: 'secondary' })}
+			>
+				Assignees <span {...stylex.props(s.dimmed)}>3</span>
+			</button>
+			<button
+				type="button"
+				aria-busy="true"
+				data-key="busy-content"
+				{...button({ variant: 'secondary', busyContent: true })}
+			>
+				Uploading <span {...stylex.props(s.dimmed)}>40%</span>
+			</button>
+			<Button
+				loading
+				data-key="own-parts"
+				variant="secondary"
+				leadingIcon={IconPlus}
+				label="Search"
+				shortcut="mod+k"
+			/>
+			<div aria-busy="true" data-key="region" {...stylex.props(s.row)}>
+				<span {...stylex.props(s.dimmed)}>Loading rows</span>
+				<Button variant="secondary" label="Cancel" shortcut="esc" />
+			</div>
+		</div>
+	),
+	{ case: 'fluid-button', mode: 'busy-children' },
 )

@@ -40,10 +40,15 @@ export default defineConfig({
 			rules: {
 				'@stylexjs/enforce-extension': 'off',
 				'@stylexjs/no-legacy-contextual-styles': 'off',
-				'@stylexjs/no-conflicting-props': 'off',
 			},
 			reason:
-				"Recipes ship as `./styles/*.stylex.ts` exports and nest conditions inside a property, the only form the compiler takes. `props()` gives Solid's own `class` and `style`, which an element may set beside the spread.",
+				'Recipes ship as `./styles/*.stylex.ts` exports and nest conditions inside a property, the only form the compiler takes.',
+		}),
+		rules({
+			files: ['site/**/*.tsx', 'stories/**/*.tsx'],
+			rules: { '@stylexjs/no-conflicting-props': 'off' },
+			reason:
+				'Demos size and place their static-styled boxes with a `style` beside the spread; the library and the patterns may not.',
 		}),
 		// Glaze's own plugin, published as `@celados/glaze/lint` (the `glaze()`
 		// preset consumers use), loaded from source with per-directory scoping.

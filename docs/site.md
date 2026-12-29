@@ -88,7 +88,7 @@ The app shape `verification/start/` holds for the packed-consumer check:
 `@solidjs/vite-plugin` in start mode with `ssr: true`, `@solidjs/router` with
 `filesystem-routing` file routes, `@solidjs/meta`, `@cloudflare/vite-plugin` so dev, build and
 preview run in workerd, StyleX through its Vite plugin. `site/vite.config.ts` imports
-that fixture's `tooling/` (`clientBuildOnce`, `stylexEntryCss`) instead of a third copy.
+that fixture's `tooling/` (`clientBuildOnce`) instead of a third copy.
 
 Every page renders on the Worker: the visitor's theme comes from a cookie, so the first byte
 is already in their theme. The rendered page is cached at the edge per format and settings
@@ -403,8 +403,7 @@ bytes overstate what repeats (classes, hydration keys) and say nothing about ren
   request, hit or miss), `--hits` the edge hit rate per path (1 − renders / gateway
   requests).
 - Where a cold Worker spends its startup and first requests, locally:
-  `@rolldown/perf-kit` (a dependency of `projects/delta`, patched there for Vite+; Glaze does
-  not install it): `worker-config --app site` writes `site/perf-kit.vite.config.ts` (do not commit it), then
+  `@rolldown/perf-kit` (it needs a patch for Vite+; Glaze does not install it): `worker-config --app site` writes `site/perf-kit.vite.config.ts` (do not commit it), then
   `bunx vp build --config perf-kit.vite.config.ts` in `site/` and
   `node <perf-kit>/harness.mjs worker-scan --app . --dist dist --worker server --request /docs/<slug> …`.
   Run the harness with node: under bun it loses its inspector socket.

@@ -1,3 +1,5 @@
+import { dependencies, version } from '@celados/glaze/package.json'
+
 import type { Settings } from '../../gateway/src/settings'
 import type { PageEntry } from '../content/pages'
 import type { DocPageData } from '../content/types'
@@ -91,11 +93,11 @@ function settingsSentence(settings: Settings): string {
  * README's downstream contract, and the theme set in the panel on the root.
  */
 function setupSteps(settings: Settings): string {
-	return `1. Registry: @celados packages come from https://npm.celados.com. Add it for the @celados scope (bunfig.toml [install.scopes] or .npmrc) with my token before installing.
+	return `1. Registry: @celados packages come from https://npm.celados.com. Add it for the @celados scope (bunfig.toml [install.scopes] or .npmrc) before installing; it needs no account.
 
 2. Install Glaze, its peers and Celados' StyleX compiler (one version everywhere):
-bun add @celados/glaze solid-js @solidjs/web @ui-sdk/core @ui-sdk/solid @fontsource-variable/inter
-bun add @stylexjs/stylex@npm:@celados/stylex@next
+bun add @celados/glaze@${version} solid-js @solidjs/web @ui-sdk/core @ui-sdk/solid @fontsource-variable/inter
+bun add @stylexjs/stylex@${dependencies['@stylexjs/stylex']}
 bun add -d @solidjs/vite-plugin
 Pin @stylexjs/stylex to the same alias in package.json "overrides", and keep solid-js, @solidjs/web and @solidjs/signals at one version.
 
@@ -108,6 +110,7 @@ import { defineConfig } from 'vite'
 export default defineConfig({
   plugins: [stylex({ layers }), solid()],
   resolve: { dedupe: ['solid-js', '@solidjs/web'] },
+  optimizeDeps: { exclude: ['@ui-sdk/core', '@ui-sdk/solid'] },
 })
 
 4. In the root entry, import '@celados/glaze/reset.css', '@stylexjs/stylex/sheet.css' and '@fontsource-variable/inter/opsz.css' once, and apply this theme on the document root:

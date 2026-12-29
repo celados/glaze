@@ -146,6 +146,10 @@ tester.run('media-siblings', plugin.rules['media-siblings'], {
 		css(
 			`{ a: { padding: { default: 8, [canHover]: 12, '@media (min-width: 768px)': 16 } } }`,
 		),
+		// A constant is its value: it ranks as the query it holds.
+		css(
+			`{ a: { padding: { default: 8, [media.mobile]: 4, '@media (min-width: 768px)': 16 } } }`,
+		),
 	],
 	invalid: [
 		{
@@ -153,16 +157,6 @@ tester.run('media-siblings', plugin.rules['media-siblings'], {
 				`{ a: { padding: { default: 8, '@media (min-width: 768px)': 16, [canHover]: 12 } } }`,
 			),
 			errors: [{ messageId: 'sibling' }],
-		},
-		{
-			code: css(
-				`{ a: { padding: { default: 8, [media.mobile]: 4, '@media (min-width: 768px)': 16 } } }`,
-			),
-			errors: [{ messageId: 'mixed' }],
-		},
-		{
-			code: `${head}import { mobile } from './media.stylex'\nexport const s = stylex.create({ a: { padding: { default: 8, [mobile]: 4, '@media (min-width: 768px)': 16 } } })`,
-			errors: [{ messageId: 'mixed' }],
 		},
 	],
 })

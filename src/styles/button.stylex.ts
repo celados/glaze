@@ -138,12 +138,15 @@ export const buttonStyles = stylex.create({
 			':focus-visible': `0 0 0 1px ${brand.focusRing}`,
 		},
 		// A loading button is disabled too, but stays at full strength: aria-busy
-		// marks it as working, not unavailable. Its element children (glyphs,
-		// label, keycaps, a count chip: FF's whole content row) fade out in place
-		// beside the transparent text, keeping their boxes and their names. A
-		// style cannot reach them, so `reset.css` reads this variable for them.
+		// marks it as working, not unavailable. Its content (glyphs, label,
+		// keycaps, a count chip: FF's whole content row) fades out in place
+		// beside the transparent text, keeping its boxes and its names. Glaze's
+		// own parts read `contentOpacity`; a style cannot reach the elements an
+		// app puts in the button, so `reset.css` reads the named variable for
+		// them. Every button sets both, so neither leaks in from outside.
 		opacity: restOpacity,
-		'--glaze-busy-content': { default: null, [busy]: 0 },
+		[v.contentOpacity]: { default: '1', [busy]: '0' },
+		'--glaze-busy-content': { default: 'initial', [busy]: 0 },
 		forcedColorAdjust: {
 			default: null,
 			[busy]: { default: null, [forced]: 'none' },
@@ -372,6 +375,7 @@ export const buttonStyles = stylex.create({
 	// boxed buttons (FF), and clipped sideways only (`overflow-x: clip` keeps
 	// descenders and diacritics visible where `overflow: hidden` would cut them).
 	label: {
+		opacity: v.contentOpacity,
 		minWidth: 0,
 		overflowX: 'clip',
 		overflowY: 'visible',
@@ -409,6 +413,7 @@ export const buttonStyles = stylex.create({
 	// A glyph inside the button: FF's icon size and the hover stroke cue, read
 	// from the button's own :hover through its marker.
 	icon: {
+		opacity: v.contentOpacity,
 		display: 'block',
 		flexShrink: 0,
 		width: size.icon,
@@ -428,6 +433,7 @@ export const buttonStyles = stylex.create({
 	// Keycaps on filled or tinted variants (`primary`, `inverse`, `destructive`)
 	// read from the button's own foreground variable (`v.fg`), so contrast holds
 	// across light/dark modes, `inverse`, and light brand primaries.
+	shortcutCap: { opacity: v.contentOpacity },
 	shortcutCapSolid: {
 		backgroundColor: `color-mix(in oklab, ${v.fg} 15%, transparent)`,
 		color: v.fg,
@@ -439,7 +445,8 @@ export const buttonStyles = stylex.create({
 	busyContent: {
 		color: v.fg,
 		opacity: restOpacity,
-		'--glaze-busy-content': null,
+		[v.contentOpacity]: '1',
+		'--glaze-busy-content': 'initial',
 		forcedColorAdjust: null,
 		'::after': {
 			content: { default: 'none', [coarse]: '""' },
