@@ -228,11 +228,11 @@ The rules Glaze's styles follow, and its lint (`@celados/glaze/lint`) checks:
   reports an ungated one.
 - **Of the `@media` branches that hold, the last one written decides.** So write
   breakpoints on one property in cascade order, `max-width` widest first, `min-width`
-  narrowest first, and `media.reduced` last. A constant (`media.mobile`, `media.reduced`
-  from `tokens.stylex`) ranks as the query it holds. A query written before the hover gate
-  stops applying where a pointer can hover: repeat it inside the gate (`media-siblings`
-  reports it):
+  narrowest first, and `media.reduced` last:
   `width: { default: 640, '@media (max-width: 760px)': 480, '@media (max-width: 480px)': '100%' }`.
+  A constant (`media.mobile`, `media.reduced` from `tokens.stylex`) ranks as the query it
+  holds. The hover gate wins over a query written before it wherever the gate has a value:
+  repeat the query inside the gate (`media-siblings` reports it).
 - **Reveals split by need.** A control revealed on hover (card dismiss, row and
   sidebar actions, remove buttons, drag handles, tree chevrons) is always shown
   on touch and held back only where a pointer can hover. Emphasis (fills, stroke

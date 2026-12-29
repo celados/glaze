@@ -248,7 +248,7 @@ const mediaSiblings = {
 		},
 		messages: {
 			sibling:
-				'The last @media that holds decides, so `{{ query }}` stops applying on hover devices once the hover gate follows it: repeat it inside the gated branch.',
+				'The last @media that holds decides, so the hover gate wins over `{{ query }}` written before it wherever the gate has a value: repeat it inside the gated branch.',
 		},
 	},
 	create(context) {

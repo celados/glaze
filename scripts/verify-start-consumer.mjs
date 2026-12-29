@@ -221,10 +221,13 @@ async function checkServerHtml(route) {
 		`${route}: the linked CSS declares its layers as ${layers.join(', ')}; want reset, then prose, then StyleX's`,
 	)
 	// An unlayered rule outranks every layer: a reset outside `@layer reset`
-	// would beat the StyleX recipes it sits under.
+	// would beat the StyleX recipes it sits under. One rule is meant to: what a
+	// busy button holds gives way to the spinner (src/reset.css).
 	const unlayered = topLevel(css).filter(
 		(prelude) =>
-			!/^@(layer|property|keyframes|font-face|import|charset)\b/.test(prelude),
+			!/^@(layer|property|keyframes|font-face|import|charset)\b/.test(
+				prelude,
+			) && !/^:where\(\[aria-busy=['"]?true['"]?\]\)\s*>\s*\*$/.test(prelude),
 	)
 	assert.deepEqual(
 		unlayered,

@@ -58,9 +58,7 @@ and reduced-motion opt-outs. Glaze ships it as style functions, not components
 
 - The frame and content layer are CSS, so they are `aspectRatio()` and
   `aspectRatioFill()` on the application's own elements, following `button()`.
-  Arbitrary ratios are one dynamic StyleX style carrying a lowercase custom property
-  (`--aspect-ratio`): `stylex.attrs` kebab-cases generated names such as
-  `--x-aspectRatio`, which would no longer match the rule's `var()`.
+  Arbitrary ratios are one dynamic StyleX style.
 - `fit` (cover/contain/fill/none) is an addition: upstream always crops with cover.
 - The animated morph is a small helper, `attachAspectRatioMotion` (`src/motion/aspect-ratio.ts`),
   exposed as `aspectRatioMotion()`. It reads
