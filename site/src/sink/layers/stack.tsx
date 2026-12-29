@@ -338,7 +338,7 @@ export default function Stack() {
 												}}
 											>
 												<MenuTrigger
-													{...stylex.props(s.role)}
+													styles={s.role}
 													aria-label={`${person().name}: ${person().role}`}
 													aria-keyshortcuts={hint.ariaKeyshortcuts()}
 												>

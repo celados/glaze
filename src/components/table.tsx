@@ -85,12 +85,14 @@ export type TableRowProps = Omit<
 	/** Hover and lit-row position; body rows pass it, header rows omit it. */
 	index?: number
 	class?: string
+	/** StyleX overrides for the row, composed after Glaze's. */
+	styles?: StyleArg
 	children?: JSX.Element
 }
 
 export function TableRow(props: TableRowProps) {
 	const table = useContext(TableContext)
-	const native = omit(props, 'index', 'class', 'children')
+	const native = omit(props, 'index', 'class', 'styles', 'children')
 	// Members, not same-scope arrows: StyleX inlines the latter at build time.
 	const view = {
 		get body() {
@@ -111,7 +113,7 @@ export function TableRow(props: TableRowProps) {
 	const attrs = () => {
 		// The lit row and its hidden rules are the fluid hover's state.
 		const parts = tableStyle({ lit: view.lit, ruleHidden: view.hidden })
-		return view.body ? parts.row() : parts.headerRow()
+		return view.body ? parts.row(props.styles) : parts.headerRow(props.styles)
 	}
 	return (
 		<tr

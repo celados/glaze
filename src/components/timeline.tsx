@@ -75,6 +75,8 @@ type TimelineItemOwn = {
 	description?: string
 	/** A glyph in the marker, in place of a complete step's tick. */
 	icon?: IconComponent
+	/** StyleX overrides for the item, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -98,6 +100,7 @@ export function TimelineItem(props: TimelineItemProps) {
 		<Sdk.TimelineItem
 			{...omit(
 				props,
+				'styles',
 				'label',
 				'time',
 				'datetime',
@@ -106,7 +109,7 @@ export function TimelineItem(props: TimelineItemProps) {
 				'class',
 				'style',
 			)}
-			{...withStyleX(() => t.item(), props)}
+			{...withStyleX(() => t.item(props.styles), props)}
 		>
 			<Sdk.TimelineMarker {...t.marker()}>
 				<Show when={props.icon} fallback={<IconCheck {...t.tick()} />}>

@@ -54,7 +54,7 @@
 		"PopoverTitle": {
 			"props": "PopoverTitle",
 			"propsType": "PopoverTitleProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"PopoverDescription": {

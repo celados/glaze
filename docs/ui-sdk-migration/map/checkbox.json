@@ -54,7 +54,7 @@
 		"CheckboxItem": {
 			"props": "Checkbox",
 			"propsType": "CheckboxItemProps",
-			"own": ["label", "index"],
+			"own": ["label", "index", "styles"],
 			"withheld": {
 				"children": "row structure is Glaze's (the square, its marks and the label); free-form content uses @ui-sdk/solid/checkbox directly"
 			}

@@ -79,7 +79,7 @@ function SidebarSheet(props: {
 				}}
 			>
 				{/* Names the dialog for assistive technology. */}
-				<DrawerTitle {...stylex.props(s.srOnly)}>Sidebar</DrawerTitle>
+				<DrawerTitle styles={s.srOnly}>Sidebar</DrawerTitle>
 				{props.children}
 			</DrawerContent>
 		</Drawer>

@@ -218,30 +218,51 @@ export function ListboxItem<T = string>(props: ListboxItemProps<T>) {
 	)
 }
 
-export type ListboxGroupProps = ComponentProps<typeof Sdk.ListboxGroup>
+type ListboxGroupOwn = {
+	/** StyleX overrides for the group, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type ListboxGroupProps = Omit<
+	ComponentProps<typeof Sdk.ListboxGroup>,
+	keyof ListboxGroupOwn
+> &
+	ListboxGroupOwn
 
 /** A group of rows, named by its `ListboxGroupLabel`. */
 export function ListboxGroup(props: ListboxGroupProps) {
 	return (
 		<Sdk.ListboxGroup
-			{...props}
-			{...withStyleX(() => listboxStyle().group(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => listboxStyle().group(props.styles), props)}
 		/>
 	)
 }
 
-export type ListboxGroupLabelProps = ComponentProps<
-	typeof Sdk.ListboxGroupLabel
->
+type ListboxGroupLabelOwn = {
+	/** StyleX overrides for the group label, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type ListboxGroupLabelProps = Omit<
+	ComponentProps<typeof Sdk.ListboxGroupLabel>,
+	keyof ListboxGroupLabelOwn
+> &
+	ListboxGroupLabelOwn
 
 /** The group's heading (muted caption), which names the group. */
 export function ListboxGroupLabel(props: ListboxGroupLabelProps) {
 	return (
 		<Sdk.ListboxGroupLabel
-			{...props}
-			{...withStyleX(() => listboxStyle().groupLabel(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => listboxStyle().groupLabel(props.styles), props)}
 		/>
 	)
+}
+
+type ListboxSeparatorOwn = {
+	/** StyleX overrides for the separator, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -250,15 +271,16 @@ export function ListboxGroupLabel(props: ListboxGroupLabelProps) {
  */
 export type ListboxSeparatorProps = Omit<
 	ComponentProps<typeof Sdk.ListboxSeparator>,
-	'children'
->
+	keyof ListboxSeparatorOwn | 'children'
+> &
+	ListboxSeparatorOwn
 
 /** A hairline between rows or groups, hidden from screen readers. */
 export function ListboxSeparator(props: ListboxSeparatorProps) {
 	return (
 		<Sdk.ListboxSeparator
-			{...props}
-			{...withStyleX(() => listboxStyle().separator(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => listboxStyle().separator(props.styles), props)}
 		/>
 	)
 }

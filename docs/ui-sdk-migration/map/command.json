@@ -55,19 +55,19 @@
 		"CommandGroup": {
 			"props": "CommandGroup",
 			"propsType": "CommandGroupProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"CommandGroupLabel": {
 			"props": "CommandGroupLabel",
 			"propsType": "CommandGroupLabelProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"CommandSeparator": {
 			"props": "CommandSeparator",
 			"propsType": "CommandSeparatorProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {
 				"children": "a line has no content of its own"
 			}

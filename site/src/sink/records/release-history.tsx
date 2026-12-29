@@ -243,7 +243,7 @@ export default function ReleaseHistory() {
 							label={item.version}
 							time={item.date}
 							datetime={item.dateTime}
-							{...stylex.props(s.item)}
+							styles={s.item}
 							onFocus={() => setSelected(item.version)}
 						/>
 					)}

@@ -179,28 +179,44 @@ export function DrawerHandle(props: DrawerHandleProps) {
 	)
 }
 
-export type DrawerTitleProps = ComponentProps<typeof Sdk.DrawerTitle>
+type DrawerTitleOwn = {
+	/** StyleX overrides for the title, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type DrawerTitleProps = Omit<
+	ComponentProps<typeof Sdk.DrawerTitle>,
+	keyof DrawerTitleOwn
+> &
+	DrawerTitleOwn
 
 /** Names the drawer (an `h2`); the sheet is labelled by it. */
 export function DrawerTitle(props: DrawerTitleProps) {
 	return (
 		<Sdk.DrawerTitle
-			{...props}
-			{...withStyleX(() => drawerStyle().title(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => drawerStyle().title(props.styles), props)}
 		/>
 	)
 }
 
-export type DrawerDescriptionProps = ComponentProps<
-	typeof Sdk.DrawerDescription
->
+type DrawerDescriptionOwn = {
+	/** StyleX overrides for the description, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type DrawerDescriptionProps = Omit<
+	ComponentProps<typeof Sdk.DrawerDescription>,
+	keyof DrawerDescriptionOwn
+> &
+	DrawerDescriptionOwn
 
 /** Describes the drawer (a `p`) while it is rendered. */
 export function DrawerDescription(props: DrawerDescriptionProps) {
 	return (
 		<Sdk.DrawerDescription
-			{...props}
-			{...withStyleX(() => drawerStyle().description(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => drawerStyle().description(props.styles), props)}
 		/>
 	)
 }

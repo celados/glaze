@@ -36,7 +36,7 @@
 		"SegmentedControlItem": {
 			"props": "SegmentedControlItem",
 			"propsType": "SegmentedControlItemProps",
-			"own": ["label", "icon"],
+			"own": ["label", "icon", "styles"],
 			"withheld": {
 				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
 			}

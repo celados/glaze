@@ -116,7 +116,8 @@ test('every story passes Solid and browser diagnostics', async ({
 					if (mode === 'full') {
 						phase = 'interact'
 						await interact(worker)
-						await worker.waitForTimeout(40)
+						// Past the StyleX check's delay (100 ms), so the last popup counts.
+						await worker.waitForTimeout(120)
 						phase = 'inspect after interaction'
 						for (const issue of await inspect()) issues.add(issue)
 					}

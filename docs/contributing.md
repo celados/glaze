@@ -75,6 +75,11 @@ loads every story in index order on four pages, drives each with light interacti
 click the first ten controls, type into fields, arrow keys, Escape) and fails on any code. The
 failure lists each code and source site with the stories that print it.
 
+The StyleX dev server's report runs through the same sweep, as `STYLEX_TWO_RESULTS`: an element
+carries two `stylex.props()` results that set one property, so which one wins hangs on the order
+of the sheet. It is a component joining the `class` it was given to its own. Pass StyleX styles
+through the part's `styles` prop, which merges them after Glaze's.
+
 The same pass uses `@celados/harness/browser` to check **resource lifetime**. The probe
 runs before the dev iframe's modules load. It inspects animations on load and after
 interaction, including missing pseudo-element boxes (#438). Dev URLs identify calls

@@ -90,19 +90,19 @@
 		"ComboboxGroup": {
 			"props": "ComboboxGroup",
 			"propsType": "ComboboxGroupProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"ComboboxGroupLabel": {
 			"props": "ComboboxGroupLabel",
 			"propsType": "ComboboxGroupLabelProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"ComboboxSeparator": {
 			"props": "ComboboxSeparator",
 			"propsType": "ComboboxSeparatorProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {
 				"children": "a line has no content of its own"
 			}

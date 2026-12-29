@@ -447,12 +447,14 @@ type ThinkingStepSourceOwn = {
 	/** Seconds before the badge enters. @default 0 */
 	delay?: number
 	class?: string
+	/** StyleX overrides for the badge, composed after Glaze's. */
+	styles?: StyleArg
 	children?: JSX.Element
 }
 
 /**
- * Native attributes and handlers land on the outer `<span>`; `class` styles the
- * badge inside it.
+ * Native attributes and handlers land on the outer `<span>`; `class` and
+ * `styles` style the badge inside it.
  */
 export type ThinkingStepSourceProps = Omit<
 	JSX.HTMLAttributes<HTMLSpanElement>,
@@ -462,7 +464,7 @@ export type ThinkingStepSourceProps = Omit<
 
 /** One source: a small badge that scales in with a blur. */
 export function ThinkingStepSource(props: ThinkingStepSourceProps) {
-	const native = omit(props, 'color', 'delay', 'class', 'children')
+	const native = omit(props, 'color', 'delay', 'class', 'styles', 'children')
 	const delay = createMemo(() => props.delay)
 	const attach = motion((element: HTMLElement) =>
 		attachThinkingSource(element, { delay: delay() }),
@@ -479,6 +481,7 @@ export function ThinkingStepSource(props: ThinkingStepSourceProps) {
 				size="compact"
 				color={props.color}
 				class={props.class}
+				styles={props.styles}
 			>
 				{props.children}
 			</Badge>

@@ -36,19 +36,19 @@
 		"NavigationMenuList": {
 			"props": "NavigationMenuList",
 			"propsType": "NavigationMenuListProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"NavigationMenuItem": {
 			"props": "NavigationMenuItem",
 			"propsType": "NavigationMenuItemProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"NavigationMenuTrigger": {
 			"props": "NavigationMenuTrigger",
 			"propsType": "NavigationMenuTriggerProps",
-			"own": ["label", "currentSection"],
+			"own": ["label", "currentSection", "styles"],
 			"withheld": {
 				"children": "the trigger's structure is Glaze's (the label and the chevron); free-form content uses `@ui-sdk/solid/*` directly"
 			}
@@ -62,7 +62,7 @@
 		"NavigationMenuLink": {
 			"props": "NavigationMenuLink",
 			"propsType": "NavigationMenuLinkProps",
-			"own": ["label", "description", "icon", "currentSection"],
+			"own": ["label", "description", "icon", "currentSection", "styles"],
 			"withheld": {
 				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
 			}
@@ -70,7 +70,7 @@
 		"NavigationMenuViewport": {
 			"props": "NavigationMenuViewport",
 			"propsType": "NavigationMenuViewportProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		}
 	},

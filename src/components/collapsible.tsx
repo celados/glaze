@@ -94,6 +94,8 @@ export function Collapsible(props: CollapsibleProps) {
 type CollapsibleTriggerOwn = {
 	/** The row's text; it names the button. */
 	label: string
+	/** StyleX overrides for the trigger, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -112,12 +114,12 @@ export type CollapsibleTriggerProps = Omit<
 /** The row that opens and closes the panel. */
 export function CollapsibleTrigger(props: CollapsibleTriggerProps) {
 	const look = useContext(CollapsibleLookContext)
-	const rest = omit(props, 'label', 'class', 'style')
+	const rest = omit(props, 'styles', 'label', 'class', 'style')
 	const c = () => collapsibleStyle(look.options())
 	return (
 		<Sdk.CollapsibleTrigger
 			{...rest}
-			{...withStyleX(() => c().trigger(), props)}
+			{...withStyleX(() => c().trigger(props.styles), props)}
 		>
 			<span {...c().label()}>{props.label}</span>
 			<IconChevronRight aria-hidden="true" {...c().chevron()} />

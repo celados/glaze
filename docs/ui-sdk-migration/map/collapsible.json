@@ -22,7 +22,7 @@
 		"CollapsibleTrigger": {
 			"props": "CollapsibleTrigger",
 			"propsType": "CollapsibleTriggerProps",
-			"own": ["label"],
+			"own": ["label", "styles"],
 			"withheld": {
 				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
 			}

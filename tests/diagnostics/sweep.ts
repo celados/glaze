@@ -3,7 +3,7 @@ import type { Page } from '@playwright/test'
 import { storyUrl } from '../storybook/story'
 import { isAllowed } from './allowlist'
 
-/** One Solid dev diagnostic, as the dev runtime prints it to the console. */
+/** One dev diagnostic of Solid or StyleX, as it is printed to the console. */
 export type Finding = {
 	code: string
 	/** `src/components/popover.tsx:186` (the compiler's source location), or ''. */
@@ -16,8 +16,21 @@ export type Finding = {
 
 const CODE = /^\[([A-Z][A-Z_]{6,})\]/
 
-/** Parses a console message of the Solid dev runtime; null for anything else. */
+/**
+ * Parses a console message of the Solid dev runtime or the StyleX dev server;
+ * null for anything else.
+ */
 export function parseDiagnostic(text: string, story: string): Finding | null {
+	// Two `stylex.props()` results on one element that set one property: which
+	// wins hangs on the order of the sheet.
+	if (text.startsWith('[stylex] '))
+		return {
+			code: 'STYLEX_TWO_RESULTS',
+			at: '',
+			owner: '',
+			message: text.slice(9, 300),
+			story,
+		}
 	const lines = text.split('\n')
 	const code = CODE.exec(lines[0]!)?.[1]
 	if (!code) return null

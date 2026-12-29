@@ -22,19 +22,19 @@
 		"PaginationList": {
 			"props": "PaginationList",
 			"propsType": "PaginationListProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"PaginationItem": {
 			"props": "PaginationItem",
 			"propsType": "PaginationItemProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"PaginationLink": {
 			"props": "PaginationLink",
 			"propsType": "PaginationLinkProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {
 				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
 			}
@@ -42,7 +42,7 @@
 		"PaginationEllipsis": {
 			"props": "PaginationEllipsis",
 			"propsType": "PaginationEllipsisProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {
 				"children": "Glaze draws the gap's dots glyph (a part with no content of its own); free-form content uses `@ui-sdk/solid/*` directly"
 			}
@@ -82,7 +82,7 @@
 		"PaginationPageText": {
 			"props": "PaginationItem",
 			"propsType": "PaginationPageTextProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		}
 	},

@@ -60,13 +60,13 @@
 		"AlertDialogTitle": {
 			"props": "AlertDialogTitle",
 			"propsType": "AlertDialogTitleProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"AlertDialogDescription": {
 			"props": "AlertDialogDescription",
 			"propsType": "AlertDialogDescriptionProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		}
 	},

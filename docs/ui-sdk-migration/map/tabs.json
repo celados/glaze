@@ -51,13 +51,13 @@
 		"TabsList": {
 			"props": "TabsList",
 			"propsType": "TabsListProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"TabsTab": {
 			"props": "TabsTab",
 			"propsType": "TabsTabProps",
-			"own": ["label", "icon"],
+			"own": ["label", "icon", "styles"],
 			"withheld": {
 				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
 			}

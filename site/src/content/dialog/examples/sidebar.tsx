@@ -214,10 +214,8 @@ export default function DialogSidebar() {
 					styles={s.shell}
 				>
 					<div {...stylex.props(s.sidebar)}>
-						<DialogTitle {...stylex.props(s.sidebarTitle)}>
-							Settings
-						</DialogTitle>
-						<DialogDescription {...stylex.props(s.srOnly)}>
+						<DialogTitle styles={s.sidebarTitle}>Settings</DialogTitle>
+						<DialogDescription styles={s.srOnly}>
 							Workspace and account settings.
 						</DialogDescription>
 						<span id="settings-group" {...stylex.props(s.groupLabel)}>
@@ -270,19 +268,19 @@ export default function DialogSidebar() {
 						<ScrollArea styles={s.scroll}>
 							<ScrollAreaViewport styles={s.viewport}>
 								<ScrollAreaContent>
-									<TabsPanel value="general" {...stylex.props(s.panel)}>
+									<TabsPanel value="general" styles={s.panel}>
 										<GeneralPanel />
 									</TabsPanel>
-									<TabsPanel value="notifications" {...stylex.props(s.panel)}>
+									<TabsPanel value="notifications" styles={s.panel}>
 										<NotificationsPanel />
 									</TabsPanel>
-									<TabsPanel value="appearance" {...stylex.props(s.panel)}>
+									<TabsPanel value="appearance" styles={s.panel}>
 										<AppearancePanel />
 									</TabsPanel>
-									<TabsPanel value="security" {...stylex.props(s.panel)}>
+									<TabsPanel value="security" styles={s.panel}>
 										<SecurityPanel />
 									</TabsPanel>
-									<TabsPanel value="members" {...stylex.props(s.panel)}>
+									<TabsPanel value="members" styles={s.panel}>
 										<MembersPanel />
 									</TabsPanel>
 								</ScrollAreaContent>

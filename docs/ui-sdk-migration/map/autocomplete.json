@@ -50,19 +50,19 @@
 		"AutocompleteGroup": {
 			"props": "AutocompleteGroup",
 			"propsType": "AutocompleteGroupProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"AutocompleteGroupLabel": {
 			"props": "AutocompleteGroupLabel",
 			"propsType": "AutocompleteGroupLabelProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"AutocompleteSeparator": {
 			"props": "AutocompleteSeparator",
 			"propsType": "AutocompleteSeparatorProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {
 				"children": "a line has no content of its own"
 			}

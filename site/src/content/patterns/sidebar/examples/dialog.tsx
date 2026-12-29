@@ -385,10 +385,8 @@ function SettingsDialog(props: {
 				>
 					<Sidebar collapsible="none" styles={dialog.nav}>
 						<SidebarHeader styles={dialog.navHeader}>
-							<DialogTitle {...stylex.props(dialog.title)}>
-								Settings
-							</DialogTitle>
-							<DialogDescription {...stylex.props(dialog.srOnly)}>
+							<DialogTitle styles={dialog.title}>Settings</DialogTitle>
+							<DialogDescription styles={dialog.srOnly}>
 								Workspace and account settings.
 							</DialogDescription>
 						</SidebarHeader>

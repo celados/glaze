@@ -238,10 +238,8 @@ export function ToolResult(props: ToolResultProps) {
 								styles={s.cappedHeight(`${props.maxHeight ?? 220}px`)}
 							>
 								<ScrollAreaContent
-									class={[
-										stylex.props(s.toolContent).class,
-										props.contentClass,
-									]}
+									class={props.contentClass}
+									styles={s.toolContent}
 								>
 									{props.children}
 								</ScrollAreaContent>

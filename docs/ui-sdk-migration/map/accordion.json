@@ -44,7 +44,7 @@
 		"AccordionItem": {
 			"props": "AccordionItem",
 			"propsType": "AccordionItemProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {},
 			"generic": {
 				"instantiations": [["string"], ["'a' | 'b'"], ["`week-${number}`"]],
@@ -63,13 +63,13 @@
 		"AccordionHeader": {
 			"props": "AccordionHeader",
 			"propsType": "AccordionHeaderProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		},
 		"AccordionTrigger": {
 			"props": "AccordionTrigger",
 			"propsType": "AccordionTriggerProps",
-			"own": ["label", "icon"],
+			"own": ["label", "icon", "styles"],
 			"withheld": {
 				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
 			}
@@ -77,7 +77,7 @@
 		"AccordionPanel": {
 			"props": "AccordionPanel",
 			"propsType": "AccordionPanelProps",
-			"own": [],
+			"own": ["styles"],
 			"withheld": {}
 		}
 	},

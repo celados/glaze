@@ -684,30 +684,51 @@ export function ComboboxCreate(props: ComboboxCreateProps) {
 	)
 }
 
-export type ComboboxGroupProps = ComponentProps<typeof Sdk.ComboboxGroup>
+type ComboboxGroupOwn = {
+	/** StyleX overrides for the group, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type ComboboxGroupProps = Omit<
+	ComponentProps<typeof Sdk.ComboboxGroup>,
+	keyof ComboboxGroupOwn
+> &
+	ComboboxGroupOwn
 
 /** A group of rows, named by its `ComboboxGroupLabel`. */
 export function ComboboxGroup(props: ComboboxGroupProps) {
 	return (
 		<Sdk.ComboboxGroup
-			{...props}
-			{...withStyleX(() => comboboxStyle().group(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => comboboxStyle().group(props.styles), props)}
 		/>
 	)
 }
 
-export type ComboboxGroupLabelProps = ComponentProps<
-	typeof Sdk.ComboboxGroupLabel
->
+type ComboboxGroupLabelOwn = {
+	/** StyleX overrides for the group label, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type ComboboxGroupLabelProps = Omit<
+	ComponentProps<typeof Sdk.ComboboxGroupLabel>,
+	keyof ComboboxGroupLabelOwn
+> &
+	ComboboxGroupLabelOwn
 
 /** The group's heading (muted caption), which names the group. */
 export function ComboboxGroupLabel(props: ComboboxGroupLabelProps) {
 	return (
 		<Sdk.ComboboxGroupLabel
-			{...props}
-			{...withStyleX(() => comboboxStyle().groupLabel(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => comboboxStyle().groupLabel(props.styles), props)}
 		/>
 	)
+}
+
+type ComboboxSeparatorOwn = {
+	/** StyleX overrides for the separator, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -716,15 +737,16 @@ export function ComboboxGroupLabel(props: ComboboxGroupLabelProps) {
  */
 export type ComboboxSeparatorProps = Omit<
 	ComponentProps<typeof Sdk.ComboboxSeparator>,
-	'children'
->
+	keyof ComboboxSeparatorOwn | 'children'
+> &
+	ComboboxSeparatorOwn
 
 /** A hairline between rows or groups, hidden from screen readers. */
 export function ComboboxSeparator(props: ComboboxSeparatorProps) {
 	return (
 		<Sdk.ComboboxSeparator
-			{...props}
-			{...withStyleX(() => comboboxStyle().separator(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => comboboxStyle().separator(props.styles), props)}
 		/>
 	)
 }

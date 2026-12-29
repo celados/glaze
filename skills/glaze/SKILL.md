@@ -144,7 +144,10 @@ builds its own, then give it Glaze's look:
   `const b = buttonStyle(options); <a {...b.root()}><Icon {...b.icon()} /><span {...b.label()}>Settings</span></a>`. Extra StyleX styles or a
   `createTheme` theme compose after the recipe and win conflicts; a later `class` lands
   beside the recipe's atomic classes with no defined winner, so pass the style in instead.
-- **`styles`** on a component is for one instance's layout or a one-off look.
+- **`styles`** on a component is for one instance's layout or a one-off look. Every part that has a
+  look takes it. Never spread `stylex.props(x)` (or pass its `class`) on such a part: the element
+  then has two StyleX results, and which one wins hangs on the order of the sheet. The dev server
+  reports it as a `[stylex] … two props() results` console error.
 - **State** enters a block as controlled props (`value`, `open`, `checked`, `items`); its
   callbacks start the app's action. The block owns only its interaction state. In Solid 2, the
   `solid2` skill's `ui-sdk-blocks.md` covers async data and mutations feeding a block.

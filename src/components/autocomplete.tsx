@@ -445,46 +445,66 @@ export function AutocompleteItem(props: AutocompleteItemProps) {
 	)
 }
 
-export type AutocompleteGroupProps = ComponentProps<
-	typeof Sdk.AutocompleteGroup
->
+type AutocompleteGroupOwn = {
+	/** StyleX overrides for the group, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type AutocompleteGroupProps = Omit<
+	ComponentProps<typeof Sdk.AutocompleteGroup>,
+	keyof AutocompleteGroupOwn
+> &
+	AutocompleteGroupOwn
 
 /** A group of suggestions, named by its `AutocompleteGroupLabel`. */
 export function AutocompleteGroup(props: AutocompleteGroupProps) {
 	return (
 		<Sdk.AutocompleteGroup
-			{...props}
-			{...withStyleX(() => autocompleteStyle().group(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => autocompleteStyle().group(props.styles), props)}
 		/>
 	)
 }
 
-export type AutocompleteGroupLabelProps = ComponentProps<
-	typeof Sdk.AutocompleteGroupLabel
->
+type AutocompleteGroupLabelOwn = {
+	/** StyleX overrides for the group label, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type AutocompleteGroupLabelProps = Omit<
+	ComponentProps<typeof Sdk.AutocompleteGroupLabel>,
+	keyof AutocompleteGroupLabelOwn
+> &
+	AutocompleteGroupLabelOwn
 
 /** The group's heading (muted caption), which names the group. */
 export function AutocompleteGroupLabel(props: AutocompleteGroupLabelProps) {
 	return (
 		<Sdk.AutocompleteGroupLabel
-			{...props}
-			{...withStyleX(() => autocompleteStyle().groupLabel(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => autocompleteStyle().groupLabel(props.styles), props)}
 		/>
 	)
+}
+
+type AutocompleteSeparatorOwn = {
+	/** StyleX overrides for the separator, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /** UI SDK's `AutocompleteSeparator` props verbatim, without `children`. */
 export type AutocompleteSeparatorProps = Omit<
 	ComponentProps<typeof Sdk.AutocompleteSeparator>,
-	'children'
->
+	keyof AutocompleteSeparatorOwn | 'children'
+> &
+	AutocompleteSeparatorOwn
 
 /** A hairline between suggestions or groups, hidden from screen readers. */
 export function AutocompleteSeparator(props: AutocompleteSeparatorProps) {
 	return (
 		<Sdk.AutocompleteSeparator
-			{...props}
-			{...withStyleX(() => autocompleteStyle().separator(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => autocompleteStyle().separator(props.styles), props)}
 		/>
 	)
 }

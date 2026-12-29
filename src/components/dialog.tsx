@@ -305,28 +305,44 @@ export function DialogContent<Payload = unknown>(
 	)
 }
 
-export type DialogTitleProps = ComponentProps<typeof Sdk.DialogTitle>
+type DialogTitleOwn = {
+	/** StyleX overrides for the title, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type DialogTitleProps = Omit<
+	ComponentProps<typeof Sdk.DialogTitle>,
+	keyof DialogTitleOwn
+> &
+	DialogTitleOwn
 
 /** Names the dialog (an `h2`); the panel is labelled by it. */
 export function DialogTitle(props: DialogTitleProps) {
 	return (
 		<Sdk.DialogTitle
-			{...props}
-			{...withStyleX(() => dialogStyle().title(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => dialogStyle().title(props.styles), props)}
 		/>
 	)
 }
 
-export type DialogDescriptionProps = ComponentProps<
-	typeof Sdk.DialogDescription
->
+type DialogDescriptionOwn = {
+	/** StyleX overrides for the description, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+export type DialogDescriptionProps = Omit<
+	ComponentProps<typeof Sdk.DialogDescription>,
+	keyof DialogDescriptionOwn
+> &
+	DialogDescriptionOwn
 
 /** Describes the dialog (a `p`) while it is rendered. */
 export function DialogDescription(props: DialogDescriptionProps) {
 	return (
 		<Sdk.DialogDescription
-			{...props}
-			{...withStyleX(() => dialogStyle().description(), props)}
+			{...omit(props, 'styles')}
+			{...withStyleX(() => dialogStyle().description(props.styles), props)}
 		/>
 	)
 }

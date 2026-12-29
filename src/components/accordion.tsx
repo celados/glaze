@@ -89,6 +89,11 @@ export function Accordion<A extends string = string, B = unknown>(
 	)
 }
 
+type AccordionItemOwn = {
+	/** StyleX overrides for the item, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `AccordionItem` props verbatim (`value`, `disabled`,
  * `onOpenChange(open, details)`, `onOpenChangeComplete(open)`, `render`, the
@@ -96,7 +101,8 @@ export function Accordion<A extends string = string, B = unknown>(
  */
 export type AccordionItemProps<A extends string = string> = ComponentProps<
 	typeof Sdk.AccordionItem<A>
->
+> &
+	AccordionItemOwn
 
 /** An item: a header with its trigger, and the panel it opens. */
 export function AccordionItem<A extends string = string>(
@@ -105,10 +111,18 @@ export function AccordionItem<A extends string = string>(
 	const look = useContext(AccordionLookContext)
 	return (
 		<Sdk.AccordionItem<A>
-			{...omit(props, 'class', 'style')}
-			{...withStyleX(() => accordionStyle(look.options()).item(), props)}
+			{...omit(props, 'styles', 'class', 'style')}
+			{...withStyleX(
+				() => accordionStyle(look.options()).item(props.styles),
+				props,
+			)}
 		/>
 	)
+}
+
+type AccordionHeaderOwn = {
+	/** StyleX overrides for the heading, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -116,14 +130,18 @@ export function AccordionItem<A extends string = string>(
  * level that fits the page with `render={(props) => <h4 {...props} />}`. Its
  * child is the item's `AccordionTrigger`.
  */
-export type AccordionHeaderProps = ComponentProps<typeof Sdk.AccordionHeader>
+export type AccordionHeaderProps = Omit<
+	ComponentProps<typeof Sdk.AccordionHeader>,
+	keyof AccordionHeaderOwn
+> &
+	AccordionHeaderOwn
 
 /** The heading around an item's trigger, with no heading look of its own. */
 export function AccordionHeader(props: AccordionHeaderProps) {
 	return (
 		<Sdk.AccordionHeader
-			{...omit(props, 'class', 'style')}
-			{...withStyleX(() => accordionStyle().header(), props)}
+			{...omit(props, 'styles', 'class', 'style')}
+			{...withStyleX(() => accordionStyle().header(props.styles), props)}
 		/>
 	)
 }
@@ -136,6 +154,8 @@ type AccordionTriggerOwn = {
 	 * turns toward the panel when the item opens. Defaults to Lucide's.
 	 */
 	icon?: IconComponent
+	/** StyleX overrides for the trigger, composed after Glaze's. */
+	styles?: StyleArg
 }
 
 /**
@@ -153,11 +173,14 @@ export type AccordionTriggerProps = Omit<
 /** The row: a label that does not reflow when it opens, and the chevron. */
 export function AccordionTrigger(props: AccordionTriggerProps) {
 	const look = useContext(AccordionLookContext)
-	const rest = omit(props, 'label', 'icon', 'class', 'style')
+	const rest = omit(props, 'styles', 'label', 'icon', 'class', 'style')
 	const Icon = dynamic(() => props.icon ?? (IconChevronRight as IconComponent))
 	const a = () => accordionStyle(look.options())
 	return (
-		<Sdk.AccordionTrigger {...rest} {...withStyleX(() => a().trigger(), props)}>
+		<Sdk.AccordionTrigger
+			{...rest}
+			{...withStyleX(() => a().trigger(props.styles), props)}
+		>
 			<span {...a().label()}>
 				<span aria-hidden="true" {...a().labelReserve()}>
 					{props.label}
@@ -171,19 +194,28 @@ export function AccordionTrigger(props: AccordionTriggerProps) {
 	)
 }
 
+type AccordionPanelOwn = {
+	/** StyleX overrides for the panel, composed after Glaze's. */
+	styles?: StyleArg
+}
+
 /**
  * UI SDK's `AccordionPanel` props verbatim (`keepMounted`, `hiddenUntilFound`,
  * `render`, the `<div>`'s attributes). The panel is the app's region:
  * `children` (a value or a function of the panel's state).
  */
-export type AccordionPanelProps = ComponentProps<typeof Sdk.AccordionPanel>
+export type AccordionPanelProps = Omit<
+	ComponentProps<typeof Sdk.AccordionPanel>,
+	keyof AccordionPanelOwn
+> &
+	AccordionPanelOwn
 
 /** The item's region: its height springs open and closed. */
 export function AccordionPanel(props: AccordionPanelProps) {
 	return (
 		<Sdk.AccordionPanel
-			{...omit(props, 'class', 'style', 'children')}
-			{...withStyleX(() => accordionStyle().panel(), props)}
+			{...omit(props, 'styles', 'class', 'style', 'children')}
+			{...withStyleX(() => accordionStyle().panel(props.styles), props)}
 		>
 			{(state: Sdk.AccordionPanelState) => {
 				const children = props.children

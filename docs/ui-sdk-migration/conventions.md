@@ -66,6 +66,8 @@ own modules: `scripts/discovery-groups.json` (catalog purposes) and `scripts/ver
 - A part's props are UI SDK's, verbatim: `ComponentProps<typeof Sdk.Part>`; with Glaze keys,
   `Omit<ComponentProps<typeof Sdk.Part<T>>, keyof Own | …withheld> & Own`, generic over upstream's
   type parameters. Own keys get JSDoc. No retyped key, no `href` / `as` / free-form slot.
+- Every part with a look of its own takes `styles?: StyleArg`, handed to its part function
+  (`d.title(props.styles)`), so an app never has to join a second StyleX result to it by `class`.
 - Spread the rest verbatim onto the UI SDK part; UI SDK merges it (the app's handlers first, a
   `preventDefault()` skips the built-in one, the part's role and state win).
 - Defaults Glaze sets (Popover's `sideOffset = 6`) are `props.x ?? default`, never a retyped key.

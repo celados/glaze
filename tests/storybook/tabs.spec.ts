@@ -618,7 +618,8 @@ test.describe('Tabs', () => {
 		const bar = indicator(vertical)
 		expect(await css(bar, 'border-right-width')).toBe('2px')
 		expect(await css(bar, 'border-left-width')).toBe('0px')
-		expect(await css(vertical, 'background-position')).toBe('100% 0px')
+		// The build's minifier writes the same `0%` as `0`.
+		expect(await css(vertical, 'background-position')).toMatch(/^100% 0(px|%)$/)
 		await tab(vertical, 'Discussion').click()
 		await settledOn(vertical, 'Discussion')
 		done()

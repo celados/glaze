@@ -125,7 +125,7 @@ overrides:
   '@solidjs/signals': 2.0.6
   '@solidjs/compiler': 2.0.5
   '@solidjs/babel-plugin': 2.0.5
-  '@stylexjs/stylex': npm:@celados/stylex@1.0.0-alpha.2
+  '@stylexjs/stylex': npm:@celados/stylex@^1.0.0-alpha.5
 ```
 
 **UI SDK.** Glaze requires the app to install official `@ui-sdk/core` and `@ui-sdk/solid`
@@ -145,7 +145,7 @@ Solid element takes as is.
 pnpm add --save-exact @celados/glaze solid-js@2.0.6 @solidjs/web@2.0.6
 pnpm add --save-exact @ui-sdk/core@0.1.0-beta.26 @ui-sdk/solid@0.1.0-beta.26
 pnpm add -D --save-exact @solidjs/vite-plugin@3.0.1
-pnpm add @stylexjs/stylex@npm:@celados/stylex@1.0.0-alpha.2
+pnpm add @stylexjs/stylex@npm:@celados/stylex@next
 ```
 
 ```ts
