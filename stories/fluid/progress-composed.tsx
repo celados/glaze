@@ -1,5 +1,4 @@
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { progressStyle } from '@celados/glaze/stylex/progress'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -35,7 +34,7 @@ function ComposedBar(props: { value: number; label: string }) {
 	const p = progressStyle()
 	return (
 		<Progress {...p.root()} value={props.value}>
-			<div {...toSolid(stylex.props(s.row))}>
+			<div {...stylex.props(s.row)}>
 				<ProgressLabel {...p.label()}>{props.label}</ProgressLabel>
 				<ProgressValue {...p.value()} />
 			</div>
@@ -68,7 +67,7 @@ function ComposedRing(props: { value: number; label: string }) {
 export function ProgressComposed() {
 	const [value, setValue] = createSignal(40)
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<ComposedBar value={value()} label="Composed upload" />
 			<Bar value={value()} label="Pre-bound upload" />
 			<ComposedRing value={value()} label="Composed sync" />

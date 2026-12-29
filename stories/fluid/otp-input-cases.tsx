@@ -24,7 +24,7 @@ export function OTPInputDefault() {
 	const [value, setValue] = createSignal('')
 	const [complete, setComplete] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Verification code</FieldLabel>
 				<OTPInput
@@ -51,7 +51,7 @@ export function OTPInputFilled() {
  */
 export function OTPInputUnevenGroups() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<OTPInput maxLength={6} groups={[2]} aria-label="Short groups" />
 			<OTPInput maxLength={6} groups={[4, 4]} aria-label="Long groups" />
 		</div>
@@ -85,7 +85,7 @@ export function OTPInputInvalid() {
 /** Disabled and read-only. */
 export function OTPInputDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<OTPInput disabled defaultValue="123456" aria-label="Disabled code" />
 			<OTPInput readOnly defaultValue="654321" aria-label="Read-only code" />
 		</div>
@@ -97,7 +97,7 @@ export function OTPInputForm() {
 	const [submitted, setSubmitted] = createSignal('none')
 	return (
 		<form
-			{...stylex.attrs(s.column)}
+			{...stylex.props(s.column)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				setSubmitted(
@@ -110,7 +110,7 @@ export function OTPInputForm() {
 				<OTPInput name="code" required maxLength={4} />
 				<FieldError />
 			</Field>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button({ variant: 'primary' })}>
 					Verify
 				</button>
@@ -129,8 +129,8 @@ export function OTPInputForm() {
 export function OTPInputController() {
 	const code = createOTPInputController()
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}

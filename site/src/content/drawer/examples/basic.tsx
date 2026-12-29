@@ -32,7 +32,7 @@ export default function DrawerBasic() {
 				<DrawerTitle>Filters</DrawerTitle>
 				<DrawerDescription>Narrow down the results.</DrawerDescription>
 				<input aria-label="Keyword" placeholder="Keyword" {...input()} />
-				<div {...stylex.attrs(s.footer)}>
+				<div {...stylex.props(s.footer)}>
 					<DrawerClose
 						render={(props) => (
 							<button {...props} {...button()}>

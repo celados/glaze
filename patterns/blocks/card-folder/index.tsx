@@ -59,7 +59,7 @@ export function CardFolder(props: CardFolderProps) {
 			ref={attach}
 			data-open={open() ? 'true' : 'false'}
 			data-details-visible={details() ? 'true' : 'false'}
-			class={[stylex.attrs(s.root).class, props.class]}
+			class={[stylex.props(s.root).class, props.class]}
 		>
 			<button
 				ref={press}
@@ -77,18 +77,18 @@ export function CardFolder(props: CardFolderProps) {
 					props.onOpenChange?.(next)
 					props.onClick?.()
 				}}
-				{...stylex.attrs(s.trigger)}
+				{...stylex.props(s.trigger)}
 			>
 				<span
 					data-card-back
 					data-slot="card-folder-back"
 					aria-hidden="true"
-					{...stylex.attrs(s.back)}
+					{...stylex.props(s.back)}
 				/>
 				<span
 					data-card-artwork
 					aria-hidden="true"
-					class={[stylex.attrs(s.card).class, props.cardClass]}
+					class={[stylex.props(s.card).class, props.cardClass]}
 				>
 					{props.card}
 				</span>
@@ -97,19 +97,19 @@ export function CardFolder(props: CardFolderProps) {
 				data-card-front
 				aria-hidden={open() ? 'true' : undefined}
 				inert={open()}
-				{...stylex.attrs(s.front)}
+				{...stylex.props(s.front)}
 			>
 				<svg
 					aria-hidden="true"
 					viewBox="0 0 384 110"
 					preserveAspectRatio="none"
-					{...stylex.attrs(s.svg)}
+					{...stylex.props(s.svg)}
 				>
 					<path
 						d="M0 17C15 7 31 4 49 4H87C110 4 126 17 144 32L158 44C176 59 206 59 225 43L240 30C257 16 271 4 295 4H335C354 4 370 8 384 18V94C384 103 377 110 368 110H16C7 110 0 103 0 94Z"
 						stroke-opacity="0.12"
 						vector-effect="non-scaling-stroke"
-						{...stylex.attrs(s.fill)}
+						{...stylex.props(s.fill)}
 					/>
 					<path
 						d="M10 21C22 13 35 11 51 11H85C105 11 120 23 137 37L153 50C175 68 208 68 231 49L246 36C262 23 275 11 297 11H333C350 11 363 14 374 22V89C374 97 369 101 360 101H24C15 101 10 96 10 89Z"
@@ -117,11 +117,11 @@ export function CardFolder(props: CardFolderProps) {
 						stroke-linecap="round"
 						stroke-opacity="0.22"
 						vector-effect="non-scaling-stroke"
-						{...stylex.attrs(s.stitch)}
+						{...stylex.props(s.stitch)}
 					/>
 				</svg>
-				<span {...stylex.attrs(s.frontContent)}>
-					<span {...stylex.attrs(s.details)}>
+				<span {...stylex.props(s.frontContent)}>
+					<span {...stylex.props(s.details)}>
 						<button
 							ref={privacyPress}
 							type="button"
@@ -135,7 +135,7 @@ export function CardFolder(props: CardFolderProps) {
 								if (props.detailsVisible === undefined) setInternalDetails(next)
 								props.onDetailsVisibleChange?.(next)
 							}}
-							{...stylex.attrs(s.privacy, open() && s.noPointer)}
+							{...stylex.props(s.privacy, open() && s.noPointer)}
 						>
 							<CompactSwap kind="scale" value={key()}>
 								<Show when={details()} fallback={<IconEye size={16} />}>
@@ -143,24 +143,24 @@ export function CardFolder(props: CardFolderProps) {
 								</Show>
 							</CompactSwap>
 						</button>
-						<span {...stylex.attrs(s.detailsColumns)}>
-							<span {...stylex.attrs(s.column)}>
-								<span {...stylex.attrs(s.eyebrow)}>Expiry</span>
-								<span {...stylex.attrs(s.value)}>{props.expiry}</span>
+						<span {...stylex.props(s.detailsColumns)}>
+							<span {...stylex.props(s.column)}>
+								<span {...stylex.props(s.eyebrow)}>Expiry</span>
+								<span {...stylex.props(s.value)}>{props.expiry}</span>
 							</span>
-							<span {...stylex.attrs(s.column)}>
-								<span {...stylex.attrs(s.eyebrow)}>CVV</span>
+							<span {...stylex.props(s.column)}>
+								<span {...stylex.props(s.eyebrow)}>CVV</span>
 								<DigitSwap
 									value={cvv()}
 									animationKey={key()}
 									direction={direction()}
-									class={stylex.attrs(s.value).class}
+									class={stylex.props(s.value).class}
 								/>
 							</span>
 						</span>
 					</span>
-					<span {...stylex.attrs(s.bottom)}>
-						<span {...stylex.attrs(s.title)}>{props.title}</span>
+					<span {...stylex.props(s.bottom)}>
+						<span {...stylex.props(s.title)}>{props.title}</span>
 						<DigitSwap
 							value={number()}
 							animationKey={key()}
@@ -168,7 +168,7 @@ export function CardFolder(props: CardFolderProps) {
 							suffixLength={4}
 							glyphStyles={details() ? s.foreground : s.muted}
 							suffixStyles={s.foreground}
-							class={stylex.attrs(s.number).class}
+							class={stylex.props(s.number).class}
 						/>
 					</span>
 				</span>
@@ -181,7 +181,7 @@ export function CardFolder(props: CardFolderProps) {
 					disabled={props.disabled}
 					aria-label={props.actionLabel ?? `Open actions for ${props.title}`}
 					onClick={() => props.onAction?.()}
-					{...stylex.attrs(s.action)}
+					{...stylex.props(s.action)}
 				>
 					<IconMoreVertical size={16} />
 				</button>

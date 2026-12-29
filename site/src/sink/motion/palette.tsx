@@ -100,7 +100,7 @@ const s = stylex.create({
 export default function SwatchGrid() {
 	let root: HTMLElement | undefined
 	return (
-		<SwatchParts.Root ref={(el) => (root = el)} {...stylex.attrs(s.palette)}>
+		<SwatchParts.Root ref={(el) => (root = el)} {...stylex.props(s.palette)}>
 			{(state) => {
 				createFlip(
 					() => root,
@@ -108,18 +108,18 @@ export default function SwatchGrid() {
 				)
 				return (
 					<>
-						<div {...stylex.attrs(s.head)}>
-							<span {...stylex.attrs(s.label)}>Brand palette</span>
-							<span {...stylex.attrs(s.count)}>
+						<div {...stylex.props(s.head)}>
+							<span {...stylex.props(s.label)}>Brand palette</span>
+							<span {...stylex.props(s.count)}>
 								{state.count
 									? `${state.count} selected`
 									: 'Shift-click to pick more'}
 							</span>
 						</div>
-						<div {...stylex.attrs(s.swatches)}>
+						<div {...stylex.props(s.swatches)}>
 							<For each={state.order}>
 								{(key) => (
-									<SwatchParts.Swatch value={key} {...stylex.attrs(s.swatch)} />
+									<SwatchParts.Swatch value={key} {...stylex.props(s.swatch)} />
 								)}
 							</For>
 						</div>

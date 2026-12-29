@@ -67,15 +67,15 @@ const rows = [92, 84, 88, 60, 95, 78, 86, 70, 50, 90, 82, 94, 66, 88, 74, 58]
 // Between the header and the content that scrolls.
 export default function BannerFixed() {
 	return (
-		<div {...stylex.attrs(s.page)}>
-			<div aria-hidden="true" {...stylex.attrs(s.header)}>
-				<span {...stylex.attrs(s.logo, s.muted)} />
-				<span {...stylex.attrs(s.nav)}>
-					<span {...stylex.attrs(s.bar(40, 10), s.muted)} />
-					<span {...stylex.attrs(s.bar(48, 10), s.muted)} />
-					<span {...stylex.attrs(s.bar(36, 10), s.muted)} />
+		<div {...stylex.props(s.page)}>
+			<div aria-hidden="true" {...stylex.props(s.header)}>
+				<span {...stylex.props(s.logo, s.muted)} />
+				<span {...stylex.props(s.nav)}>
+					<span {...stylex.props(s.bar(40, 10), s.muted)} />
+					<span {...stylex.props(s.bar(48, 10), s.muted)} />
+					<span {...stylex.props(s.bar(36, 10), s.muted)} />
 				</span>
-				<span {...stylex.attrs(s.avatar, s.muted)} />
+				<span {...stylex.props(s.avatar, s.muted)} />
 			</div>
 			<Banner variant="fixed" status="warning" dismissible>
 				<BannerTitle>Registry maintenance tonight at 22:00 UTC</BannerTitle>
@@ -86,11 +86,11 @@ export default function BannerFixed() {
 			<ScrollArea styles={s.body}>
 				<ScrollAreaViewport styles={s.fill}>
 					<ScrollAreaContent>
-						<div aria-hidden="true" {...stylex.attrs(s.content)}>
-							<span {...stylex.attrs(s.bar('33.333%', 12), s.muted)} />
+						<div aria-hidden="true" {...stylex.props(s.content)}>
+							<span {...stylex.props(s.bar('33.333%', 12), s.muted)} />
 							<For each={rows}>
 								{(width) => (
-									<span {...stylex.attrs(s.bar(`${width}%`, 10), s.muted)} />
+									<span {...stylex.props(s.bar(`${width}%`, 10), s.muted)} />
 								)}
 							</For>
 						</div>

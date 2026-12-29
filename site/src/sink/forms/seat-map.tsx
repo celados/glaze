@@ -127,8 +127,8 @@ export default function SeatMap() {
 	const chosen = () => seat()[0]
 	const info = () => (chosen() ? seatInfo(chosen()!) : null)
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.plane)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.plane)}>
 				<ToggleGroup
 					aria-label="Seats, rows 11 to 24"
 					value={seat()}
@@ -136,13 +136,13 @@ export default function SeatMap() {
 						setSeat(value)
 						setHeld('')
 					}}
-					{...stylex.attrs(s.seats)}
+					{...stylex.props(s.seats)}
 				>
 					<For each={seatLetters}>
 						{(letter, line) => (
 							<span
 								aria-hidden="true"
-								{...stylex.attrs(s.mark, s.place(1, lineOf(line())))}
+								{...stylex.props(s.mark, s.place(1, lineOf(line())))}
 							>
 								{letter}
 							</span>
@@ -152,7 +152,7 @@ export default function SeatMap() {
 						{(row) => (
 							<span
 								aria-hidden="true"
-								{...stylex.attrs(s.mark, s.place(row - 9, 4))}
+								{...stylex.props(s.mark, s.place(row - 9, 4))}
 							>
 								{row}
 							</span>
@@ -165,7 +165,7 @@ export default function SeatMap() {
 								disabled={takenSeats.has(place.id)}
 								aria-label={`Seat ${place.id}, ${seatInfo(place.id).kind.toLowerCase()}${takenSeats.has(place.id) ? ', taken' : ''}`}
 								data-legroom={legroomRows.has(place.row) ? '' : undefined}
-								{...stylex.attrs(
+								{...stylex.props(
 									s.seat,
 									s.place(place.row - 9, lineOf(place.line)),
 								)}
@@ -174,14 +174,14 @@ export default function SeatMap() {
 					</For>
 				</ToggleGroup>
 			</div>
-			<div {...stylex.attrs(s.panel)}>
-				<p {...stylex.attrs(s.id)}>{chosen() ?? '—'}</p>
-				<p {...stylex.attrs(s.kind)}>
+			<div {...stylex.props(s.panel)}>
+				<p {...stylex.props(s.id)}>{chosen() ?? '—'}</p>
+				<p {...stylex.props(s.kind)}>
 					{info()
 						? `${info()!.kind}${info()!.legroom ? ' · extra legroom' : ''}`
 						: 'Pick an open seat'}
 				</p>
-				<p {...stylex.attrs(s.price)}>{info() ? `$${info()!.price}` : ''}</p>
+				<p {...stylex.props(s.price)}>{info() ? `$${info()!.price}` : ''}</p>
 				<Button
 					{...button()}
 					disabled={!chosen()}

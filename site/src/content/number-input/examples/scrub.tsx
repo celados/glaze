@@ -13,7 +13,7 @@ const s = stylex.create({ column: { width: '100%', maxWidth: 176 } })
 
 export default function NumberInputScrub() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<NumberInput
 					defaultValue={200}

@@ -13,7 +13,7 @@ import { actionControlsPreviewStyles as s } from './action-controls-preview.styl
 import { DemoColumn } from './demo-column'
 export function ExpandingArrowButtonPreview(props: { width?: number }) {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<DemoColumn width={props.width}>
 				<ExpandingArrowButton>Book a demo</ExpandingArrowButton>
 			</DemoColumn>
@@ -30,7 +30,7 @@ export function HoldActionButtonPreview(props: { width?: number }) {
 	}
 	onCleanup(() => clearTimeout(timer))
 	return (
-		<div {...stylex.attrs(s.hold)}>
+		<div {...stylex.props(s.hold)}>
 			<DemoColumn width={props.width}>
 				<HoldActionButton onHoldComplete={complete}>
 					Hold for vertical fill
@@ -41,7 +41,7 @@ export function HoldActionButtonPreview(props: { width?: number }) {
 					Hold for horizontal fill
 				</HoldActionButton>
 			</DemoColumn>
-			<p {...stylex.attrs(s.notice)} aria-live="polite">
+			<p {...stylex.props(s.notice)} aria-live="polite">
 				{confirmed() ? 'Action confirmed' : 'Release early to cancel'}
 			</p>
 		</div>
@@ -52,7 +52,7 @@ export function SlideActionButtonPreview(props: { width?: number }) {
 	let timer: number | undefined
 	onCleanup(() => clearTimeout(timer))
 	return (
-		<div {...stylex.attrs(s.slide)}>
+		<div {...stylex.props(s.slide)}>
 			<DemoColumn width={props.width}>
 				<SlideActionButton
 					completeLabel="Ready"
@@ -65,7 +65,7 @@ export function SlideActionButtonPreview(props: { width?: number }) {
 					Slide to continue
 				</SlideActionButton>
 			</DemoColumn>
-			<p {...stylex.attrs(s.notice)} aria-live="polite">
+			<p {...stylex.props(s.notice)} aria-live="polite">
 				{continued() ? 'Action completed' : 'Drag the arrow to the end'}
 			</p>
 		</div>
@@ -73,17 +73,17 @@ export function SlideActionButtonPreview(props: { width?: number }) {
 }
 export function ExpandableControlPreview() {
 	return (
-		<div {...stylex.attrs(s.expandable)}>
-			<div {...stylex.attrs(s.controls)}>
+		<div {...stylex.props(s.expandable)}>
+			<div {...stylex.props(s.controls)}>
 				<ExpandableButton
-					icon={<IconBell {...stylex.attrs(s.icon)} />}
+					icon={<IconBell {...stylex.props(s.icon)} />}
 					label="Notifications"
 				/>
 			</div>
-			<div {...stylex.attrs(s.controls)}>
+			<div {...stylex.props(s.controls)}>
 				<ExpandableChip
 					label="React"
-					actionIcon={<IconX {...stylex.attrs(s.actionIcon)} />}
+					actionIcon={<IconX {...stylex.props(s.actionIcon)} />}
 					actionLabel="Remove React"
 				/>
 			</div>

@@ -123,12 +123,12 @@ const s = stylex.create({
 /** Custom thumb, fades at both edges. */
 export default function Lyrics() {
 	return (
-		<div {...stylex.attrs(s.lyrics)}>
-			<div {...stylex.attrs(s.head)}>
-				<IconMusic size={16} aria-hidden="true" {...stylex.attrs(s.note)} />
-				<span {...stylex.attrs(text.ellipsis)}>
+		<div {...stylex.props(s.lyrics)}>
+			<div {...stylex.props(s.head)}>
+				<IconMusic size={16} aria-hidden="true" {...stylex.props(s.note)} />
+				<span {...stylex.props(text.ellipsis)}>
 					Four in the Morning, Northbound{' '}
-					<span {...stylex.attrs(s.artist)}>· Wren &amp; the Tidelines</span>
+					<span {...stylex.props(s.artist)}>· Wren &amp; the Tidelines</span>
 				</span>
 			</div>
 			<ScrollArea styles={s.area}>
@@ -138,19 +138,19 @@ export default function Lyrics() {
 							{(verse, index) => (
 								<p
 									data-chorus={index() % 2 === 1 ? '' : undefined}
-									{...stylex.attrs(s.verse)}
+									{...stylex.props(s.verse)}
 								>
 									<For each={verse}>
-										{(line) => <span {...stylex.attrs(s.line)}>{line}</span>}
+										{(line) => <span {...stylex.props(s.line)}>{line}</span>}
 									</For>
 								</p>
 							)}
 						</For>
 					</ScrollAreaContent>
 				</ScrollAreaViewport>
-				<div {...stylex.attrs(s.fadeTop)} />
-				<div {...stylex.attrs(s.fadeBottom)} />
-				<div {...stylex.attrs(s.reading)} aria-hidden="true" />
+				<div {...stylex.props(s.fadeTop)} />
+				<div {...stylex.props(s.fadeBottom)} />
+				<div {...stylex.props(s.reading)} aria-hidden="true" />
 				<ScrollAreaScrollbar orientation="vertical" />
 			</ScrollArea>
 		</div>

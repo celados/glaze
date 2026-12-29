@@ -40,7 +40,7 @@ export function AgentDisclosure(props: AgentDisclosureProps) {
 		},
 	)
 	const rest = omit(props, 'open', 'openHeight', 'class', 'style')
-	const attrs = () => stylex.attrs(s.disclosure)
+	const attrs = () => stylex.props(s.disclosure)
 	return (
 		<div
 			{...rest}

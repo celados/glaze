@@ -222,7 +222,7 @@ function memberColumns(actions: {
 			accessorKey: 'lastActive',
 			header: header('Last active'),
 			cell: (ctx) => (
-				<span {...stylex.attrs(s.nowrap)}>
+				<span {...stylex.props(s.nowrap)}>
 					{shortDay(ctx.row.original.lastActive)}
 				</span>
 			),
@@ -337,7 +337,7 @@ export function TeamTable(props: TeamTableProps): JSX.Element {
 		},
 	})
 	return (
-		<div {...stylex.attrs(s.page, props.narrow && s.narrow)}>
+		<div {...stylex.props(s.page, props.narrow && s.narrow)}>
 			<DataTableToolbar>
 				<DataTableTitle as="h3">Team</DataTableTitle>
 				<DataTableSpacer />
@@ -525,7 +525,7 @@ export function TasksTable(props: { live?: boolean }): JSX.Element {
 		getRowId: (t) => t.id,
 	})
 	return (
-		<div {...stylex.attrs(s.page)}>
+		<div {...stylex.props(s.page)}>
 			<DataTableToolbar>
 				<DataTableTitle as="h3">Tasks</DataTableTitle>
 			</DataTableToolbar>
@@ -558,7 +558,7 @@ export function TasksTable(props: { live?: boolean }): JSX.Element {
 /** Both tables on a live query, one above the other. */
 export function LiveTables(): JSX.Element {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<TeamTable live />
 			<TasksTable live />
 		</div>

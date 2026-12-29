@@ -22,7 +22,7 @@ Run \`sync --full\` after the upgrade.`
 
 export default function TypographyMarkdown() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Markdown text={sample} />
 		</div>
 	)

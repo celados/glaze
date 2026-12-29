@@ -132,7 +132,6 @@ export const customFont = stylex.createTheme(font, {
 	sans: 'ui-serif, "New York", Georgia, serif',
 	mono: 'ui-monospace, "SF Mono", Menlo, monospace',
 	normal: "'wght' 400",
-	medium: "'wght' 500",
 	semibold: "'wght' 600",
 	bold: "'wght' 700",
 })

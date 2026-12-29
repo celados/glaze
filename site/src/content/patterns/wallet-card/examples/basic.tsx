@@ -35,7 +35,7 @@ const accounts = [
 export default function WalletCardBasic() {
 	const [balance, setBalance] = createSignal(12480.32)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<WalletCard
 				accounts={accounts}
 				balance={balance()}

@@ -112,7 +112,7 @@ function TipButton(props: {
 						type="button"
 						aria-label={props.label}
 						onClick={() => props.onClick()}
-						{...stylex.attrs(...props.look)}
+						{...stylex.props(...props.look)}
 					>
 						{props.children}
 					</button>
@@ -137,31 +137,31 @@ function RowAction(props: {
 					look={[s.action, s.idleAction]}
 					onClick={props.onClick}
 				>
-					<IconX {...stylex.attrs(s.glyph16)} />
+					<IconX {...stylex.props(s.glyph16)} />
 				</TipButton>
 			}
 		>
 			<Match when={props.state === 'uploading'}>
-				<span aria-hidden="true" {...stylex.attrs(s.actionPlaceholder)} />
+				<span aria-hidden="true" {...stylex.props(s.actionPlaceholder)} />
 			</Match>
 			<Match when={props.state === 'complete'}>
 				<span
 					data-complete-mark
 					role="status"
 					aria-label={`Upload complete for ${props.label}`}
-					{...stylex.attrs(s.action, s.completeAction)}
+					{...stylex.props(s.action, s.completeAction)}
 				>
-					<IconCheck {...stylex.attrs(s.glyph16)} />
+					<IconCheck {...stylex.props(s.glyph16)} />
 				</span>
 			</Match>
 			<Match when={props.state === 'removing'}>
 				<span
 					role="status"
 					aria-label={`Removing ${props.label}`}
-					{...stylex.attrs(s.action)}
+					{...stylex.props(s.action)}
 				>
-					<span data-removing-spinner {...stylex.attrs(s.spinner)}>
-						<IconLoaderCircle {...stylex.attrs(s.glyph16)} />
+					<span data-removing-spinner {...stylex.props(s.spinner)}>
+						<IconLoaderCircle {...stylex.props(s.glyph16)} />
 					</span>
 				</span>
 			</Match>
@@ -172,7 +172,7 @@ function RowAction(props: {
 					look={[s.action, s.failedAction]}
 					onClick={props.onClick}
 				>
-					<IconRotateCcw {...stylex.attrs(s.glyph16)} />
+					<IconRotateCcw {...stylex.props(s.glyph16)} />
 				</TipButton>
 			</Match>
 		</Switch>
@@ -188,8 +188,8 @@ function ImageThumbnail(props: {
 		<Show
 			when={src()}
 			fallback={
-				<span aria-hidden="true" {...stylex.attrs(s.imageFallback)}>
-					<IconFileImage {...stylex.attrs(s.glyph16)} />
+				<span aria-hidden="true" {...stylex.props(s.imageFallback)}>
+					<IconFileImage {...stylex.props(s.glyph16)} />
 				</span>
 			}
 		>
@@ -207,22 +207,22 @@ function ImageThumbnail(props: {
 									event.currentTarget.querySelector('img')!,
 								)
 							}}
-							{...stylex.attrs(s.imageButton)}
+							{...stylex.props(s.imageButton)}
 						>
 							<img
 								data-attachment-thumbnail={props.item.id}
 								src={src()}
 								alt=""
-								{...stylex.attrs(s.thumbnail)}
+								{...stylex.props(s.thumbnail)}
 							/>
 						</button>
 					)}
 				/>
 				{/* The picture is decoration; the tip's text is what it says. */}
 				<TooltipContent side="top" styles={s.tooltip}>
-					<span {...stylex.attrs(s.tooltipContent)}>
-						<img src={src()} alt="" {...stylex.attrs(s.tooltipImage)} />
-						<span {...stylex.attrs(s.tooltipLabel)}>Click to preview</span>
+					<span {...stylex.props(s.tooltipContent)}>
+						<img src={src()} alt="" {...stylex.props(s.tooltipImage)} />
+						<span {...stylex.props(s.tooltipLabel)}>Click to preview</span>
 					</span>
 				</TooltipContent>
 			</Tooltip>
@@ -262,7 +262,7 @@ function AttachmentRow(props: {
 				: 0,
 		attach = motion(attachAttachmentRow),
 		press = compactPress(0.94),
-		attrs = () => stylex.attrs(s.row)
+		attrs = () => stylex.props(s.row)
 	return (
 		<li
 			ref={attach}
@@ -275,20 +275,20 @@ function AttachmentRow(props: {
 			{...attrs()}
 			class={[attrs().class, props.class]}
 		>
-			<div {...stylex.attrs(s.rowContent)}>
+			<div {...stylex.props(s.rowContent)}>
 				<Show when={failed()}>
-					<span aria-hidden="true" {...stylex.attrs(s.failureTint)} />
+					<span aria-hidden="true" {...stylex.props(s.failureTint)} />
 				</Show>
 				<Show
 					when={props.item.kind === 'image'}
 					fallback={
-						<span aria-hidden="true" {...stylex.attrs(s.fileIcon)}>
-							<Switch fallback={<IconPaperclip {...stylex.attrs(s.glyph16)} />}>
+						<span aria-hidden="true" {...stylex.props(s.fileIcon)}>
+							<Switch fallback={<IconPaperclip {...stylex.props(s.glyph16)} />}>
 								<Match when={props.item.kind === 'link'}>
-									<IconLink {...stylex.attrs(s.glyph16)} />
+									<IconLink {...stylex.props(s.glyph16)} />
 								</Match>
 								<Match when={props.item.kind === 'audio'}>
-									<IconMic {...stylex.attrs(s.glyph16)} />
+									<IconMic {...stylex.props(s.glyph16)} />
 								</Match>
 							</Switch>
 						</span>
@@ -300,15 +300,15 @@ function AttachmentRow(props: {
 					when={props.item.kind === 'audio'}
 					fallback={
 						<>
-							<span {...stylex.attrs(s.text)}>
-								<span {...stylex.attrs(s.name)}>{props.item.name}</span>
+							<span {...stylex.props(s.text)}>
+								<span {...stylex.props(s.name)}>{props.item.name}</span>
 								<Show when={failed()}>
-									<span {...stylex.attrs(s.failureText)}>
+									<span {...stylex.props(s.failureText)}>
 										{props.item.error ?? 'Upload failed'}
 									</span>
 								</Show>
 							</span>
-							<span {...stylex.attrs(s.size)}>
+							<span {...stylex.props(s.size)}>
 								{props.item.kind === 'link'
 									? 'Web'
 									: formatAttachmentBytes(props.item.size)}
@@ -319,18 +319,18 @@ function AttachmentRow(props: {
 									target="_blank"
 									rel="noreferrer noopener"
 									aria-label={`Open ${props.item.name}`}
-									{...stylex.attrs(s.external)}
+									{...stylex.props(s.external)}
 								>
-									<IconExternalLink {...stylex.attrs(s.glyph16)} />
+									<IconExternalLink {...stylex.props(s.glyph16)} />
 								</a>
 							</Show>
 						</>
 					}
 				>
-					<span {...stylex.attrs(s.audioTime)}>
+					<span {...stylex.props(s.audioTime)}>
 						{formatAttachmentDuration(props.item.currentTime)}
 					</span>
-					<span aria-hidden="true" {...stylex.attrs(s.waveform)}>
+					<span aria-hidden="true" {...stylex.props(s.waveform)}>
 						<For
 							each={attachmentWaveform.map((height, index) => ({
 								height,
@@ -340,7 +340,7 @@ function AttachmentRow(props: {
 							{(bar) => (
 								<span
 									data-wave-bar
-									{...stylex.attrs(
+									{...stylex.props(
 										s.waveBar,
 										s.waveHeight(bar.height),
 										bar.index / attachmentWaveform.length <= progress() &&
@@ -350,7 +350,7 @@ function AttachmentRow(props: {
 							)}
 						</For>
 					</span>
-					<span {...stylex.attrs(s.audioTime, s.duration)}>
+					<span {...stylex.props(s.audioTime, s.duration)}>
 						{formatAttachmentDuration(props.item.duration)}
 					</span>
 					<button
@@ -358,15 +358,15 @@ function AttachmentRow(props: {
 						type="button"
 						aria-label={`${props.playing ? 'Pause' : 'Play'} ${props.item.name}`}
 						onClick={() => props.onAudioToggle?.(props.item)}
-						{...stylex.attrs(s.playButton)}
+						{...stylex.props(s.playButton)}
 					>
 						<span data-audio-icon="play">
 							<IconPlay
-								{...stylex.attrs(s.glyph16, s.filledGlyph, s.playGlyph)}
+								{...stylex.props(s.glyph16, s.filledGlyph, s.playGlyph)}
 							/>
 						</span>
 						<span data-audio-icon="pause">
-							<IconPause {...stylex.attrs(s.glyph16, s.filledGlyph)} />
+							<IconPause {...stylex.props(s.glyph16, s.filledGlyph)} />
 						</span>
 					</button>
 				</Show>
@@ -374,7 +374,7 @@ function AttachmentRow(props: {
 					data-attachment-progress
 					role={props.uploading || props.complete ? 'progressbar' : undefined}
 					aria-label={`Uploading ${props.item.name}`}
-					{...stylex.attrs(s.progress)}
+					{...stylex.props(s.progress)}
 				/>
 			</div>
 			<RowAction
@@ -544,9 +544,9 @@ export function AttachmentUpload(props: AttachmentUploadProps) {
 	const list = motion((root: HTMLElement) =>
 			attachUploadList(root, { kind: 'attachment' }),
 		),
-		rootAttrs = () => stylex.attrs(s.root),
-		zoneAttrs = () => stylex.attrs(s.zone, attachmentZoneMarker),
-		dropAttrs = () => stylex.attrs(s.dropzone)
+		rootAttrs = () => stylex.props(s.root),
+		zoneAttrs = () => stylex.props(s.zone, attachmentZoneMarker),
+		dropAttrs = () => stylex.props(s.dropzone)
 	return (
 		<Dialog
 			open={preview() !== null}
@@ -570,20 +570,20 @@ export function AttachmentUpload(props: AttachmentUploadProps) {
 						class={[zoneAttrs().class, props.classNames?.dropzone]}
 					>
 						<FileInputTrigger {...dropAttrs()}>
-							<span aria-hidden="true" {...stylex.attrs(s.dropInner)} />
+							<span aria-hidden="true" {...stylex.props(s.dropInner)} />
 							<span
 								data-attachment-upload-icon
 								aria-hidden="true"
-								{...stylex.attrs(s.uploadIcon)}
+								{...stylex.props(s.uploadIcon)}
 							>
-								<IconUpload {...stylex.attrs(s.glyph18)} />
+								<IconUpload {...stylex.props(s.glyph18)} />
 							</span>
-							<span {...stylex.attrs(s.title)}>
+							<span {...stylex.props(s.title)}>
 								{maxReached()
 									? 'Attachment limit reached'
 									: (props.title ?? 'Drag and drop or browse files')}
 							</span>
-							<span {...stylex.attrs(s.description)}>
+							<span {...stylex.props(s.description)}>
 								{maxReached()
 									? `${items().length} of ${max()} attachments added`
 									: (props.description ??
@@ -595,15 +595,15 @@ export function AttachmentUpload(props: AttachmentUploadProps) {
 				<Show when={items().length > 0}>
 					<section
 						aria-labelledby={`${id}-attachments`}
-						{...stylex.attrs(s.section)}
+						{...stylex.props(s.section)}
 					>
-						<h3 id={`${id}-attachments`} {...stylex.attrs(s.heading)}>
+						<h3 id={`${id}-attachments`} {...stylex.props(s.heading)}>
 							{props.attachmentsLabel ?? 'Attachments'}
 						</h3>
 						<ul
 							ref={list}
-							{...stylex.attrs(s.list)}
-							class={[stylex.attrs(s.list).class, props.classNames?.list]}
+							{...stylex.props(s.list)}
+							class={[stylex.props(s.list).class, props.classNames?.list]}
 						>
 							<For each={ids()}>
 								{(id) => {
@@ -639,12 +639,12 @@ export function AttachmentUpload(props: AttachmentUploadProps) {
 					</section>
 				</Show>
 			</div>
-			<DialogBackdrop {...stylex.attrs(s.backdrop)} />
+			<DialogBackdrop {...stylex.props(s.backdrop)} />
 			<DialogContent
 				aria-label={`Preview of ${shown()?.name ?? 'attachment'}`}
 				initialFocus={() => closeButton}
 				finalFocus={() => source?.closest('button') ?? undefined}
-				{...stylex.attrs(s.dialog, attachmentPreviewMarker)}
+				{...stylex.props(s.dialog, attachmentPreviewMarker)}
 			>
 				<Show when={shown()}>
 					{(item) => (
@@ -654,7 +654,7 @@ export function AttachmentUpload(props: AttachmentUploadProps) {
 							}}
 							src={attachmentImageSource(item())}
 							alt={item().name}
-							{...stylex.attrs(s.previewImage)}
+							{...stylex.props(s.previewImage)}
 						/>
 					)}
 				</Show>
@@ -663,9 +663,9 @@ export function AttachmentUpload(props: AttachmentUploadProps) {
 						closeButton = node
 					}}
 					aria-label="Close image preview"
-					{...stylex.attrs(s.previewClose)}
+					{...stylex.props(s.previewClose)}
 				>
-					<IconX {...stylex.attrs(s.glyph16)} />
+					<IconX {...stylex.props(s.glyph16)} />
 				</DialogClose>
 			</DialogContent>
 		</Dialog>

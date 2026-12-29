@@ -151,7 +151,7 @@ export function themeSnippet(globals: GlazeGlobals) {
 		'const page = stylex.create({ root: { colorScheme: colors.scheme } })',
 		'',
 		'// On <html>, so portaled popups inherit it:',
-		'const root = stylex.attrs(',
+		'const root = stylex.props(',
 		`\t${pick(modes)},`,
 		stockBrand ? '\t...brandDefault,' : `\t${pick(brand)},`,
 		`\t...shapes.${globals.shape},`,

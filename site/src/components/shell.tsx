@@ -92,12 +92,12 @@ export function Shell(props: { children?: JSX.Element }) {
 	const routing = useIsRouting()
 	return (
 		<SearchProvider>
-			<div {...stylex.attrs(s.frame)}>
-				<aside {...stylex.attrs(s.rail)}>
+			<div {...stylex.props(s.frame)}>
+				<aside {...stylex.props(s.rail)}>
 					<ScrollArea styles={[s.scroll, scrollFade.y]}>
 						<ScrollAreaViewport>
 							<ScrollAreaContent styles={s.railContent}>
-								<div {...stylex.attrs(s.search)}>
+								<div {...stylex.props(s.search)}>
 									<Search shortcut />
 								</div>
 								<RailNav />
@@ -106,19 +106,19 @@ export function Shell(props: { children?: JSX.Element }) {
 						<ScrollAreaScrollbar />
 					</ScrollArea>
 				</aside>
-				<main {...stylex.attrs(s.main)}>
+				<main {...stylex.props(s.main)}>
 					<div
 						aria-busy={routing() ? 'true' : undefined}
-						{...stylex.attrs(s.page, routing() && s.busy)}
+						{...stylex.props(s.page, routing() && s.busy)}
 					>
 						{props.children}
 					</div>
 				</main>
-				<div {...stylex.attrs(s.panel)}>
+				<div {...stylex.props(s.panel)}>
 					<ScrollArea>
 						<ScrollAreaViewport styles={[s.panelViewport, scrollFade.y]}>
 							<ScrollAreaContent styles={s.panelContent}>
-								<aside aria-label="Settings" {...stylex.attrs(s.settings)}>
+								<aside aria-label="Settings" {...stylex.props(s.settings)}>
 									<SettingsPanel />
 								</aside>
 								{/* A page's playground parks its controls here (playground.tsx). */}

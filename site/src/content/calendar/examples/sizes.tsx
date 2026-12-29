@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function CalendarSizes() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Calendar
 				weekdayFormat="two-letter"
 				size="compact"

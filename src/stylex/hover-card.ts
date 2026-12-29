@@ -11,7 +11,6 @@ import { popoverSurfaceStyles as s } from '../styles/popover-surface.stylex'
 import { anchoredMotionStyles, popupStyles } from '../styles/popup.stylex'
 import { surfaceBg, surfaceShadow } from '../styles/surface.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 import { surfaceLevel } from './surface'
 
 // `@celados/glaze/stylex/hover-card`: the Fluid hover card, for UI SDK's
@@ -96,7 +95,7 @@ export function hoverCardStyle(
 	const bind =
 		(part: HoverCardPart): HoverCardPartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		content: bind('content'),
 		scroll: bind('scroll'),

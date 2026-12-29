@@ -89,7 +89,7 @@ export function ChatAppPreview() {
 			aria-modal={expanded() ? 'true' : undefined}
 			aria-label="Chat app preview"
 			tabindex={expanded() ? -1 : undefined}
-			{...stylex.attrs(s.root, full() && s.expanded)}
+			{...stylex.props(s.root, full() && s.expanded)}
 		>
 			<button
 				ref={(element) => {
@@ -99,18 +99,18 @@ export function ChatAppPreview() {
 				onClick={() => setExpanded((value) => !value)}
 				aria-label={expanded() ? 'Exit expanded preview' : 'Expand preview'}
 				title={expanded() ? 'Exit expanded preview' : 'Expand preview'}
-				{...stylex.attrs(s.toggle)}
+				{...stylex.props(s.toggle)}
 			>
 				<ActionSwapIcon
 					value={expanded() ? 'expanded' : 'collapsed'}
 					animation="blur"
-					class={stylex.attrs(s.iconRoot).class}
+					class={stylex.props(s.iconRoot).class}
 				>
 					<Show
 						when={expanded()}
-						fallback={<IconMaximize2 {...stylex.attrs(s.icon)} />}
+						fallback={<IconMaximize2 {...stylex.props(s.icon)} />}
 					>
-						<IconMinimize2 {...stylex.attrs(s.icon)} />
+						<IconMinimize2 {...stylex.props(s.icon)} />
 					</Show>
 				</ActionSwapIcon>
 			</button>

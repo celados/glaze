@@ -25,16 +25,16 @@ const s = stylex.create({
 
 export default function TypographyNoGos() {
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.column)}>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.label)}>
 					❌ Raw styles
 				</span>
-				<span {...stylex.attrs(s.eyebrow)}>Billing</span>
-				<h3 {...stylex.attrs(s.title)}>Payment method</h3>
-				<p {...stylex.attrs(s.faded)}>Visa ending in 4242</p>
+				<span {...stylex.props(s.eyebrow)}>Billing</span>
+				<h3 {...stylex.props(s.title)}>Payment method</h3>
+				<p {...stylex.props(s.faded)}>Visa ending in 4242</p>
 			</div>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.label)}>
 					✅ text()
 				</span>

@@ -44,9 +44,9 @@ const people: Person[] = [
 
 function Profile(props: { person: Person }) {
 	return (
-		<div {...stylex.attrs(styles.profile)}>
-			<p {...stylex.attrs(styles.name)}>{props.person.name}</p>
-			<p {...stylex.attrs(styles.bio)}>{props.person.bio}</p>
+		<div {...stylex.props(styles.profile)}>
+			<p {...stylex.props(styles.name)}>{props.person.name}</p>
+			<p {...stylex.props(styles.bio)}>{props.person.bio}</p>
 			<a href={`#${props.person.handle}/posts`}>Posts</a>
 		</div>
 	)
@@ -68,7 +68,7 @@ function Card(props: {
 		>
 			<HoverCardTrigger
 				href={`#${person().handle}`}
-				{...stylex.attrs(styles.link)}
+				{...stylex.props(styles.link)}
 			>
 				@{person().handle}
 			</HoverCardTrigger>
@@ -83,7 +83,7 @@ function Card(props: {
 export function HoverCardDefault() {
 	const [last, setLast] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<span>
 				Reviewed by{' '}
 				<Card
@@ -108,7 +108,7 @@ export type Side = 'top' | 'right' | 'bottom' | 'left'
 /** `side`: the card opens on that side of the link and unfolds from it. */
 export function HoverCardSides(props: { side: Side }) {
 	return (
-		<div {...stylex.attrs(styles.cross)}>
+		<div {...stylex.props(styles.cross)}>
 			<Card side={props.side} />
 		</div>
 	)
@@ -121,14 +121,14 @@ export function HoverCardSides(props: { side: Side }) {
 export function HoverCardController() {
 	const card = createHoverCardController<Person>()
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<For each={people}>
 				{(person) => (
 					<HoverCardTrigger
 						controller={card}
 						payload={person}
 						href={`#${person.handle}`}
-						{...stylex.attrs(styles.link)}
+						{...stylex.props(styles.link)}
 					>
 						{person.name}
 					</HoverCardTrigger>
@@ -136,7 +136,7 @@ export function HoverCardController() {
 			</For>
 			<HoverCard controller={card}>
 				<HoverCardContent<Person>>
-					{(state) => <p {...stylex.attrs(styles.bio)}>{state.payload?.bio}</p>}
+					{(state) => <p {...stylex.props(styles.bio)}>{state.payload?.bio}</p>}
 				</HoverCardContent>
 			</HoverCard>
 		</div>

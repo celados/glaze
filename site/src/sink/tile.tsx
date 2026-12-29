@@ -78,7 +78,7 @@ const s = stylex.create({
 
 /** The bento: tiles flow into 288px-wide, 320px-tall cells (upstream's row height), sized ones span two. */
 export function TileGrid(props: { children?: JSX.Element }) {
-	return <div {...stylex.attrs(s.grid)}>{props.children}</div>
+	return <div {...stylex.props(s.grid)}>{props.children}</div>
 }
 
 /** Every tile shares this frame; the variety lives inside. */
@@ -90,24 +90,24 @@ export function Tile(props: { tile: TileData }) {
 			id={props.tile.id}
 			data-size={props.tile.size ?? 's'}
 			data-tone={props.tile.tone ?? 'white'}
-			{...stylex.attrs(
+			{...stylex.props(
 				...toneStyles(props.tile.tone ?? 'white', settings().mode),
 				s.tile,
 				(props.tile.size === 'wide' || props.tile.size === 'large') && s.wide,
 				(props.tile.size === 'tall' || props.tile.size === 'large') && s.tall,
 			)}
 		>
-			<div {...stylex.attrs(s.stage)}>
+			<div {...stylex.props(s.stage)}>
 				<Demo />
 			</div>
-			<footer {...stylex.attrs(s.copy)}>
-				<p {...stylex.attrs(s.title)}>
-					<strong {...stylex.attrs(s.strong)}>{props.tile.title}</strong>{' '}
+			<footer {...stylex.props(s.copy)}>
+				<p {...stylex.props(s.title)}>
+					<strong {...stylex.props(s.strong)}>{props.tile.title}</strong>{' '}
 					{props.tile.blurb}
 				</p>
-				<div {...stylex.attrs(s.uses)} aria-label="Uses">
+				<div {...stylex.props(s.uses)} aria-label="Uses">
 					<For each={props.tile.uses}>
-						{(name) => <code {...stylex.attrs(s.use)}>{name}</code>}
+						{(name) => <code {...stylex.props(s.use)}>{name}</code>}
 					</For>
 				</div>
 			</footer>

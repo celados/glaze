@@ -40,9 +40,10 @@ export default defineConfig({
 			rules: {
 				'@stylexjs/enforce-extension': 'off',
 				'@stylexjs/no-legacy-contextual-styles': 'off',
+				'@stylexjs/no-conflicting-props': 'off',
 			},
 			reason:
-				'Recipes ship as `./styles/*.stylex.ts` exports and use the pseudo-class syntax the 0.19 compiler still accepts: these two would demand a public-API rename and a syntax migration, not bug fixes.',
+				"Recipes ship as `./styles/*.stylex.ts` exports and nest conditions inside a property, the only form the compiler takes. `props()` gives Solid's own `class` and `style`, which an element may set beside the spread.",
 		}),
 		// Glaze's own plugin, published as `@celados/glaze/lint` (the `glaze()`
 		// preset consumers use), loaded from source with per-directory scoping.

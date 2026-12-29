@@ -9,7 +9,6 @@ import { scrollFadeStyles as fade } from '../styles/scroll-fade.stylex'
 import { segmentedControlStyles as s } from '../styles/segmented-control.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { touch } from '../styles/touch'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/segmented-control`: the SegmentedControl look, one
 // function per part. The raw styles are src/styles/segmented-control.stylex.ts.
@@ -125,6 +124,6 @@ export function segmentedControlStyle(
 	const list = segmentedControlStyleList(options)
 	const bound = {} as Record<SegmentedControlPart, SegmentedControlPartStyle>
 	for (const part of Object.keys(list) as SegmentedControlPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

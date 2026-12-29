@@ -18,7 +18,7 @@ const s = stylex.create({
 
 export default function ButtonInverse() {
 	return (
-		<div {...stylex.attrs(s.band)}>
+		<div {...stylex.props(s.band)}>
 			<span>Ready to ship?</span>
 			<Button variant="inverse" label="Deploy" />
 			<Button

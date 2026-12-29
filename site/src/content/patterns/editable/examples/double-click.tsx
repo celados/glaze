@@ -6,7 +6,7 @@ const s = stylex.create({ box: { width: 288 } })
 
 export default function DoubleClick() {
 	return (
-		<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.box)}>
 			<Editable
 				label="Project"
 				defaultValue="Glaze"

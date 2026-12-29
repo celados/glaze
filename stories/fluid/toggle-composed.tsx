@@ -1,5 +1,4 @@
 import { IconPin } from '@celados/glaze/icons'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { toggleStyle } from '@celados/glaze/stylex/toggle'
 import * as stylex from '@stylexjs/stylex'
 import { Toggle, ToggleGroup, ToggleIcon } from '@ui-sdk/solid/toggle'
@@ -25,7 +24,7 @@ export function ToggleComposed() {
 	const t = toggleStyle({ leadingIcon: true })
 	const plain = toggleStyle()
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<Toggle {...t.toggle()}>
 				<ToggleIcon {...t.icon()}>
 					<IconPin {...t.glyph()} />

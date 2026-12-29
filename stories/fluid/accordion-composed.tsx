@@ -1,6 +1,5 @@
 import { IconChevronRight } from '@celados/glaze/icons'
 import { accordionStyle } from '@celados/glaze/stylex/accordion'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 import {
 	Accordion,
@@ -67,7 +66,7 @@ function ComposedAccordion(props: { name: string }) {
 						</AccordionHeader>
 						<AccordionPanel {...a.panel()}>
 							<div {...a.body()}>
-								<p {...toSolid(stylex.props(s.text))}>
+								<p {...stylex.props(s.text)}>
 									{props.name}: {item.label} terms
 								</p>
 							</div>
@@ -89,7 +88,7 @@ function PreBoundAccordion(props: { name: string }) {
 							<GlazeAccordionTrigger label={item.label} />
 						</GlazeAccordionHeader>
 						<GlazeAccordionPanel>
-							<p {...toSolid(stylex.props(s.text))}>
+							<p {...stylex.props(s.text)}>
 								{props.name}: {item.label} terms
 							</p>
 						</GlazeAccordionPanel>
@@ -102,7 +101,7 @@ function PreBoundAccordion(props: { name: string }) {
 
 export function AccordionComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<div data-key="composed">
 				<ComposedAccordion name="Composed" />
 			</div>

@@ -65,7 +65,7 @@ const formEntries = (form: HTMLFormElement) =>
 
 function Actions() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<button type="submit" {...button({ variant: 'primary' })}>
 				Save
 			</button>
@@ -114,7 +114,7 @@ export function FieldValidation() {
 		<DemoColumn>
 			<form
 				novalidate={false}
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(formEntries(event.currentTarget))
@@ -167,7 +167,7 @@ export function FieldServerError() {
 	)
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field name="handle" invalid={serverError() ? true : undefined}>
 					<FieldLabel>Handle</FieldLabel>
 					<FieldControl
@@ -239,7 +239,7 @@ export function FieldWithControls(props: {
 	return (
 		<DemoColumn width={320}>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(formEntries(event.currentTarget))
@@ -300,13 +300,13 @@ export function FieldInFieldset() {
 	return (
 		<DemoColumn>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(formEntries(event.currentTarget))
 				}}
 			>
-				<fieldset disabled={disabled()} {...stylex.attrs(s.column)}>
+				<fieldset disabled={disabled()} {...stylex.props(s.column)}>
 					<legend>Billing</legend>
 					<Field name="company">
 						<FieldLabel>Company</FieldLabel>
@@ -317,7 +317,7 @@ export function FieldInFieldset() {
 					<FieldLabel>City</FieldLabel>
 					<FieldControl defaultValue="Lisbon" />
 				</Field>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						{...button({ variant: 'secondary' })}
@@ -588,7 +588,7 @@ export function FieldMessages() {
 	const inviteError = () =>
 		code() && code().length < 7 ? fieldCopy.inviteError : undefined
 	return (
-		<div {...stylex.attrs(s.messages)}>
+		<div {...stylex.props(s.messages)}>
 			<button
 				type="button"
 				aria-pressed={taken() ? 'true' : 'false'}
@@ -658,7 +658,7 @@ export function FieldMultipleErrors() {
  */
 export function FieldOrientation() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<DemoColumn width={480}>
 				<FieldGroup>
 					<Field name="remember" orientation="horizontal">
@@ -802,7 +802,7 @@ export function FieldTextareaSuccess() {
 export function FieldReserve() {
 	const [shown, setShown] = createSignal(false)
 	const block = (fieldSize: 'default' | 'compact') => (
-		<div data-case={fieldSize} {...stylex.attrs(s.messages)}>
+		<div data-case={fieldSize} {...stylex.props(s.messages)}>
 			<Field
 				name={`one-${fieldSize}`}
 				size={fieldSize}
@@ -839,7 +839,7 @@ export function FieldReserve() {
 		</div>
 	)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<button
 				type="button"
 				aria-pressed={shown() ? 'true' : 'false'}
@@ -847,7 +847,7 @@ export function FieldReserve() {
 			>
 				Toggle errors
 			</button>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				{block('default')}
 				{block('compact')}
 			</div>

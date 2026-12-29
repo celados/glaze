@@ -39,7 +39,7 @@ export function DatePickerDefault() {
 	const [open, setOpen] = createSignal('closed')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Due date</FieldLabel>
 					<DatePicker
@@ -103,7 +103,7 @@ export function DatePickerRange() {
 	])
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<DatePicker
 					locale="en-US"
 					mode="range"
@@ -127,7 +127,7 @@ export function DatePickerPresets() {
 	const [value, setValue] = createSignal<DatePickerValue>(null)
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<DatePicker
 					locale="en-US"
 					mode="range"
@@ -185,7 +185,7 @@ export function DatePickerInvalid() {
 export function DatePickerDisabled() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<DatePicker
 					locale="en-US"
 					today={today}
@@ -213,7 +213,7 @@ export function DatePickerForm() {
 	return (
 		<DemoColumn>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(
@@ -238,7 +238,7 @@ export function DatePickerForm() {
 					endName="to"
 					defaultValue={['2026-10-12', '2026-10-16']}
 				/>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button type="submit" {...button({ variant: 'primary' })}>
 						Submit
 					</button>
@@ -263,8 +263,8 @@ export function DatePickerController() {
 	const [value, setValue] = createSignal<DatePickerValue>('2026-10-16')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.column)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						{...button({ variant: 'secondary' })}
@@ -301,7 +301,7 @@ export function DatePickerController() {
 export function DatePickerLocale() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<div lang="de">
 					<DatePicker
 						label="Fälligkeitsdatum"
@@ -330,7 +330,7 @@ export function DatePickerLocale() {
 export function DatePickerCompact() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<DatePicker
 					locale="en-US"
 					today={today}

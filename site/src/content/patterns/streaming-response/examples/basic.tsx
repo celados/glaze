@@ -42,7 +42,7 @@ export default function StreamingResponseBasic() {
 		return () => clearTimeout(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<StreamingResponse
 				status={cursor() >= text.length ? 'complete' : 'streaming'}
 				copyText={text}

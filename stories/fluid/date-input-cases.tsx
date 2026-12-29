@@ -31,7 +31,7 @@ export function DateInputDefault() {
 	const [reason, setReason] = createSignal('none')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Start date</FieldLabel>
 					<DateInput
@@ -98,7 +98,7 @@ export function DateInputLocale() {
 export function DateInputInvalid() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Check-in</FieldLabel>
 					<DateInput
@@ -130,7 +130,7 @@ export function DateInputInvalid() {
 export function DateInputDisabled() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Disabled</FieldLabel>
 					<DateInput locale="en-US" disabled defaultValue="2026-11-02" />
@@ -150,7 +150,7 @@ export function DateInputForm() {
 	return (
 		<DemoColumn>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(
@@ -173,7 +173,7 @@ export function DateInputForm() {
 						defaultValue="2026-11-09"
 					/>
 				</Field>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button type="submit" {...button({ variant: 'primary' })}>
 						Book
 					</button>
@@ -195,8 +195,8 @@ export function DateInputController() {
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.column)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						{...button({ variant: 'secondary' })}
@@ -229,7 +229,7 @@ export function DateInputController() {
 export function DateInputToned() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field success>
 					<FieldLabel>Confirmed</FieldLabel>
 					<DateInput locale="en-US" defaultValue="2026-11-02" />

@@ -54,14 +54,14 @@ export default function ResizableCollapsible() {
 				collapsedSize="48px"
 				styles={s.sidebar}
 			>
-				<ul {...stylex.attrs(s.list)}>
+				<ul {...stylex.props(s.list)}>
 					<For each={rows}>
 						{(row) => (
-							<li {...stylex.attrs(s.row)}>
+							<li {...stylex.props(s.row)}>
 								<row.icon
 									size={16}
 									aria-hidden="true"
-									{...stylex.attrs(s.icon)}
+									{...stylex.props(s.icon)}
 								/>
 								{row.label}
 							</li>

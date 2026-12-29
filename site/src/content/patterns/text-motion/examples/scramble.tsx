@@ -30,10 +30,10 @@ const phrases = [
 export default function TextScrambleExample() {
 	const [index, setIndex] = createSignal(0)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<TextScramble
 				text={phrases[index()]!}
-				class={stylex.attrs(s.text).class}
+				class={stylex.props(s.text).class}
 			/>
 			<button
 				type="button"

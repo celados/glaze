@@ -59,14 +59,14 @@ export default function OwnRail() {
 	// The same spy and click as <Toc>, under ticks of your own.
 	const toc = createToc({ ids: () => sections.map((section) => section.id) })
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<ScrollArea styles={s.pane}>
 				<ScrollAreaViewport>
 					<ScrollAreaContent>
-						<article {...stylex.attrs(s.article)}>
+						<article {...stylex.props(s.article)}>
 							<For each={sections}>
 								{(section) => (
-									<section {...stylex.attrs(s.section)}>
+									<section {...stylex.props(s.section)}>
 										<h2 id={section.id} {...text({ role: 'title' }, s.heading)}>
 											{section.label}
 										</h2>
@@ -82,7 +82,7 @@ export default function OwnRail() {
 				<ScrollAreaScrollbar />
 			</ScrollArea>
 			<nav aria-label="Sections">
-				<ul {...stylex.attrs(s.ticks)}>
+				<ul {...stylex.props(s.ticks)}>
 					<For each={sections}>
 						{(section) => (
 							<li>
@@ -93,10 +93,10 @@ export default function OwnRail() {
 										toc.isActive(section.id) ? 'location' : undefined
 									}
 									onClick={(event) => toc.navigate(event, section.id)}
-									{...stylex.attrs(s.link)}
+									{...stylex.props(s.link)}
 								>
 									<span
-										{...stylex.attrs(
+										{...stylex.props(
 											s.tick,
 											toc.isActive(section.id) && s.tickOn,
 										)}

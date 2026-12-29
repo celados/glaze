@@ -30,14 +30,14 @@ export default function HoldActionButtonBasic() {
 	}
 	onCleanup(() => clearTimeout(timer))
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<HoldActionButton onHoldComplete={complete}>
 				Hold for vertical fill
 			</HoldActionButton>
 			<HoldActionButton type="horizontal" onHoldComplete={complete}>
 				Hold for horizontal fill
 			</HoldActionButton>
-			<p {...stylex.attrs(s.notice)} aria-live="polite">
+			<p {...stylex.props(s.notice)} aria-live="polite">
 				{confirmed() ? 'Action confirmed' : 'Release early to cancel'}
 			</p>
 		</div>

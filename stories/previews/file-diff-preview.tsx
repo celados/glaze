@@ -58,7 +58,7 @@ function FileRun() {
 export function FileDiffPreview() {
 	const [run, setRun] = createSignal(1)
 	return (
-		<div {...stylex.attrs(s.diffPreview)}>
+		<div {...stylex.props(s.diffPreview)}>
 			<Show when={run()} keyed>
 				{(_run) => <FileRun />}
 			</Show>

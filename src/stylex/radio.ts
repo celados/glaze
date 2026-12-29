@@ -12,7 +12,6 @@ import { radioStyles as s } from '../styles/radio.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { touch } from '../styles/touch'
 import { badgeStyleList } from './badge'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/radio`: the Fluid Functionalism RadioGroup look, one
 // function per part. The raw styles are src/styles/radio.stylex.ts and
@@ -163,6 +162,6 @@ export function radioStyle(
 	const list = radioStyleList(options)
 	const bound = {} as Record<RadioPart, RadioPartStyle>
 	for (const part of Object.keys(list) as RadioPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

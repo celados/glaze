@@ -41,20 +41,20 @@ export function SlideActionButton(props: SlideActionButtonProps) {
 			data-slide-threshold={props.threshold ?? 0.82}
 			data-slide-reset={props.resetDelay ?? 1200}
 			data-slide-state={completed() ? 'complete' : 'idle'}
-			class={[stylex.attrs(s.root).class, props.class]}
+			class={[stylex.props(s.root).class, props.class]}
 		>
 			<span
 				data-slide-fill
 				aria-hidden="true"
-				class={[stylex.attrs(s.fill).class, props.fillClassName]}
+				class={[stylex.props(s.fill).class, props.fillClassName]}
 			/>
-			<span data-slide-label aria-hidden="true" {...stylex.attrs(s.label)}>
+			<span data-slide-label aria-hidden="true" {...stylex.props(s.label)}>
 				{props.children}
 			</span>
 			<span
 				data-slide-complete
 				aria-live="polite"
-				{...stylex.attrs(s.complete)}
+				{...stylex.props(s.complete)}
 			>
 				<Show when={completed()}>{props.completeLabel ?? 'Complete'}</Show>
 			</span>
@@ -65,11 +65,11 @@ export function SlideActionButton(props: SlideActionButtonProps) {
 					typeof props.children === 'string' ? props.children : 'Slide action'
 				}
 				class={[
-					stylex.attrs(s.thumb, completed() && s.thumbComplete).class,
+					stylex.props(s.thumb, completed() && s.thumbComplete).class,
 					props.thumbClassName,
 				]}
 			>
-				<svg viewBox="0 0 24 24" aria-hidden="true" {...stylex.attrs(s.icon)}>
+				<svg viewBox="0 0 24 24" aria-hidden="true" {...stylex.props(s.icon)}>
 					<path
 						d="M 8 5 L 15 12 L 8 19"
 						fill="none"

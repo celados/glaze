@@ -36,7 +36,7 @@ export function Gauge(props: { label: string } & MeterProps) {
 /** Storage used at 68%. */
 export function MeterBasic() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Gauge value={68} label="Storage used" />
 		</div>
 	)
@@ -45,7 +45,7 @@ export function MeterBasic() {
 /** Empty, partial and full, and a reading above `max` (clamped). */
 export function MeterValues() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Gauge value={0} label="Empty" />
 			<Gauge value={35} label="Partial" />
 			<Gauge value={100} label="Full" />
@@ -57,7 +57,7 @@ export function MeterValues() {
 /** `min` / `max`, a unit `format` and `getValueLabel`. */
 export function MeterFormats() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Gauge value={3} min={0} max={12} label="Seats" />
 			<Gauge
 				value={42}
@@ -78,7 +78,7 @@ export function MeterFormats() {
 /** Status colors: a quota near its end in the warning and danger inks. */
 export function MeterColors() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Gauge value={40} label="Brand" />
 			<Gauge value={80} color="warning" label="Warning" />
 			<Gauge value={95} color="danger" label="Danger" />
@@ -91,9 +91,9 @@ export function MeterColors() {
 export function MeterChanging() {
 	const [value, setValue] = createSignal(20)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Gauge value={value()} label="Battery" data-testid="battery" />
-			<div {...stylex.attrs(s.buttons)}>
+			<div {...stylex.props(s.buttons)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -116,7 +116,7 @@ export function MeterChanging() {
 /** Right to left: the fill starts at the right. */
 export function MeterRtl() {
 	return (
-		<div dir="rtl" {...stylex.attrs(s.column)}>
+		<div dir="rtl" {...stylex.props(s.column)}>
 			<Gauge value={30} label="مساحة" data-testid="rtl" />
 		</div>
 	)
@@ -125,7 +125,7 @@ export function MeterRtl() {
 /** Native attributes, class, style and `aria-label` naming without a label. */
 export function MeterNativeProps() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Meter
 				value={55}
 				aria-label="Native quota"

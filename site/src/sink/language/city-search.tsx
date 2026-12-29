@@ -265,8 +265,8 @@ export default function CitySearch() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.find)}>
-			<div {...stylex.attrs(s.top)}>
+		<div {...stylex.props(s.find)}>
+			<div {...stylex.props(s.top)}>
 				<SegmentedControl
 					aria-label="Match mode"
 					size="compact"
@@ -285,15 +285,15 @@ export default function CitySearch() {
 				</SegmentedControl>
 				<Show when={pickedClock()}>
 					{(clock) => (
-						<p aria-live="polite" {...stylex.attrs(s.picked)}>
+						<p aria-live="polite" {...stylex.props(s.picked)}>
 							Next stop{' '}
-							<strong {...stylex.attrs(s.pickedName)}>{picked()}</strong>{' '}
-							<span {...stylex.attrs(s.pickedTime)}>{clock().time}</span>
+							<strong {...stylex.props(s.pickedName)}>{picked()}</strong>{' '}
+							<span {...stylex.props(s.pickedTime)}>{clock().time}</span>
 						</p>
 					)}
 				</Show>
 			</div>
-			<label {...stylex.attrs(s.field)}>
+			<label {...stylex.props(s.field)}>
 				<IconSearch size={16} aria-hidden="true" />
 				<input
 					role="combobox"
@@ -311,9 +311,9 @@ export default function CitySearch() {
 						setActive(0)
 					}}
 					onKeyDown={onKeyDown}
-					{...stylex.attrs(s.input)}
+					{...stylex.props(s.input)}
 				/>
-				<span {...stylex.attrs(s.count)}>
+				<span {...stylex.props(s.count)}>
 					{results().length} of {CITIES.length}
 				</span>
 			</label>
@@ -321,7 +321,7 @@ export default function CitySearch() {
 				role="listbox"
 				id={`${id}-list`}
 				aria-label="Cities"
-				{...stylex.attrs(s.list)}
+				{...stylex.props(s.list)}
 			>
 				<For each={results()} keyed={(result) => result.city.name}>
 					{(result, index) => (
@@ -332,32 +332,32 @@ export default function CitySearch() {
 							data-highlighted={index() === active() ? '' : undefined}
 							onPointerMove={() => setActive(index())}
 							onClick={() => setPicked(result().city.name)}
-							{...stylex.attrs(s.row)}
+							{...stylex.props(s.row)}
 						>
-							<span {...stylex.attrs(s.name)}>
+							<span {...stylex.props(s.name)}>
 								<For
 									each={matchSegments(result().city.name, result().ranges)}
 									keyed={false}
 								>
 									{(segment) => (
 										<Show when={segment().match} fallback={segment().text}>
-											<mark {...stylex.attrs(s.mark)}>{segment().text}</mark>
+											<mark {...stylex.props(s.mark)}>{segment().text}</mark>
 										</Show>
 									)}
 								</For>
-								<span {...stylex.attrs(s.country)}>
+								<span {...stylex.props(s.country)}>
 									{result().city.country}
 								</span>
 							</span>
-							<span aria-hidden="true" {...stylex.attrs(s.score)}>
+							<span aria-hidden="true" {...stylex.props(s.score)}>
 								<span
-									{...stylex.attrs(s.scoreFill)}
+									{...stylex.props(s.scoreFill)}
 									style={{ width: `${result().score * 100}%` }}
 								/>
 							</span>
-							<span {...stylex.attrs(s.time)}>
+							<span {...stylex.props(s.time)}>
 								{clockIn(result().city.zone, now(), locale()).time}
-								<small {...stylex.attrs(s.offset)}>
+								<small {...stylex.props(s.offset)}>
 									{clockIn(result().city.zone, now(), locale()).offset}
 								</small>
 							</span>
@@ -365,7 +365,7 @@ export default function CitySearch() {
 					)}
 				</For>
 				<Show when={!results().length}>
-					<li {...stylex.attrs(s.empty)}>No city matches “{query()}”.</li>
+					<li {...stylex.props(s.empty)}>No city matches “{query()}”.</li>
 				</Show>
 			</ul>
 		</div>

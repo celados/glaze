@@ -6,7 +6,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 
 export default function DateInputDateAndTime() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Departure</FieldLabel>
 				<DateInput granularity="minute" defaultValue="2026-11-02T14:30" />

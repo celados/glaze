@@ -31,11 +31,11 @@ const roles: { role: TextRole; sample: string }[] = [
 
 function Ladder(props: { label: string; compact?: boolean }) {
 	return (
-		<div {...stylex.attrs(...(props.compact ? sizes.compact : []), s.ladder)}>
+		<div {...stylex.props(...(props.compact ? sizes.compact : []), s.ladder)}>
 			<span {...text({ role: 'caption', tone: 'muted' })}>{props.label}</span>
 			<For each={roles}>
 				{(r) => (
-					<div {...stylex.attrs(s.row)}>
+					<div {...stylex.props(s.row)}>
 						<span {...text({ role: 'caption', tone: 'muted' })}>{r.role}</span>
 						<span {...text({ role: r.role })}>{r.sample}</span>
 					</div>
@@ -47,7 +47,7 @@ function Ladder(props: { label: string; compact?: boolean }) {
 
 export default function TypographyScale() {
 	return (
-		<div {...stylex.attrs(s.ladders)}>
+		<div {...stylex.props(s.ladders)}>
 			<Ladder label="default" />
 			<Ladder label="sizes.compact" compact />
 		</div>

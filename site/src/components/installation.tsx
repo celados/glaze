@@ -85,7 +85,7 @@ function CopyLine(props: { value: string }) {
 			>
 				<IconCheck {...buttonStyle().icon(s.icon)} />
 			</Show>
-			<span {...stylex.attrs(s.lineText)}>{props.value}</span>
+			<span {...stylex.props(s.lineText)}>{props.value}</span>
 		</button>
 	)
 }
@@ -102,18 +102,18 @@ const COMMANDS = [
 export function Installation() {
 	return (
 		<>
-			<hr {...stylex.attrs(s.rule)} />
-			<section {...stylex.attrs(s.block)} aria-labelledby="installation">
-				<div {...stylex.attrs(s.head)}>
-					<div {...stylex.attrs(s.titles)}>
-						<h2 id="installation" {...stylex.attrs(s.title)}>
+			<hr {...stylex.props(s.rule)} />
+			<section {...stylex.props(s.block)} aria-labelledby="installation">
+				<div {...stylex.props(s.head)}>
+					<div {...stylex.props(s.titles)}>
+						<h2 id="installation" {...stylex.props(s.title)}>
 							Installation
 						</h2>
-						<p {...stylex.attrs(s.note)}>Paste it in your coding agent.</p>
+						<p {...stylex.props(s.note)}>Paste it in your coding agent.</p>
 					</div>
 					<CopyPromptButton />
 				</div>
-				<p {...stylex.attrs(s.note, s.or)}>
+				<p {...stylex.props(s.note, s.or)}>
 					Or add the package, then Glaze's skill for your agent:
 				</p>
 				<For each={COMMANDS}>{(command) => <CopyLine value={command} />}</For>

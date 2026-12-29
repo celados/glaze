@@ -87,7 +87,7 @@ export function ImageViewer(props: ImageViewerProps) {
 		<>
 			<ul
 				aria-label={label()}
-				{...stylex.attrs(
+				{...stylex.props(
 					s.grid,
 					s.columns(
 						props.columns ?? Math.max(1, Math.min(3, props.images.length)),
@@ -97,7 +97,7 @@ export function ImageViewer(props: ImageViewerProps) {
 			>
 				<For each={props.images} keyed={(item) => item.src}>
 					{(item, index) => (
-						<li {...stylex.attrs(s.item)}>
+						<li {...stylex.props(s.item)}>
 							<button
 								ref={(element) => {
 									thumbnails[untrack(index)] = element
@@ -107,7 +107,7 @@ export function ImageViewer(props: ImageViewerProps) {
 								aria-haspopup="dialog"
 								aria-expanded={current() === index() ? 'true' : 'false'}
 								onClick={() => select(index())}
-								{...stylex.attrs(
+								{...stylex.props(
 									s.thumb,
 									s.ratio(props.aspectRatio ?? '4 / 3'),
 								)}
@@ -122,7 +122,7 @@ export function ImageViewer(props: ImageViewerProps) {
 									height={item().thumbnail?.height ?? item().height}
 									loading="lazy"
 									draggable="false"
-									{...stylex.attrs(s.thumbImage)}
+									{...stylex.props(s.thumbImage)}
 								/>
 							</button>
 						</li>
@@ -136,7 +136,7 @@ export function ImageViewer(props: ImageViewerProps) {
 				}}
 				container={props.container}
 			>
-				<DialogBackdrop {...stylex.attrs(s.backdrop)} />
+				<DialogBackdrop {...stylex.props(s.backdrop)} />
 				<DialogContent
 					finalFocus={() => thumbnails[shown()] ?? null}
 					ref={motion((element) =>
@@ -147,66 +147,66 @@ export function ImageViewer(props: ImageViewerProps) {
 							sources,
 						}),
 					)}
-					{...stylex.attrs(s.content)}
+					{...stylex.props(s.content)}
 				>
-					<DialogTitle {...stylex.attrs(s.screenReader)}>{label()}</DialogTitle>
-					<div data-viewer-chrome="" {...stylex.attrs(s.chrome)}>
+					<DialogTitle {...stylex.props(s.screenReader)}>{label()}</DialogTitle>
+					<div data-viewer-chrome="" {...stylex.props(s.chrome)}>
 						<Show
 							when={props.images.length > 1}
-							fallback={<span {...stylex.attrs(s.spacer)} />}
+							fallback={<span {...stylex.props(s.spacer)} />}
 						>
-							<span aria-live="polite" {...stylex.attrs(s.counter)}>
+							<span aria-live="polite" {...stylex.props(s.counter)}>
 								{shown() + 1} / {props.images.length}
 							</span>
 						</Show>
-						<div {...stylex.attrs(s.group)}>
+						<div {...stylex.props(s.group)}>
 							<button
 								type="button"
 								data-viewer-action="zoom-out"
 								aria-label="Zoom out"
 								aria-disabled="true"
-								{...stylex.attrs(s.control)}
+								{...stylex.props(s.control)}
 							>
 								<IconMinus
 									aria-hidden="true"
-									{...stylex.attrs(s.controlIcon)}
+									{...stylex.props(s.controlIcon)}
 								/>
 							</button>
 							<button
 								type="button"
 								data-viewer-action="zoom-in"
 								aria-label="Zoom in"
-								{...stylex.attrs(s.control)}
+								{...stylex.props(s.control)}
 							>
-								<IconPlus aria-hidden="true" {...stylex.attrs(s.controlIcon)} />
+								<IconPlus aria-hidden="true" {...stylex.props(s.controlIcon)} />
 							</button>
-							<DialogClose aria-label="Close" {...stylex.attrs(s.control)}>
-								<IconX aria-hidden="true" {...stylex.attrs(s.controlIcon)} />
+							<DialogClose aria-label="Close" {...stylex.props(s.control)}>
+								<IconX aria-hidden="true" {...stylex.props(s.controlIcon)} />
 							</DialogClose>
 						</div>
 					</div>
-					<div data-viewer-viewport="" {...stylex.attrs(s.viewport)}>
+					<div data-viewer-viewport="" {...stylex.props(s.viewport)}>
 						<div
 							data-viewer-stage=""
 							data-index={shown()}
 							data-width={image()!.width}
 							data-height={image()!.height}
-							{...stylex.attrs(s.stage)}
+							{...stylex.props(s.stage)}
 						>
 							<img
 								data-viewer-image=""
 								src={image()!.src}
 								alt={image()!.alt}
 								draggable="false"
-								{...stylex.attrs(s.image)}
+								{...stylex.props(s.image)}
 							/>
 						</div>
 					</div>
-					<div data-viewer-chrome="" {...stylex.attrs(s.chrome)}>
+					<div data-viewer-chrome="" {...stylex.props(s.chrome)}>
 						<Show
 							when={props.images.length > 1}
 							fallback={
-								<span aria-live="polite" {...stylex.attrs(s.caption)}>
+								<span aria-live="polite" {...stylex.props(s.caption)}>
 									{image()!.caption ?? image()!.alt}
 								</span>
 							}
@@ -216,14 +216,14 @@ export function ImageViewer(props: ImageViewerProps) {
 								aria-label="Previous image"
 								aria-disabled={shown() === 0 ? 'true' : 'false'}
 								onClick={() => go(-1)}
-								{...stylex.attrs(s.control)}
+								{...stylex.props(s.control)}
 							>
 								<IconChevronLeft
 									aria-hidden="true"
-									{...stylex.attrs(s.controlIcon)}
+									{...stylex.props(s.controlIcon)}
 								/>
 							</button>
-							<span aria-live="polite" {...stylex.attrs(s.caption)}>
+							<span aria-live="polite" {...stylex.props(s.caption)}>
 								{image()!.caption ?? image()!.alt}
 							</span>
 							<button
@@ -233,11 +233,11 @@ export function ImageViewer(props: ImageViewerProps) {
 									shown() === props.images.length - 1 ? 'true' : 'false'
 								}
 								onClick={() => go(1)}
-								{...stylex.attrs(s.control)}
+								{...stylex.props(s.control)}
 							>
 								<IconChevronRight
 									aria-hidden="true"
-									{...stylex.attrs(s.controlIcon)}
+									{...stylex.props(s.controlIcon)}
 								/>
 							</button>
 						</Show>

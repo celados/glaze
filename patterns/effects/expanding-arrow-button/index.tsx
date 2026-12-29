@@ -18,7 +18,7 @@ function Chevron() {
 			viewBox="0 0 20 28"
 			fill="none"
 			aria-hidden="true"
-			{...stylex.attrs(s.chevron)}
+			{...stylex.props(s.chevron)}
 		>
 			<circle cx="4" cy="4" r="2" fill="currentColor" />
 			<circle cx="10" cy="9" r="2" fill="currentColor" />
@@ -43,23 +43,23 @@ export function ExpandingArrowButton(props: ExpandingArrowButtonProps) {
 			type="button"
 			{...rest}
 			ref={[attach, props.ref]}
-			class={[stylex.attrs(s.root).class, props.class]}
+			class={[stylex.props(s.root).class, props.class]}
 		>
 			<span
 				aria-hidden="true"
 				data-arrow-accent
-				{...stylex.attrs(s.accent)}
-				class={[stylex.attrs(s.accent).class, props.accentClassName]}
+				{...stylex.props(s.accent)}
+				class={[stylex.props(s.accent).class, props.accentClassName]}
 			>
-				<span data-arrow-single {...stylex.attrs(s.single)}>
+				<span data-arrow-single {...stylex.props(s.single)}>
 					<Chevron />
 				</span>
-				<span {...stylex.attrs(s.trail)}>
+				<span {...stylex.props(s.trail)}>
 					<For each={[1, 0.78, 0.54, 0.32, 0.16]}>
 						{(opacity) => (
 							<span
 								data-arrow-trail
-								{...stylex.attrs(s.arrow, s.arrowColor(opacity))}
+								{...stylex.props(s.arrow, s.arrowColor(opacity))}
 							>
 								<Chevron />
 							</span>
@@ -69,7 +69,7 @@ export function ExpandingArrowButton(props: ExpandingArrowButtonProps) {
 			</span>
 			<span
 				data-arrow-label
-				class={[stylex.attrs(s.label).class, props.labelClassName]}
+				class={[stylex.props(s.label).class, props.labelClassName]}
 			>
 				{props.children}
 			</span>

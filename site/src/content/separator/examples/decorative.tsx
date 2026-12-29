@@ -12,13 +12,13 @@ const s = stylex.create({
 
 export default function SeparatorDecorative() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<button type="button" {...button()}>
 				Sign in with passkey
 			</button>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Separator decorative styles={s.grow} />
-				<span {...stylex.attrs(s.or)}>or</span>
+				<span {...stylex.props(s.or)}>or</span>
 				<Separator decorative styles={s.grow} />
 			</div>
 			<button type="button" {...button({ variant: 'secondary' })}>

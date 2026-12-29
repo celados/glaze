@@ -10,8 +10,8 @@ const s = stylex.create({
 
 export default function LabelControls() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.stack)}>
 				<Label for="label-speed">Shipping speed</Label>
 				<RadioGroup id="label-speed" defaultValue="express">
 					<Radio index={0} value="standard" label="Standard" />
@@ -19,7 +19,7 @@ export default function LabelControls() {
 					<Radio index={2} value="overnight" label="Overnight" />
 				</RadioGroup>
 			</div>
-			<div {...stylex.attrs(s.stack)}>
+			<div {...stylex.props(s.stack)}>
 				<Label for="label-volume">Volume</Label>
 				<Slider id="label-volume" size="compact" defaultValue={40} />
 			</div>

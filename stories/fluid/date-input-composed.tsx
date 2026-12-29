@@ -25,7 +25,7 @@ const s = stylex.create({
 export function DateInputComposed() {
 	const d = dateInputStyle()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<DateInput
 				locale="en-US"
 				aria-label="Composed"

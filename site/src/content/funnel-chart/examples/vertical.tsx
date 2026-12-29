@@ -5,7 +5,7 @@ import '@celados/glaze/chart.css'
 
 export default function FunnelChartVertical() {
 	return (
-		<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.box)}>
 			<FunnelChart
 				data={data}
 				orientation="vertical"

@@ -58,12 +58,12 @@ function TodoHeaderIcon(props: { complete: boolean }) {
 			ref={attach}
 			data-complete={props.complete ? 'true' : 'false'}
 			aria-hidden="true"
-			{...stylex.attrs(s.todoHeaderIcon)}
+			{...stylex.props(s.todoHeaderIcon)}
 		>
 			<svg
 				data-header-complete
 				viewBox="0 0 24 24"
-				{...stylex.attrs(s.todoHeaderCompleteGlyph)}
+				{...stylex.props(s.todoHeaderCompleteGlyph)}
 			>
 				<circle cx="12" cy="12" r="9" fill="currentColor" />
 				<path
@@ -75,8 +75,8 @@ function TodoHeaderIcon(props: { complete: boolean }) {
 					stroke-linejoin="round"
 				/>
 			</svg>
-			<span data-header-todo {...stylex.attrs(s.todoHeaderTodo)}>
-				<IconListTodo {...stylex.attrs(s.todoHeaderGlyph)} />
+			<span data-header-todo {...stylex.props(s.todoHeaderTodo)}>
+				<IconListTodo {...stylex.props(s.todoHeaderGlyph)} />
 			</span>
 		</span>
 	)
@@ -90,7 +90,7 @@ function TodoStatusIcon(props: { status: TodoItemStatus }) {
 			data-todo-status
 			aria-hidden="true"
 			viewBox="0 0 24 24"
-			{...stylex.attrs(
+			{...stylex.props(
 				s.todoStatusSvg,
 				active() && s.todoStatusActive,
 				cancelled() && s.todoStatusCancelled,
@@ -101,7 +101,7 @@ function TodoStatusIcon(props: { status: TodoItemStatus }) {
 				cx="12"
 				cy="12"
 				r="9"
-				{...stylex.attrs(
+				{...stylex.props(
 					s.todoStatusBackground,
 					solid() && s.todoStatusBackgroundSolid,
 					active() && s.todoStatusBackgroundActive,
@@ -113,17 +113,17 @@ function TodoStatusIcon(props: { status: TodoItemStatus }) {
 				cy="12"
 				r="9"
 				pathLength="1"
-				{...stylex.attrs(s.todoStatusRing)}
+				{...stylex.props(s.todoStatusRing)}
 			/>
 			<path
 				data-todo-check
 				d="M7.5 12.25 10.5 15.25 16.75 8.75"
-				{...stylex.attrs(s.todoStatusCheck)}
+				{...stylex.props(s.todoStatusCheck)}
 			/>
 			<path
 				data-todo-cross
 				d="M8.5 8.5 15.5 15.5M15.5 8.5 8.5 15.5"
-				{...stylex.attrs(s.todoStatusCross)}
+				{...stylex.props(s.todoStatusCross)}
 			/>
 		</svg>
 	)
@@ -141,12 +141,12 @@ function TodoRow(props: { item: TodoItem }) {
 			data-activity-row={props.item.id}
 			data-status={status()}
 			data-progress={props.item.progress}
-			{...stylex.attrs(s.todoItem)}
+			{...stylex.props(s.todoItem)}
 		>
 			<TodoStatusIcon status={status()} />
-			<span {...stylex.attrs(s.srOnly)}>{statusLabel(status())}: </span>
+			<span {...stylex.props(s.srOnly)}>{statusLabel(status())}: </span>
 			<span
-				{...stylex.attrs(
+				{...stylex.props(
 					s.todoTitleText,
 					isPending() && s.todoPendingTitle,
 					isActive() && s.todoActiveTitle,
@@ -154,17 +154,17 @@ function TodoRow(props: { item: TodoItem }) {
 					isCancelled() && s.todoCancelledTitle,
 				)}
 			>
-				<span {...stylex.attrs(s.todoTitleInner)}>
+				<span {...stylex.props(s.todoTitleInner)}>
 					{props.item.title}
 					<span
 						data-todo-strike
 						aria-hidden="true"
-						{...stylex.attrs(s.todoStrike)}
+						{...stylex.props(s.todoStrike)}
 					/>
 				</span>
 			</span>
 			<Show when={props.item.detail}>
-				<span {...stylex.attrs(s.todoDetail)}>{props.item.detail}</span>
+				<span {...stylex.props(s.todoDetail)}>{props.item.detail}</span>
 			</Show>
 		</li>
 	)
@@ -244,8 +244,8 @@ export function TodoList(props: TodoListProps) {
 	return (
 		<section
 			aria-label="Agent task list"
-			{...stylex.attrs(s.todoRoot)}
-			class={[stylex.attrs(s.todoRoot).class, props.class]}
+			{...stylex.props(s.todoRoot)}
+			class={[stylex.props(s.todoRoot).class, props.class]}
 		>
 			<button
 				id={triggerId}
@@ -253,17 +253,17 @@ export function TodoList(props: TodoListProps) {
 				aria-expanded={currentOpen() ? 'true' : 'false'}
 				aria-controls={contentId}
 				onClick={() => setOpen(!currentOpen())}
-				{...stylex.attrs(s.todoHeader)}
+				{...stylex.props(s.todoHeader)}
 			>
 				<TodoHeaderIcon complete={allComplete()} />
-				<h3 {...stylex.attrs(s.todoTitle)}>{props.title ?? 'To-dos'}</h3>
+				<h3 {...stylex.props(s.todoTitle)}>{props.title ?? 'To-dos'}</h3>
 				<span
-					{...stylex.attrs(s.todoCount, allComplete() && s.todoCountComplete)}
+					{...stylex.props(s.todoCount, allComplete() && s.todoCountComplete)}
 				>
-					<span {...stylex.attrs(s.srOnly)}>
+					<span {...stylex.props(s.srOnly)}>
 						{completed()} of {props.items.length} tasks completed
 					</span>
-					<span aria-hidden="true" {...stylex.attrs(s.todoCountValue)}>
+					<span aria-hidden="true" {...stylex.props(s.todoCountValue)}>
 						<ActionSwapRollText value={String(completed())}>
 							{completed()}
 						</ActionSwapRollText>
@@ -271,8 +271,8 @@ export function TodoList(props: TodoListProps) {
 						<span>{props.items.length}</span>
 					</span>
 				</span>
-				<span ref={chevron} aria-hidden="true" {...stylex.attrs(s.todoChevron)}>
-					<IconChevronDown {...stylex.attrs(s.todoChevronGlyph)} />
+				<span ref={chevron} aria-hidden="true" {...stylex.props(s.todoChevron)}>
+					<IconChevronDown {...stylex.props(s.todoChevronGlyph)} />
 				</span>
 			</button>
 			<AgentDisclosure
@@ -283,16 +283,16 @@ export function TodoList(props: TodoListProps) {
 			>
 				<div
 					ref={viewport}
-					{...stylex.attrs(
+					{...stylex.props(
 						s.todoViewport,
 						s.cappedHeight(`${props.maxHeight ?? 248}px`),
 					)}
 				>
 					<Show
 						when={props.items.length}
-						fallback={<p {...stylex.attrs(s.todoEmpty)}>No tasks yet</p>}
+						fallback={<p {...stylex.props(s.todoEmpty)}>No tasks yet</p>}
 					>
-						<ol ref={rows} aria-live="polite" {...stylex.attrs(s.todoList)}>
+						<ol ref={rows} aria-live="polite" {...stylex.props(s.todoList)}>
 							{/* IDs preserve each row and its in-flight progress animation across immutable updates. */}
 							<For each={props.items} keyed={(item) => item.id}>
 								{(item) => <TodoRow item={item()} />}

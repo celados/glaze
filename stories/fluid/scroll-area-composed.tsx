@@ -1,4 +1,3 @@
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { scrollAreaStyle } from '@celados/glaze/stylex/scroll-area'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -48,10 +47,8 @@ const rows = Array.from({ length: 40 }, (_, index) => `Row ${index + 1}`)
 
 function Rows() {
 	return (
-		<ul {...toSolid(stylex.props(s.rows))}>
-			<For each={rows}>
-				{(row) => <li {...toSolid(stylex.props(s.item))}>{row}</li>}
-			</For>
+		<ul {...stylex.props(s.rows)}>
+			<For each={rows}>{(row) => <li {...stylex.props(s.item)}>{row}</li>}</For>
 		</ul>
 	)
 }
@@ -91,7 +88,7 @@ function PreBoundScrollArea(props: { name: string }) {
 
 export function ScrollAreaComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<ComposedScrollArea name="Composed" />
 			<PreBoundScrollArea name="Pre-bound" />
 		</div>

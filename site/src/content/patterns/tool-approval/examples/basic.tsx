@@ -25,7 +25,7 @@ export default function ToolApprovalBasic() {
 		]
 	}
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<ToolApproval
 				tool="terminal.run"
 				description="The agent wants to run the project test suite in the current workspace."

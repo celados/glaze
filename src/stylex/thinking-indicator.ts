@@ -7,7 +7,6 @@ import type { StyleArg, StyleProps } from './compose'
 
 import { sizeThemes } from '../styles/theme-names'
 import { thinkingIndicatorStyles as s } from '../styles/thinking-indicator.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/thinking-indicator`: the Fluid Functionalism
 // ThinkingIndicator look, one function per part. The raw styles are
@@ -78,7 +77,7 @@ export function thinkingIndicatorStyle(
 	const bind =
 		(part: ThinkingIndicatorPart): ThinkingIndicatorPartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		root: bind('root'),
 		srOnly: bind('srOnly'),

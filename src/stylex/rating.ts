@@ -9,7 +9,6 @@ import type { StyleArg, StyleProps } from './compose'
 import { colorStyles } from '../styles/color'
 import { ratingStyles as s } from '../styles/rating.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/rating`: the Rating look, one function per part. The
 // raw styles are src/styles/rating.stylex.ts.
@@ -78,7 +77,7 @@ export function ratingStyle(
 	const bind =
 		(part: RatingPart): RatingPartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		root: bind('root'),
 		item: bind('item'),

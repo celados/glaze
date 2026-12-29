@@ -36,7 +36,7 @@ export function inputStory(
 	render: () => JSX.Element,
 ): StoryObj {
 	return reviewStory(
-		() => <div {...stylex.attrs(styles.column)}>{render()}</div>,
+		() => <div {...stylex.props(styles.column)}>{render()}</div>,
 		{ case: component, mode },
 	)
 }
@@ -62,8 +62,8 @@ export function Readout(props: {
 				</output>
 			}
 		>
-			<div {...stylex.attrs(styles.receipt)}>
-				<span {...stylex.attrs(styles.receiptLabel)}>{props.label}</span>
+			<div {...stylex.props(styles.receipt)}>
+				<span {...stylex.props(styles.receiptLabel)}>{props.label}</span>
 				<output data-readout={props.name}>{props.children}</output>
 			</div>
 		</Show>

@@ -8,7 +8,6 @@ import {
 	cardGroupStyleList,
 	cardStyleList,
 } from '../../../src/stylex/card'
-import { toSolid } from '../../../src/stylex/compose'
 import { input, inputStyleList } from '../../../src/stylex/input'
 import { table, tableStyleList } from '../../../src/stylex/table'
 
@@ -34,8 +33,7 @@ test('every stylex module exports its <name>StyleList', () => {
 	expect(missing).toEqual([])
 })
 
-const props = (list: readonly unknown[]) =>
-	toSolid(stylex.props(...(list as never[])))
+const props = (list: readonly unknown[]) => stylex.props(...(list as never[]))
 
 test('the style functions are their lists through stylex.props', () => {
 	expect(card({ selected: true }).titleText()).toEqual(

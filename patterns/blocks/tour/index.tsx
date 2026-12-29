@@ -409,7 +409,7 @@ export function Tour(props: TourProps) {
 				popover="manual"
 				aria-hidden="true"
 				data-kind={kind()}
-				{...stylex.attrs(s.spotlight)}
+				{...stylex.props(s.spotlight)}
 			/>
 			<Dialog.Dialog
 				open={kind() === 'dialog'}
@@ -511,20 +511,20 @@ function Card(props: {
 								</Popover.PopoverDescription>
 							</>
 						)}
-						<div {...stylex.attrs(s.control)}>
+						<div {...stylex.props(s.control)}>
 							{/* Decorative: the progress text says the same. */}
-							<span aria-hidden="true" {...stylex.attrs(s.dots)}>
+							<span aria-hidden="true" {...stylex.props(s.dots)}>
 								<Repeat count={total()}>
 									{(i) => (
 										<span
 											data-current={i === at() ? '' : undefined}
-											{...stylex.attrs(s.dot)}
+											{...stylex.props(s.dot)}
 										/>
 									)}
 								</Repeat>
 							</span>
-							<p {...stylex.attrs(s.progressText)}>{progress()}</p>
-							<div {...stylex.attrs(s.actions)}>
+							<p {...stylex.props(s.progressText)}>{progress()}</p>
+							<div {...stylex.props(s.actions)}>
 								<Button
 									variant={first() ? 'ghost' : 'tertiary'}
 									label={

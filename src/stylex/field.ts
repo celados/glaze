@@ -10,7 +10,6 @@ import { choiceCardStyles as choiceCard } from '../styles/choice-card.stylex'
 import { fieldMarker, fieldPartStyles as s } from '../styles/field-parts.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 
 /** A part's style list: StyleX's `StyleXStyles` rejects nested conditions. */
 const ordered = (...styles: unknown[]) => styles as StyleXStyles[]
@@ -140,7 +139,7 @@ export function fieldStyle(
 	const lines = reservedLines(options?.reserveMessage)
 	const parts = {} as Record<FieldPart, FieldPartStyle>
 	for (const part of Object.keys(list) as FieldPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	// The reserved caption lines, read by the field's padding and its first
 	// error.
 	const field = parts.field

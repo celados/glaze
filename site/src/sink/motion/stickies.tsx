@@ -86,14 +86,14 @@ const s = stylex.create({
 /** Drag the notes anywhere on the board, or focus one and nudge it with Alt + arrows. */
 export default function Stickies() {
 	return (
-		<div {...stylex.attrs(s.fill)}>
-			<StickyParts.Root {...stylex.attrs(s.surface)}>
+		<div {...stylex.props(s.fill)}>
+			<StickyParts.Root {...stylex.props(s.surface)}>
 				<For each={Object.entries(NOTES)}>
 					{([key, text]) => (
 						<StickyParts.Note
 							value={key}
 							data-note={key}
-							{...stylex.attrs(
+							{...stylex.props(
 								s.note,
 								key === 'lena' && s.lena,
 								key === 'friday' && s.friday,
@@ -103,7 +103,7 @@ export default function Stickies() {
 						</StickyParts.Note>
 					)}
 				</For>
-				<p {...stylex.attrs(s.hint)}>Alt + arrows to nudge</p>
+				<p {...stylex.props(s.hint)}>Alt + arrows to nudge</p>
 			</StickyParts.Root>
 		</div>
 	)

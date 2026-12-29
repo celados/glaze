@@ -73,8 +73,8 @@ export default function Invite() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.avatars)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.avatars)}>
 				<Avatar initials="JB" size="lg" styles={s.disc} />
 				<Avatar initials="AO" size="lg" styles={[s.disc, s.overlap]} />
 				<Avatar initials="SR" size="lg" styles={[s.disc, s.overlap]} />
@@ -84,8 +84,8 @@ export default function Invite() {
 					styles={[s.disc, s.overlap, s.more]}
 				/>
 			</div>
-			<p {...stylex.attrs(s.name)}>Helix team</p>
-			<p {...stylex.attrs(s.meta)}>
+			<p {...stylex.props(s.name)}>Helix team</p>
+			<p {...stylex.props(s.meta)}>
 				{sent().length
 					? `Invite sent to ${sent().at(-1)}`
 					: '7 members · 2 admins'}
@@ -128,7 +128,7 @@ export default function Invite() {
 						/>
 						<FieldError match={!!error()}>{error()}</FieldError>
 					</Field>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<DialogClose
 							render={(props) => (
 								<button {...props} {...button({ variant: 'secondary' })}>

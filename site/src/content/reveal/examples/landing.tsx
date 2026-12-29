@@ -507,13 +507,13 @@ const specs = {
 /** The app, loaded: the product shot on the landing page. */
 function AppScreen() {
 	return (
-		<div {...stylex.attrs(s.app)}>
-			<aside {...stylex.attrs(s.aside)}>
-				<span {...stylex.attrs(s.brand)}>
-					<span {...stylex.attrs(s.logo)}>T</span>
+		<div {...stylex.props(s.app)}>
+			<aside {...stylex.props(s.aside)}>
+				<span {...stylex.props(s.brand)}>
+					<span {...stylex.props(s.logo)}>T</span>
 					<span {...text({ weight: 'semibold' })}>Tidepool</span>
 				</span>
-				<nav {...stylex.attrs(s.nav)}>
+				<nav {...stylex.props(s.nav)}>
 					<For each={nav}>
 						{(item, index) => (
 							<span
@@ -523,9 +523,9 @@ function AppScreen() {
 									index() === 0 && s.navActive,
 								)}
 							>
-								<item.icon {...stylex.attrs(s.glyph)} aria-hidden="true" />
-								<span {...stylex.attrs(s.grow)}>{item.label}</span>
-								<span {...stylex.attrs(s.tabular)}>{item.count}</span>
+								<item.icon {...stylex.props(s.glyph)} aria-hidden="true" />
+								<span {...stylex.props(s.grow)}>{item.label}</span>
+								<span {...stylex.props(s.tabular)}>{item.count}</span>
 							</span>
 						)}
 					</For>
@@ -535,8 +535,8 @@ function AppScreen() {
 					<For each={teams}>
 						{(team) => (
 							<span {...text({ role: 'caption', tone: 'muted' }, s.navItem)}>
-								<span {...stylex.attrs(s.dotBox)}>
-									<span {...stylex.attrs(s.dot)} />
+								<span {...stylex.props(s.dotBox)}>
+									<span {...stylex.props(s.dot)} />
 								</span>
 								{team}
 							</span>
@@ -544,21 +544,21 @@ function AppScreen() {
 					</For>
 				</nav>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.me)}>
-					<span {...stylex.attrs(s.avatar)}>AL</span>
+					<span {...stylex.props(s.avatar)}>AL</span>
 					Ana Lima
 				</span>
 			</aside>
-			<div {...stylex.attrs(s.main)}>
-				<div {...stylex.attrs(s.top)}>
-					<div {...stylex.attrs(s.titles)}>
-						<span {...stylex.attrs(s.inbox)}>Inbox</span>
+			<div {...stylex.props(s.main)}>
+				<div {...stylex.props(s.top)}>
+					<div {...stylex.props(s.titles)}>
+						<span {...stylex.props(s.inbox)}>Inbox</span>
 						<span {...text({ role: 'caption', tone: 'muted' })}>
 							38 open, 5 waiting on you
 						</span>
 					</div>
-					<div {...stylex.attrs(s.tools)}>
+					<div {...stylex.props(s.tools)}>
 						<span {...text({ role: 'caption', tone: 'muted' }, s.search)}>
-							<IconSearch {...stylex.attrs(s.glyph)} aria-hidden="true" />
+							<IconSearch {...stylex.props(s.glyph)} aria-hidden="true" />
 							Search
 						</span>
 						<button
@@ -570,26 +570,26 @@ function AppScreen() {
 						</button>
 					</div>
 				</div>
-				<div {...stylex.attrs(s.stats)}>
+				<div {...stylex.props(s.stats)}>
 					<For each={stats}>
 						{(stat) => (
-							<div {...stylex.attrs(s.stat)}>
+							<div {...stylex.props(s.stat)}>
 								<span {...text({ role: 'caption', tone: 'muted' })}>
 									{stat.label}
 								</span>
-								<span {...stylex.attrs(s.statValue)}>{stat.value}</span>
+								<span {...stylex.props(s.statValue)}>{stat.value}</span>
 							</div>
 						)}
 					</For>
 				</div>
-				<div {...stylex.attrs(s.threads)}>
+				<div {...stylex.props(s.threads)}>
 					<For each={threads}>
 						{(thread) => (
-							<div {...stylex.attrs(s.thread)}>
+							<div {...stylex.props(s.thread)}>
 								<span
-									{...stylex.attrs(s.unreadDot, thread.unread && s.unread)}
+									{...stylex.props(s.unreadDot, thread.unread && s.unread)}
 								/>
-								<span {...stylex.attrs(s.initials)}>{thread.initials}</span>
+								<span {...stylex.props(s.initials)}>{thread.initials}</span>
 								<span
 									{...text(
 										{ role: 'caption' },
@@ -610,7 +610,7 @@ function AppScreen() {
 								>
 									{thread.subject}
 								</span>
-								<span {...stylex.attrs(s.tag)}>{thread.tag}</span>
+								<span {...stylex.props(s.tag)}>{thread.tag}</span>
 								<span {...text({ role: 'caption', tone: 'muted' }, s.time)}>
 									{thread.time}
 								</span>
@@ -625,27 +625,27 @@ function AppScreen() {
 
 function LandingPage(props: { preset: string }) {
 	// The preset class joins the container's StyleX class.
-	const page = stylex.attrs(s.page)
+	const page = stylex.props(s.page)
 	return (
 		<div>
 			<header {...text({ role: 'caption' }, s.header)}>
 				<span {...text({ weight: 'bold' })}>Tidepool</span>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.links)}>
-					<span {...stylex.attrs(s.wide)}>Product</span>
-					<span {...stylex.attrs(s.wide)}>Pricing</span>
+					<span {...stylex.props(s.wide)}>Product</span>
+					<span {...stylex.props(s.wide)}>Pricing</span>
 					<span {...text({ role: 'caption' })}>Sign in</span>
 				</span>
 			</header>
 			<div {...page} class={[page.class, props.preset]}>
-				<section {...stylex.attrs(s.hero)}>
+				<section {...stylex.props(s.hero)}>
 					<span {...text({ role: 'caption', tone: 'muted' })}>
 						The shared inbox for support teams
 					</span>
-					<h3 {...stylex.attrs(s.headline)}>Every email, answered once.</h3>
+					<h3 {...stylex.props(s.headline)}>Every email, answered once.</h3>
 					<p {...text({ role: 'subtitle', tone: 'muted' }, s.lead)}>
 						Claim a thread, reply together, and see who is waiting on you.
 					</p>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<button type="button" tabindex={-1} {...button()}>
 							Start free
 						</button>
@@ -657,25 +657,25 @@ function LandingPage(props: { preset: string }) {
 							Book a demo
 						</button>
 					</div>
-					<div aria-hidden="true" {...stylex.attrs(s.shot)}>
+					<div aria-hidden="true" {...stylex.props(s.shot)}>
 						<AppScreen />
 					</div>
 				</section>
-				<section {...stylex.attrs(s.three)}>
+				<section {...stylex.props(s.three)}>
 					<For each={features}>
 						{(feature) => (
-							<div {...stylex.attrs(s.feature)}>
+							<div {...stylex.props(s.feature)}>
 								<span {...text({ weight: 'semibold' })}>{feature.title}</span>
 								<span {...text({ tone: 'muted' })}>{feature.body}</span>
 							</div>
 						)}
 					</For>
 				</section>
-				<section {...stylex.attrs(s.numbers)}>
+				<section {...stylex.props(s.numbers)}>
 					<For each={numbers}>
 						{(number) => (
-							<div {...stylex.attrs(s.number)}>
-								<span {...stylex.attrs(s.big)}>{number.value}</span>
+							<div {...stylex.props(s.number)}>
+								<span {...stylex.props(s.big)}>{number.value}</span>
 								<span {...text({ role: 'caption', tone: 'muted' })}>
 									{number.label}
 								</span>
@@ -683,8 +683,8 @@ function LandingPage(props: { preset: string }) {
 						)}
 					</For>
 				</section>
-				<section {...stylex.attrs(s.center)}>
-					<p {...stylex.attrs(s.quote)}>
+				<section {...stylex.props(s.center)}>
+					<p {...stylex.props(s.quote)}>
 						“First reply went from 6 hours to 40 minutes. Nobody answers the
 						same customer twice.”
 					</p>
@@ -692,12 +692,12 @@ function LandingPage(props: { preset: string }) {
 						Ana Lima, Head of Support, Northwind
 					</span>
 				</section>
-				<section {...stylex.attrs(s.column)}>
-					<h4 {...stylex.attrs(s.h4)}>Live in an afternoon</h4>
-					<ol {...stylex.attrs(s.steps, s.three)}>
+				<section {...stylex.props(s.column)}>
+					<h4 {...stylex.props(s.h4)}>Live in an afternoon</h4>
+					<ol {...stylex.props(s.steps, s.three)}>
 						<For each={steps}>
 							{(step, index) => (
-								<li {...stylex.attrs(s.feature)}>
+								<li {...stylex.props(s.feature)}>
 									<span
 										{...text({ role: 'caption', tone: 'muted' }, s.tabular)}
 									>
@@ -710,19 +710,19 @@ function LandingPage(props: { preset: string }) {
 						</For>
 					</ol>
 				</section>
-				<section {...stylex.attrs(s.center)}>
-					<h4 {...stylex.attrs(s.h4)}>Simple pricing</h4>
-					<div {...stylex.attrs(s.plans)}>
+				<section {...stylex.props(s.center)}>
+					<h4 {...stylex.props(s.h4)}>Simple pricing</h4>
+					<div {...stylex.props(s.plans)}>
 						<For each={plans}>
 							{(plan) => (
-								<div {...stylex.attrs(s.plan)}>
-									<div {...stylex.attrs(s.feature)}>
+								<div {...stylex.props(s.plan)}>
+									<div {...stylex.props(s.feature)}>
 										<span {...text({ weight: 'semibold' })}>{plan.name}</span>
 										<span {...text({ role: 'caption', tone: 'muted' })}>
 											{plan.note}
 										</span>
 									</div>
-									<span {...stylex.attrs(s.big)}>{plan.price}</span>
+									<span {...stylex.props(s.big)}>{plan.price}</span>
 									<ul {...text({ role: 'caption', tone: 'muted' }, s.perks)}>
 										<For each={plan.perks}>{(perk) => <li>{perk}</li>}</For>
 									</ul>
@@ -731,8 +731,8 @@ function LandingPage(props: { preset: string }) {
 						</For>
 					</div>
 				</section>
-				<section {...stylex.attrs(s.center)}>
-					<h4 {...stylex.attrs(s.closing)}>Answer once.</h4>
+				<section {...stylex.props(s.center)}>
+					<h4 {...stylex.props(s.closing)}>Answer once.</h4>
 					<button type="button" tabindex={-1} {...button()}>
 						Start free
 					</button>
@@ -740,7 +740,7 @@ function LandingPage(props: { preset: string }) {
 			</div>
 			<footer {...text({ role: 'caption', tone: 'muted' }, s.footer)}>
 				<span>© Tidepool</span>
-				<span {...stylex.attrs(s.links)}>
+				<span {...stylex.props(s.links)}>
 					<span>Privacy</span>
 					<span>Terms</span>
 				</span>
@@ -773,8 +773,8 @@ export default function RevealLanding() {
 		mode() === 'Subtle' ? 'reveal-landing-subtle' : 'reveal-landing'
 	const restart = () => scroller.scrollTo({ top: 0 })
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.bar)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.bar)}>
 				<Tabs
 					value={mode()}
 					onValueChange={(value) => {
@@ -819,14 +819,14 @@ export default function RevealLanding() {
 				</ScrollAreaViewport>
 				<ScrollAreaScrollbar />
 			</ScrollArea>
-			<div {...stylex.attrs(s.specs)}>
-				<div {...stylex.attrs(s.spec)}>
+			<div {...stylex.props(s.specs)}>
+				<div {...stylex.props(s.spec)}>
 					<span {...text({ role: 'caption', tone: 'muted' })}>Class</span>
 					<span {...text({ role: 'caption' }, s.mono)}>.{preset()}</span>
 				</div>
 				<For each={specs[preset()]}>
 					{([label, value]) => (
-						<div {...stylex.attrs(s.spec)}>
+						<div {...stylex.props(s.spec)}>
 							<span {...text({ role: 'caption', tone: 'muted' })}>{label}</span>
 							<span {...text({ role: 'caption' }, s.mono)}>{value}</span>
 						</div>

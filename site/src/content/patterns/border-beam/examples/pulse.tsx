@@ -20,12 +20,12 @@ const s = stylex.create({
 
 export default function BorderBeamPulse() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<BorderBeam variant="pulse-inner" tone="ocean">
-				<div {...stylex.attrs(s.card)}>Inner glow</div>
+				<div {...stylex.props(s.card)}>Inner glow</div>
 			</BorderBeam>
 			<BorderBeam variant="pulse-outside" tone="sunset">
-				<div {...stylex.attrs(s.card)}>Outer glow</div>
+				<div {...stylex.props(s.card)}>Outer glow</div>
 			</BorderBeam>
 		</div>
 	)

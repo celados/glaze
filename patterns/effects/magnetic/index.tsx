@@ -18,8 +18,8 @@ export function Magnetic(props: MagneticProps) {
 	return (
 		<div
 			ref={ref}
-			{...stylex.attrs(s.root, props.styles)}
-			class={[stylex.attrs(s.root, props.styles).class, props.class]}
+			{...stylex.props(s.root, props.styles)}
+			class={[stylex.props(s.root, props.styles).class, props.class]}
 		>
 			{props.children}
 		</div>

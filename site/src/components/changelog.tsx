@@ -148,38 +148,38 @@ export function ChangelogTimeline() {
 		releases[0]?.version ?? null,
 	)
 	return (
-		<div {...stylex.attrs(s.timeline)}>
-			<div {...stylex.attrs(s.list)}>
+		<div {...stylex.props(s.timeline)}>
+			<div {...stylex.props(s.list)}>
 				<For each={releases}>
 					{(release, i) => (
-						<div {...stylex.attrs(s.release)}>
+						<div {...stylex.props(s.release)}>
 							<span
 								aria-hidden="true"
-								{...stylex.attrs(s.line, i() ? s.lineRest : s.lineFirst)}
+								{...stylex.props(s.line, i() ? s.lineRest : s.lineFirst)}
 							/>
 							<span
 								aria-hidden="true"
-								{...stylex.attrs(
+								{...stylex.props(
 									s.dot,
 									i() ? s.dotRest : s.dotFirst,
 									active() === release.version && s.dotActive,
 								)}
 							/>
 							<Show when={i()}>
-								<div aria-hidden="true" {...stylex.attrs(s.divider)}>
-									<div {...stylex.attrs(s.hairline)} />
+								<div aria-hidden="true" {...stylex.props(s.divider)}>
+									<div {...stylex.props(s.hairline)} />
 								</div>
 							</Show>
 							<section
 								id={release.version}
 								aria-labelledby={`${release.version}-title`}
-								{...stylex.attrs(i() > 0 && s.divided)}
+								{...stylex.props(i() > 0 && s.divided)}
 							>
-								<h2 id={`${release.version}-title`} {...stylex.attrs(s.title)}>
+								<h2 id={`${release.version}-title`} {...stylex.props(s.title)}>
 									{release.version}
 								</h2>
-								<h3 {...stylex.attrs(s.subtitle)}>{subtitle(release)}</h3>
-								<div {...stylex.attrs(s.meta)}>
+								<h3 {...stylex.props(s.subtitle)}>{subtitle(release)}</h3>
+								<div {...stylex.props(s.meta)}>
 									<Prose
 										text={
 											release.sha
@@ -190,15 +190,15 @@ export function ChangelogTimeline() {
 								</div>
 								<For each={release.groups}>
 									{(group) => (
-										<div {...stylex.attrs(s.group)}>
-											<div aria-hidden="true" {...stylex.attrs(s.rule)} />
-											<h4 {...stylex.attrs(s.kind)}>
+										<div {...stylex.props(s.group)}>
+											<div aria-hidden="true" {...stylex.props(s.rule)} />
+											<h4 {...stylex.props(s.kind)}>
 												{group.title}
-												<span {...stylex.attrs(s.count)}>
+												<span {...stylex.props(s.count)}>
 													{group.entries.length}
 												</span>
 											</h4>
-											<div {...stylex.attrs(s.entries)}>
+											<div {...stylex.props(s.entries)}>
 												<Prose
 													tight
 													text={group.entries
@@ -214,7 +214,7 @@ export function ChangelogTimeline() {
 					)}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.railColumn)}>
+			<div {...stylex.props(s.railColumn)}>
 				<Toc
 					aria-label="Releases"
 					items={tocItems}

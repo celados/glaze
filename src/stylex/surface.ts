@@ -6,7 +6,6 @@ import type { StyleArg } from './compose'
 
 import { surfaceScope } from '../styles/elevation.stylex'
 import { surfaceBg, surfaceShadow } from '../styles/surface.stylex'
-import { toSolid } from './compose'
 
 // The framework-neutral half of `surface()`: background and shadow of a raised
 // part on FF's 8-step ladder (1 is the page).
@@ -60,7 +59,7 @@ export function surfaceStyleList(
  * })}>`. Extra StyleX styles or themes compose after and win conflicts.
  */
 export const surface = (options: SurfaceOptions, ...styles: SurfaceStyle[]) =>
-	toSolid(stylex.props(surfaceStyleList(options, styles)))
+	stylex.props(surfaceStyleList(options, styles))
 
 /**
  * The `layer` theme for a part whose own surface is `level`: parts inside read

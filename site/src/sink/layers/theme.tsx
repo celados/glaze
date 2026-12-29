@@ -329,8 +329,8 @@ export default function Theme() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.theme)}>
-			<div {...stylex.attrs(s.bar)}>
+		<div {...stylex.props(s.theme)}>
+			<div {...stylex.props(s.bar)}>
 				<SegmentedControl
 					aria-label="Theme"
 					size="compact"
@@ -348,12 +348,12 @@ export default function Theme() {
 						icon={IconMonitor}
 					/>
 				</SegmentedControl>
-				<div {...stylex.attrs(s.swatches)} role="group" aria-label="Accent">
+				<div {...stylex.props(s.swatches)} role="group" aria-label="Accent">
 					<For each={accents}>
 						{(name) => (
 							<button
 								type="button"
-								{...stylex.attrs(
+								{...stylex.props(
 									...swatchTheme(name, settings().mode),
 									s.swatch,
 								)}
@@ -364,21 +364,21 @@ export default function Theme() {
 								<IconCheck
 									size={11}
 									aria-hidden="true"
-									{...stylex.attrs(s.check)}
+									{...stylex.props(s.check)}
 								/>
 							</button>
 						)}
 					</For>
 				</div>
 			</div>
-			<p {...stylex.attrs(s.status)} aria-live="polite">
+			<p {...stylex.props(s.status)} aria-live="polite">
 				{status()}
 			</p>
 			<Preferences preferences={[colorScheme, accent]}>
 				<div
 					role="img"
 					aria-label="Preview"
-					{...stylex.attrs(
+					{...stylex.props(
 						...previewTheme(
 							settings().gray,
 							scheme().value,
@@ -388,57 +388,57 @@ export default function Theme() {
 						scheme().value === 'system' && s.followDevice,
 					)}
 				>
-					<div {...stylex.attrs(s.side)} aria-hidden="true">
-						<span {...stylex.attrs(s.logo)} />
-						<span {...stylex.attrs(s.nav, s.navCurrent)}>
+					<div {...stylex.props(s.side)} aria-hidden="true">
+						<span {...stylex.props(s.logo)} />
+						<span {...stylex.props(s.nav, s.navCurrent)}>
 							<IconHome
 								size={13}
-								{...stylex.attrs(s.navIcon, s.navIconCurrent)}
+								{...stylex.props(s.navIcon, s.navIconCurrent)}
 							/>
 							Home
 						</span>
-						<span {...stylex.attrs(s.nav)}>
-							<IconChartSpline size={13} {...stylex.attrs(s.navIcon)} />
+						<span {...stylex.props(s.nav)}>
+							<IconChartSpline size={13} {...stylex.props(s.navIcon)} />
 							Reports
 						</span>
-						<span {...stylex.attrs(s.nav)}>
-							<IconUsers size={13} {...stylex.attrs(s.navIcon)} />
+						<span {...stylex.props(s.nav)}>
+							<IconUsers size={13} {...stylex.props(s.navIcon)} />
 							Customers
 						</span>
-						<span {...stylex.attrs(s.me)}>
-							<span {...stylex.attrs(s.avatar)}>JB</span>
+						<span {...stylex.props(s.me)}>
+							<span {...stylex.props(s.avatar)}>JB</span>
 							Jo Berg
 						</span>
 					</div>
-					<div {...stylex.attrs(s.main)} aria-hidden="true">
-						<span {...stylex.attrs(s.head)}>
-							<span {...stylex.attrs(s.headText)}>
-								<span {...stylex.attrs(s.kicker)}>This quarter</span>
-								<span {...stylex.attrs(s.figure)}>$48,210</span>
+					<div {...stylex.props(s.main)} aria-hidden="true">
+						<span {...stylex.props(s.head)}>
+							<span {...stylex.props(s.headText)}>
+								<span {...stylex.props(s.kicker)}>This quarter</span>
+								<span {...stylex.props(s.figure)}>$48,210</span>
 							</span>
-							<span {...stylex.attrs(s.delta)}>+12.4%</span>
+							<span {...stylex.props(s.delta)}>+12.4%</span>
 						</span>
-						<span {...stylex.attrs(s.stats)}>
+						<span {...stylex.props(s.stats)}>
 							<For each={appStats}>
 								{(stat, index) => (
 									<span
-										{...stylex.attrs(
+										{...stylex.props(
 											s.card,
 											s.stat,
 											index() === 2 && s.thirdStat,
 										)}
 									>
-										<span {...stylex.attrs(s.kicker)}>{stat.label}</span>
-										<span {...stylex.attrs(s.statValue)}>{stat.value}</span>
+										<span {...stylex.props(s.kicker)}>{stat.label}</span>
+										<span {...stylex.props(s.statValue)}>{stat.value}</span>
 									</span>
 								)}
 							</For>
 						</span>
-						<span {...stylex.attrs(s.chart)}>
+						<span {...stylex.props(s.chart)}>
 							<For each={revenueBars}>
 								{(height, index) => (
 									<span
-										{...stylex.attrs(
+										{...stylex.props(
 											s.chartBar,
 											index() === revenueBars.length - 1 && s.barLast,
 										)}
@@ -447,13 +447,13 @@ export default function Theme() {
 								)}
 							</For>
 						</span>
-						<span {...stylex.attrs(s.rows)}>
+						<span {...stylex.props(s.rows)}>
 							<For each={customers}>
 								{(customer) => (
-									<span {...stylex.attrs(s.card, s.row)}>
-										<span {...stylex.attrs(s.avatar)}>{customer.initials}</span>
+									<span {...stylex.props(s.card, s.row)}>
+										<span {...stylex.props(s.avatar)}>{customer.initials}</span>
 										{customer.name}
-										<span {...stylex.attrs(s.amount)}>{customer.amount}</span>
+										<span {...stylex.props(s.amount)}>{customer.amount}</span>
 									</span>
 								)}
 							</For>

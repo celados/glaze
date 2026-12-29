@@ -33,7 +33,7 @@ const s = stylex.create({
 export default function ResizableControlled() {
 	const [layout, setLayout] = createSignal([32, 68])
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Resizable
 				styles={s.split}
 				layout={layout()}
@@ -47,7 +47,7 @@ export default function ResizableControlled() {
 					Editor
 				</ResizablePanel>
 			</Resizable>
-			<span {...stylex.attrs(s.readout)}>
+			<span {...stylex.props(s.readout)}>
 				Files {Math.round(layout()[0]!)}% · Editor {Math.round(layout()[1]!)}%
 			</span>
 		</div>

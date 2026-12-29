@@ -94,8 +94,8 @@ export const Loading = fluidStory('fluid-button', 'loading')
  */
 export const Sizes = reviewStory(
 	() => (
-		<div data-testid="button-sizes" {...stylex.attrs(s.column)}>
-			<div data-row="compact" {...stylex.attrs(s.row)}>
+		<div data-testid="button-sizes" {...stylex.props(s.column)}>
+			<div data-row="compact" {...stylex.props(s.row)}>
 				<Button size="compact" label="Compact" data-key="compact-plain" />
 				<Button
 					size="compact"
@@ -110,7 +110,7 @@ export const Sizes = reviewStory(
 					aria-label="Compact settings"
 				/>
 			</div>
-			<div data-row="default" {...stylex.attrs(s.row)}>
+			<div data-row="default" {...stylex.props(s.row)}>
 				<Button size="default" label="Default" data-key="default-plain" />
 				<Button
 					size="default"
@@ -125,7 +125,7 @@ export const Sizes = reviewStory(
 					aria-label="Default settings"
 				/>
 			</div>
-			<div data-row="large" {...stylex.attrs(s.row)}>
+			<div data-row="large" {...stylex.props(s.row)}>
 				<Button size="large" label="Start free trial" data-key="large-plain" />
 				<Button
 					size="large"
@@ -166,7 +166,7 @@ export const Sizes = reviewStory(
 			</div>
 			<div
 				data-row="large-in-compact"
-				{...stylex.attrs(...sizes.compact, s.row)}
+				{...stylex.props(...sizes.compact, s.row)}
 			>
 				<Button
 					size="large"
@@ -187,11 +187,11 @@ export const Sizes = reviewStory(
  */
 export const Wrapped = reviewStory(
 	() => (
-		<div data-testid="wrapped-buttons" {...stylex.attrs(s.column)}>
+		<div data-testid="wrapped-buttons" {...stylex.props(s.column)}>
 			<div
 				data-case="narrow-240"
 				style={{ width: '240px' }}
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 			>
 				<Button
 					wrap
@@ -228,7 +228,7 @@ export const Wrapped = reviewStory(
 					render={(p) => <a {...p} href="#spec" />}
 				/>
 			</div>
-			<div data-row="single-line" {...stylex.attrs(s.row)}>
+			<div data-row="single-line" {...stylex.props(s.row)}>
 				<Button label="Save changes" data-key="single-plain" />
 				<Button wrap label="Save changes" data-key="single-wrap" />
 			</div>
@@ -242,17 +242,17 @@ export const Wrapped = reviewStory(
  */
 export const SlotsAndAlignment = reviewStory(
 	() => (
-		<div data-testid="slots-and-alignment" {...stylex.attrs(s.column)}>
-			<div data-testid="shortcuts" {...stylex.attrs(s.row)}>
+		<div data-testid="slots-and-alignment" {...stylex.props(s.column)}>
+			<div data-testid="shortcuts" {...stylex.props(s.row)}>
 				<Button label="Add" shortcut="mod+enter" />
 				<Button variant="secondary" label="Search" shortcut="mod+k" />
 				<Button variant="tertiary" label="Save" shortcut="ctrl+s" />
 				<Button variant="destructive" label="Delete" shortcut="mod+backspace" />
 			</div>
-			<div {...stylex.attrs(s.darkBand)}>
+			<div {...stylex.props(s.darkBand)}>
 				<Button variant="inverse" label="Deploy" shortcut="mod+enter" />
 			</div>
-			<div data-testid="bare-glyph" {...stylex.attrs(s.row)}>
+			<div data-testid="bare-glyph" {...stylex.props(s.row)}>
 				<a
 					href="#settings"
 					data-key="bare-link-compact"
@@ -277,7 +277,7 @@ export const SlotsAndAlignment = reviewStory(
 					render={(p) => <a {...p} href="#link-icon" />}
 				/>
 			</div>
-			<div data-testid="truncation" {...stylex.attrs(s.row)}>
+			<div data-testid="truncation" {...stylex.props(s.row)}>
 				<Button
 					variant="secondary"
 					leadingIcon={IconSearch}
@@ -307,7 +307,7 @@ export const Composed = reviewStory(
 			trailingIcon: true,
 		})
 		return (
-			<div data-testid="composed" {...stylex.attrs(s.row)}>
+			<div data-testid="composed" {...stylex.props(s.row)}>
 				<SdkButton {...b.root()} onClick={() => setCount((c) => c + 1)}>
 					<IconPlus aria-hidden="true" {...b.icon()} />
 					<span {...b.label()}>Composed ({count()})</span>
@@ -326,8 +326,8 @@ export const Semantics = reviewStory(
 		const [submitted, setSubmitted] = createSignal('')
 		const [loading, setLoading] = createSignal(false)
 		return (
-			<div data-testid="semantics" {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.row)}>
+			<div data-testid="semantics" {...stylex.props(s.column)}>
+				<div {...stylex.props(s.row)}>
 					<Button label="Trigger" onClick={() => setPresses((n) => n + 1)} />
 					<div data-testid="press-receipt">
 						<Readout name="presses" label="Presses">
@@ -370,7 +370,7 @@ export const Semantics = reviewStory(
 						event.preventDefault()
 						setSubmitted(String(new FormData(event.currentTarget).get('who')))
 					}}
-					{...stylex.attrs(s.row)}
+					{...stylex.props(s.row)}
 				>
 					<input aria-label="Who" name="who" defaultValue="Ada" />
 					<Button type="submit" label="Subscribe" />
@@ -393,7 +393,7 @@ export const Semantics = reviewStory(
  */
 export const HeldStates = reviewStory(
 	() => (
-		<div data-testid="held-states" {...stylex.attrs(s.row)}>
+		<div data-testid="held-states" {...stylex.props(s.row)}>
 			<button
 				type="button"
 				aria-busy="true"
@@ -456,7 +456,7 @@ export const Pending = reviewStory(
 	() => {
 		const count = badge()
 		return (
-			<div data-testid="pending" {...stylex.attrs(s.row)}>
+			<div data-testid="pending" {...stylex.props(s.row)}>
 				<Button data-key="primary" label="Save changes" onClick={work} />
 				<Button
 					data-key="ghost"

@@ -14,7 +14,7 @@ const s = stylex.create({
 
 export default function BouncyAccordionBasic() {
 	return (
-		<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.box)}>
 			<BouncyAccordion
 				defaultValue="launch"
 				items={[
@@ -23,21 +23,21 @@ export default function BouncyAccordionBasic() {
 						title: 'Release Brief',
 						description:
 							'Collect launch notes, owners, and risks in one compact handoff.',
-						icon: <IconFileText {...stylex.attrs(s.icon)} />,
+						icon: <IconFileText {...stylex.props(s.icon)} />,
 					},
 					{
 						id: 'launch',
 						title: 'Launch Checklist',
 						description:
 							'Verify copy, links, analytics, rollback steps, and final approvals.',
-						icon: <IconShieldCheck {...stylex.attrs(s.icon)} />,
+						icon: <IconShieldCheck {...stylex.props(s.icon)} />,
 					},
 					{
 						id: 'calendar',
 						title: 'Rollout Calendar',
 						description:
 							'Plan announcements, staging checks, and quiet periods on one timeline.',
-						icon: <IconCalendarClock {...stylex.attrs(s.icon)} />,
+						icon: <IconCalendarClock {...stylex.props(s.icon)} />,
 					},
 				]}
 			/>

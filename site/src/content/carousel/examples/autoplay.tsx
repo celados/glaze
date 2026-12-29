@@ -53,7 +53,7 @@ export default function CarouselAutoplay() {
 					<For each={slides}>
 						{(slide) => (
 							<CarouselItem>
-								<div {...stylex.attrs(s.slide)}>{slide}</div>
+								<div {...stylex.props(s.slide)}>{slide}</div>
 							</CarouselItem>
 						)}
 					</For>

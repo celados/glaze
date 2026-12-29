@@ -57,7 +57,7 @@ export function TodoListPreview() {
 	return (
 		<div
 			data-testid="agents-todo-preview"
-			{...stylex.attrs(todoPreviewStyles.root)}
+			{...stylex.props(todoPreviewStyles.root)}
 		>
 			<Show when={run() + 1} keyed>
 				{(_run) => <TodoRun />}
@@ -65,7 +65,7 @@ export function TodoListPreview() {
 			<button
 				type="button"
 				onClick={() => setRun((n) => n + 1)}
-				{...stylex.attrs(todoPreviewStyles.replay)}
+				{...stylex.props(todoPreviewStyles.replay)}
 			>
 				<IconRotateCcw aria-hidden="true" size={12} />
 				Replay

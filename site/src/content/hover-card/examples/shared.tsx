@@ -40,7 +40,7 @@ export default function HoverCardShared() {
 						controller={card}
 						payload={person}
 						href={`#${person.handle}`}
-						{...stylex.attrs(s.link)}
+						{...stylex.props(s.link)}
 					>
 						@{person.handle}
 					</HoverCardTrigger>
@@ -49,9 +49,9 @@ export default function HoverCardShared() {
 			<HoverCard controller={card}>
 				<HoverCardContent<Person>>
 					{(state) => (
-						<div {...stylex.attrs(s.profile)}>
-							<p {...stylex.attrs(s.name)}>{state.payload?.name}</p>
-							<p {...stylex.attrs(s.bio)}>{state.payload?.bio}</p>
+						<div {...stylex.props(s.profile)}>
+							<p {...stylex.props(s.name)}>{state.payload?.name}</p>
+							<p {...stylex.props(s.bio)}>{state.payload?.bio}</p>
 						</div>
 					)}
 				</HoverCardContent>

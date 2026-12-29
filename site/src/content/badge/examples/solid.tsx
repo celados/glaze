@@ -12,7 +12,7 @@ const s = stylex.create({
 
 export default function BadgeSolid() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Badge color={violet.system}>Fiction</Badge>
 			<Badge color={amber.system}>Science</Badge>
 			<Badge color={green.system}>Philosophy</Badge>

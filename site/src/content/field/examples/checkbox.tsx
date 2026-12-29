@@ -12,7 +12,7 @@ const s = stylex.create({ column: { width: 384, maxWidth: '100%' } })
 
 export default function FieldCheckbox() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FieldSet>
 				<FieldLegend variant="label">Notify me about</FieldLegend>
 				<FieldGroup>

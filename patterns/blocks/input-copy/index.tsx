@@ -120,7 +120,7 @@ function ResultGlyph(props: { path: string; fixed: boolean }) {
 			stroke-linecap="round"
 			stroke-linejoin="round"
 			aria-hidden="true"
-			{...stylex.attrs(s.glyph, props.fixed ? s.strokeFixed : s.stroke)}
+			{...stylex.props(s.glyph, props.fixed ? s.strokeFixed : s.stroke)}
 		>
 			<path d={props.path} pathLength="1" stroke-dasharray="1" />
 		</svg>
@@ -239,12 +239,12 @@ export function InputCopy(props: InputCopyProps) {
 	})
 
 	const copyGlyph = () => (
-		<span {...stylex.attrs(s.glyphBox)}>
+		<span {...stylex.props(s.glyphBox)}>
 			<IconCopy
 				size={14}
 				strokeWidth={1.5}
 				aria-hidden="true"
-				{...stylex.attrs(s.glyph, s.stroke)}
+				{...stylex.props(s.glyph, s.stroke)}
 			/>
 		</span>
 	)
@@ -260,7 +260,7 @@ export function InputCopy(props: InputCopyProps) {
 			result === 'idle' ? (
 				copyGlyph()
 			) : (
-				<span {...stylex.attrs(s.glyphBox)}>
+				<span {...stylex.props(s.glyphBox)}>
 					<ResultGlyph
 						path={result === 'failed' ? CROSS : CHECK}
 						fixed={variant() === 'button'}
@@ -268,14 +268,14 @@ export function InputCopy(props: InputCopyProps) {
 				</span>
 			)
 		return (
-			<span {...stylex.attrs(s.slot, result === 'failed' && s.failed)}>
+			<span {...stylex.props(s.slot, result === 'failed' && s.failed)}>
 				{glyph}
 				<Show when={variant() === 'button'}>
-					<span {...stylex.attrs(s.labelGrid)}>
-						<span aria-hidden="true" {...stylex.attrs(s.stack, s.ghost)}>
+					<span {...stylex.props(s.labelGrid)}>
+						<span aria-hidden="true" {...stylex.props(s.stack, s.ghost)}>
 							Copied
 						</span>
-						<span {...stylex.attrs(s.stack)}>
+						<span {...stylex.props(s.stack)}>
 							{result === 'failed'
 								? 'Failed'
 								: result === 'copied'
@@ -290,7 +290,7 @@ export function InputCopy(props: InputCopyProps) {
 	const actionPart = () => (
 		<span
 			ref={action}
-			{...stylex.attrs(s.action, props.variant === 'button' && s.actionRow)}
+			{...stylex.props(s.action, props.variant === 'button' && s.actionRow)}
 		>
 			<Show when={key()} keyed>
 				{(current) => slot(current)}
@@ -298,8 +298,8 @@ export function InputCopy(props: InputCopyProps) {
 		</span>
 	)
 	const valuePart = () => (
-		<span {...stylex.attrs(s.value, props.align === 'left' && s.inset)}>
-			<mark {...stylex.attrs(s.mark)}>{props.value}</mark>
+		<span {...stylex.props(s.value, props.align === 'left' && s.inset)}>
+			<mark {...stylex.props(s.mark)}>{props.value}</mark>
 		</span>
 	)
 	const rowContent = () => (
@@ -308,10 +308,10 @@ export function InputCopy(props: InputCopyProps) {
 			{left() ? valuePart() : actionPart()}
 		</>
 	)
-	const rowAttrs = () => stylex.attrs(inputCopyMarker, s.row)
+	const rowAttrs = () => stylex.props(inputCopyMarker, s.row)
 
 	const rootAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			props.size && sizes[props.size],
 			s.root,
 			props.disabled && s.rootDisabled,
@@ -320,7 +320,7 @@ export function InputCopy(props: InputCopyProps) {
 	return (
 		<div {...rest} {...rootAttrs()} class={[rootAttrs().class, props.class]}>
 			<Show when={props.label}>
-				<span {...stylex.attrs(s.label, props.align === 'left' && s.inset)}>
+				<span {...stylex.props(s.label, props.align === 'left' && s.inset)}>
 					{props.label}
 				</span>
 			</Show>
@@ -363,7 +363,7 @@ export function InputCopy(props: InputCopyProps) {
 					<TooltipContent sideOffset={2}>{tooltipText()}</TooltipContent>
 				</Tooltip>
 			</Show>
-			<span role="status" {...stylex.attrs(s.srOnly)}>
+			<span role="status" {...stylex.props(s.srOnly)}>
 				{status() === 'copied'
 					? 'Copied'
 					: status() === 'failed'

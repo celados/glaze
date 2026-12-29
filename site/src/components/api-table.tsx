@@ -107,15 +107,15 @@ export function ApiTable(props: { parts: ApiPart[] }) {
 		<ScrollArea>
 			<ScrollAreaViewport>
 				<ScrollAreaContent styles={s.content}>
-					<table {...stylex.attrs(s.table)}>
+					<table {...stylex.props(s.table)}>
 						<thead>
-							<tr {...stylex.attrs(s.headRow)}>
-								<th {...stylex.attrs(s.th, s.first)}>Prop</th>
-								<th {...stylex.attrs(s.th, s.typeHead)}>Type</th>
+							<tr {...stylex.props(s.headRow)}>
+								<th {...stylex.props(s.th, s.first)}>Prop</th>
+								<th {...stylex.props(s.th, s.typeHead)}>Type</th>
 								<Show when={showDefault()}>
-									<th {...stylex.attrs(s.th)}>Default</th>
+									<th {...stylex.props(s.th)}>Default</th>
 								</Show>
-								<th {...stylex.attrs(s.th, s.descHead)}>Description</th>
+								<th {...stylex.props(s.th, s.descHead)}>Description</th>
 							</tr>
 						</thead>
 						<For each={props.parts}>
@@ -126,13 +126,13 @@ export function ApiTable(props: { parts: ApiPart[] }) {
 											<th
 												scope="rowgroup"
 												colspan={columns()}
-												{...stylex.attrs(
+												{...stylex.props(
 													s.group,
 													s.first,
 													index() === 0 && s.groupFirst,
 												)}
 											>
-												<span {...stylex.attrs(s.groupName)}>{part.name}</span>
+												<span {...stylex.props(s.groupName)}>{part.name}</span>
 											</th>
 										</tr>
 									</Show>
@@ -141,7 +141,7 @@ export function ApiTable(props: { parts: ApiPart[] }) {
 											<tr>
 												<td
 													colspan={columns()}
-													{...stylex.attrs(s.note, s.first)}
+													{...stylex.props(s.note, s.first)}
 												>
 													<Prose text={text()} tight />
 												</td>
@@ -150,17 +150,17 @@ export function ApiTable(props: { parts: ApiPart[] }) {
 									</Show>
 									<For each={part.props}>
 										{(prop) => (
-											<tr {...stylex.attrs(s.row)}>
-												<td {...stylex.attrs(s.td, s.first, s.mono, s.name)}>
+											<tr {...stylex.props(s.row)}>
+												<td {...stylex.props(s.td, s.first, s.mono, s.name)}>
 													{keepSlash(prop.name)}
 												</td>
-												<td {...stylex.attrs(s.td, s.mono)}>{prop.type}</td>
+												<td {...stylex.props(s.td, s.mono)}>{prop.type}</td>
 												<Show when={showDefault()}>
-													<td {...stylex.attrs(s.td, s.mono, s.whole)}>
+													<td {...stylex.props(s.td, s.mono, s.whole)}>
 														{prop.default ?? '—'}
 													</td>
 												</Show>
-												<td {...stylex.attrs(s.td)}>
+												<td {...stylex.props(s.td)}>
 													<Prose text={prop.description} tight />
 												</td>
 											</tr>
@@ -171,7 +171,7 @@ export function ApiTable(props: { parts: ApiPart[] }) {
 											<tr>
 												<td
 													colspan={columns()}
-													{...stylex.attrs(s.sdk, s.first)}
+													{...stylex.props(s.sdk, s.first)}
 												>
 													<Prose text={text()} tight />
 												</td>

@@ -98,7 +98,7 @@ function QuickKey(props: {
 			data-hit={props.hit || undefined}
 			aria-keyshortcuts={hint.ariaKeyshortcuts()}
 			onClick={() => props.onRun()}
-			{...stylex.attrs(s.quick)}
+			{...stylex.props(s.quick)}
 		>
 			<span>{props.item.label}</span>
 			<Keys text={hint.text()} />
@@ -126,7 +126,7 @@ export default function QuickKeys() {
 			: quickKeys[at]!.result
 	}
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<For each={quickKeys}>
 				{(item, index) => (
 					<QuickKey
@@ -139,7 +139,7 @@ export default function QuickKeys() {
 					/>
 				)}
 			</For>
-			<output {...stylex.attrs(s.out)}>{result()}</output>
+			<output {...stylex.props(s.out)}>{result()}</output>
 		</div>
 	)
 }

@@ -28,7 +28,7 @@ export default function ToolResultTerminal() {
 	const done = () => count() > output.length
 	const text = () => output.slice(0, count()).join('\n')
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<ToolResult
 				tool="terminal.run"
 				kind="terminal"

@@ -327,7 +327,7 @@ function CommandPlayground(props: { values: PlaygroundValues }) {
 				const next = event.relatedTarget as Node | null
 				if (!next || !event.currentTarget.contains(next)) setInside(false)
 			}}
-			{...stylex.attrs(s.demo)}
+			{...stylex.props(s.demo)}
 		>
 			{menu(true)}
 			<button

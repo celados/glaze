@@ -159,21 +159,21 @@ export default function DiffToolbar() {
 	const file = () => diffFiles[index()]!
 	return (
 		<div
-			{...stylex.attrs(s.root)}
+			{...stylex.props(s.root)}
 			onFocusIn={() => (inside = true)}
 			onFocusOut={(event) => {
 				if (!event.currentTarget.contains(event.relatedTarget as Node | null))
 					inside = false
 			}}
 		>
-			<div role="toolbar" aria-label="Review" {...stylex.attrs(s.bar)}>
+			<div role="toolbar" aria-label="Review" {...stylex.props(s.bar)}>
 				<ToolButton label="Previous file" keys="k" onPress={prev}>
 					<IconChevronUp {...buttonStyle().icon()} />
 				</ToolButton>
 				<ToolButton label="Next file" keys="j" onPress={next}>
 					<IconChevronDown {...buttonStyle().icon()} />
 				</ToolButton>
-				<span aria-hidden="true" {...stylex.attrs(s.sep)} />
+				<span aria-hidden="true" {...stylex.props(s.sep)} />
 				<ToolButton
 					label="Mark viewed"
 					keys="v"
@@ -182,27 +182,27 @@ export default function DiffToolbar() {
 				>
 					<IconEye {...buttonStyle().icon()} />
 				</ToolButton>
-				<span {...stylex.attrs(s.count)}>
+				<span {...stylex.props(s.count)}>
 					{index() + 1} / {diffFiles.length}
 				</span>
 			</div>
-			<p aria-live="polite" {...stylex.attrs(s.path)}>
+			<p aria-live="polite" {...stylex.props(s.path)}>
 				{file().path}
 			</p>
-			<p {...stylex.attrs(s.stats)}>
-				<span {...stylex.attrs(s.add)}>+{file().add}</span>
-				<span {...stylex.attrs(s.del)}>−{file().del}</span>
-				<span {...stylex.attrs(s.viewed)}>
+			<p {...stylex.props(s.stats)}>
+				<span {...stylex.props(s.add)}>+{file().add}</span>
+				<span {...stylex.props(s.del)}>−{file().del}</span>
+				<span {...stylex.props(s.viewed)}>
 					{viewed().length} of {diffFiles.length} viewed
 				</span>
 			</p>
-			<div aria-hidden="true" {...stylex.attrs(s.progress)}>
+			<div aria-hidden="true" {...stylex.props(s.progress)}>
 				<For each={diffFiles}>
 					{(_, i) => (
 						<span
 							data-viewed={viewed().includes(i()) || undefined}
 							data-current={i() === index() || undefined}
-							{...stylex.attrs(s.step)}
+							{...stylex.props(s.step)}
 						/>
 					)}
 				</For>

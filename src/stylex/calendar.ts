@@ -8,7 +8,6 @@ import type { StyleArg, StyleProps } from './compose'
 import { calendarStyles as s, dayMarker } from '../styles/calendar.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/calendar`: the Calendar look, one function per part,
 // over UI SDK's calendar parts (`@celados/glaze/primitives/calendar`, also
@@ -167,6 +166,6 @@ export function calendarStyle(
 	const list = calendarStyleList(options)
 	const parts = {} as Record<CalendarPart, CalendarPartStyle>
 	for (const part of Object.keys(list) as CalendarPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

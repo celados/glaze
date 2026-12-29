@@ -53,7 +53,7 @@ export function MagneticButton(props: MagneticButtonProps) {
 			props.styles,
 		)
 	return (
-		<span {...stylex.attrs(m.magneticWrapper)} ref={magnetic}>
+		<span {...stylex.props(m.magneticWrapper)} ref={magnetic}>
 			<button
 				type="button"
 				{...rest}

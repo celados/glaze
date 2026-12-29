@@ -55,11 +55,11 @@ const roles: { role: TextRole; sample: string }[] = [
 
 function Ladder(props: { label: string; compact?: boolean }) {
 	return (
-		<div {...stylex.attrs(s.ladder, props.compact ? sizes.compact : null)}>
+		<div {...stylex.props(s.ladder, props.compact ? sizes.compact : null)}>
 			<span {...text({ role: 'caption', tone: 'muted' })}>{props.label}</span>
 			<For each={roles}>
 				{(r) => (
-					<div {...stylex.attrs(s.row)}>
+					<div {...stylex.props(s.row)}>
 						<span {...text({ role: 'caption', tone: 'muted' })}>{r.role}</span>
 						<span {...text({ role: r.role })}>{r.sample}</span>
 					</div>
@@ -72,7 +72,7 @@ function Ladder(props: { label: string; compact?: boolean }) {
 export const Roles: StoryObj = {
 	render: () => (
 		<Page>
-			<div {...stylex.attrs(s.ladders)}>
+			<div {...stylex.props(s.ladders)}>
 				<Ladder label="default" />
 				<Ladder label="compact (sizes.compact on the region)" compact />
 			</div>
@@ -88,9 +88,9 @@ export const Rules: StoryObj = {
 				fix="text()"
 				bad={() => (
 					<>
-						<span {...stylex.attrs(s.badEyebrow)}>Billing</span>
-						<h3 {...stylex.attrs(s.badTitle)}>Payment method</h3>
-						<p {...stylex.attrs(s.badBody)}>
+						<span {...stylex.props(s.badEyebrow)}>Billing</span>
+						<h3 {...stylex.props(s.badTitle)}>Payment method</h3>
+						<p {...stylex.props(s.badBody)}>
 							Visa ending in 4242, expires 08/28.
 						</p>
 					</>
@@ -108,7 +108,7 @@ export const Rules: StoryObj = {
 				bad={() => (
 					<>
 						<p {...text()}>Deploy finished</p>
-						<p {...stylex.attrs(s.badMeta)}>main · 2 minutes ago</p>
+						<p {...stylex.props(s.badMeta)}>main · 2 minutes ago</p>
 					</>
 				)}
 				good={() => (

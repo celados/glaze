@@ -78,8 +78,8 @@ const s = stylex.create({
 export default function SortableLayers() {
 	let root: HTMLElement | undefined
 	return (
-		<div {...stylex.attrs(s.wrap)}>
-			<LayerParts.Root ref={(el) => (root = el)} {...stylex.attrs(s.list)}>
+		<div {...stylex.props(s.wrap)}>
+			<LayerParts.Root ref={(el) => (root = el)} {...stylex.props(s.list)}>
 				{(state) => {
 					createFlip(
 						() => root,
@@ -90,16 +90,16 @@ export default function SortableLayers() {
 							{(key) => {
 								const Icon = dynamic(() => POSTER[key]!.icon)
 								return (
-									<LayerParts.Item value={key} {...stylex.attrs(s.layer)}>
+									<LayerParts.Item value={key} {...stylex.props(s.layer)}>
 										<IconGripVertical
 											size={16}
 											aria-hidden="true"
-											{...stylex.attrs(s.grip)}
+											{...stylex.props(s.grip)}
 										/>
-										<span {...stylex.attrs(s.icon)}>
+										<span {...stylex.props(s.icon)}>
 											<Icon size={16} aria-hidden="true" />
 										</span>
-										<span {...stylex.attrs(s.name)}>{POSTER[key]!.name}</span>
+										<span {...stylex.props(s.name)}>{POSTER[key]!.name}</span>
 									</LayerParts.Item>
 								)
 							}}

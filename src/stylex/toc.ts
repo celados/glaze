@@ -8,7 +8,6 @@ import type { StyleArg, StyleProps } from './compose'
 import { fluidHoverStyles } from '../styles/fluid-hover.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { tocStyles as s } from '../styles/toc.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/toc`: Fluid Functionalism's TableOfContents look, one
 // function per part. The raw styles are `src/styles/toc.stylex.ts`; the motion
@@ -136,6 +135,6 @@ export function tocStyle(
 	const list = tocStyleList(options)
 	const bound = {} as Record<TocPart, TocPartStyle>
 	for (const part of Object.keys(list) as TocPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

@@ -350,7 +350,7 @@ export function SearchProvider(props: { children?: JSX.Element }) {
 					styles={inDialog.dialog}
 					contentStyles={inDialog.dialogBody}
 				>
-					<DialogTitle {...stylex.attrs(s.hidden)}>Site menu</DialogTitle>
+					<DialogTitle {...stylex.props(s.hidden)}>Site menu</DialogTitle>
 					<Command
 						items={items()}
 						styles={inDialog.dialogRoot}
@@ -376,7 +376,7 @@ export function SearchProvider(props: { children?: JSX.Element }) {
 						{/* A pointer pick must not take focus from the field (FF's
 						    CommandMenuTabs); keyboard users still reach the tabs. */}
 						<div
-							{...stylex.attrs(s.tabs)}
+							{...stylex.props(s.tabs)}
 							onMouseDown={(event) => event.preventDefault()}
 						>
 							<Tabs
@@ -398,28 +398,28 @@ export function SearchProvider(props: { children?: JSX.Element }) {
 						<CommandEmpty>Nothing matches.</CommandEmpty>
 						<CommandList styles={s.list} />
 					</Command>
-					<div {...stylex.attrs(s.footer)}>
-						<span {...stylex.attrs(s.hint)}>
+					<div {...stylex.props(s.footer)}>
+						<span {...stylex.props(s.hint)}>
 							Select
-							<span {...stylex.attrs(s.caps)}>
+							<span {...stylex.props(s.caps)}>
 								<kbd {...kbdGlyph()}>↑</kbd>
 								<kbd {...kbdGlyph()}>↓</kbd>
 							</span>
 						</span>
-						<span {...stylex.attrs(s.hint)}>
+						<span {...stylex.props(s.hint)}>
 							Tabs
-							<span {...stylex.attrs(s.caps)}>
+							<span {...stylex.props(s.caps)}>
 								<kbd {...kbdGlyph()}>←</kbd>
 								<kbd {...kbdGlyph()}>→</kbd>
 							</span>
 						</span>
-						<span {...stylex.attrs(s.hint)}>
+						<span {...stylex.props(s.hint)}>
 							Close <kbd {...kbd()}>esc</kbd>
 						</span>
 						<Show when={byValue().get(highlighted() ?? '')}>
 							{(command) => (
-								<span {...stylex.attrs(s.action)}>
-									<span {...stylex.attrs(s.actionLabel)}>
+								<span {...stylex.props(s.action)}>
+									<span {...stylex.props(s.actionLabel)}>
 										{command().action}
 									</span>
 									<kbd {...kbdGlyph()}>↵</kbd>
@@ -441,15 +441,15 @@ export function Search(props: { shortcut?: boolean }) {
 	const controller = useContext(SearchContext)
 	// FF's SidebarMenu > SidebarMenuItem around the row.
 	return (
-		<ul {...stylex.attrs(s.menu)}>
-			<li {...stylex.attrs(s.menuItem)}>
+		<ul {...stylex.props(s.menu)}>
+			<li {...stylex.props(s.menuItem)}>
 				<DialogTrigger
 					controller={controller}
 					shortcut={props.shortcut ? 'mod+k' : undefined}
 					render={(trigger) => (
-						<button {...trigger} {...stylex.attrs(s.trigger)}>
-							<IconSearch aria-hidden="true" {...stylex.attrs(s.glyph)} />
-							<span {...stylex.attrs(s.label)}>Search</span>
+						<button {...trigger} {...stylex.props(s.trigger)}>
+							<IconSearch aria-hidden="true" {...stylex.props(s.glyph)} />
+							<span {...stylex.props(s.label)}>Search</span>
 							<kbd aria-hidden="true" {...kbdGroup(s.keys)}>
 								<kbd {...kbdGlyph()}>⌘</kbd>
 								<kbd {...kbd()}>K</kbd>

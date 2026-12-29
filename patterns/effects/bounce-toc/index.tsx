@@ -49,21 +49,21 @@ export function BounceToc(props: BounceTocProps) {
 	return (
 		<nav
 			aria-label={props.ariaLabel ?? 'Table of contents'}
-			class={[stylex.attrs(s.root).class, props.class]}
+			class={[stylex.props(s.root).class, props.class]}
 		>
 			<ul
 				ref={motion(attachBounceToc)}
-				class={[stylex.attrs(s.list).class, props.listClass]}
+				class={[stylex.props(s.list).class, props.listClass]}
 			>
 				{props.items.length > 0 && (
 					<li
 						aria-hidden="true"
 						role="presentation"
-						{...stylex.attrs(s.indicatorSlot)}
+						{...stylex.props(s.indicatorSlot)}
 					>
 						<span
 							data-bounce-indicator
-							class={[stylex.attrs(s.indicator).class, props.indicatorClass]}
+							class={[stylex.props(s.indicator).class, props.indicatorClass]}
 						/>
 					</li>
 				)}
@@ -72,7 +72,7 @@ export function BounceToc(props: BounceTocProps) {
 						const active = createMemo(() => selected() === item.id),
 							disabled = createMemo(() => !!item.disabled)
 						const cls = () => [
-							stylex.attrs(
+							stylex.props(
 								s.control,
 								active() && s.active,
 								disabled() && s.disabled,
@@ -83,7 +83,7 @@ export function BounceToc(props: BounceTocProps) {
 						const content = () => (
 							<>
 								{item.icon && (
-									<span aria-hidden="true" {...stylex.attrs(s.icon)}>
+									<span aria-hidden="true" {...stylex.props(s.icon)}>
 										{item.icon}
 									</span>
 								)}
@@ -91,7 +91,7 @@ export function BounceToc(props: BounceTocProps) {
 							</>
 						)
 						return (
-							<li {...stylex.attrs(s.item)}>
+							<li {...stylex.props(s.item)}>
 								{item.href ? (
 									<a
 										href={item.href}

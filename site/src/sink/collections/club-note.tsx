@@ -41,11 +41,11 @@ const s = stylex.create({
 export default function ClubNote() {
 	const look = triggerMenuStyle()
 	return (
-		<div {...stylex.attrs(s.club)}>
+		<div {...stylex.props(s.club)}>
 			<TriggerMenu triggers={[{ char: '@', items: readers }]}>
 				<Field>
 					<FieldLabel>Tuesday book club</FieldLabel>
-					<span {...stylex.attrs(text.sub, s.book)}>
+					<span {...stylex.props(text.sub, s.book)}>
 						The Salt Archive · ch. 9
 					</span>
 					<FieldControl
@@ -84,7 +84,7 @@ export default function ClubNote() {
 					</TriggerMenuList>
 				</TriggerMenuContent>
 			</TriggerMenu>
-			<span {...stylex.attrs(text.sub)}>Type @ to mention · 5 readers</span>
+			<span {...stylex.props(text.sub)}>Type @ to mention · 5 readers</span>
 		</div>
 	)
 }

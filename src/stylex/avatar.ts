@@ -7,7 +7,6 @@ import type { StyleArg, StyleProps } from './compose'
 
 import { avatarStyles as s } from '../styles/avatar.stylex'
 import { colorStyles, isTinted } from '../styles/color'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/avatar`: the Avatar look, one function per part. The
 // raw styles are src/styles/avatar.stylex.ts.
@@ -92,6 +91,6 @@ export function avatarStyle(
 	const list = avatarStyleList(options)
 	const bound = {} as Record<AvatarPart, AvatarPartStyle>
 	for (const part of Object.keys(list) as AvatarPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

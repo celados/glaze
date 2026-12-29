@@ -1,5 +1,5 @@
 // Packed consumer in the shape of a Solid start app on Workers:
-// Solid start mode with SSR, filesystem routes, StyleX through `viteOptions()`,
+// Solid start mode with SSR, filesystem routes, StyleX through its plugin,
 // and Cloudflare's Vite plugin owning the `ssr` environment, so build and
 // preview run the Worker in workerd. Installs the packed tarball, builds,
 // type-checks, serves the build with `vp preview` and asserts on the server's

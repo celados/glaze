@@ -46,8 +46,8 @@ export default function ExpandableActionBarBasic() {
 		{ id: 'settings', label: 'Settings', icon: <IconSettings size={16} /> },
 	]
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.rail)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.rail)}>
 				<ExpandableActionBar
 					items={actions.map((item) => ({
 						...item,

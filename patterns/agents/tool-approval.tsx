@@ -84,9 +84,8 @@ export function ToolApprovalCode(props: {
 		<AgentCode
 			code={props.code}
 			language={props.language ?? 'bash'}
-			class={[stylex.attrs(s.code).class, props.class]
-				.filter(Boolean)
-				.join(' ')}
+			styles={s.code}
+			class={props.class}
 		/>
 	)
 }
@@ -106,7 +105,7 @@ function ApprovalAction(props: {
 		<Button
 			ref={attach}
 			onClick={() => props.onClick?.()}
-			{...stylex.attrs(s.action, props.primary ? s.primary : s.secondary)}
+			{...stylex.props(s.action, props.primary ? s.primary : s.secondary)}
 		>
 			{props.children}
 		</Button>
@@ -166,15 +165,15 @@ export function ToolApproval(props: ToolApprovalProps) {
 			onOpenChange={setOpen}
 			data-status={status()}
 			aria-busy={busy() ? 'true' : 'false'}
-			class={[stylex.attrs(s.root).class, props.class]}
+			class={[stylex.props(s.root).class, props.class]}
 		>
-			<div {...stylex.attrs(s.header)}>
-				<span aria-hidden="true" {...stylex.attrs(s.icon, error() && s.error)}>
+			<div {...stylex.props(s.header)}>
+				<span aria-hidden="true" {...stylex.props(s.icon, error() && s.error)}>
 					<Switch fallback={<IconShieldCheck size={16} />}>
 						<Match when={busy()}>
 							<IconLoaderCircle
 								size={16}
-								{...stylex.attrs(agentStyles.codeSpinner)}
+								{...stylex.props(agentStyles.codeSpinner)}
 							/>
 						</Match>
 						<Match when={error()}>
@@ -188,16 +187,16 @@ export function ToolApproval(props: ToolApprovalProps) {
 						</Match>
 					</Switch>
 				</span>
-				<div {...stylex.attrs(s.body)}>
-					<div {...stylex.attrs(s.heading)}>
-						<div {...stylex.attrs(s.body)}>
-							<div {...stylex.attrs(s.title)}>
+				<div {...stylex.props(s.body)}>
+					<div {...stylex.props(s.heading)}>
+						<div {...stylex.props(s.body)}>
+							<div {...stylex.props(s.title)}>
 								{props.title ?? 'Allow this tool to run?'}
 							</div>
-							<div {...stylex.attrs(s.tool)}>{props.tool}</div>
+							<div {...stylex.props(s.tool)}>{props.tool}</div>
 						</div>
 						<span
-							{...stylex.attrs(
+							{...stylex.props(
 								s.badge,
 								pending()
 									? s.pending
@@ -212,7 +211,7 @@ export function ToolApproval(props: ToolApprovalProps) {
 						</span>
 					</div>
 					<Show when={props.description}>
-						<p {...stylex.attrs(s.description)}>{props.description}</p>
+						<p {...stylex.props(s.description)}>{props.description}</p>
 					</Show>
 					<Show when={props.parameters?.length}>
 						<CollapsibleTrigger
@@ -220,13 +219,13 @@ export function ToolApproval(props: ToolApprovalProps) {
 								detailsTrigger = element
 							}}
 							id={`${id}-trigger`}
-							{...stylex.attrs(disclosureTriggerMarker, s.details)}
+							{...stylex.props(disclosureTriggerMarker, s.details)}
 						>
 							View details
 							<IconChevronDown
 								aria-hidden="true"
 								size={14}
-								{...stylex.attrs(agentStyles.diffChevron)}
+								{...stylex.props(agentStyles.diffChevron)}
 							/>
 						</CollapsibleTrigger>
 					</Show>
@@ -236,26 +235,26 @@ export function ToolApproval(props: ToolApprovalProps) {
 				keepMounted
 				role="region"
 				aria-labelledby={`${id}-trigger`}
-				{...stylex.attrs(agentStyles.disclosurePanel)}
+				{...stylex.props(agentStyles.disclosurePanel)}
 			>
-				<dl {...stylex.attrs(s.parameters)}>
+				<dl {...stylex.props(s.parameters)}>
 					<For each={props.parameters}>
 						{(parameter) => (
-							<div {...stylex.attrs(s.parameter)}>
-								<dt {...stylex.attrs(s.label)}>{parameter.label}</dt>
-								<dd {...stylex.attrs(s.value)}>{parameter.value}</dd>
+							<div {...stylex.props(s.parameter)}>
+								<dt {...stylex.props(s.label)}>{parameter.label}</dt>
+								<dd {...stylex.props(s.value)}>{parameter.value}</dd>
 							</div>
 						)}
 					</For>
 				</dl>
 			</CollapsiblePanel>
 			<Collapsible open={pending()}>
-				<CollapsiblePanel {...stylex.attrs(agentStyles.disclosurePanel)}>
+				<CollapsiblePanel {...stylex.props(agentStyles.disclosurePanel)}>
 					<div
 						ref={(element) => {
 							actions = element
 						}}
-						{...stylex.attrs(s.actions)}
+						{...stylex.props(s.actions)}
 					>
 						<ApprovalAction
 							primary
@@ -278,7 +277,7 @@ export function ToolApproval(props: ToolApprovalProps) {
 							onClick={() => {
 								if (pending()) props.onDeny?.()
 							}}
-							{...stylex.attrs(s.action, s.deny)}
+							{...stylex.props(s.action, s.deny)}
 						>
 							Deny
 						</Button>

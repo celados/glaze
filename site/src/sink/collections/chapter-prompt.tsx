@@ -88,9 +88,9 @@ export default function ChapterPrompt() {
 		prompt.clear()
 	}
 	return (
-		<div {...stylex.attrs(s.prompt)}>
-			<span {...stylex.attrs(text.label)}>A Thousand Small Weathers</span>
-			<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.prompt)}>
+			<span {...stylex.props(text.label)}>A Thousand Small Weathers</span>
+			<div {...stylex.props(s.box)}>
 				<TokenInput
 					controller={prompt}
 					defaultValue={promptStart}
@@ -123,8 +123,8 @@ export default function ChapterPrompt() {
 						</TriggerMenuContent>
 					</TriggerMenu>
 				</TokenInput>
-				<div {...stylex.attrs(s.foot)}>
-					<span {...stylex.attrs(text.sub)} aria-live="polite">
+				<div {...stylex.props(s.foot)}>
+					<span {...stylex.props(text.sub)} aria-live="polite">
 						{asked() ?? '@ adds a chapter'}
 					</span>
 					<button

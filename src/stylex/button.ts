@@ -10,7 +10,7 @@ import { buttonMarker } from '../styles/button-vars.stylex'
 import { buttonStyles as s } from '../styles/button.stylex'
 import { colorStyles } from '../styles/color'
 import { shapeThemes, sizeThemes } from '../styles/theme-names'
-import { bindStyleList, toSolid } from './compose'
+import { bindStyleList } from './compose'
 
 // `@celados/glaze/stylex/button`: the Fluid Functionalism Button look as part
 // functions (`buttonStyle`), ordered StyleX lists (`buttonStyleList`), and root
@@ -31,6 +31,7 @@ import { bindStyleList, toSolid } from './compose'
 // - `::before` draws the 1px press-collapse surface; `::after` draws the 44px
 //   coarse-pointer hit area at rest and FF's CSS loading spinner while
 //   `aria-busy="true"` (unless `busyContent` is set).
+//   Its text and element children fade out (the children through `reset.css`).
 // - `leadingIcon` / `trailingIcon` tighten the matching side's padding by 4px
 //   on boxed (non-`link`, non-`iconOnly`) buttons.
 
@@ -198,4 +199,4 @@ export const buttonStyle = (options?: ButtonStyleOptions) =>
 export const button = (
 	options?: ButtonStyleOptions,
 	...styles: ButtonStyle[]
-) => toSolid(stylex.props(...buttonStyleList(options).root, ...styles))
+) => stylex.props(...buttonStyleList(options).root, ...styles)

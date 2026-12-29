@@ -39,8 +39,8 @@ const cards = [
 
 function Axis(props: { axis: string; hint: string; children: JSX.Element }) {
 	return (
-		<div {...stylex.attrs(s.block)}>
-			<div {...stylex.attrs(s.head)}>
+		<div {...stylex.props(s.block)}>
+			<div {...stylex.props(s.head)}>
 				<code {...text({ role: 'caption' }, s.axis)}>axis="{props.axis}"</code>
 				<span {...text({ role: 'caption', tone: 'muted' })}>{props.hint}</span>
 			</div>
@@ -52,7 +52,7 @@ function Axis(props: { axis: string; hint: string; children: JSX.Element }) {
 /** Glaze's own lists already glide, each on the axis that fits its layout. */
 export default function FluidHoverAxes() {
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<Axis axis="x" hint="strips: tabs">
 				<Tabs defaultValue="Library">
 					<TabsList aria-label="Folders">
@@ -63,7 +63,7 @@ export default function FluidHoverAxes() {
 				</Tabs>
 			</Axis>
 			<Axis axis="y" hint="lists: menus, tables, radios">
-				<div {...stylex.attrs(s.menu)}>
+				<div {...stylex.props(s.menu)}>
 					<Listbox aria-label="Folders" items={rows} />
 				</div>
 			</Axis>

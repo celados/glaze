@@ -20,7 +20,7 @@ const highlights = ['trigger', 'item', 'none'] as const
 
 export default function CollapsibleHighlight() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<For each={highlights}>
 				{(highlight) => (
 					<Collapsible defaultOpen highlight={highlight}>

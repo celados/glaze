@@ -35,7 +35,7 @@ export default function DockBasic() {
 						active={active() === item.id}
 						onClick={() => setActive(item.id)}
 					>
-						<item.icon {...stylex.attrs(s.icon)} />
+						<item.icon {...stylex.props(s.icon)} />
 					</DockItem>
 				)}
 			</For>
@@ -45,10 +45,10 @@ export default function DockBasic() {
 				active={active() === 'settings'}
 				onClick={() => setActive('settings')}
 			>
-				<IconSettings {...stylex.attrs(s.icon)} />
+				<IconSettings {...stylex.props(s.icon)} />
 			</DockItem>
 			<DockItem aria-label="GitHub">
-				<IconGithub {...stylex.attrs(s.icon)} />
+				<IconGithub {...stylex.props(s.icon)} />
 			</DockItem>
 		</Dock>
 	)

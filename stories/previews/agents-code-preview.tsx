@@ -53,7 +53,7 @@ export function CodeBlockPreview() {
 	const highlighted =
 		'<pre><code><span style="color:light-dark(#d73a49,#ff7b72)">const</span> answer = <span style="color:light-dark(#005cc5,#79c0ff)">42</span>\n<span style="color:light-dark(#d73a49,#ff7b72)">export</span> { answer }</code></pre>'
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			{previewFlag('highlighted') ? (
 				<CodeBlock
 					code={'const answer = 42\nexport { answer }'}
@@ -93,7 +93,7 @@ export function ConfirmationPreview() {
 				: 'requested',
 	)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Confirmation
 				title="Run bun run build?"
 				description="Builds the library and writes dist/ in the working directory."
@@ -147,20 +147,20 @@ export function MessageScrollerPreview() {
 			),
 		)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<MessageScroller
-				{...stylex.attrs(s.scroller)}
+				{...stylex.props(s.scroller)}
 				jumpToLatest
 				anchorTurns={previewFlag('anchor')}
 				onAtEndChange={setAtEnd}
-				contentClassName={stylex.attrs(s.transcript).class}
+				partStyles={{ content: s.transcript }}
 			>
 				<For each={turns()} keyed={(turn) => turn.id}>
 					{(turn) => (
 						<div
 							data-slot="message"
 							data-from={turn().from}
-							{...stylex.attrs(
+							{...stylex.props(
 								s.message,
 								turn().from === 'user' ? s.user : s.assistant,
 							)}
@@ -170,7 +170,7 @@ export function MessageScrollerPreview() {
 					)}
 				</For>
 			</MessageScroller>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					onClick={send}

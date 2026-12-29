@@ -1,4 +1,3 @@
-import { toSolid } from '@celados/glaze/stylex/compose'
 import {
 	hoverCardStyle,
 	hoverCardStyleList,
@@ -40,14 +39,14 @@ export function HoverCardComposed() {
 	const body = hoverCardStyleList()
 	const sa = scrollAreaStyle()
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<HoverCard>
 				<HoverCardTrigger href="#composed">Composed</HoverCardTrigger>
 				<HoverCardContent sideOffset={6} {...look.content()}>
 					<ScrollArea {...sa.root(body.scroll)}>
 						<ScrollAreaViewport {...sa.viewport(body.viewport)}>
 							<ScrollAreaContent {...sa.content(body.body)}>
-								<p {...toSolid(stylex.props(s.text))}>Composed preview</p>
+								<p {...stylex.props(s.text)}>Composed preview</p>
 							</ScrollAreaContent>
 						</ScrollAreaViewport>
 						<ScrollAreaScrollbar {...sa.scrollbar()}>
@@ -61,7 +60,7 @@ export function HoverCardComposed() {
 					Pre-bound
 				</GlazeHoverCardTrigger>
 				<GlazeHoverCardContent>
-					<p {...toSolid(stylex.props(s.text))}>Pre-bound preview</p>
+					<p {...stylex.props(s.text)}>Pre-bound preview</p>
 				</GlazeHoverCardContent>
 			</GlazeHoverCard>
 		</div>

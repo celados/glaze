@@ -167,65 +167,65 @@ export function ProjectFolder(props: ProjectFolderProps) {
 					setOpen(true)
 					props.onClick?.()
 				}}
-				class={[stylex.attrs(s.root).class, props.class]}
+				class={[stylex.props(s.root).class, props.class]}
 			>
-				<span data-folder-back {...stylex.attrs(s.back)} />
+				<span data-folder-back {...stylex.props(s.back)} />
 				<For each={visible()}>
 					{(item) => (
 						<span
 							data-folder-file
 							data-folder-transfer={item.id}
 							aria-hidden="true"
-							{...stylex.attrs(s.file)}
+							{...stylex.props(s.file)}
 						>
 							<Show when={!expanded()}>{item.content}</Show>
 						</span>
 					)}
 				</For>
-				<span data-folder-front {...stylex.attrs(s.front)}>
-					<span {...stylex.attrs(s.heading)}>{props.title}</span>
-					<span {...stylex.attrs(s.footer)}>
-						<span {...stylex.attrs(s.countLabel)}>
+				<span data-folder-front {...stylex.props(s.front)}>
+					<span {...stylex.props(s.heading)}>{props.title}</span>
+					<span {...stylex.props(s.footer)}>
+						<span {...stylex.props(s.countLabel)}>
 							{count()} {itemLabel()}
 						</span>
-						<span {...stylex.attrs(s.description)}>
+						<span {...stylex.props(s.description)}>
 							{props.description ?? 'Updated recently'}
 						</span>
 					</span>
 				</span>
 			</DialogTrigger>
-			<DialogBackdrop {...stylex.attrs(s.backdrop)} />
+			<DialogBackdrop {...stylex.props(s.backdrop)} />
 			<DialogContent
 				ref={(element) => {
 					dialog = element
 				}}
-				{...stylex.attrs(s.content, folderDialogMarker)}
+				{...stylex.props(s.content, folderDialogMarker)}
 			>
 				<ScrollArea styles={s.scroll}>
 					<ScrollAreaViewport styles={s.viewport}>
 						<ScrollAreaContent>
-							<div {...stylex.attrs(s.header)}>
+							<div {...stylex.props(s.header)}>
 								<div>
-									<DialogTitle {...stylex.attrs(s.title)}>
+									<DialogTitle {...stylex.props(s.title)}>
 										{props.title}
 									</DialogTitle>
-									<p {...stylex.attrs(s.count)}>
+									<p {...stylex.props(s.count)}>
 										{count()} {itemLabel()}
 									</p>
 								</div>
 								<DialogClose
 									aria-label={`Close ${props.title}`}
-									{...stylex.attrs(s.close)}
+									{...stylex.props(s.close)}
 								>
 									<IconX size={16} />
 								</DialogClose>
 							</div>
-							<div {...stylex.attrs(s.grid)}>
+							<div {...stylex.props(s.grid)}>
 								<For each={visible()}>
 									{(item) => (
 										<span
 											data-folder-transfer={item.id}
-											{...stylex.attrs(s.expandedFile)}
+											{...stylex.props(s.expandedFile)}
 										>
 											<Show when={expanded()}>{item.content}</Show>
 										</span>

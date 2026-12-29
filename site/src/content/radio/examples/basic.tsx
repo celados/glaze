@@ -11,7 +11,7 @@ const s = stylex.create({
 export default function RadioBasic() {
 	const [selected, setSelected] = createSignal<string | null>('Option A')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<RadioGroup
 				aria-label="Options"
 				value={selected()}

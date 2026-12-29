@@ -64,18 +64,18 @@ const s = stylex.create({
 /** Arrows move by where the keys sit: up from B lands on the key above it. */
 export default function Keyboard() {
 	return (
-		<KeysRoot {...stylex.attrs(s.root)}>
+		<KeysRoot {...stylex.props(s.root)}>
 			{(state) => (
 				<>
-					<p aria-live="polite" {...stylex.attrs(s.typed)}>
+					<p aria-live="polite" {...stylex.props(s.typed)}>
 						{state.typed}
-						<span aria-hidden="true" {...stylex.attrs(s.caret)} />
+						<span aria-hidden="true" {...stylex.props(s.caret)} />
 					</p>
-					<KeysBoard aria-label="QWERTZ keyboard" {...stylex.attrs(s.board)}>
+					<KeysBoard aria-label="QWERTZ keyboard" {...stylex.props(s.board)}>
 						<For each={ROWS}>
 							{(row) => (
 								<div
-									{...stylex.attrs(
+									{...stylex.props(
 										s.row,
 										row.index === 1 && s.row1,
 										row.index === 2 && s.row2,
@@ -83,7 +83,7 @@ export default function Keyboard() {
 								>
 									<For each={row.letters}>
 										{(letter) => (
-											<Key value={letter} {...stylex.attrs(s.key)}>
+											<Key value={letter} {...stylex.props(s.key)}>
 												{letter}
 											</Key>
 										)}
@@ -92,7 +92,7 @@ export default function Keyboard() {
 										<Key
 											value="back"
 											aria-label="Backspace"
-											{...stylex.attrs(s.key, s.wide)}
+											{...stylex.props(s.key, s.wide)}
 										>
 											<IconArrowLeft size={14} aria-hidden="true" />
 										</Key>

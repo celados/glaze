@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function BannerIcon() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Banner icon={IconBell}>
 				<BannerTitle>3 new components since your last visit</BannerTitle>
 			</Banner>

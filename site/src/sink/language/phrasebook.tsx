@@ -150,7 +150,7 @@ export default function Phrasebook() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<div
 				lang={locale()}
 				dir={phrase().dir}
@@ -159,15 +159,15 @@ export default function Phrasebook() {
 				aria-roledescription="phrase"
 				aria-label={`Phrase ${index() + 1} of ${PHRASES.length}`}
 				onKeyDown={onKeyDown}
-				{...stylex.attrs(s.card)}
+				{...stylex.props(s.card)}
 			>
-				<p {...stylex.attrs(s.lang)}>{phrase().name}</p>
-				<p {...stylex.attrs(s.text)}>{phrase().text}</p>
-				<p {...stylex.attrs(s.fare)}>
+				<p {...stylex.props(s.lang)}>{phrase().name}</p>
+				<p {...stylex.props(s.text)}>{phrase().text}</p>
+				<p {...stylex.props(s.fare)}>
 					<span ref={fare} />
 				</p>
 			</div>
-			<div {...stylex.attrs(s.nav)}>
+			<div {...stylex.props(s.nav)}>
 				<button
 					type="button"
 					aria-label="Previous phrase"
@@ -181,11 +181,11 @@ export default function Phrasebook() {
 				>
 					<IconChevronLeft aria-hidden="true" {...buttonStyle().icon(s.flip)} />
 				</button>
-				<p {...stylex.attrs(s.tag)}>
-					<code {...stylex.attrs(s.code)}>{phrase().tag}</code>{' '}
+				<p {...stylex.props(s.tag)}>
+					<code {...stylex.props(s.code)}>{phrase().tag}</code>{' '}
 					<span aria-hidden="true">→</span>{' '}
-					<code {...stylex.attrs(s.code)}>{locale()}</code>
-					<span {...stylex.attrs(s.dir)}>
+					<code {...stylex.props(s.code)}>{locale()}</code>
+					<span {...stylex.props(s.dir)}>
 						{phrase().dir === 'rtl' ? 'RTL' : 'LTR'}
 					</span>
 				</p>

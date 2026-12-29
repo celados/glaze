@@ -141,9 +141,9 @@ export default function Hours() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.hours)}>
-			<p {...stylex.attrs(s.task)}>
-				Lantern redesign <span {...stylex.attrs(s.day)}>Tue</span>
+		<div {...stylex.props(s.hours)}>
+			<p {...stylex.props(s.task)}>
+				Lantern redesign <span {...stylex.props(s.day)}>Tue</span>
 			</p>
 			<div
 				role="slider"
@@ -171,33 +171,33 @@ export default function Hours() {
 						moveTo(event)
 					}
 				}}
-				{...stylex.attrs(s.dial)}
+				{...stylex.props(s.dial)}
 			>
 				<For each={ticks}>
 					{(tick) => (
 						<span
 							data-on={tick <= value() ? '' : undefined}
 							data-hour={Number.isInteger(tick) ? '' : undefined}
-							{...stylex.attrs(s.tick)}
+							{...stylex.props(s.tick)}
 							style={{ rotate: angleOf(tick) }}
 						/>
 					)}
 				</For>
 				<span
 					aria-hidden="true"
-					{...stylex.attrs(s.pointer)}
+					{...stylex.props(s.pointer)}
 					style={{ rotate: angleOf(value()) }}
 				/>
-				<span aria-hidden="true" {...stylex.attrs(s.face)}>
-					<span {...stylex.attrs(s.read)}>
+				<span aria-hidden="true" {...stylex.props(s.face)}>
+					<span {...stylex.props(s.read)}>
 						{whole()}
-						<small {...stylex.attrs(s.unit)}>h</small>
+						<small {...stylex.props(s.unit)}>h</small>
 						{String(minutes()).padStart(2, '0')}
-						<small {...stylex.attrs(s.unit, s.last)}>m</small>
+						<small {...stylex.props(s.unit, s.last)}>m</small>
 					</span>
 				</span>
 			</div>
-			<p {...stylex.attrs(text.mono, text.plain)}>
+			<p {...stylex.props(text.mono, text.plain)}>
 				{value().toFixed(decimalsOf(hoursRange.step))} of 8.00 h
 			</p>
 		</div>

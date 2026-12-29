@@ -123,26 +123,26 @@ const s = stylex.create({
 /** Drag a box across the map to select the pins under it; click a pin to choose it, Shift-click to add it. */
 export default function PinLasso() {
 	return (
-		<div {...stylex.attrs(s.fill)}>
-			<PinParts.Root {...stylex.attrs(s.map)}>
+		<div {...stylex.props(s.fill)}>
+			<PinParts.Root {...stylex.props(s.map)}>
 				{(state) => (
 					<>
-						<span aria-hidden="true" {...stylex.attrs(s.road, s.roadA)} />
-						<span aria-hidden="true" {...stylex.attrs(s.road, s.roadB)} />
-						<span aria-hidden="true" {...stylex.attrs(s.river)} />
+						<span aria-hidden="true" {...stylex.props(s.road, s.roadA)} />
+						<span aria-hidden="true" {...stylex.props(s.road, s.roadB)} />
+						<span aria-hidden="true" {...stylex.props(s.river)} />
 						<For each={Object.keys(PINS)}>
 							{(key) => (
-								<PinParts.Pin value={key} {...stylex.attrs(s.pin)}>
+								<PinParts.Pin value={key} {...stylex.props(s.pin)}>
 									<IconCookie
 										size={14}
 										aria-hidden="true"
-										{...stylex.attrs(s.glyph)}
+										{...stylex.props(s.glyph)}
 									/>
 								</PinParts.Pin>
 							)}
 						</For>
-						<PinParts.Rect {...stylex.attrs(s.lasso)} />
-						<p {...stylex.attrs(s.status)} aria-live="polite">
+						<PinParts.Rect {...stylex.props(s.lasso)} />
+						<p {...stylex.props(s.status)} aria-live="polite">
 							{state.count
 								? `${state.count} ${state.count === 1 ? 'pin' : 'pins'} selected`
 								: 'Drag across the map'}

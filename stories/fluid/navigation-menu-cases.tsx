@@ -117,7 +117,7 @@ function Menu(props: {
 export function NavigationMenuDefault() {
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Readout name="value">{value() ?? 'none'}</Readout>
 			<Menu value={value()} onValueChange={(next) => setValue(next)} />
 		</div>
@@ -127,7 +127,7 @@ export function NavigationMenuDefault() {
 /** Open at first (`defaultValue`). */
 export function NavigationMenuOpen() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Menu defaultValue="guides" />
 		</div>
 	)
@@ -136,7 +136,7 @@ export function NavigationMenuOpen() {
 /** Without a viewport: each panel is its own popup. */
 export function NavigationMenuNoViewport() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Menu viewport={false} />
 		</div>
 	)
@@ -145,7 +145,7 @@ export function NavigationMenuNoViewport() {
 /** A disabled trigger takes no input. */
 export function NavigationMenuDisabledItem() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Menu disabled />
 		</div>
 	)
@@ -157,7 +157,7 @@ export function NavigationMenuDisabledItem() {
  */
 export function NavigationMenuKeepMounted() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Menu keepMounted />
 		</div>
 	)
@@ -166,7 +166,7 @@ export function NavigationMenuKeepMounted() {
 /** Centered in the page: the viewport stays on screen. */
 export function NavigationMenuCentered() {
 	return (
-		<div {...stylex.attrs(s.centered)}>
+		<div {...stylex.props(s.centered)}>
 			<Menu />
 		</div>
 	)
@@ -177,8 +177,8 @@ export function NavigationMenuController() {
 	const menu = createNavigationMenuController()
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -204,7 +204,7 @@ export function NavigationMenuController() {
  */
 export function NavigationMenuCurrentSection() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<NavigationMenu aria-label="Trigger section">
 				<NavigationMenuList>
 					<NavigationMenuItem value="guides">
@@ -302,7 +302,7 @@ const catalog = [
  */
 export function NavigationMenuWidePanel() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<NavigationMenu aria-label="Main" defaultValue="catalog">
 				<NavigationMenuList>
 					<NavigationMenuItem value="catalog">

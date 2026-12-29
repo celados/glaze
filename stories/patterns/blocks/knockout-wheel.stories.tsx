@@ -12,7 +12,7 @@ const p = stylex.create({
 
 function KnockoutWheelPreview() {
 	return (
-		<div {...stylex.attrs(p.fixtures)}>
+		<div {...stylex.props(p.fixtures)}>
 			<KnockoutWheel rounds={wheelRounds} />
 		</div>
 	)

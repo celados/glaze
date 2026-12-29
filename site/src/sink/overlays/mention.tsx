@@ -101,37 +101,37 @@ const s = stylex.create({
 /** Hovering or focusing @lena opens her card after a short pause. */
 export default function Mention() {
 	return (
-		<article {...stylex.attrs(s.comment)}>
-			<header {...stylex.attrs(s.head)}>
+		<article {...stylex.props(s.comment)}>
+			<header {...stylex.props(s.head)}>
 				<Avatar initials="RS" />
-				<span {...stylex.attrs(s.who)}>Ravi Shah</span>
-				<span {...stylex.attrs(s.when)}>4m</span>
+				<span {...stylex.props(s.who)}>Ravi Shah</span>
+				<span {...stylex.props(s.when)}>4m</span>
 			</header>
-			<div {...stylex.attrs(s.body)}>
+			<div {...stylex.props(s.body)}>
 				Retry budgets are per tenant now.{' '}
 				<HoverCard delay={250}>
 					<HoverCardTrigger
 						href="#lena-fischer"
 						onClick={(event) => event.preventDefault()}
-						{...stylex.attrs(s.mention)}
+						{...stylex.props(s.mention)}
 					>
 						@lena
 					</HoverCardTrigger>
 					<HoverCardContent sideOffset={10} collisionPadding={12}>
-						<div {...stylex.attrs(s.card)}>
-							<div {...stylex.attrs(s.cardHead)}>
+						<div {...stylex.props(s.card)}>
+							<div {...stylex.props(s.cardHead)}>
 								<Avatar initials="LF" size="lg" />
 								<div>
-									<div {...stylex.attrs(s.name)}>Lena Fischer</div>
-									<div {...stylex.attrs(s.role)}>Platform · Berlin</div>
+									<div {...stylex.props(s.name)}>Lena Fischer</div>
+									<div {...stylex.props(s.role)}>Platform · Berlin</div>
 								</div>
 							</div>
-							<div {...stylex.attrs(s.row)}>
-								<IconClock aria-hidden="true" {...stylex.attrs(s.rowIcon)} />
+							<div {...stylex.props(s.row)}>
+								<IconClock aria-hidden="true" {...stylex.props(s.rowIcon)} />
 								16:42 local time
 							</div>
-							<div {...stylex.attrs(s.row)}>
-								<span aria-hidden="true" {...stylex.attrs(s.dot)} />
+							<div {...stylex.props(s.row)}>
+								<span aria-hidden="true" {...stylex.props(s.dot)} />
 								On call until Friday
 							</div>
 						</div>

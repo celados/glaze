@@ -87,21 +87,21 @@ export default function Cabin() {
 		<RadioGroup
 			defaultValue="premium"
 			aria-label="Cabin"
-			{...stylex.attrs(s.group)}
+			{...stylex.props(s.group)}
 		>
 			<For each={cabins}>
 				{(cabin) => {
 					const Icon = dynamic(() => cabin.icon)
 					return (
-						<label {...stylex.attrs(s.card)}>
-							<span {...stylex.attrs(s.top)}>
+						<label {...stylex.props(s.card)}>
+							<span {...stylex.props(s.top)}>
 								<Icon size={16} aria-hidden="true" />
 								<Radio value={cabin.value} {...r.radio(s.radio)}>
 									<RadioIndicator {...r.indicator()} />
 								</Radio>
 							</span>
-							<span {...stylex.attrs(s.name)}>{cabin.label}</span>
-							<span {...stylex.attrs(s.price)}>{cabin.price}</span>
+							<span {...stylex.props(s.name)}>{cabin.label}</span>
+							<span {...stylex.props(s.price)}>{cabin.price}</span>
 						</label>
 					)
 				}}

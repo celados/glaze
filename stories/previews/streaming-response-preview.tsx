@@ -83,7 +83,7 @@ export function StreamingResponsePreview() {
 	return (
 		<div
 			data-testid="agents-streaming-response-preview"
-			{...stylex.attrs(preview.root)}
+			{...stylex.props(preview.root)}
 		>
 			<Show when={run() + 1} keyed>
 				{(_run) => <StreamingResponseRun onReplay={() => setRun(run() + 1)} />}

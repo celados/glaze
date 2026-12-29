@@ -95,7 +95,7 @@ export function FeedbackWidget(props: FeedbackWidgetProps) {
 	}
 	const attach = motion(attachFeedback),
 		left = () => props.position === 'bottom-left',
-		rootAttrs = () => stylex.attrs(s.root, left() && s.left)
+		rootAttrs = () => stylex.props(s.root, left() && s.left)
 	return (
 		<Popover
 			open={open()}
@@ -115,20 +115,20 @@ export function FeedbackWidget(props: FeedbackWidgetProps) {
 			>
 				<div
 					data-feedback-shell
-					{...stylex.attrs(s.shell, left() && s.shellLeft)}
+					{...stylex.props(s.shell, left() && s.shellLeft)}
 				>
 					<PopoverTrigger
 						ref={(element) => (trigger = element as HTMLButtonElement)}
 						data-feedback-trigger
 						aria-label={props.title ?? 'Help us improve'}
-						{...stylex.attrs(
+						{...stylex.props(
 							s.trigger,
 							left() && s.triggerLeft,
 							feedbackTriggerMarker,
 						)}
 					>
-						<span {...stylex.attrs(s.triggerGlyph)}>
-							{props.icon ?? <IconMessageSquare {...stylex.attrs(s.glyph)} />}
+						<span {...stylex.props(s.triggerGlyph)}>
+							{props.icon ?? <IconMessageSquare {...stylex.props(s.glyph)} />}
 						</span>
 					</PopoverTrigger>
 					<PopoverContent
@@ -136,12 +136,12 @@ export function FeedbackWidget(props: FeedbackWidgetProps) {
 						initialFocus={() => textarea}
 						data-feedback-content
 						aria-label={props.title ?? 'Help us improve'}
-						{...stylex.attrs(s.content, left() && s.contentLeft)}
+						{...stylex.props(s.content, left() && s.contentLeft)}
 					>
-						<div data-feedback-view="form" {...stylex.attrs(s.view)}>
-							<div {...stylex.attrs(s.formCard)}>
-								<div {...stylex.attrs(s.header)}>
-									<PopoverTitle {...stylex.attrs(s.title)}>
+						<div data-feedback-view="form" {...stylex.props(s.view)}>
+							<div {...stylex.props(s.formCard)}>
+								<div {...stylex.props(s.header)}>
+									<PopoverTitle {...stylex.props(s.title)}>
 										{props.title ?? 'Help us improve'}
 									</PopoverTitle>
 									<button
@@ -149,9 +149,9 @@ export function FeedbackWidget(props: FeedbackWidgetProps) {
 										onClick={close}
 										disabled={busy()}
 										aria-label="Close"
-										{...stylex.attrs(s.close)}
+										{...stylex.props(s.close)}
 									>
-										<IconX {...stylex.attrs(s.closeGlyph)} />
+										<IconX {...stylex.props(s.closeGlyph)} />
 									</button>
 								</div>
 								<textarea
@@ -168,10 +168,10 @@ export function FeedbackWidget(props: FeedbackWidgetProps) {
 									}
 									disabled={busy()}
 									rows={3}
-									{...stylex.attrs(s.textarea)}
+									{...stylex.props(s.textarea)}
 								/>
 							</div>
-							<div {...stylex.attrs(s.buttons)}>
+							<div {...stylex.props(s.buttons)}>
 								<Button
 									variant="secondary"
 									label="Cancel"
@@ -190,18 +190,18 @@ export function FeedbackWidget(props: FeedbackWidgetProps) {
 								</StatefulButton>
 							</div>
 						</div>
-						<div data-feedback-view="error" {...stylex.attrs(s.view)}>
+						<div data-feedback-view="error" {...stylex.props(s.view)}>
 							<div
 								role={status() === 'error' ? 'alert' : undefined}
-								{...stylex.attrs(s.error)}
+								{...stylex.props(s.error)}
 							>
-								<div {...stylex.attrs(s.errorIcon)}>
-									<IconCircleAlert {...stylex.attrs(s.glyph)} />
+								<div {...stylex.props(s.errorIcon)}>
+									<IconCircleAlert {...stylex.props(s.glyph)} />
 								</div>
-								<h3 {...stylex.attrs(s.title, s.errorTitle)}>
+								<h3 {...stylex.props(s.title, s.errorTitle)}>
 									Something went wrong
 								</h3>
-								<p {...stylex.attrs(s.body, s.errorBody)}>
+								<p {...stylex.props(s.body, s.errorBody)}>
 									We couldn't send your feedback. Please try again.
 								</p>
 								<Button
@@ -213,25 +213,25 @@ export function FeedbackWidget(props: FeedbackWidgetProps) {
 								/>
 							</div>
 						</div>
-						<div data-feedback-view="sent" {...stylex.attrs(s.view)}>
-							<div {...stylex.attrs(s.sent)}>
-								<div {...stylex.attrs(s.successWrap)}>
+						<div data-feedback-view="sent" {...stylex.props(s.view)}>
+							<div {...stylex.props(s.sent)}>
+								<div {...stylex.props(s.successWrap)}>
 									<For each={[0, 1, 2, 3, 4, 5, 6, 7]}>
 										{(index) => (
 											<span
 												data-feedback-sprinkle
-												{...stylex.attrs(
+												{...stylex.props(
 													s.sprinkle,
 													index % 2 === 1 && s.accentSprinkle,
 												)}
 											/>
 										)}
 									</For>
-									<div data-feedback-success {...stylex.attrs(s.successCircle)}>
+									<div data-feedback-success {...stylex.props(s.successCircle)}>
 										<svg
 											viewBox="0 0 24 24"
 											fill="none"
-											{...stylex.attrs(s.glyph)}
+											{...stylex.props(s.glyph)}
 										>
 											<path
 												pathLength="1"
@@ -244,8 +244,8 @@ export function FeedbackWidget(props: FeedbackWidgetProps) {
 										</svg>
 									</div>
 								</div>
-								<h3 {...stylex.attrs(s.title)}>Thanks!</h3>
-								<p {...stylex.attrs(s.body)}>
+								<h3 {...stylex.props(s.title)}>Thanks!</h3>
+								<p {...stylex.props(s.body)}>
 									Your feedback helps us build something better.
 								</p>
 							</div>

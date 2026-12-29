@@ -12,7 +12,7 @@ const s = stylex.create({
 
 export default function KnockoutBracketBasic() {
 	return (
-		<div {...stylex.attrs(s.full)}>
+		<div {...stylex.props(s.full)}>
 			<KnockoutBracket rounds={ROUNDS} thirdPlace={THIRD_PLACE} />
 		</div>
 	)

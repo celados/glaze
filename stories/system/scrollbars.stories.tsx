@@ -42,10 +42,10 @@ const releases = Array.from(
 
 function Rows() {
 	return (
-		<div {...stylex.attrs(s.rows)}>
+		<div {...stylex.props(s.rows)}>
 			<For each={releases}>
 				{(release) => (
-					<div {...stylex.attrs(s.row)}>
+					<div {...stylex.props(s.row)}>
 						<span {...text()}>{release}</span>
 					</div>
 				)}
@@ -61,7 +61,7 @@ export const Rules: StoryObj = {
 				rule="bare overflow: auto"
 				fix="ScrollArea"
 				bad={() => (
-					<div data-native-scrollbar-demo {...stylex.attrs(s.box, s.native)}>
+					<div data-native-scrollbar-demo {...stylex.props(s.box, s.native)}>
 						<Rows />
 					</div>
 				)}

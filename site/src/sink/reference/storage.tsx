@@ -30,17 +30,17 @@ const s = stylex.create({
 /** A storage reading: the `meter` role, not a progress bar. */
 export default function Storage() {
 	return (
-		<div {...stylex.attrs(s.storage)}>
-			<p {...stylex.attrs(s.lead)}>Using</p>
-			<p {...stylex.attrs(s.number)}>
-				14.2<span {...stylex.attrs(s.unit)}> GB</span>
+		<div {...stylex.props(s.storage)}>
+			<p {...stylex.props(s.lead)}>Using</p>
+			<p {...stylex.props(s.number)}>
+				14.2<span {...stylex.props(s.unit)}> GB</span>
 			</p>
 			<Meter value={71} aria-label="Storage used" styles={s.meter}>
 				<MeterTrack>
 					<MeterIndicator />
 				</MeterTrack>
 			</Meter>
-			<p {...stylex.attrs(s.of)}>of 20 GB on your plan</p>
+			<p {...stylex.props(s.of)}>of 20 GB on your plan</p>
 		</div>
 	)
 }

@@ -62,14 +62,14 @@ export type MultiChainSwapProps = {
 function TokenDot(props: { token: Token; chain: Chain; size?: number }) {
 	const size = () => props.size ?? 28
 	return (
-		<span {...stylex.attrs(s.token, s.size(size()))}>
-			<span {...stylex.attrs(s.tokenMain)}>
+		<span {...stylex.props(s.token, s.size(size()))}>
+			<span {...stylex.props(s.tokenMain)}>
 				{props.token.symbol.slice(0, 2)}
 			</span>
 			<span
-				{...stylex.attrs(s.tokenChain, s.size(size() * 0.42))}
+				{...stylex.props(s.tokenChain, s.size(size() * 0.42))}
 				class={[
-					stylex.attrs(s.tokenChain, s.size(size() * 0.42)).class,
+					stylex.props(s.tokenChain, s.size(size() * 0.42)).class,
 					props.chain.tone,
 				]}
 			>
@@ -91,25 +91,25 @@ function Field(props: {
 		attach = motion(attachSwapQuote),
 		editable = () => props.side === 'from'
 	return (
-		<div {...stylex.attrs(s.field)}>
-			<label for={id} {...stylex.attrs(s.fieldLabel)}>
+		<div {...stylex.props(s.field)}>
+			<label for={id} {...stylex.props(s.fieldLabel)}>
 				{editable() ? 'You pay' : 'You get'}
 			</label>
-			<div {...stylex.attrs(s.fieldRow)}>
-				<div {...stylex.attrs(s.grow)}>
+			<div {...stylex.props(s.fieldRow)}>
+				<div {...stylex.props(s.grow)}>
 					<Show
 						when={editable()}
 						fallback={
 							<div
 								ref={attach}
 								data-quoting={String(props.quoting)}
-								{...stylex.attrs(s.output)}
+								{...stylex.props(s.output)}
 							>
-								<span data-swap-quote-value {...stylex.attrs(s.foreground)}>
+								<span data-swap-quote-value {...stylex.props(s.foreground)}>
 									{props.amount || '0'}
 								</span>
 								<span data-swap-spinner>
-									<IconLoaderCircle {...stylex.attrs(s.glyph16, s.muted)} />
+									<IconLoaderCircle {...stylex.props(s.glyph16, s.muted)} />
 								</span>
 							</div>
 						}
@@ -125,10 +125,10 @@ function Field(props: {
 								props.onAmount?.(next)
 							}}
 							placeholder="0"
-							{...stylex.attrs(s.amount)}
+							{...stylex.props(s.amount)}
 						/>
 					</Show>
-					<p {...stylex.attrs(s.usd)}>
+					<p {...stylex.props(s.usd)}>
 						≈ $
 						{formatAmount(
 							(Number(props.amount) || 0) * (props.token.usd ?? 0),
@@ -140,17 +140,17 @@ function Field(props: {
 					type="button"
 					aria-label={`Select ${props.side} token: ${props.token.symbol}`}
 					onClick={(event) => props.onOpen(event.currentTarget)}
-					{...stylex.attrs(s.tokenButton)}
+					{...stylex.props(s.tokenButton)}
 				>
 					<TokenDot token={props.token} chain={props.chain} />
 					<span>{props.token.symbol}</span>
-					<IconChevronDown {...stylex.attrs(s.glyph14, s.muted)} />
+					<IconChevronDown {...stylex.props(s.glyph14, s.muted)} />
 				</button>
 			</div>
-			<div {...stylex.attrs(s.fieldFooter)}>
-				<span {...stylex.attrs(s.inline)}>
-					<IconWallet {...stylex.attrs(s.glyph12)} />
-					<span {...stylex.attrs(s.tabular)}>
+			<div {...stylex.props(s.fieldFooter)}>
+				<span {...stylex.props(s.inline)}>
+					<IconWallet {...stylex.props(s.glyph12)} />
+					<span {...stylex.props(s.tabular)}>
 						{props.token.balance ? formatAmount(props.token.balance) : '0.00'}
 					</span>
 					<span>· {props.chain.name}</span>
@@ -159,7 +159,7 @@ function Field(props: {
 					<button
 						type="button"
 						onClick={() => props.onAmount?.(String(props.token.balance))}
-						{...stylex.attrs(s.max)}
+						{...stylex.props(s.max)}
 					>
 						Max
 					</button>
@@ -196,13 +196,13 @@ function AddressStatus(props: { address: string; clear: () => void }) {
 						onClick={props.clear}
 						aria-label="Clear address"
 						tabindex={props.address && !isValidAddress(props.address) ? 0 : -1}
-						{...stylex.attrs(s.clear)}
+						{...stylex.props(s.clear)}
 					>
-						<IconX {...stylex.attrs(s.glyph14)} />
+						<IconX {...stylex.props(s.glyph14)} />
 					</button>
 				}
 			>
-				<IconCheck {...stylex.attrs(s.glyph14, s.valid)} />
+				<IconCheck {...stylex.props(s.glyph14, s.valid)} />
 			</Show>
 		</span>
 	)
@@ -219,29 +219,29 @@ function Destination(props: {
 		<div
 			ref={attach}
 			data-open={String(props.show)}
-			{...stylex.attrs(s.destination)}
+			{...stylex.props(s.destination)}
 		>
 			<button
 				type="button"
 				onClick={() => props.toggle?.()}
 				aria-expanded={props.show ? 'true' : 'false'}
-				{...stylex.attrs(s.destTrigger)}
+				{...stylex.props(s.destTrigger)}
 			>
-				<span {...stylex.attrs(s.destLabel)}>
-					<IconSend {...stylex.attrs(s.glyph14)} />
+				<span {...stylex.props(s.destLabel)}>
+					<IconSend {...stylex.props(s.glyph14)} />
 					<span>
 						{props.show && props.address && isValidAddress(props.address)
 							? `To: ${truncateAddress(props.address)}`
 							: 'Send to different address'}
 					</span>
 				</span>
-				<span data-swap-dest-chevron {...stylex.attrs(s.destChevron)}>
-					<IconChevronDown {...stylex.attrs(s.glyph14)} />
+				<span data-swap-dest-chevron {...stylex.props(s.destChevron)}>
+					<IconChevronDown {...stylex.props(s.glyph14)} />
 				</span>
 			</button>
-			<div data-swap-destination {...stylex.attrs(s.destCollapse)}>
-				<div {...stylex.attrs(s.destBody)}>
-					<div {...stylex.attrs(s.destControl, invalid() && s.invalid)}>
+			<div data-swap-destination {...stylex.props(s.destCollapse)}>
+				<div {...stylex.props(s.destBody)}>
+					<div {...stylex.props(s.destControl, invalid() && s.invalid)}>
 						<input
 							value={props.address}
 							onInput={(event) =>
@@ -250,7 +250,7 @@ function Destination(props: {
 							placeholder="0x... or name.eth"
 							aria-label="Destination address"
 							spellcheck="false"
-							{...stylex.attrs(s.destInput)}
+							{...stylex.props(s.destInput)}
 						/>
 						<AddressStatus
 							address={props.address}
@@ -290,7 +290,7 @@ function ActionButton(props: {
 			type="button"
 			ref={press}
 			disabled={disabled()}
-			{...stylex.attrs(s.action, disabled() && s.disabled)}
+			{...stylex.props(s.action, disabled() && s.disabled)}
 		>
 			<span ref={attach} data-swap-key={label()}>
 				{display()}
@@ -348,7 +348,7 @@ function TokenPicker(props: {
 			closeOnOutsidePress={false}
 		>
 			<DialogBackdrop
-				{...stylex.attrs(s.backdrop)}
+				{...stylex.props(s.backdrop)}
 				onClick={() => props.onClose()}
 			/>
 			<DialogContent
@@ -356,32 +356,32 @@ function TokenPicker(props: {
 				initialFocus={() => search}
 				finalFocus={props.finalFocus}
 				aria-label={`Select ${props.side === 'from' ? 'from' : 'to'} token`}
-				{...stylex.attrs(s.sheet)}
+				{...stylex.props(s.sheet)}
 			>
-				<div {...stylex.attrs(s.handleSlot)}>
-					<span {...stylex.attrs(s.handle)} />
+				<div {...stylex.props(s.handleSlot)}>
+					<span {...stylex.props(s.handle)} />
 				</div>
-				<div {...stylex.attrs(s.search)}>
-					<IconSearch {...stylex.attrs(s.glyph16, s.searchIcon)} />
+				<div {...stylex.props(s.search)}>
+					<IconSearch {...stylex.props(s.glyph16, s.searchIcon)} />
 					<input
 						ref={(element) => (search = element)}
 						value={query()}
 						onInput={(event) => setQuery(event.currentTarget.value)}
 						placeholder="Search name or paste address"
 						aria-label="Search name or paste address"
-						{...stylex.attrs(s.searchInput)}
+						{...stylex.props(s.searchInput)}
 					/>
-					<DialogClose aria-label="Close" {...stylex.attrs(s.close)}>
-						<IconX {...stylex.attrs(s.glyph14)} />
+					<DialogClose aria-label="Close" {...stylex.props(s.close)}>
+						<IconX {...stylex.props(s.glyph14)} />
 					</DialogClose>
 				</div>
-				<div {...stylex.attrs(s.chips)}>
+				<div {...stylex.props(s.chips)}>
 					<button
 						type="button"
 						aria-pressed={chain() === 'all' ? 'true' : 'false'}
 						title="All"
 						onClick={() => setChain('all')}
-						{...stylex.attrs(
+						{...stylex.props(
 							s.chip,
 							s.chipAll,
 							chain() === 'all' && s.chipActive,
@@ -397,15 +397,15 @@ function TokenPicker(props: {
 								aria-pressed={chain() === entry.id ? 'true' : 'false'}
 								title={entry.name}
 								onClick={() => setChain(entry.id)}
-								{...stylex.attrs(
+								{...stylex.props(
 									s.chip,
 									s.chipIcon,
 									chain() === entry.id && s.chipActive,
 								)}
 							>
 								<span
-									{...stylex.attrs(s.chain, s.size(20))}
-									class={[stylex.attrs(s.chain, s.size(20)).class, entry.tone]}
+									{...stylex.props(s.chain, s.size(20))}
+									class={[stylex.props(s.chain, s.size(20)).class, entry.tone]}
 								>
 									{entry.symbol}
 								</span>
@@ -417,10 +417,10 @@ function TokenPicker(props: {
 					<ScrollAreaViewport styles={s.resultsViewport}>
 						<ScrollAreaContent styles={s.results}>
 							<Show when={!query() && chain() === 'all'}>
-								<p {...stylex.attrs(s.sectionLabel, s.popularTitle)}>
+								<p {...stylex.props(s.sectionLabel, s.popularTitle)}>
 									Most popular
 								</p>
-								<div {...stylex.attrs(s.popular)}>
+								<div {...stylex.props(s.popular)}>
 									<For each={popular()}>
 										{(token) => (
 											<Show when={chainById().get(token.chainId)}>
@@ -428,7 +428,7 @@ function TokenPicker(props: {
 													<button
 														type="button"
 														onClick={() => props.onPick(token.id)}
-														{...stylex.attrs(s.popularButton)}
+														{...stylex.props(s.popularButton)}
 													>
 														<TokenDot token={token} chain={chain()} size={22} />
 														{token.symbol}
@@ -439,16 +439,16 @@ function TokenPicker(props: {
 									</For>
 								</div>
 							</Show>
-							<p {...stylex.attrs(s.sectionLabel)}>
+							<p {...stylex.props(s.sectionLabel)}>
 								{query()
 									? 'Results'
 									: chain() === 'all'
 										? 'Trending'
 										: 'Tokens'}
 							</p>
-							<ul {...stylex.attrs(s.tokenList)}>
+							<ul {...stylex.props(s.tokenList)}>
 								<Show when={filtered().length === 0}>
-									<li {...stylex.attrs(s.empty)}>No tokens found</li>
+									<li {...stylex.props(s.empty)}>No tokens found</li>
 								</Show>
 								<For each={filtered()}>
 									{(token) => (
@@ -458,27 +458,27 @@ function TokenPicker(props: {
 													<button
 														type="button"
 														onClick={() => props.onPick(token.id)}
-														{...stylex.attrs(
+														{...stylex.props(
 															s.tokenRow,
 															token.id === props.selectedId && s.activeToken,
 														)}
 													>
-														<span {...stylex.attrs(s.tokenLeading)}>
+														<span {...stylex.props(s.tokenLeading)}>
 															<TokenDot
 																token={token}
 																chain={chain()}
 																size={32}
 															/>
-															<span {...stylex.attrs(s.tokenText)}>
-																<span {...stylex.attrs(s.tokenName)}>
+															<span {...stylex.props(s.tokenText)}>
+																<span {...stylex.props(s.tokenName)}>
 																	{token.name}
 																</span>
-																<span {...stylex.attrs(s.tokenSymbol)}>
+																<span {...stylex.props(s.tokenSymbol)}>
 																	{token.symbol}
 																</span>
 															</span>
 														</span>
-														<span {...stylex.attrs(s.tokenTrailing)}>
+														<span {...stylex.props(s.tokenTrailing)}>
 															{token.address ??
 																(token.balance
 																	? formatAmount(token.balance)
@@ -562,21 +562,21 @@ export function MultiChainSwap(props: MultiChainSwapProps) {
 		}
 		setPicking(null)
 	}
-	const attrs = () => stylex.attrs(s.root)
+	const attrs = () => stylex.props(s.root)
 	return (
 		<div {...attrs()} class={[attrs().class, props.class]}>
 			<div inert={picking() !== null}>
-				<div {...stylex.attrs(s.header)}>
-					<span {...stylex.attrs(s.title)}>Swap</span>
+				<div {...stylex.props(s.header)}>
+					<span {...stylex.props(s.title)}>Swap</span>
 					<button
 						type="button"
 						aria-label="Settings"
-						{...stylex.attrs(s.settings)}
+						{...stylex.props(s.settings)}
 					>
-						<IconSettings {...stylex.attrs(s.glyph16)} />
+						<IconSettings {...stylex.props(s.glyph16)} />
 					</button>
 				</div>
-				<div {...stylex.attrs(s.body)}>
+				<div {...stylex.props(s.body)}>
 					<Field
 						side="from"
 						token={from()}
@@ -586,7 +586,7 @@ export function MultiChainSwap(props: MultiChainSwapProps) {
 						quoting={false}
 						onOpen={(trigger) => openPicker('from', trigger)}
 					/>
-					<div {...stylex.attrs(s.flipSlot)}>
+					<div {...stylex.props(s.flipSlot)}>
 						<button
 							ref={flip}
 							data-rotation={rotation()}
@@ -598,9 +598,9 @@ export function MultiChainSwap(props: MultiChainSwapProps) {
 								setFrom(toId())
 								setTo(old)
 							}}
-							{...stylex.attrs(s.flip)}
+							{...stylex.props(s.flip)}
 						>
-							<IconArrowDownUp {...stylex.attrs(s.glyph14)} />
+							<IconArrowDownUp {...stylex.props(s.glyph14)} />
 						</button>
 					</div>
 					<Field
@@ -611,12 +611,12 @@ export function MultiChainSwap(props: MultiChainSwapProps) {
 						quoting={quoting()}
 						onOpen={(trigger) => openPicker('to', trigger)}
 					/>
-					<div {...stylex.attrs(s.quote)}>
-						<span {...stylex.attrs(s.muted)}>Rate</span>
+					<div {...stylex.props(s.quote)}>
+						<span {...stylex.props(s.muted)}>Rate</span>
 						<span
 							ref={quote}
 							data-quoting={String(quoting())}
-							{...stylex.attrs(s.right, s.tabular)}
+							{...stylex.props(s.right, s.tabular)}
 						>
 							<Show when={!quoting()}>
 								<span>
@@ -624,15 +624,15 @@ export function MultiChainSwap(props: MultiChainSwapProps) {
 								</span>
 							</Show>
 							<span data-swap-spinner>
-								<IconLoaderCircle {...stylex.attrs(s.quoteSpinner)} />
+								<IconLoaderCircle {...stylex.props(s.quoteSpinner)} />
 							</span>
 						</span>
-						<span {...stylex.attrs(s.muted)}>Network fee</span>
-						<span {...stylex.attrs(s.right, s.tabular)}>$0.42</span>
-						<span {...stylex.attrs(s.muted)}>Slippage</span>
-						<span {...stylex.attrs(s.right, s.tabular)}>0.50%</span>
-						<span {...stylex.attrs(s.muted)}>ETA</span>
-						<span {...stylex.attrs(s.right)}>≈ 24s</span>
+						<span {...stylex.props(s.muted)}>Network fee</span>
+						<span {...stylex.props(s.right, s.tabular)}>$0.42</span>
+						<span {...stylex.props(s.muted)}>Slippage</span>
+						<span {...stylex.props(s.right, s.tabular)}>0.50%</span>
+						<span {...stylex.props(s.muted)}>ETA</span>
+						<span {...stylex.props(s.right)}>≈ 24s</span>
 					</div>
 					<Destination
 						show={showDest()}

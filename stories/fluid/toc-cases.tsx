@@ -247,7 +247,7 @@ function Pane(props: {
 	children?: JSX.Element
 }) {
 	return (
-		<div {...stylex.attrs(s.frame, props.short && s.frameShort)}>
+		<div {...stylex.props(s.frame, props.short && s.frameShort)}>
 			<ScrollArea styles={s.pane}>
 				<ScrollAreaViewport
 					role="region"
@@ -255,20 +255,20 @@ function Pane(props: {
 					data-testid="toc-pane"
 				>
 					<ScrollAreaContent>
-						<article ref={props.ref} {...stylex.attrs(s.article)}>
+						<article ref={props.ref} {...stylex.props(s.article)}>
 							<For each={props.sections}>
 								{(section) => (
 									<>
 										{(section.depth ?? 2) === 2 ? (
-											<h2 id={section.id} {...stylex.attrs(s.h2)}>
+											<h2 id={section.id} {...stylex.props(s.h2)}>
 												{section.label}
 											</h2>
 										) : (
-											<h3 id={section.id} {...stylex.attrs(s.h3)}>
+											<h3 id={section.id} {...stylex.props(s.h3)}>
 												{section.label}
 											</h3>
 										)}
-										<p {...stylex.attrs(s.p)}>{section.text}</p>
+										<p {...stylex.props(s.p)}>{section.text}</p>
 									</>
 								)}
 							</For>
@@ -286,7 +286,7 @@ function Pane(props: {
 export function GuideCase(props: { size?: 'default' | 'compact' }) {
 	const [current, setCurrent] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Pane sections={guide} label="Guide">
 				<Toc
 					items={guide}
@@ -327,7 +327,7 @@ export function KeyboardOpenCase() {
 /** The Guide on a stage drawn at 75%: the rail reads its distances in drawn px. */
 export function ScaledCase() {
 	return (
-		<div {...stylex.attrs(s.scaled)}>
+		<div {...stylex.props(s.scaled)}>
 			<GuideCase />
 		</div>
 	)
@@ -357,7 +357,7 @@ export function LongCase() {
 export function ControlledCase() {
 	const [active, setActive] = createSignal<string>(guide[2]!.id)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<SegmentedControl
 				aria-label="Current section"
 				value={active()}
@@ -385,10 +385,10 @@ export function PrimitivesCase() {
 	const items = createHeadings(article)
 	const toc = createToc({ ids: () => items().map((item) => item.id) })
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Pane sections={guide} label="Guide" ref={setArticle}>
 				<nav aria-label="Sections">
-					<ul {...stylex.attrs(s.ticks)}>
+					<ul {...stylex.props(s.ticks)}>
 						<For each={items()}>
 							{(item) => (
 								<li>
@@ -401,7 +401,7 @@ export function PrimitivesCase() {
 										onClick={(event) => toc.navigate(event, item.id)}
 									>
 										<span
-											{...stylex.attrs(
+											{...stylex.props(
 												s.tick,
 												toc.isActive(item.id) && s.tickOn,
 											)}

@@ -1,8 +1,7 @@
 # StyleX
 
-Glaze carries no dependency patches. StyleX defects are fixed in Celados' build of it,
-`@celados/stylex` (upstream 0.19.1 plus patches, each reported upstream), published to
-`npm.celados.com` and installed through an npm alias,
+Glaze carries no dependency patches. StyleX is Celados' own compiler for the
+language, `@celados/stylex`, published to `npm.celados.com` and installed through an npm alias,
 `"@stylexjs/stylex": "npm:@celados/stylex@<version>"`, in Glaze and in the application, which then
-share one runtime. A new defect is fixed there, then Glaze bumps the dependency. Never patch it in
+share one runtime. A defect is fixed there, then Glaze bumps the dependency. Never patch it in
 Glaze.

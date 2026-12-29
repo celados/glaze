@@ -145,24 +145,24 @@ export default function Assignee() {
 
 	return (
 		<div {...surface({ level: 2 }, s.issue)}>
-			<p {...stylex.attrs(s.id)}>
-				<span aria-hidden="true" {...stylex.attrs(s.prio)} />
+			<p {...stylex.props(s.id)}>
+				<span aria-hidden="true" {...stylex.props(s.prio)} />
 				ENG-482 · Urgent
 			</p>
-			<p {...stylex.attrs(s.title)}>Webhook retries drop payloads</p>
+			<p {...stylex.props(s.title)}>Webhook retries drop payloads</p>
 			<Popover open={open()} onOpenChange={setOpen}>
 				<PopoverTrigger
 					aria-label={`Assignee: ${person()?.name ?? 'nobody'}`}
-					{...stylex.attrs(s.assignee)}
+					{...stylex.props(s.assignee)}
 				>
 					<Show
 						when={person()}
-						fallback={<span aria-hidden="true" {...stylex.attrs(s.nobody)} />}
+						fallback={<span aria-hidden="true" {...stylex.props(s.nobody)} />}
 					>
 						{(p) => <Avatar initials={p().initials} size="sm" />}
 					</Show>
 					{person()?.name ?? 'Unassigned'}
-					<IconChevronDown aria-hidden="true" {...stylex.attrs(s.caret)} />
+					<IconChevronDown aria-hidden="true" {...stylex.props(s.caret)} />
 				</PopoverTrigger>
 				<PopoverContent
 					side="bottom"
@@ -190,7 +190,7 @@ export default function Assignee() {
 								label="No assignee"
 								{...look.item(s.row)}
 							>
-								<span aria-hidden="true" {...stylex.attrs(s.nobody)} />
+								<span aria-hidden="true" {...stylex.props(s.nobody)} />
 								<RowText />
 							</CommandItem>
 							<For each={assignees}>
@@ -206,7 +206,7 @@ export default function Assignee() {
 											<IconCheck
 												role="img"
 												aria-label="Current"
-												{...stylex.attrs(s.check)}
+												{...stylex.props(s.check)}
 											/>
 										</Show>
 									</CommandItem>

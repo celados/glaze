@@ -10,7 +10,7 @@ import { brand, colors, font, shape, size } from './tokens.stylex'
 //
 // Per-instance values go through a defineVars variable (brand.primary) set by
 // the instance, never a dynamic style with a camelCase property:
-// stylex.attrs() kebab-cases that style's inline variable, so the emitted rule
+// stylex.props() kebab-cases that style's inline variable, so the emitted rule
 // never reads it.
 export const badgeStyles = stylex.create({
 	root: {

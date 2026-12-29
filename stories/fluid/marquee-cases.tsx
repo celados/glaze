@@ -31,12 +31,12 @@ const names = [
 /** Customer names scrolling past, with a link among them. */
 export function MarqueeLogos(props: Omit<MarqueeProps, 'children'>) {
 	return (
-		<div {...stylex.attrs(props.vertical ? s.column : s.frame)}>
+		<div {...stylex.props(props.vertical ? s.column : s.frame)}>
 			<Marquee aria-label="Customers" {...props}>
 				<For each={names}>
-					{(name) => <span {...stylex.attrs(s.item)}>{name}</span>}
+					{(name) => <span {...stylex.props(s.item)}>{name}</span>}
 				</For>
-				<a href="#customers" {...stylex.attrs(s.link)}>
+				<a href="#customers" {...stylex.props(s.link)}>
 					All customers
 				</a>
 			</Marquee>
@@ -47,7 +47,7 @@ export function MarqueeLogos(props: Omit<MarqueeProps, 'children'>) {
 /** Badges as items. */
 export function MarqueeBadges() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Marquee aria-label="Tags" duration={12}>
 				<For each={['Design', 'Motion', 'Tokens', 'Docs', 'Tests']}>
 					{(tag) => <Badge>{tag}</Badge>}

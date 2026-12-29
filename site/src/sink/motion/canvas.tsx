@@ -215,15 +215,15 @@ const s = stylex.create({
 /** Pan the empty canvas, wheel or the tools to zoom, drag nodes, drag from a port to connect; on a focused node, Alt + arrows move it and C connects. */
 export default function FlowCanvas() {
 	return (
-		<div {...stylex.attrs(s.fill)}>
-			<div {...stylex.attrs(s.frame)}>
-				<FlowParts.Root {...stylex.attrs(s.flow)}>
+		<div {...stylex.props(s.fill)}>
+			<div {...stylex.props(s.frame)}>
+				<FlowParts.Root {...stylex.props(s.flow)}>
 					{(state) => {
 						const at = () => placed(state.positions, state.moving)
 						return (
 							<>
 								<FlowParts.World>
-									<svg {...stylex.attrs(s.edges)} aria-hidden="true">
+									<svg {...stylex.props(s.edges)} aria-hidden="true">
 										<For each={state.edges}>
 											{(edge) => (
 												<path
@@ -237,7 +237,7 @@ export default function FlowCanvas() {
 										<Show when={state.connecting}>
 											{(draft) => (
 												<path
-													{...stylex.attrs(s.draft)}
+													{...stylex.props(s.draft)}
 													d={curve(
 														portPoint(draft().from, at()),
 														draft().to
@@ -252,19 +252,19 @@ export default function FlowCanvas() {
 										{([key, node]) => {
 											const Icon = dynamic(() => node.icon)
 											return (
-												<FlowParts.Node value={key} {...stylex.attrs(s.node)}>
-													<span {...stylex.attrs(s.icon)}>
+												<FlowParts.Node value={key} {...stylex.props(s.node)}>
+													<span {...stylex.props(s.icon)}>
 														<Icon size={16} aria-hidden="true" />
 													</span>
-													<span {...stylex.attrs(s.text)}>
-														<span {...stylex.attrs(s.title)}>{node.title}</span>
-														<span {...stylex.attrs(s.kind)}>{node.kind}</span>
+													<span {...stylex.props(s.text)}>
+														<span {...stylex.props(s.title)}>{node.title}</span>
+														<span {...stylex.props(s.kind)}>{node.kind}</span>
 													</span>
 													<For each={node.ports}>
 														{(side) => (
 															<FlowParts.Port
 																value={`${key}:${side}`}
-																{...stylex.attrs(s.port, s[side])}
+																{...stylex.props(s.port, s[side])}
 															/>
 														)}
 													</For>
@@ -273,20 +273,20 @@ export default function FlowCanvas() {
 										}}
 									</For>
 								</FlowParts.World>
-								<p {...stylex.attrs(s.hint)}>
+								<p {...stylex.props(s.hint)}>
 									Drag from a port to connect · C on a node
 								</p>
-								<div {...stylex.attrs(s.tools)}>
-									<FlowParts.Zoom value="out" {...stylex.attrs(s.tool)}>
+								<div {...stylex.props(s.tools)}>
+									<FlowParts.Zoom value="out" {...stylex.props(s.tool)}>
 										<IconZoomOut size={16} />
 									</FlowParts.Zoom>
-									<FlowParts.Readout {...stylex.attrs(s.readout)}>
+									<FlowParts.Readout {...stylex.props(s.readout)}>
 										{(readout) => `${readout.percent}%`}
 									</FlowParts.Readout>
-									<FlowParts.Zoom value="in" {...stylex.attrs(s.tool)}>
+									<FlowParts.Zoom value="in" {...stylex.props(s.tool)}>
 										<IconZoomIn size={16} />
 									</FlowParts.Zoom>
-									<FlowParts.Zoom value="fit" {...stylex.attrs(s.tool)}>
+									<FlowParts.Zoom value="fit" {...stylex.props(s.tool)}>
 										<IconMaximize2 size={16} />
 									</FlowParts.Zoom>
 								</div>

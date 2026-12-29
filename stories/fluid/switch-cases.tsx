@@ -26,7 +26,7 @@ const dynamic = stylex.create({
  */
 export function SwitchBare() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Switch aria-label="Bluetooth" />
 			<Switch aria-label="Hotspot" disabled />
 			<Switch aria-label="Location" defaultChecked />
@@ -52,7 +52,7 @@ export function SwitchForm() {
 	const [reason, setReason] = createSignal('none')
 	return (
 		<form
-			{...stylex.attrs(s.column)}
+			{...stylex.props(s.column)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const entries = [...new FormData(event.currentTarget)].map(
@@ -72,7 +72,7 @@ export function SwitchForm() {
 				}
 			/>
 			<Switch label="Accept the policy" name="policy" required />
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button({ variant: 'primary' })}>
 					Save
 				</button>
@@ -98,7 +98,7 @@ export function SwitchOutsideLabels() {
 	const [submitted, setSubmitted] = createSignal('none')
 	return (
 		<form
-			{...stylex.attrs(s.column)}
+			{...stylex.props(s.column)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const entries = [...new FormData(event.currentTarget)].map(
@@ -107,17 +107,17 @@ export function SwitchOutsideLabels() {
 				setSubmitted(entries.join('&') || 'nothing')
 			}}
 		>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<label for="airplane-mode">Airplane mode</label>
 				<Switch id="airplane-mode" name="airplane" />
 			</div>
-			<fieldset disabled={disabled()} {...stylex.attrs(s.column)}>
+			<fieldset disabled={disabled()} {...stylex.props(s.column)}>
 				<legend>Sharing</legend>
 				<Switch label="Share location" name="location" defaultChecked />
 				<Switch aria-label="Share contacts" name="contacts" />
 			</fieldset>
 			<Switch label="Disabled on its own" name="own" disabled />
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -145,7 +145,7 @@ export function SwitchController() {
 	const [checked, setChecked] = createSignal(true)
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -177,7 +177,7 @@ export function SwitchSaving() {
 	const [saving, setSaving] = createSignal(false)
 	let pending = false
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Switch
 				label="Automatic backups"
 				controller={backups}
@@ -203,7 +203,7 @@ export function SwitchSaving() {
 /** Right to left: the thumb travels toward the start, and the drag follows it. */
 export function SwitchRtl() {
 	return (
-		<div dir="rtl" {...stylex.attrs(s.column)}>
+		<div dir="rtl" {...stylex.props(s.column)}>
 			<Switch label="مزامنة" />
 			<Switch label="إشعارات" defaultChecked />
 		</div>
@@ -217,7 +217,7 @@ export function SwitchRtl() {
 export function SwitchNativeProps() {
 	const [keys, setKeys] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Switch
 				id="native-switch"
 				data-testid="native-switch"
@@ -253,7 +253,7 @@ export function SwitchDynamicStyles() {
 	const [wide, setWide] = createSignal(false)
 	const width = () => (wide() ? '48px' : '40px')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}

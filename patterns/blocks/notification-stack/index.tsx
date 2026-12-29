@@ -84,7 +84,7 @@ export function NotificationStack(props: NotificationStackProps) {
 		<Show
 			when={items().length}
 			fallback={
-				<div class={[stylex.attrs(s.empty).class, props.class]}>
+				<div class={[stylex.props(s.empty).class, props.class]}>
 					<IconBellOff size={16} />
 					{props.emptyLabel ?? 'All caught up'}
 				</div>
@@ -102,7 +102,7 @@ export function NotificationStack(props: NotificationStackProps) {
 						? `${items().length} notifications. ${props.expandedLabel ?? 'View all'}.`
 						: `${items().length} notifications. Expand notifications.`
 				}
-				class={[stylex.attrs(s.root).class, props.class]}
+				class={[stylex.props(s.root).class, props.class]}
 				onPointerEnter={(event) => {
 					if (hover.enter(event)) setExpanded(true)
 				}}
@@ -141,17 +141,17 @@ export function NotificationStack(props: NotificationStackProps) {
 				<span
 					aria-hidden="true"
 					data-stack-placeholder
-					{...stylex.attrs(s.placeholder)}
+					{...stylex.props(s.placeholder)}
 				/>
-				<span {...stylex.attrs(s.layer)}>
+				<span {...stylex.props(s.layer)}>
 					<span
 						data-stack-background
 						aria-hidden="true"
-						{...stylex.attrs(s.background)}
+						{...stylex.props(s.background)}
 					/>
 					<span
 						class={[
-							stylex.attrs(s.stack, expanded() ? null : s.collapsedStack).class,
+							stylex.props(s.stack, expanded() ? null : s.collapsedStack).class,
 							props.classNames?.stack,
 						]}
 					>
@@ -159,7 +159,7 @@ export function NotificationStack(props: NotificationStackProps) {
 							{(item, index) => (
 								<span
 									data-stack-card
-									class={[stylex.attrs(s.card).class, props.classNames?.card]}
+									class={[stylex.props(s.card).class, props.classNames?.card]}
 									style={{
 										'z-index': visible().length - index(),
 										'grid-row': expanded() ? index() + 1 : 1,
@@ -176,20 +176,20 @@ export function NotificationStack(props: NotificationStackProps) {
 					</span>
 					<span
 						data-stack-footer
-						class={[stylex.attrs(s.footer).class, props.classNames?.footer]}
+						class={[stylex.props(s.footer).class, props.classNames?.footer]}
 					>
 						<span
-							class={[stylex.attrs(s.count).class, props.classNames?.count]}
+							class={[stylex.props(s.count).class, props.classNames?.count]}
 						>
 							{items().length}
 						</span>
-						<span {...stylex.attrs(s.label)}>
+						<span {...stylex.props(s.label)}>
 							<ActionSwapRollText value={expanded() ? 'expanded' : 'collapsed'}>
 								<Show
 									when={expanded()}
 									fallback={props.collapsedLabel ?? 'Notifications'}
 								>
-									<span {...stylex.attrs(s.viewAll)}>
+									<span {...stylex.props(s.viewAll)}>
 										{props.expandedLabel ?? 'View all'}
 										<IconArrowUpRight size={16} />
 									</span>
@@ -210,17 +210,17 @@ function NotificationContent(props: {
 	return (
 		<span
 			class={[
-				stylex.attrs(s.content, props.hidden && s.invisible).class,
+				stylex.props(s.content, props.hidden && s.invisible).class,
 				props.classNames?.content,
 			]}
 		>
-			<span {...stylex.attrs(s.heading)}>
-				<span class={[stylex.attrs(s.title).class, props.classNames?.title]}>
+			<span {...stylex.props(s.heading)}>
+				<span class={[stylex.props(s.title).class, props.classNames?.title]}>
 					{props.item.title}
 				</span>
 				<Show when={props.item.trailing}>
 					<span
-						class={[stylex.attrs(s.trailing).class, props.classNames?.trailing]}
+						class={[stylex.props(s.trailing).class, props.classNames?.trailing]}
 					>
 						{props.item.trailing}
 					</span>
@@ -229,7 +229,7 @@ function NotificationContent(props: {
 			<Show when={props.item.description}>
 				<span
 					class={[
-						stylex.attrs(s.description).class,
+						stylex.props(s.description).class,
 						props.classNames?.description,
 					]}
 				>

@@ -218,7 +218,7 @@ function memberColumns(actions: {
 			accessorKey: 'lastActive',
 			header: header('Last active'),
 			cell: (ctx) => (
-				<span {...stylex.attrs(s.nowrap)}>
+				<span {...stylex.props(s.nowrap)}>
 					{shortDay(ctx.row.original.lastActive)}
 				</span>
 			),
@@ -268,7 +268,7 @@ export default function DataTableTeam() {
 		getRowId: (m) => m.id,
 	})
 	return (
-		<div {...stylex.attrs(s.page)}>
+		<div {...stylex.props(s.page)}>
 			<DataTableToolbar>
 				<DataTableTitle as="h3">Team</DataTableTitle>
 				<DataTableSpacer />
@@ -330,7 +330,7 @@ export default function DataTableTeam() {
 				}}
 			/>
 			<DataTablePagination table={dt} pageSizes={[]} />
-			<p {...stylex.attrs(s.status)}>{history.lastStep() ?? ''}</p>
+			<p {...stylex.props(s.status)}>{history.lastStep() ?? ''}</p>
 		</div>
 	)
 }

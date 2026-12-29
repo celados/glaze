@@ -12,7 +12,6 @@ import { scrollFadeStyles as fade } from '../styles/scroll-fade.stylex'
 import { tabsStyles as s } from '../styles/tabs.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { touch } from '../styles/touch'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/tabs`: the Fluid Functionalism Tabs look (`subtle`)
 // and Glaze's `underline`, one function per part. The raw styles are
@@ -168,6 +167,6 @@ export function tabsStyle(
 	const list = tabsStyleList(options)
 	const bound = {} as Record<TabsPart, TabsPartStyle>
 	for (const part of Object.keys(list) as TabsPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

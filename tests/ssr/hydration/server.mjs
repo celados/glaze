@@ -3,16 +3,16 @@ import solid from '@solidjs/vite-plugin'
 // uses, then hydrated by the browser (tests/ssr/hydration/hydration.spec.ts).
 // The vitest SSR gate cannot cover this: the Solid plugin forces a
 // non-hydratable compile under vitest.
-import stylex from '@stylexjs/unplugin'
+import { stylex } from '@stylexjs/stylex/vite'
 import { createServer as createHttpServer } from 'node:http'
 import { createServer } from 'vite'
 
 import { worktreePort } from '../../../scripts/worktree.mjs'
-import { viteOptions } from '../../../src/vite.js'
+import { layers } from '../../../src/vite.js'
 
 const vite = await createServer({
 	configFile: false,
-	plugins: [stylex.vite(viteOptions(process.cwd())), solid({ ssr: true })],
+	plugins: [stylex({ layers }), solid({ ssr: true })],
 	resolve: { dedupe: ['solid-js', '@solidjs/web'] },
 	ssr: { noExternal: ['solid-js', '@solidjs/web'] },
 	// Middleware mode has no index.html to scan, so without entries Vite finds
@@ -38,6 +38,16 @@ const vite = await createServer({
 		hmr: { port: worktreePort('ssrHydrationHmr') },
 	},
 })
+// In dev Vite puts CSS on the page with JavaScript, after the server's HTML has
+// painted. A framework inlines it for the first paint, and so does this server;
+// Vite's client takes the element over by its `data-vite-dev-id`.
+async function styleTag() {
+	const sheet = '@stylexjs/stylex/sheet.css'
+	const { id } = await vite.pluginContainer.resolveId(sheet)
+	const { code } = await vite.transformRequest(`${id}?direct`)
+	return `<style data-vite-dev-id="${id}">${code}</style>`
+}
+
 const server = createHttpServer(async (request, response) => {
 	const path = new URL(request.url, 'http://localhost').pathname
 	if (path !== '/') {
@@ -48,7 +58,10 @@ const server = createHttpServer(async (request, response) => {
 		const { render } = await vite.ssrLoadModule(
 			'/tests/ssr/hydration/entry-server.tsx',
 		)
-		const html = await vite.transformIndexHtml(path, render())
+		const html = await vite.transformIndexHtml(
+			path,
+			render().replace('</head>', `${await styleTag()}</head>`),
+		)
 		response
 			.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' })
 			.end(html)

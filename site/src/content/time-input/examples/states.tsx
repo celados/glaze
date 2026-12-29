@@ -14,7 +14,7 @@ const s = stylex.create({
 
 export default function TimeInputStates() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Disabled</FieldLabel>
 				<TimeInput disabled defaultValue="09:30" />

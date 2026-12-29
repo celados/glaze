@@ -2,7 +2,7 @@ import * as stylex from '@stylexjs/stylex'
 
 // Touch targets (WCAG 2.5.8): under a coarse pointer a control reaches 44px
 // without changing its layout box. Compose these before the control's own
-// styles: `stylex.attrs(touch.target, s.control)`.
+// styles: `stylex.props(touch.target, s.control)`.
 //
 // The query is a literal on purpose: an imported `defineConsts` media key
 // compiles to a `var(--hash)` placeholder that ranks +3000 and skips StyleX's

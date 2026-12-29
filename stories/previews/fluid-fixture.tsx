@@ -91,10 +91,10 @@ export function fluidRootClasses(options: {
 	size: SizeName
 	fixture: boolean
 	/** A mode bundle in place of `themes[mode]` (a tinted gray's). */
-	modeBundle?: Parameters<typeof stylex.attrs>
-	extra?: Parameters<typeof stylex.attrs>
+	modeBundle?: Parameters<typeof stylex.props>
+	extra?: Parameters<typeof stylex.props>
 }): string[] {
-	const root = stylex.attrs(
+	const root = stylex.props(
 		...(options.modeBundle ?? themes[options.mode]),
 		...(options.extra ?? []),
 		shapeThemes[options.shape],
@@ -126,12 +126,12 @@ export function FluidStage(props: {
 	const params = { mode: untrack(() => props.mode) }
 	const [mounted, setMounted] = createSignal(true)
 	return (
-		<div {...stylex.attrs(props.fixture ? s.stage : s.inline)}>
+		<div {...stylex.props(props.fixture ? s.stage : s.inline)}>
 			<Show when={props.unmount}>
 				<button
 					type="button"
 					data-fluid-unmount
-					{...stylex.attrs(s.unmount)}
+					{...stylex.props(s.unmount)}
 					onClick={() => setMounted(false)}
 				>
 					Unmount
@@ -141,7 +141,7 @@ export function FluidStage(props: {
 				<div
 					data-fluid-case={id}
 					data-ready={ready() ? '' : undefined}
-					{...stylex.attrs(s.region)}
+					{...stylex.props(s.region)}
 				>
 					{id === 'fluid-button' ? (
 						<ButtonCase loading={params.mode === 'loading'} />
@@ -294,7 +294,7 @@ function SelectCase(props: { mode: string }) {
 		mode === 'empty' ? null : selectInitial,
 	)
 	return (
-		<div {...stylex.attrs(s.select)}>
+		<div {...stylex.props(s.select)}>
 			<Select
 				items={selectData}
 				value={value()}
@@ -343,7 +343,7 @@ function SliderCase(props: { mode: string }) {
 		props.mode === 'features' ? sliderRows.features : sliderRows.default,
 	)
 	return (
-		<div {...stylex.attrs(s.sliders)}>
+		<div {...stylex.props(s.sliders)}>
 			<For each={rows}>
 				{(row) => (
 					<div data-key={row.key}>
@@ -371,7 +371,7 @@ function SliderCase(props: { mode: string }) {
 
 function SwitchCase() {
 	return (
-		<div {...stylex.attrs(s.switches)}>
+		<div {...stylex.props(s.switches)}>
 			<For each={switchRows}>
 				{(row) => (
 					<Switch
@@ -391,7 +391,7 @@ function ButtonCase(props: { loading: boolean }) {
 		<Show
 			when={!props.loading}
 			fallback={
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						aria-busy="true"
@@ -415,10 +415,10 @@ function ButtonCase(props: { loading: boolean }) {
 				</div>
 			}
 		>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<For each={buttonRows}>
 					{(row) => (
-						<div data-row={row.variant} {...stylex.attrs(s.row)}>
+						<div data-row={row.variant} {...stylex.props(s.row)}>
 							<For each={row.items}>
 								{(item) => {
 									const Icon = dynamic(() =>

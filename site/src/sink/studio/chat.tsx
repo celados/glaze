@@ -197,17 +197,17 @@ const s = stylex.create({
 /** Follows new messages while at the bottom; scroll up and they wait behind a "new messages" button. */
 export default function StickyChat() {
 	return (
-		<ThreadParts.Root {...stylex.attrs(s.chat)}>
+		<ThreadParts.Root {...stylex.props(s.chat)}>
 			{(state) => (
 				<>
-					<header {...stylex.attrs(s.head)}>
+					<header {...stylex.props(s.head)}>
 						<Avatar name="Inês Duarte" color="warning" aria-hidden="true" />
-						<span {...stylex.attrs(s.who)}>
-							<span {...stylex.attrs(s.name)}>Inês Duarte</span>
-							<span {...stylex.attrs(s.sub)}>Clay studio</span>
+						<span {...stylex.props(s.who)}>
+							<span {...stylex.props(s.name)}>Inês Duarte</span>
+							<span {...stylex.props(s.sub)}>Clay studio</span>
 						</span>
 					</header>
-					<div {...stylex.attrs(s.wrap)}>
+					<div {...stylex.props(s.wrap)}>
 						<ScrollArea styles={s.logFrame}>
 							<ThreadParts.Log
 								aria-label="Messages with Inês"
@@ -222,7 +222,7 @@ export default function StickyChat() {
 								<For each={state.messages}>
 									{(message, index) => (
 										<div
-											{...stylex.attrs(s.msg)}
+											{...stylex.props(s.msg)}
 											data-from={message.from}
 											data-last={
 												state.messages[index() + 1]?.from !== message.from
@@ -231,13 +231,13 @@ export default function StickyChat() {
 											}
 											data-fresh={message.fresh ? '' : undefined}
 										>
-											<p {...stylex.attrs(s.bubble)}>{message.text}</p>
+											<p {...stylex.props(s.bubble)}>{message.text}</p>
 											<Show
 												when={
 													state.messages[index() + 1]?.from !== message.from
 												}
 											>
-												<span {...stylex.attrs(s.time)}>{message.time}</span>
+												<span {...stylex.props(s.time)}>{message.time}</span>
 											</Show>
 										</div>
 									)}
@@ -260,7 +260,7 @@ export default function StickyChat() {
 							{state.newBelow === 1 ? 'message' : 'messages'}
 						</ThreadParts.Jump>
 					</div>
-					<div {...stylex.attrs(s.compose)}>
+					<div {...stylex.props(s.compose)}>
 						<ThreadParts.Input
 							aria-label="Message"
 							placeholder="Message Inês"
@@ -273,12 +273,12 @@ export default function StickyChat() {
 							<IconSend size={16} aria-hidden="true" />
 						</ThreadParts.Send>
 					</div>
-					<div {...stylex.attrs(s.foot)}>
+					<div {...stylex.props(s.foot)}>
 						<span
-							{...stylex.attrs(s.follow)}
+							{...stylex.props(s.follow)}
 							data-following={state.following ? '' : undefined}
 						>
-							<span {...stylex.attrs(s.light)} aria-hidden="true" />
+							<span {...stylex.props(s.light)} aria-hidden="true" />
 							{state.following ? 'Following' : 'Paused'}
 						</span>
 						<ThreadParts.Reply

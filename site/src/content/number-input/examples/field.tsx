@@ -12,7 +12,7 @@ const s = stylex.create({ column: { width: '100%', maxWidth: 176 } })
 
 export default function NumberInputField() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Seats</FieldLabel>
 				<NumberInput defaultValue={5} min={1} max={50}>

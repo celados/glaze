@@ -21,12 +21,12 @@ const s = stylex.create({
 
 export default function ChromaticTextRevealExample() {
 	return (
-		<div {...stylex.attrs(s.container)}>
+		<div {...stylex.props(s.container)}>
 			<ChromaticTextReveal
 				prefix="Motion that feels"
 				words={['natural.', 'intentional.', 'alive.']}
 				startOnView={false}
-				class={stylex.attrs(s.text).class}
+				class={stylex.props(s.text).class}
 			/>
 		</div>
 	)

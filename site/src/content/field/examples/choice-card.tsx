@@ -19,7 +19,7 @@ const s = stylex.create({ column: { width: 384, maxWidth: '100%' } })
 
 export default function FieldChoiceCard() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FieldGroup>
 				<FieldLabel>
 					<Field name="kubernetes" orientation="horizontal" render={asSpan}>

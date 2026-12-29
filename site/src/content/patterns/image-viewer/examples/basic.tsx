@@ -38,7 +38,7 @@ const images = [
 
 export default function ImageViewerBasic() {
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<ImageViewer images={images} label="Landscapes" />
 		</div>
 	)

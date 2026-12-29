@@ -180,15 +180,15 @@ function Sum(props: {
 }) {
 	return (
 		<div
-			{...stylex.attrs(
+			{...stylex.props(
 				s.line,
 				!props.total && s.sum,
 				props.first && s.firstSum,
 				props.total && s.totalLine,
 			)}
 		>
-			<dt {...stylex.attrs(s.dt, props.total && s.dtStrong)}>{props.label}</dt>
-			<dd {...stylex.attrs(s.dd)}>{money(props.amount)}</dd>
+			<dt {...stylex.props(s.dt, props.total && s.dtStrong)}>{props.label}</dt>
+			<dd {...stylex.props(s.dd)}>{money(props.amount)}</dd>
 		</div>
 	)
 }
@@ -196,19 +196,19 @@ function Sum(props: {
 /** Each order is a disclosure whose panel animates to its own measured height. */
 export default function Receipts() {
 	return (
-		<div {...stylex.attrs(s.orders)}>
-			<p {...stylex.attrs(s.head)}>Orders</p>
+		<div {...stylex.props(s.orders)}>
+			<p {...stylex.props(s.head)}>Orders</p>
 			<For each={orders}>
 				{(order, index) => (
 					<Receipt.Root defaultOpen={index() === 0}>
-						<section {...stylex.attrs(s.order)}>
-							<Receipt.Trigger {...stylex.attrs(s.trigger)}>
-								<span {...stylex.attrs(s.text)}>
-									<span {...stylex.attrs(s.id)}>Order #{order.id}</span>
-									<span {...stylex.attrs(s.meta)}>
+						<section {...stylex.props(s.order)}>
+							<Receipt.Trigger {...stylex.props(s.trigger)}>
+								<span {...stylex.props(s.text)}>
+									<span {...stylex.props(s.id)}>Order #{order.id}</span>
+									<span {...stylex.props(s.meta)}>
 										{order.date} ·{' '}
 										<span
-											{...stylex.attrs(
+											{...stylex.props(
 												order.status === 'Refunded' && s.refunded,
 											)}
 										>
@@ -216,27 +216,27 @@ export default function Receipts() {
 										</span>
 									</span>
 								</span>
-								<span {...stylex.attrs(s.total)}>
+								<span {...stylex.props(s.total)}>
 									{money(subtotalOf(order) * 1.08)}
 								</span>
 								<IconChevronDown
 									size={14}
 									aria-hidden="true"
-									{...stylex.attrs(s.caret)}
+									{...stylex.props(s.caret)}
 								/>
 							</Receipt.Trigger>
-							<Receipt.Panel {...stylex.attrs(s.panel)}>
-								<dl {...stylex.attrs(s.lines)}>
+							<Receipt.Panel {...stylex.props(s.panel)}>
+								<dl {...stylex.props(s.lines)}>
 									<For each={order.lines}>
 										{(line) => (
-											<div {...stylex.attrs(s.line)}>
-												<dt {...stylex.attrs(s.dt)}>
+											<div {...stylex.props(s.line)}>
+												<dt {...stylex.props(s.dt)}>
 													{line.item}
 													<Show when={line.qty > 1}>
-														<span {...stylex.attrs(s.qty)}> × {line.qty}</span>
+														<span {...stylex.props(s.qty)}> × {line.qty}</span>
 													</Show>
 												</dt>
-												<dd {...stylex.attrs(s.dd)}>
+												<dd {...stylex.props(s.dd)}>
 													{money(line.qty * line.price)}
 												</dd>
 											</div>

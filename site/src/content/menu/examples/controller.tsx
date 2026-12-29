@@ -26,7 +26,7 @@ export default function MenuShared() {
 	const menu = createMenuController<Doc>()
 	const [picked, setPicked] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<For each={docs}>
 				{(doc) => (
 					<MenuTrigger
@@ -51,7 +51,7 @@ export default function MenuShared() {
 					<MenuItem value="delete" label="Delete" destructive />
 				</MenuContent>
 			</Menu>
-			<p {...stylex.attrs(s.readout)}>Picked: {picked()}</p>
+			<p {...stylex.props(s.readout)}>Picked: {picked()}</p>
 		</div>
 	)
 }

@@ -38,7 +38,7 @@ const steps: { label: string; status: TimelineStatus }[] = [
 export function TimelineComposed() {
 	const t = timelineStyle()
 	return (
-		<div {...stylex.attrs(s.column, s.wide)}>
+		<div {...stylex.props(s.column, s.wide)}>
 			<Timeline aria-label="Composed" orientation="horizontal" {...t.root()}>
 				<For each={steps}>
 					{(step) => (

@@ -1,8 +1,7 @@
 import { Smoke } from '../smoke'
 
-// A lazy route with its own stylesheet: without `cssInjectionTarget` StyleX's
-// sheet can land in this route's CSS and every other page ships unstyled
-// (tooling/stylex-entry-css.ts).
+// A lazy route with its own stylesheet: StyleX's sheet stays the document's,
+// and never lands in this route's CSS.
 import '../prose.css'
 
 export default function Prose() {

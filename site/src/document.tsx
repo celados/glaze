@@ -6,6 +6,7 @@ import { htmlClass, readSettings } from './lib/settings-context'
 import { page } from './styles/page'
 
 import '@celados/glaze/reset.css'
+import '@stylexjs/stylex/sheet.css'
 import '@celados/glaze/markdown.css'
 import '@celados/glaze/chart.css'
 import './styles/base.css'
@@ -21,7 +22,7 @@ export default function Document(props: ParentProps) {
 			<head>
 				<Head />
 			</head>
-			<body {...stylex.attrs(page.body)}>{props.children}</body>
+			<body {...stylex.props(page.body)}>{props.children}</body>
 		</html>
 	)
 }
@@ -32,12 +33,6 @@ function Head() {
 			<meta charset="utf-8" />
 			<meta name="viewport" content="width=device-width, initial-scale=1" />
 			<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-			{import.meta.env.DEV && (
-				<>
-					<link rel="stylesheet" href="/virtual:stylex.css" />
-					<script type="module" src="/@id/virtual:stylex:runtime" />
-				</>
-			)}
 			<HydrationScript />
 		</>
 	)

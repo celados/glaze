@@ -19,7 +19,7 @@ export default function ActionSwapRoll() {
 	const [theme, setTheme] = createSignal('light')
 	const [cta, setCta] = createSignal('idle')
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<ActionSwapRollButton
 				items={[
 					{ id: 'idle', label: 'Save' },

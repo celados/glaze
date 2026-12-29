@@ -73,14 +73,14 @@ export default function RoomType() {
 	const chosen = () => rooms.find((item) => item.value === room())
 	const look = selectStyle()
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<Field name="room">
 				<FieldLabel>Room type</FieldLabel>
 				<Select items={rooms} value={room()} onValueChange={setRoom}>
 					<div {...look.wrapper()}>
 						<SelectTrigger {...look.trigger()}>
 							<SelectValue {...look.value()} />
-							<span {...stylex.attrs(s.price, s.triggerPrice)}>
+							<span {...stylex.props(s.price, s.triggerPrice)}>
 								{chosen() ? `$${chosen()!.price}` : ''}
 							</span>
 							<svg
@@ -110,18 +110,18 @@ export default function RoomType() {
 								>
 									<span {...look.itemText(s.text)}>
 										<SelectItemText>{item.label}</SelectItemText>
-										<span {...stylex.attrs(s.note)}>{item.note}</span>
+										<span {...stylex.props(s.note)}>{item.note}</span>
 									</span>
-									<span {...stylex.attrs(s.price)}>${item.price}</span>
+									<span {...stylex.props(s.price)}>${item.price}</span>
 								</SelectItem>
 							)}
 						</For>
 					</SelectContent>
 				</Select>
 			</Field>
-			<p {...stylex.attrs(s.total)}>
+			<p {...stylex.props(s.total)}>
 				<span>2 nights</span>
-				<strong {...stylex.attrs(s.sum)}>
+				<strong {...stylex.props(s.sum)}>
 					{chosen() ? `$${chosen()!.price * 2}` : '—'}
 				</strong>
 			</p>

@@ -213,7 +213,7 @@ function FileRows(props: { items: TreeItemData[] }) {
 									<Show
 										when={item.children}
 										fallback={
-											<Icon aria-hidden="true" {...stylex.attrs(s.icon)} />
+											<Icon aria-hidden="true" {...stylex.props(s.icon)} />
 										}
 									>
 										<Show
@@ -221,13 +221,13 @@ function FileRows(props: { items: TreeItemData[] }) {
 											fallback={
 												<IconFolder
 													aria-hidden="true"
-													{...stylex.attrs(s.icon)}
+													{...stylex.props(s.icon)}
 												/>
 											}
 										>
 											<IconFolderOpen
 												aria-hidden="true"
-												{...stylex.attrs(s.icon)}
+												{...stylex.props(s.icon)}
 											/>
 										</Show>
 									</Show>
@@ -268,7 +268,7 @@ export default function MusicFolder() {
 	)
 	const folder = () => selected()?.split('/').slice(0, -1).join(' / ')
 	return (
-		<div {...stylex.attrs(s.files)}>
+		<div {...stylex.props(s.files)}>
 			<ScrollArea styles={s.treeFrame}>
 				<ScrollAreaViewport>
 					<ScrollAreaContent>
@@ -291,34 +291,34 @@ export default function MusicFolder() {
 				<ScrollAreaScrollbar />
 			</ScrollArea>
 			<Separator orientation="vertical" />
-			<div {...stylex.attrs(s.preview)} aria-live="polite">
+			<div {...stylex.props(s.preview)} aria-live="polite">
 				<Show
 					when={item()}
 					fallback={
-						<span {...stylex.attrs(text.sub)}>
+						<span {...stylex.props(text.sub)}>
 							Select a file to see its details.
 						</span>
 					}
 				>
 					{(current) => (
 						<>
-							<span {...stylex.attrs(s.previewIcon)}>
+							<span {...stylex.props(s.previewIcon)}>
 								<PreviewIcon size={14} aria-hidden="true" />
 							</span>
-							<span {...stylex.attrs(s.name)}>{current().label}</span>
-							<span {...stylex.attrs(text.sub)}>{folder() || 'Library'}</span>
-							<dl {...stylex.attrs(s.facts)}>
-								<dt {...stylex.attrs(s.dt)}>Kind</dt>
-								<dd {...stylex.attrs(s.dd)}>{meta()?.kind ?? 'Folder'}</dd>
-								<dt {...stylex.attrs(s.dt)}>Size</dt>
-								<dd {...stylex.attrs(s.dd, s.mono)}>
+							<span {...stylex.props(s.name)}>{current().label}</span>
+							<span {...stylex.props(text.sub)}>{folder() || 'Library'}</span>
+							<dl {...stylex.props(s.facts)}>
+								<dt {...stylex.props(s.dt)}>Kind</dt>
+								<dd {...stylex.props(s.dd)}>{meta()?.kind ?? 'Folder'}</dd>
+								<dt {...stylex.props(s.dt)}>Size</dt>
+								<dd {...stylex.props(s.dd, s.mono)}>
 									{meta()?.size ?? `${current().children?.length ?? 0} items`}
 								</dd>
 								<Show when={meta()}>
 									{(found) => (
 										<>
-											<dt {...stylex.attrs(s.dt)}>Details</dt>
-											<dd {...stylex.attrs(s.dd, s.mono)}>{found().extra}</dd>
+											<dt {...stylex.props(s.dt)}>Details</dt>
+											<dd {...stylex.props(s.dd, s.mono)}>{found().extra}</dd>
 										</>
 									)}
 								</Show>

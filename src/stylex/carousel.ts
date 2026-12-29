@@ -9,7 +9,6 @@ import { carouselStyles as c } from '../styles/carousel.stylex'
 import { fluidHoverStyles } from '../styles/fluid-hover.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 
 /** A part's style list: StyleX's `StyleXStyles` rejects nested conditions. */
 const ordered = (...styles: unknown[]) => styles as StyleXStyles[]
@@ -113,6 +112,6 @@ export function carouselStyle(
 	const list = carouselStyleList(options)
 	const parts = {} as Record<CarouselPart, CarouselPartStyle>
 	for (const part of Object.keys(list) as CarouselPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

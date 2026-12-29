@@ -189,34 +189,34 @@ const s = stylex.create({
 export default function Deploys() {
 	const [note, setNote] = createSignal('')
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.head)}>
-				<p {...stylex.attrs(s.title)}>Deployments</p>
-				<output {...stylex.attrs(s.note)}>{note()}</output>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.head)}>
+				<p {...stylex.props(s.title)}>Deployments</p>
+				<output {...stylex.props(s.note)}>{note()}</output>
 			</div>
-			<ul {...stylex.attrs(s.list)}>
+			<ul {...stylex.props(s.list)}>
 				<For each={deployRows}>
 					{(row, i) => (
-						<li {...stylex.attrs(s.row, i() > 0 && s.ruled)}>
-							<span {...stylex.attrs(s.status)}>
+						<li {...stylex.props(s.row, i() > 0 && s.ruled)}>
+							<span {...stylex.props(s.status)}>
 								<span
 									aria-hidden="true"
-									{...stylex.attrs(s.dot, s[row.status])}
+									{...stylex.props(s.dot, s[row.status])}
 								/>
 								{row.status}
 							</span>
-							<span {...stylex.attrs(s.msg)}>
-								<span {...stylex.attrs(s.text)}>{row.message}</span>
-								<span {...stylex.attrs(s.sha)}>{row.sha}</span>
+							<span {...stylex.props(s.msg)}>
+								<span {...stylex.props(s.text)}>{row.message}</span>
+								<span {...stylex.props(s.sha)}>{row.sha}</span>
 							</span>
-							<span {...stylex.attrs(s.branch)}>
+							<span {...stylex.props(s.branch)}>
 								<IconGitBranch
 									aria-hidden="true"
-									{...stylex.attrs(s.branchIcon)}
+									{...stylex.props(s.branchIcon)}
 								/>
-								<span {...stylex.attrs(s.branchText)}>{row.branch}</span>
+								<span {...stylex.props(s.branchText)}>{row.branch}</span>
 							</span>
-							<span {...stylex.attrs(s.age)}>{row.age}</span>
+							<span {...stylex.props(s.age)}>{row.age}</span>
 							<Menu
 								onAction={(value) =>
 									setNote(deployActions[value]?.(row.sha) ?? '')

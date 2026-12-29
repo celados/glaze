@@ -83,14 +83,14 @@ export default function Bags() {
 	const [priority, setPriority] = createSignal(false)
 	const total = () => (bags() ?? 0) * 35 + (priority() ? 18 : 0)
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.row)}>
-				<span {...stylex.attrs(s.icon)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.row)}>
+				<span {...stylex.props(s.icon)}>
 					<IconBox size={16} aria-hidden="true" />
 				</span>
-				<span {...stylex.attrs(s.text)}>
+				<span {...stylex.props(s.text)}>
 					Checked bags
-					<span {...stylex.attrs(s.sub)}>23 kg each · $35</span>
+					<span {...stylex.props(s.sub)}>23 kg each · $35</span>
 				</span>
 				<NumberInput
 					value={bags()}
@@ -106,18 +106,18 @@ export default function Bags() {
 					</NumberInputGroup>
 				</NumberInput>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Checkbox
 					label="Priority boarding"
 					checked={priority()}
 					onCheckedChange={(next) => setPriority(next === true)}
 					styles={s.check}
 				/>
-				<span {...stylex.attrs(s.add)}>+$18</span>
+				<span {...stylex.props(s.add)}>+$18</span>
 			</div>
-			<p {...stylex.attrs(s.total)}>
+			<p {...stylex.props(s.total)}>
 				<span>Extras</span>
-				<strong {...stylex.attrs(s.sum)}>${total()}</strong>
+				<strong {...stylex.props(s.sum)}>${total()}</strong>
 			</p>
 		</div>
 	)

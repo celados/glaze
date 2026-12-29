@@ -21,7 +21,7 @@ import { previewStyles as p } from './final-blocks-preview.stylex'
 import { createItems, PAGE_SIZE, MAX_ITEMS } from './gallery-data'
 export function BloomMenuPreview() {
 	return (
-		<div {...stylex.attrs(p.bloom)}>
+		<div {...stylex.props(p.bloom)}>
 			<BloomMenu />
 		</div>
 	)
@@ -29,9 +29,9 @@ export function BloomMenuPreview() {
 function EqBars() {
 	const ref = motion(attachIslandEqualizer)
 	return (
-		<span ref={ref} aria-hidden="true" {...stylex.attrs(p.equalizer)}>
+		<span ref={ref} aria-hidden="true" {...stylex.props(p.equalizer)}>
 			<For each={[0, 0.18, 0.09, 0.27]}>
-				{(delay) => <span data-eq-delay={delay} {...stylex.attrs(p.bar)} />}
+				{(delay) => <span data-eq-delay={delay} {...stylex.props(p.bar)} />}
 			</For>
 		</span>
 	)
@@ -50,65 +50,65 @@ export function DynamicIslandPreview() {
 		return () => clearInterval(id)
 	})
 	return (
-		<div {...stylex.attrs(p.island)}>
-			<div {...stylex.attrs(p.islandZone)}>
+		<div {...stylex.props(p.island)}>
+			<div {...stylex.props(p.islandZone)}>
 				<DynamicIsland
 					view={view()}
 					compact={
 						<>
-							<span {...stylex.attrs(p.greenDot)} />
+							<span {...stylex.props(p.greenDot)} />
 							<span>9:41</span>
 						</>
 					}
 				>
 					<DynamicIslandView id="call" styles={p.call}>
-						<div {...stylex.attrs(p.column)}>
-							<span {...stylex.attrs(p.caption)}>Incoming call</span>
-							<span {...stylex.attrs(p.caller)}>Saurabh</span>
+						<div {...stylex.props(p.column)}>
+							<span {...stylex.props(p.caption)}>Incoming call</span>
+							<span {...stylex.props(p.caller)}>Saurabh</span>
 						</div>
-						<div {...stylex.attrs(p.callActions)}>
+						<div {...stylex.props(p.callActions)}>
 							<button
 								type="button"
 								aria-label="Decline"
 								onClick={() => setView(null)}
-								{...stylex.attrs(p.callButton, p.decline)}
+								{...stylex.props(p.callButton, p.decline)}
 							>
-								<IconPhoneOff {...stylex.attrs(p.icon)} />
+								<IconPhoneOff {...stylex.props(p.icon)} />
 							</button>
 							<button
 								type="button"
 								aria-label="Accept"
 								onClick={() => setView(null)}
-								{...stylex.attrs(p.callButton, p.accept)}
+								{...stylex.props(p.callButton, p.accept)}
 							>
-								<IconPhone {...stylex.attrs(p.icon)} />
+								<IconPhone {...stylex.props(p.icon)} />
 							</button>
 						</div>
 					</DynamicIslandView>
 					<DynamicIslandView id="timer" styles={p.timer}>
-						<IconTimer {...stylex.attrs(p.timerIcon)} />
-						<span {...stylex.attrs(p.caption)}>Timer</span>
+						<IconTimer {...stylex.props(p.timerIcon)} />
+						<span {...stylex.props(p.caption)}>Timer</span>
 						<NumberTicker
 							value={seconds()}
 							format={formatClock}
 							startOnView={false}
 							duration={0.5}
-							class={stylex.attrs(p.ticker).class}
+							class={stylex.props(p.ticker).class}
 						/>
 					</DynamicIslandView>
 					<DynamicIslandView id="music" styles={p.timer}>
-						<span {...stylex.attrs(p.musicIcon)}>
-							<IconMusic {...stylex.attrs(p.icon)} />
+						<span {...stylex.props(p.musicIcon)}>
+							<IconMusic {...stylex.props(p.icon)} />
 						</span>
-						<div {...stylex.attrs(p.musicCopy)}>
-							<span {...stylex.attrs(p.song)}>Midnight City</span>
-							<span {...stylex.attrs(p.artist)}>M83</span>
+						<div {...stylex.props(p.musicCopy)}>
+							<span {...stylex.props(p.song)}>Midnight City</span>
+							<span {...stylex.props(p.artist)}>M83</span>
 						</div>
 						<EqBars />
 					</DynamicIslandView>
 				</DynamicIsland>
 			</div>
-			<div {...stylex.attrs(p.controls)}>
+			<div {...stylex.props(p.controls)}>
 				<button
 					type="button"
 					onClick={() => setView('call')}
@@ -172,23 +172,23 @@ export function InfiniteMasonryPreview() {
 		setLoading(false)
 	}
 	return (
-		<div {...stylex.attrs(p.gallery)}>
-			<div {...stylex.attrs(p.galleryHeader)}>
+		<div {...stylex.props(p.gallery)}>
+			<div {...stylex.props(p.galleryHeader)}>
 				<div>
-					<p {...stylex.attrs(p.galleryTitle)}>Visual index</p>
-					<p {...stylex.attrs(p.galleryCaption)}>
+					<p {...stylex.props(p.galleryTitle)}>Visual index</p>
+					<p {...stylex.props(p.galleryCaption)}>
 						Scroll to load the next page
 					</p>
 				</div>
-				<p {...stylex.attrs(p.count)}>{items().length} items</p>
+				<p {...stylex.props(p.count)}>{items().length} items</p>
 			</div>
 			<InfiniteMasonry
 				items={items()}
 				getItemKey={(item) => item.id}
 				renderItem={(item) => (
-					<figure {...stylex.attrs(p.figure)}>
+					<figure {...stylex.props(p.figure)}>
 						<div
-							{...stylex.attrs(p.imageFrame)}
+							{...stylex.props(p.imageFrame)}
 							style={{ height: `${item().imageHeight}px` }}
 						>
 							<img
@@ -196,12 +196,12 @@ export function InfiniteMasonryPreview() {
 								alt={item().title}
 								loading="lazy"
 								sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
-								{...stylex.attrs(p.image)}
+								{...stylex.props(p.image)}
 							/>
 						</div>
-						<figcaption {...stylex.attrs(p.figcaption)}>
-							<p {...stylex.attrs(p.itemTitle)}>{item().title}</p>
-							<p {...stylex.attrs(p.category)}>{item().category}</p>
+						<figcaption {...stylex.props(p.figcaption)}>
+							<p {...stylex.props(p.itemTitle)}>{item().title}</p>
+							<p {...stylex.props(p.category)}>{item().category}</p>
 						</figcaption>
 					</figure>
 				)}

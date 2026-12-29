@@ -44,7 +44,7 @@ const submit =
 /** `orientation="vertical"`: the bottom is the minimum, ArrowUp increases. */
 export function SliderVertical() {
 	return (
-		<div {...stylex.attrs(s.tall)}>
+		<div {...stylex.props(s.tall)}>
 			<Slider orientation="vertical" defaultValue={50} label="Bass" />
 			<Slider
 				orientation="vertical"
@@ -60,7 +60,7 @@ export function SliderVertical() {
 /** Right to left: the minimum is on the right, ArrowLeft increases. */
 export function SliderRtl() {
 	return (
-		<div dir="rtl" {...stylex.attrs(s.column)}>
+		<div dir="rtl" {...stylex.props(s.column)}>
 			<Slider defaultValue={30} label="الصوت" />
 			<Slider defaultValue={[20, 60]} label="السعر" />
 			<Slider defaultValue={40} label="السطوع" variant="scrubber" />
@@ -98,8 +98,8 @@ export function SliderForm() {
 	const [submitted, setSubmitted] = createSignal('none')
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<form id={id} {...stylex.attrs(s.column)} onSubmit={submit(setSubmitted)}>
+		<div {...stylex.props(s.column)}>
+			<form id={id} {...stylex.props(s.column)} onSubmit={submit(setSubmitted)}>
 				<Slider
 					name="price"
 					defaultValue={[200, 800]}
@@ -126,7 +126,7 @@ export function SliderForm() {
 				step={5}
 				label="Distance"
 			/>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" form={id} {...button({ variant: 'primary' })}>
 					Save
 				</button>
@@ -150,13 +150,13 @@ export function SliderFieldset() {
 	const [disabled, setDisabled] = createSignal(true)
 	const [submitted, setSubmitted] = createSignal('none')
 	return (
-		<form {...stylex.attrs(s.column)} onSubmit={submit(setSubmitted)}>
-			<fieldset disabled={disabled()} {...stylex.attrs(s.column)}>
+		<form {...stylex.props(s.column)} onSubmit={submit(setSubmitted)}>
+			<fieldset disabled={disabled()} {...stylex.props(s.column)}>
 				<legend>Audio</legend>
 				<Slider name="gain" defaultValue={30} label="Gain" />
 				<Slider name="mix" defaultValue={[10, 90]} label="Mix" />
 			</fieldset>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -184,8 +184,8 @@ export function SliderController() {
 	const [value, setValue] = createSignal(40)
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -231,7 +231,7 @@ export function SliderCommit() {
 	const [changes, setChanges] = createSignal(0)
 	const [commits, setCommits] = createSignal<string[]>([])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Slider
 				defaultValue={50}
 				label="Brightness"
@@ -279,7 +279,7 @@ export function SliderMinGap() {
 export function SliderRail() {
 	const [hue, setHue] = createSignal(200)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Slider
 				value={hue()}
 				onValueChange={(next) => setHue(next)}
@@ -323,7 +323,7 @@ export function SliderNativeProps() {
 		setPhases((list) => [...list, `${name}:${event.eventPhase}:${slot}`])
 	}
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Slider
 				id="native-slider"
 				data-testid="native-slider"
@@ -378,7 +378,7 @@ export function SliderNativeProps() {
  */
 export function SliderField() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Brightness</FieldLabel>
 				<Slider defaultValue={60} />
@@ -450,7 +450,7 @@ export function SliderValueList() {
 		return (
 			<form
 				dir={lab.rtl ? 'rtl' : 'ltr'}
-				{...stylex.attrs(lab.vertical ? s.tall : s.column)}
+				{...stylex.props(lab.vertical ? s.tall : s.column)}
 			>
 				{/* `Slider<number>`: the lab's value is a number or an array. */}
 				<Slider<number>
@@ -475,17 +475,17 @@ export function SliderValueList() {
 		)
 	}
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<form ref={form} onSubmit={apply} {...stylex.attrs(s.column)}>
-				<label {...stylex.attrs(s.labField)}>
+		<div {...stylex.props(s.column)}>
+			<form ref={form} onSubmit={apply} {...stylex.props(s.column)}>
+				<label {...stylex.props(s.labField)}>
 					Steps
 					<input name="steps" value={first.steps} {...input()} />
 				</label>
-				<label {...stylex.attrs(s.labField)}>
+				<label {...stylex.props(s.labField)}>
 					Value
 					<input name="value" value={first.value} {...input()} />
 				</label>
-				<div {...stylex.attrs(s.row, s.wrap)}>
+				<div {...stylex.props(s.row, s.wrap)}>
 					<Checkbox name="controlled" label="Controlled" />
 					<Checkbox name="vertical" label="Vertical" />
 					<Checkbox name="rtl" label="Right to left" />

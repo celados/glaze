@@ -9,7 +9,7 @@ const s = stylex.create({
 
 export default function InputButton() {
 	return (
-		<form {...stylex.attrs(s.row)} onSubmit={(event) => event.preventDefault()}>
+		<form {...stylex.props(s.row)} onSubmit={(event) => event.preventDefault()}>
 			<input
 				type="email"
 				placeholder="you@company.com"

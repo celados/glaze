@@ -21,7 +21,7 @@ const booked = [3, 4, 5, 11, 12].map(fromToday)
 export default function DatePickerBooked() {
 	const [stay, setStay] = createSignal<DatePickerValue>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<DatePicker
 				today={TODAY}
 				mode="range"

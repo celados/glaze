@@ -52,8 +52,8 @@ export default function AnimatedBadgeBasic() {
 		return () => clearInterval(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.stage)}>
 				<AnimatedBadge
 					status={cycle[index()]!.status}
 					size="md"
@@ -62,7 +62,7 @@ export default function AnimatedBadgeBasic() {
 					{cycle[index()]!.label}
 				</AnimatedBadge>
 			</div>
-			<div {...stylex.attrs(s.grid)}>
+			<div {...stylex.props(s.grid)}>
 				<For each={samples}>
 					{(sample) => (
 						<AnimatedBadge status={sample.status} size="sm">

@@ -99,10 +99,10 @@ export default function MotionTiers() {
 		return () => cancelAnimationFrame(frame)
 	})
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<For each={tiers}>
 				{(tier) => (
-					<div {...stylex.attrs(s.tier)}>
+					<div {...stylex.props(s.tier)}>
 						<div {...text({}, s.head)}>
 							<span {...text({ weight: 'semibold' })}>{tier.name}</span>
 							<span {...text({ tone: 'muted' }, s.meta)}>{tier.meta}</span>
@@ -114,10 +114,10 @@ export default function MotionTiers() {
 							type="button"
 							aria-label={`Run the ${tier.name} spring`}
 							onClick={() => setAtEnd((value) => !value)}
-							{...stylex.attrs(s.track)}
+							{...stylex.props(s.track)}
 						>
-							<span {...stylex.attrs(s.runner, tier.spring, atEnd() && s.end)}>
-								<span {...stylex.attrs(s.ball)} />
+							<span {...stylex.props(s.runner, tier.spring, atEnd() && s.end)}>
+								<span {...stylex.props(s.ball)} />
 							</span>
 						</button>
 					</div>

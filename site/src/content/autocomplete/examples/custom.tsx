@@ -44,7 +44,7 @@ const look = autocompleteStyle()
 
 export default function AutocompleteCustom() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Autocomplete items={pages.map(([label]) => label)} defaultValue="menu">
 				<AutocompleteInput
 					placeholder="Jump to a page…"
@@ -72,7 +72,7 @@ export default function AutocompleteCustom() {
 											</For>
 										)}
 									</AutocompleteItemText>
-									<span {...stylex.attrs(s.group)}>{groups.get(label)}</span>
+									<span {...stylex.props(s.group)}>{groups.get(label)}</span>
 								</AutocompleteItem>
 							)}
 						</For>

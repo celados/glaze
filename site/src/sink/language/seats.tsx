@@ -121,28 +121,28 @@ const s = stylex.create({
 /** A keyboard grid: arrows skip the taken seats, Enter takes one. */
 export default function Seats() {
 	return (
-		<SeatRoot {...stylex.attrs(s.root)}>
+		<SeatRoot {...stylex.props(s.root)}>
 			{(state) => (
 				<>
-					<div {...stylex.attrs(s.head)}>
-						<p {...stylex.attrs(s.flight)}>AY 131</p>
-						<p {...stylex.attrs(s.route)}>Helsinki → Singapore</p>
+					<div {...stylex.props(s.head)}>
+						<p {...stylex.props(s.flight)}>AY 131</p>
+						<p {...stylex.props(s.route)}>Helsinki → Singapore</p>
 					</div>
-					<div aria-hidden="true" {...stylex.attrs(s.grid)}>
+					<div aria-hidden="true" {...stylex.props(s.grid)}>
 						<span />
 						<For each={SEAT_LETTERS}>
 							{(letter, col) => (
-								<span {...stylex.attrs(s.label, col() === 3 && s.aisle)}>
+								<span {...stylex.props(s.label, col() === 3 && s.aisle)}>
 									{letter}
 								</span>
 							)}
 						</For>
 					</div>
-					<SeatCabin aria-label="Cabin seats" {...stylex.attrs(s.cabin)}>
+					<SeatCabin aria-label="Cabin seats" {...stylex.props(s.cabin)}>
 						<For each={ROWS}>
 							{(row) => (
-								<div role="row" {...stylex.attrs(s.grid)}>
-									<span aria-hidden="true" {...stylex.attrs(s.label)}>
+								<div role="row" {...stylex.props(s.grid)}>
+									<span aria-hidden="true" {...stylex.props(s.label)}>
 										{row + FIRST_ROW}
 									</span>
 									<For each={SEAT_LETTERS}>
@@ -151,7 +151,7 @@ export default function Seats() {
 												id={`lg-seat-${row}-${col()}`}
 												row={row}
 												col={col()}
-												{...stylex.attrs(s.seat, col() === 3 && s.aisle)}
+												{...stylex.props(s.seat, col() === 3 && s.aisle)}
 											/>
 										)}
 									</For>
@@ -159,12 +159,12 @@ export default function Seats() {
 							)}
 						</For>
 					</SeatCabin>
-					<div {...stylex.attrs(s.foot)}>
-						<p {...stylex.attrs(s.pick)}>
+					<div {...stylex.props(s.foot)}>
+						<p {...stylex.props(s.pick)}>
 							<Show when={state.seat} fallback="Choose a seat">
 								{(seat) => (
 									<>
-										<strong {...stylex.attrs(s.pickSeat)}>
+										<strong {...stylex.props(s.pickSeat)}>
 											{seatName(seat().row, seat().col)}
 										</strong>{' '}
 										{seatKind(seat().col)}

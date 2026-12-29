@@ -83,7 +83,7 @@ const s = stylex.create({
 export default function Outline() {
 	let root: HTMLElement | undefined
 	return (
-		<OutlineParts.Root ref={(el) => (root = el)} {...stylex.attrs(s.outline)}>
+		<OutlineParts.Root ref={(el) => (root = el)} {...stylex.props(s.outline)}>
 			{(state) => {
 				createFlip(
 					() => root,
@@ -94,11 +94,11 @@ export default function Outline() {
 				return (
 					<For each={state.rows} keyed={(row) => row.key}>
 						{(row, index) => (
-							<OutlineParts.Row value={row().key} {...stylex.attrs(s.row)}>
+							<OutlineParts.Row value={row().key} {...stylex.props(s.row)}>
 								<IconGripVertical
 									size={14}
 									aria-hidden="true"
-									{...stylex.attrs(s.grip)}
+									{...stylex.props(s.grip)}
 								/>
 								<Show
 									when={isParent(index())}
@@ -106,14 +106,14 @@ export default function Outline() {
 										<IconRectangleHorizontal
 											size={14}
 											aria-hidden="true"
-											{...stylex.attrs(s.icon)}
+											{...stylex.props(s.icon)}
 										/>
 									}
 								>
 									<IconFolder
 										size={14}
 										aria-hidden="true"
-										{...stylex.attrs(s.icon)}
+										{...stylex.props(s.icon)}
 									/>
 								</Show>
 								<span>{OUTLINE[row().key]}</span>

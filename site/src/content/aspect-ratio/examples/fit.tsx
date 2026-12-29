@@ -30,14 +30,14 @@ const landscape = `data:image/svg+xml,${encodeURIComponent(
 
 export default function AspectRatioFit() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={['cover', 'contain'] as const}>
 				{(fit) => (
-					<figure {...stylex.attrs(s.figure)}>
+					<figure {...stylex.props(s.figure)}>
 						<div {...aspectRatio({ ratio: 1 }, s.frame)}>
 							<img src={landscape} alt="" {...aspectRatioFill({ fit })} />
 						</div>
-						<figcaption {...stylex.attrs(s.caption)}>{fit}</figcaption>
+						<figcaption {...stylex.props(s.caption)}>{fit}</figcaption>
 					</figure>
 				)}
 			</For>

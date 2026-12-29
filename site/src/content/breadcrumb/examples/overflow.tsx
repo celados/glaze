@@ -97,8 +97,8 @@ export default function BreadcrumbOverflow() {
 	let drag: { x: number; width: number } | undefined
 	const resize = (next: number) => setWidth(Math.min(560, Math.max(200, next)))
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.frame(width()))}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.frame(width()))}>
 				<nav aria-label="Breadcrumb" {...b.root()}>
 					<ol ref={(el) => (list = el)} {...b.list()}>
 						<For each={shown()}>
@@ -165,12 +165,12 @@ export default function BreadcrumbOverflow() {
 						if (drag) resize(drag.width + (event.clientX - drag.x) * 2)
 					}}
 					onPointerUp={() => (drag = undefined)}
-					{...stylex.attrs(s.handle)}
+					{...stylex.props(s.handle)}
 				>
-					<span {...stylex.attrs(s.grip)} />
+					<span {...stylex.props(s.grip)} />
 				</div>
 			</div>
-			<p {...stylex.attrs(s.hint)}>Drag the edge to resize</p>
+			<p {...stylex.props(s.hint)}>Drag the edge to resize</p>
 		</div>
 	)
 }

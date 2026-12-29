@@ -155,7 +155,7 @@ const s = stylex.create({
 /** Type to fuzzy-rank, ArrowDown into the grid, arrows move, Enter or a click reacts. */
 export default function EmojiPicker() {
 	return (
-		<EmojiParts.Root {...stylex.attrs(s.emoji)}>
+		<EmojiParts.Root {...stylex.props(s.emoji)}>
 			{(state) => {
 				const results = createMemo(() => rankEmoji(state.query))
 				const rows = createMemo(() =>
@@ -173,21 +173,21 @@ export default function EmojiPicker() {
 					)?.[1]
 				return (
 					<>
-						<label {...stylex.attrs(s.search)}>
+						<label {...stylex.props(s.search)}>
 							<IconSearch size={16} aria-hidden="true" />
 							<EmojiParts.Search
 								aria-label="Search emoji"
 								placeholder="Search emoji"
-								{...stylex.attrs(s.input)}
+								{...stylex.props(s.input)}
 							/>
 						</label>
 						<ScrollArea styles={s.gridFrame}>
 							<ScrollAreaViewport styles={s.fill}>
 								<ScrollAreaContent>
-									<EmojiParts.Grid aria-label="Emoji" {...stylex.attrs(s.grid)}>
+									<EmojiParts.Grid aria-label="Emoji" {...stylex.props(s.grid)}>
 										<For each={rows()} keyed={false}>
 											{(row, r) => (
-												<div role="row" {...stylex.attrs(s.row)}>
+												<div role="row" {...stylex.props(s.row)}>
 													<For each={row()} keyed={false}>
 														{(entry, c) => (
 															<EmojiParts.Cell
@@ -195,7 +195,7 @@ export default function EmojiPicker() {
 																row={r}
 																col={c}
 																aria-label={entry()[1]}
-																{...stylex.attrs(s.cell)}
+																{...stylex.props(s.cell)}
 															>
 																{entry()[0]}
 															</EmojiParts.Cell>
@@ -205,7 +205,7 @@ export default function EmojiPicker() {
 											)}
 										</For>
 										<Show when={results().length === 0}>
-											<p {...stylex.attrs(s.none)}>
+											<p {...stylex.props(s.none)}>
 												No emoji for “{state.query}”
 											</p>
 										</Show>
@@ -214,14 +214,14 @@ export default function EmojiPicker() {
 							</ScrollAreaViewport>
 							<ScrollAreaScrollbar />
 						</ScrollArea>
-						<div {...stylex.attrs(s.foot)} aria-live="off">
+						<div {...stylex.props(s.foot)} aria-live="off">
 							<Show
 								when={shown()}
 								fallback={
 									<Show when={state.picked}>
-										<span {...stylex.attrs(s.big)}>{state.picked}</span>
-										<span {...stylex.attrs(s.name)}>
-											<span {...stylex.attrs(s.dim)}>Reacted with</span>{' '}
+										<span {...stylex.props(s.big)}>{state.picked}</span>
+										<span {...stylex.props(s.name)}>
+											<span {...stylex.props(s.dim)}>Reacted with</span>{' '}
 											{pickedName()}
 										</span>
 									</Show>
@@ -229,8 +229,8 @@ export default function EmojiPicker() {
 							>
 								{(entry) => (
 									<>
-										<span {...stylex.attrs(s.big)}>{entry()[0]}</span>
-										<span {...stylex.attrs(s.name)}>{entry()[1]}</span>
+										<span {...stylex.props(s.big)}>{entry()[0]}</span>
+										<span {...stylex.props(s.name)}>{entry()[1]}</span>
 									</>
 								)}
 							</Show>

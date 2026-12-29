@@ -114,23 +114,23 @@ export default function InfiniteMasonryBasic() {
 		}, 650)
 	}
 	return (
-		<div {...stylex.attrs(s.gallery)}>
-			<div {...stylex.attrs(s.header)}>
+		<div {...stylex.props(s.gallery)}>
+			<div {...stylex.props(s.header)}>
 				<div>
-					<p {...stylex.attrs(s.title)}>Visual index</p>
-					<p {...stylex.attrs(s.caption)}>Scroll to load the next page</p>
+					<p {...stylex.props(s.title)}>Visual index</p>
+					<p {...stylex.props(s.caption)}>Scroll to load the next page</p>
 				</div>
-				<p {...stylex.attrs(s.count)}>{items().length} items</p>
+				<p {...stylex.props(s.count)}>{items().length} items</p>
 			</div>
 			<InfiniteMasonry
 				items={items()}
 				getItemKey={(item) => item.id}
 				renderItem={(item) => (
-					<figure {...stylex.attrs(s.figure)}>
-						<div {...stylex.attrs(s.art(item().height, item().hue))} />
-						<figcaption {...stylex.attrs(s.figcaption)}>
+					<figure {...stylex.props(s.figure)}>
+						<div {...stylex.props(s.art(item().height, item().hue))} />
+						<figcaption {...stylex.props(s.figcaption)}>
 							<span>{item().title}</span>
-							<span {...stylex.attrs(s.category)}>{item().category}</span>
+							<span {...stylex.props(s.category)}>{item().category}</span>
 						</figcaption>
 					</figure>
 				)}

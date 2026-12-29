@@ -17,8 +17,8 @@ const s = stylex.create({
 // A blue region: `color` sets one component apart from the region's brand.
 export default function ThemingColor() {
 	return (
-		<div {...stylex.attrs(...blue.system, s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(...blue.system, s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button type="button" {...button()}>
 					Publish
 				</button>
@@ -32,7 +32,7 @@ export default function ThemingColor() {
 					High contrast
 				</button>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Switch label="Brand" defaultChecked />
 				<Switch label="Success" color="success" defaultChecked />
 				<Switch label="Gray" color="gray" defaultChecked />

@@ -25,7 +25,7 @@ export default function SlideActionButtonBasic() {
 	let timer: number | undefined
 	onCleanup(() => clearTimeout(timer))
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<SlideActionButton
 				completeLabel="Ready"
 				onComplete={() => {
@@ -36,7 +36,7 @@ export default function SlideActionButtonBasic() {
 			>
 				Slide to continue
 			</SlideActionButton>
-			<p {...stylex.attrs(s.notice)} aria-live="polite">
+			<p {...stylex.props(s.notice)} aria-live="polite">
 				{done() ? 'Action completed' : 'Drag the arrow to the end'}
 			</p>
 		</div>

@@ -7,7 +7,7 @@ const s = stylex.create({ column: { width: 400, maxWidth: '100%' } })
 export default function FileInputBasic() {
 	const [files, setFiles] = createSignal<File[]>([])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FileInput
 				multiple
 				hint="Or paste them from your clipboard."

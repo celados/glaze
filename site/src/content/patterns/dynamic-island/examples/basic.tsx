@@ -98,10 +98,10 @@ function Equalizer() {
 		<span
 			ref={motion(attachIslandEqualizer)}
 			aria-hidden="true"
-			{...stylex.attrs(s.equalizer)}
+			{...stylex.props(s.equalizer)}
 		>
 			<For each={[0, 0.18, 0.09, 0.27]}>
-				{(delay) => <span data-eq-delay={delay} {...stylex.attrs(s.bar)} />}
+				{(delay) => <span data-eq-delay={delay} {...stylex.props(s.bar)} />}
 			</For>
 		</span>
 	)
@@ -121,65 +121,65 @@ export default function DynamicIslandBasic() {
 	})
 	const control = button({ size: 'compact', variant: 'secondary' })
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.zone)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.zone)}>
 				<DynamicIsland
 					view={view()}
 					compact={
 						<>
-							<span {...stylex.attrs(s.dot)} />
+							<span {...stylex.props(s.dot)} />
 							<span>9:41</span>
 						</>
 					}
 				>
 					<DynamicIslandView id="call" styles={s.call}>
-						<div {...stylex.attrs(s.stack)}>
-							<span {...stylex.attrs(s.caption)}>Incoming call</span>
-							<span {...stylex.attrs(s.caller)}>Ada Lovelace</span>
+						<div {...stylex.props(s.stack)}>
+							<span {...stylex.props(s.caption)}>Incoming call</span>
+							<span {...stylex.props(s.caller)}>Ada Lovelace</span>
 						</div>
-						<div {...stylex.attrs(s.actions)}>
+						<div {...stylex.props(s.actions)}>
 							<button
 								type="button"
 								aria-label="Decline"
 								onClick={() => setView(null)}
-								{...stylex.attrs(s.round, s.decline)}
+								{...stylex.props(s.round, s.decline)}
 							>
-								<IconPhoneOff {...stylex.attrs(s.icon)} />
+								<IconPhoneOff {...stylex.props(s.icon)} />
 							</button>
 							<button
 								type="button"
 								aria-label="Accept"
 								onClick={() => setView(null)}
-								{...stylex.attrs(s.round, s.accept)}
+								{...stylex.props(s.round, s.accept)}
 							>
-								<IconPhone {...stylex.attrs(s.icon)} />
+								<IconPhone {...stylex.props(s.icon)} />
 							</button>
 						</div>
 					</DynamicIslandView>
 					<DynamicIslandView id="timer" styles={s.row}>
-						<IconTimer {...stylex.attrs(s.timerIcon)} />
-						<span {...stylex.attrs(s.caption)}>Timer</span>
+						<IconTimer {...stylex.props(s.timerIcon)} />
+						<span {...stylex.props(s.caption)}>Timer</span>
 						<NumberTicker
 							value={seconds()}
 							format={clock}
 							startOnView={false}
 							duration={0.5}
-							class={stylex.attrs(s.ticker).class}
+							class={stylex.props(s.ticker).class}
 						/>
 					</DynamicIslandView>
 					<DynamicIslandView id="music" styles={s.row}>
-						<span {...stylex.attrs(s.art)}>
-							<IconMusic {...stylex.attrs(s.icon)} />
+						<span {...stylex.props(s.art)}>
+							<IconMusic {...stylex.props(s.icon)} />
 						</span>
-						<div {...stylex.attrs(s.stack)}>
-							<span {...stylex.attrs(s.song)}>Midnight City</span>
-							<span {...stylex.attrs(s.artist)}>M83</span>
+						<div {...stylex.props(s.stack)}>
+							<span {...stylex.props(s.song)}>Midnight City</span>
+							<span {...stylex.props(s.artist)}>M83</span>
 						</div>
 						<Equalizer />
 					</DynamicIslandView>
 				</DynamicIsland>
 			</div>
-			<div {...stylex.attrs(s.controls)}>
+			<div {...stylex.props(s.controls)}>
 				<button type="button" onClick={() => setView('call')} {...control}>
 					Call
 				</button>

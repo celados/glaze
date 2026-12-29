@@ -26,15 +26,15 @@ const s = stylex.create({
 
 function Labeled(props: { label: string; children: JSX.Element }) {
 	return (
-		<label {...stylex.attrs(s.row)}>
-			<span {...stylex.attrs(s.label)}>{props.label}</span>
+		<label {...stylex.props(s.row)}>
+			<span {...stylex.props(s.label)}>{props.label}</span>
 			{props.children}
 		</label>
 	)
 }
 
 const Page = (props: { children: JSX.Element }) => (
-	<div data-testid="input-preview" {...stylex.attrs(s.column)}>
+	<div data-testid="input-preview" {...stylex.props(s.column)}>
 		{props.children}
 	</div>
 )

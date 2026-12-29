@@ -1,12 +1,11 @@
-import { viteOptions } from '@celados/glaze/vite'
+import { layers } from '@celados/glaze/vite'
 import { cloudflare } from '@cloudflare/vite-plugin'
 import solid from '@solidjs/vite-plugin'
-import stylex from '@stylexjs/unplugin'
+import { stylex } from '@stylexjs/stylex/vite'
 import { fileRoutes } from 'filesystem-routing/vite'
 import { defineConfig } from 'vite-plus'
 
 import { clientBuildOnce } from '../verification/start/tooling/client-build-once'
-import { stylexEntryCss } from '../verification/start/tooling/stylex-entry-css'
 import { changelogModule } from './vite/changelog'
 import { exampleCode } from './vite/example-code'
 import { patternSource } from './vite/pattern-source'
@@ -31,11 +30,6 @@ const UNBUNDLED = [
 // up front keeps `dev` from re-optimizing (and reloading) mid-request.
 const SCAN = ['src/{app,document}.tsx', 'src/routes/**/*.{ts,tsx}']
 
-const entryCss = stylexEntryCss({
-	client: 'virtual_solid-ssr-entry-client',
-	ssr: 'virtual_solid-ssr-handler-impl',
-})
-
 export default defineConfig({
 	root: dir,
 	cacheDir: '../node_modules/.vite-site',
@@ -46,11 +40,7 @@ export default defineConfig({
 		exampleCode(),
 		changelogModule(repo),
 		patternSource(`${repo}/patterns`),
-		stylex.vite({
-			...viteOptions(repo),
-			cssInjectionTarget: entryCss.target,
-		}),
-		entryCss.plugin,
+		stylex({ layers }),
 		solid({
 			start: {
 				app: './src/app.tsx',

@@ -11,7 +11,6 @@ import { onPage } from '../styles/ground.stylex'
 import { surfaceBg, surfaceShadow } from '../styles/surface.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 import { surfaceLevel } from './surface'
 
 // `@celados/glaze/stylex/dialog`: the Fluid dialog, one function per part, for
@@ -130,6 +129,6 @@ export function dialogStyle(
 	const list = dialogStyleList(options)
 	const parts = {} as Record<DialogPart, DialogPartStyle>
 	for (const part of Object.keys(list) as DialogPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

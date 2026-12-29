@@ -121,32 +121,32 @@ export default function Presence() {
 	const rows = menuStyle()
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.who)}>
-				<span {...stylex.attrs(s.avatarWrap)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.who)}>
+				<span {...stylex.props(s.avatarWrap)}>
 					<Avatar initials="HN" size="lg" styles={s.avatar} />
 					<span
 						aria-hidden="true"
 						data-status={status()}
-						{...stylex.attrs(s.dot, tone[status()], s.badge)}
+						{...stylex.props(s.dot, tone[status()], s.badge)}
 					/>
 				</span>
-				<span {...stylex.attrs(s.text)}>
-					<span {...stylex.attrs(s.name)}>Hana Novak</span>
-					<span {...stylex.attrs(s.role)}>Infra · Prague</span>
+				<span {...stylex.props(s.text)}>
+					<span {...stylex.props(s.name)}>Hana Novak</span>
+					<span {...stylex.props(s.role)}>Infra · Prague</span>
 				</span>
 			</div>
 			<StatusPopup.Root>
 				<StatusPopup.Trigger {...button({ variant: 'secondary' }, s.trigger)}>
-					<span aria-hidden="true" {...stylex.attrs(s.dot, tone[status()])} />
+					<span aria-hidden="true" {...stylex.props(s.dot, tone[status()])} />
 					{current().label}
 					<Show when={current().until}>
-						<span {...stylex.attrs(s.until)}>{current().until}</span>
+						<span {...stylex.props(s.until)}>{current().until}</span>
 					</Show>
-					<IconChevronDown aria-hidden="true" {...stylex.attrs(s.caret)} />
+					<IconChevronDown aria-hidden="true" {...stylex.props(s.caret)} />
 				</StatusPopup.Trigger>
 				<StatusPopup.Content {...pop.content(s.pop)} aria-label="Set status">
-					<div {...stylex.attrs(s.body)}>
+					<div {...stylex.props(s.body)}>
 						<For each={presence}>
 							{(p) => (
 								<StatusPopup.Close
@@ -156,11 +156,11 @@ export default function Presence() {
 								>
 									<span
 										aria-hidden="true"
-										{...stylex.attrs(s.dot, tone[p.id])}
+										{...stylex.props(s.dot, tone[p.id])}
 									/>
-									<span {...stylex.attrs(s.label)}>{p.label}</span>
+									<span {...stylex.props(s.label)}>{p.label}</span>
 									<Show when={p.until}>
-										<span {...stylex.attrs(s.until, s.untilSmall)}>
+										<span {...stylex.props(s.until, s.untilSmall)}>
 											{p.until}
 										</span>
 									</Show>

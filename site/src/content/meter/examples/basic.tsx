@@ -13,7 +13,7 @@ const s = stylex.create({
 
 export default function MeterBasic() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Meter value={68}>
 				<MeterLabel>Storage used</MeterLabel>
 				<MeterValue />

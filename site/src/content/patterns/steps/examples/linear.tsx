@@ -8,7 +8,7 @@ const s = stylex.create({ box: { width: 480 } })
 
 export default function Linear() {
 	return (
-		<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.box)}>
 			<Steps items={setupSteps} completed={setupCompleted} linear progress />
 		</div>
 	)

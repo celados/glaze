@@ -40,7 +40,7 @@ export default function FileDiffBasic() {
 		return () => clearTimeout(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<FileDiff
 				file="src/runner.ts"
 				lines={lines.slice(0, count())}

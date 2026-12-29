@@ -114,17 +114,17 @@ export default function BranchRename() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.card)}>
-				<span {...stylex.attrs(s.icon)}>
-					<IconGitBranch aria-hidden="true" {...stylex.attrs(s.glyph)} />
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.card)}>
+				<span {...stylex.props(s.icon)}>
+					<IconGitBranch aria-hidden="true" {...stylex.props(s.glyph)} />
 				</span>
-				<span {...stylex.attrs(s.text)}>
-					<span {...stylex.attrs(s.name)}>{branch()}</span>
-					<span {...stylex.attrs(s.meta)}>{note()}</span>
+				<span {...stylex.props(s.text)}>
+					<span {...stylex.props(s.name)}>{branch()}</span>
+					<span {...stylex.props(s.meta)}>{note()}</span>
 				</span>
-				<span {...stylex.attrs(s.pr)}>
-					<IconGitPullRequest aria-hidden="true" {...stylex.attrs(s.glyph)} />
+				<span {...stylex.props(s.pr)}>
+					<IconGitPullRequest aria-hidden="true" {...stylex.props(s.glyph)} />
 					Draft pull request · 2 reviewers
 				</span>
 				<Menu
@@ -183,7 +183,7 @@ export default function BranchRename() {
 							styles={s.mono}
 						/>
 					</Field>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<DialogClose
 							render={(props) => (
 								<button {...props} {...button({ variant: 'ghost' })}>

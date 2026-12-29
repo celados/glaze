@@ -9,7 +9,6 @@ import { fluidHoverStyles } from '../styles/fluid-hover.stylex'
 import { paginationStyles as s } from '../styles/pagination.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/pagination`: the Fluid Functionalism pager look, one
 // function per part. The raw styles are src/styles/pagination.stylex.ts; the
@@ -150,6 +149,6 @@ export function paginationStyle(
 	const list = paginationStyleList(options)
 	const bound = {} as Record<PaginationPart, PaginationPartStyle>
 	for (const part of Object.keys(list) as PaginationPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

@@ -39,7 +39,7 @@ const items: MenuData = [
 export default function MenuFromData() {
 	const [picked, setPicked] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Menu items={items} onAction={(value) => setPicked(value)}>
 				<MenuTrigger
 					render={(props) => (
@@ -50,7 +50,7 @@ export default function MenuFromData() {
 				/>
 				<MenuContent />
 			</Menu>
-			<p {...stylex.attrs(s.readout)}>Picked: {picked()}</p>
+			<p {...stylex.props(s.readout)}>Picked: {picked()}</p>
 		</div>
 	)
 }

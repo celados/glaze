@@ -19,7 +19,7 @@ const s = stylex.create({
 
 export default function ProgressIndeterminate() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Progress value={null}>
 				<ProgressLabel>Preparing export</ProgressLabel>
 				<ProgressTrack>

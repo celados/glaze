@@ -44,7 +44,7 @@ function Vertical(props: { variant: TabsVariant }) {
 			<For each={items}>
 				{(item) => (
 					<TabsPanel value={item.value}>
-						<p {...stylex.attrs(s.panel)}>{item.label} settings.</p>
+						<p {...stylex.props(s.panel)}>{item.label} settings.</p>
 					</TabsPanel>
 				)}
 			</For>
@@ -55,7 +55,7 @@ function Vertical(props: { variant: TabsVariant }) {
 /** One vertical Tabs per variant. */
 export function TabsVerticalExample(props: { variant?: TabsVariant }) {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<For
 				each={
 					props.variant ? [props.variant] : (['subtle', 'underline'] as const)

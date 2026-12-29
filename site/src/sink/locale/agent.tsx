@@ -327,7 +327,7 @@ export default function AgentFill() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.agent)}>
+		<div {...stylex.props(s.agent)}>
 			{/* A new key remounts the form, back to its defaults, before each run. */}
 			<For each={[formKey()]}>
 				{() => (
@@ -336,12 +336,12 @@ export default function AgentFill() {
 							form = el
 						}}
 						onSubmit={(event) => event.preventDefault()}
-						{...stylex.attrs(s.form)}
+						{...stylex.props(s.form)}
 					>
-						<p {...stylex.attrs(s.title)}>Invite a teammate</p>
+						<p {...stylex.props(s.title)}>Invite a teammate</p>
 						<div
 							data-target={targetOf('Teammate email')}
-							{...stylex.attrs(s.target)}
+							{...stylex.props(s.target)}
 						>
 							<Field name="email">
 								<FieldLabel>Teammate email</FieldLabel>
@@ -354,7 +354,7 @@ export default function AgentFill() {
 								/>
 							</Field>
 						</div>
-						<div data-target={targetOf('Team')} {...stylex.attrs(s.target)}>
+						<div data-target={targetOf('Team')} {...stylex.props(s.target)}>
 							<Field name="team">
 								<FieldLabel>Team</FieldLabel>
 								<Select items={teams} placeholder="Choose a team">
@@ -363,8 +363,8 @@ export default function AgentFill() {
 								</Select>
 							</Field>
 						</div>
-						<div data-target={targetOf('Role')} {...stylex.attrs(s.target)}>
-							<span id={roleId} {...stylex.attrs(s.roleLabel)}>
+						<div data-target={targetOf('Role')} {...stylex.props(s.target)}>
+							<span id={roleId} {...stylex.props(s.roleLabel)}>
 								Role
 							</span>
 							<RadioGroup
@@ -386,13 +386,13 @@ export default function AgentFill() {
 						</div>
 						<div
 							data-target={targetOf('Send welcome email')}
-							{...stylex.attrs(s.target)}
+							{...stylex.props(s.target)}
 						>
 							<Switch name="welcome" label="Send welcome email" />
 						</div>
 						<div
 							data-target={targetOf('Send invite')}
-							{...stylex.attrs(s.target, s.submit)}
+							{...stylex.props(s.target, s.submit)}
 						>
 							<Button
 								onClick={() => {
@@ -404,16 +404,16 @@ export default function AgentFill() {
 							>
 								Send invite
 							</Button>
-							<span aria-live="polite" {...stylex.attrs(s.sent)}>
+							<span aria-live="polite" {...stylex.props(s.sent)}>
 								{sent()}
 							</span>
 						</div>
 					</form>
 				)}
 			</For>
-			<section aria-label="Agent" {...stylex.attrs(s.console)}>
-				<header {...stylex.attrs(s.head)}>
-					<IconBot aria-hidden="true" {...stylex.attrs(s.headIcon)} />
+			<section aria-label="Agent" {...stylex.props(s.console)}>
+				<header {...stylex.props(s.head)}>
+					<IconBot aria-hidden="true" {...stylex.props(s.headIcon)} />
 					<span>Scripted agent</span>
 					<button
 						type="button"
@@ -440,18 +440,18 @@ export default function AgentFill() {
 						styles={s.fill}
 					>
 						<ScrollAreaContent>
-							<ol dir="ltr" aria-live="polite" {...stylex.attrs(s.log)}>
+							<ol dir="ltr" aria-live="polite" {...stylex.props(s.log)}>
 								<For
 									each={log()}
 									fallback={
-										<li data-kind="hint" {...stylex.attrs(s.line)}>
+										<li data-kind="hint" {...stylex.props(s.line)}>
 											Run reads the form with snapshot(), then fills it with
 											act().
 										</li>
 									}
 								>
 									{(line) => (
-										<li data-kind={line.kind} {...stylex.attrs(s.line)}>
+										<li data-kind={line.kind} {...stylex.props(s.line)}>
 											{line.kind === 'call' ? '› ' : ''}
 											{line.text}
 										</li>

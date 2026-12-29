@@ -45,7 +45,6 @@ const lintScripts: Record<string, Task> = {
 		'bun scripts/lint-no-dynamic-component.mjs',
 	),
 	'lint:children-read-once': cached('bun scripts/lint-children-read-once.mjs'),
-	'lint:raw-stylex-props': cached('bun scripts/lint-raw-stylex-props.mjs'),
 	'lint:story-plumbing': cached('bun scripts/lint-story-plumbing.mjs'),
 	'lint:reset-font-free': cached('bun scripts/check-reset-font-free.mjs'),
 	'lint:flutter-token-source': cached(

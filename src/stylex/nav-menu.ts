@@ -5,7 +5,6 @@ import * as stylex from '@stylexjs/stylex'
 import type { StyleArg, StyleProps } from './compose'
 
 import { navMenuStyles as s } from '../styles/nav-menu.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/nav-menu`: the Fluid Functionalism NavMenu and NavItem
 // look, one function per part. The raw styles are
@@ -92,7 +91,7 @@ export function navMenuStyle(
 	const bind =
 		(part: NavMenuPart): NavMenuPartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		nav: bind('nav'),
 		highlight: bind('highlight'),

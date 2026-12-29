@@ -28,7 +28,7 @@ const items = [
 
 export default function TabsUnderline() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs variant="underline" defaultValue="overview">
 				<TabsList aria-label="Project">
 					<For each={items}>
@@ -40,7 +40,7 @@ export default function TabsUnderline() {
 				<For each={items}>
 					{(item) => (
 						<TabsPanel value={item.value}>
-							<p {...stylex.attrs(s.panel)}>{item.label} content.</p>
+							<p {...stylex.props(s.panel)}>{item.label} content.</p>
 						</TabsPanel>
 					)}
 				</For>

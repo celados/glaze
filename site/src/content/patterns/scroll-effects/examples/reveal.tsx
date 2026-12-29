@@ -31,11 +31,11 @@ const steps = [
 
 export default function ScrollRevealExample() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<For each={steps}>
 				{(step, index) => (
 					<ScrollReveal y={24} blur={6} delay={index() * 0.08} once={false}>
-						<div {...stylex.attrs(s.row)}>{step}</div>
+						<div {...stylex.props(s.row)}>{step}</div>
 					</ScrollReveal>
 				)}
 			</For>

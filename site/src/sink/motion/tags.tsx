@@ -195,13 +195,13 @@ export default function TagDrop() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.tags)}>
-			<div {...stylex.attrs(s.chips)} role="group" aria-label="Labels">
+		<div {...stylex.props(s.tags)}>
+			<div {...stylex.props(s.chips)} role="group" aria-label="Labels">
 				<For each={LABELS}>
 					{(tag) => (
 						<button
 							type="button"
-							{...stylex.attrs(s.chip)}
+							{...stylex.props(s.chip)}
 							data-used={tags().includes(tag) ? '' : undefined}
 							aria-disabled={tags().includes(tag) ? 'true' : undefined}
 							aria-label={`${tag}, drag onto the task or press Enter`}
@@ -216,23 +216,23 @@ export default function TagDrop() {
 							<IconGripVertical
 								size={14}
 								aria-hidden="true"
-								{...stylex.attrs(s.grip)}
+								{...stylex.props(s.grip)}
 							/>
 							{tag}
 						</button>
 					)}
 				</For>
 			</div>
-			<div ref={(el) => (card = el)} {...stylex.attrs(s.task)}>
-				<p {...stylex.attrs(s.title)}>Redesign pricing page</p>
-				<ul {...stylex.attrs(s.list)} aria-label="Task labels">
+			<div ref={(el) => (card = el)} {...stylex.props(s.task)}>
+				<p {...stylex.props(s.title)}>Redesign pricing page</p>
+				<ul {...stylex.props(s.list)} aria-label="Task labels">
 					<For each={tags()}>
 						{(tag) => (
-							<li {...stylex.attrs(s.tag)}>
+							<li {...stylex.props(s.tag)}>
 								{tag}
 								<button
 									type="button"
-									{...stylex.attrs(s.remove)}
+									{...stylex.props(s.remove)}
 									aria-label={`Remove ${tag}`}
 									onClick={() =>
 										setTags((current) => current.filter((t) => t !== tag))

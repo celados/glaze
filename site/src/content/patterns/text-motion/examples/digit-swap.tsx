@@ -30,9 +30,9 @@ const s = stylex.create({
 export default function DigitSwapExample() {
 	const [revealed, setRevealed] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.field)}>
-				<span {...stylex.attrs(s.label)}>Card number</span>
+		<div {...stylex.props(s.card)}>
+			<div {...stylex.props(s.field)}>
+				<span {...stylex.props(s.label)}>Card number</span>
 				<DigitSwap
 					value={revealed() ? '4242 4242 4242 0806' : '•••• •••• •••• 0806'}
 					animationKey={revealed() ? 'revealed' : 'masked'}
@@ -40,7 +40,7 @@ export default function DigitSwapExample() {
 					suffixLength={4}
 					glyphStyles={revealed() ? s.foreground : s.muted}
 					suffixStyles={s.foreground}
-					class={stylex.attrs(s.digits).class}
+					class={stylex.props(s.digits).class}
 				/>
 			</div>
 			<button

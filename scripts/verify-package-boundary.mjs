@@ -43,7 +43,6 @@ writeFileSync(
 			'@ui-sdk/solid': manifest.devDependencies['@ui-sdk/solid'],
 		},
 		devDependencies: {
-			'@stylexjs/unplugin': manifest.devDependencies['@stylexjs/unplugin'],
 			'@solidjs/vite-plugin': manifest.devDependencies['@solidjs/vite-plugin'],
 			'@playwright/test': manifest.devDependencies['@playwright/test'],
 			'@types/node': manifest.devDependencies['@types/node'],
@@ -81,13 +80,14 @@ writeFileSync(
 	path.join(cwd, 'vite.config.ts'),
 	`import { defineConfig } from 'vite-plus';
 import solid from '@solidjs/vite-plugin';
-import stylex from '@stylexjs/unplugin';
-import { viteOptions } from '@celados/glaze/vite';
-export default defineConfig({ plugins: [stylex.vite(viteOptions(import.meta.dirname)), solid()], resolve: { dedupe: ['solid-js','@solidjs/web'] } });`,
+import { stylex } from '@stylexjs/stylex/vite';
+import { layers } from '@celados/glaze/vite';
+export default defineConfig({ plugins: [stylex({ layers }), solid()], resolve: { dedupe: ['solid-js','@solidjs/web'] } });`,
 )
 writeFileSync(
 	path.join(cwd, 'main.tsx'),
 	`import '@celados/glaze/reset.css';
+import '@stylexjs/stylex/sheet.css';
 import '@celados/glaze/reveal.css';
 import * as stylex from '@stylexjs/stylex';
 import { render } from '@solidjs/web';
@@ -95,7 +95,7 @@ import { button } from '@celados/glaze/stylex/button';
 import { brand } from '@celados/glaze/tokens.stylex';
 import { themes } from '@celados/glaze/tokens/themes.stylex';
 const theme = stylex.createTheme(brand, { accent: '#123456', accentForeground: '#ffffff', controlOn: '#123456', controlOnHover: '#0b2540', focusRing: '#123456' });
-render(() => <main {...stylex.attrs(...themes.dark, theme)}><button type="button" {...button()}>Public button</button></main>, document.getElementById('root')!);`,
+render(() => <main {...stylex.props(...themes.dark, theme)}><button type="button" {...button()}>Public button</button></main>, document.getElementById('root')!);`,
 )
 
 consumerInstall(cwd, { stdio: 'inherit' })
@@ -231,7 +231,6 @@ assert.deepEqual(
 		'media-siblings',
 		'no-conflicting-attrs',
 		'no-module-var-read',
-		'no-raw-props-spread',
 	],
 	'@celados/glaze/lint exposes the glaze-stylex rules',
 )

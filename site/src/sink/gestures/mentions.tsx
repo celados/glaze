@@ -249,7 +249,7 @@ export default function MentionPreviews() {
 					}
 					show(event.currentTarget, props.id, sourceOf(event), true)
 				}}
-				{...stylex.attrs(s.mention)}
+				{...stylex.props(s.mention)}
 			>
 				{props.children}
 			</button>
@@ -268,23 +268,23 @@ export default function MentionPreviews() {
 		<div
 			ref={thread}
 			onKeyDown={(event) => event.key === 'Escape' && open() && close()}
-			{...stylex.attrs(s.thread)}
+			{...stylex.props(s.thread)}
 		>
-			<p {...stylex.attrs(s.hint)}>
+			<p {...stylex.props(s.hint)}>
 				<span>{hint()}</span>
 				<Show when={source()}>
-					{(how) => <span {...stylex.attrs(s.source)}>{SOURCES[how()]}</span>}
+					{(how) => <span {...stylex.props(s.source)}>{SOURCES[how()]}</span>}
 				</Show>
 			</p>
-			<div {...stylex.attrs(s.message)}>
-				<span aria-hidden="true" {...stylex.attrs(s.avatar)}>
+			<div {...stylex.props(s.message)}>
+				<span aria-hidden="true" {...stylex.props(s.avatar)}>
 					AL
 				</span>
-				<div {...stylex.attrs(s.body)}>
-					<span {...stylex.attrs(s.meta)}>
-						<strong {...stylex.attrs(s.author)}>Alex Lindqvist</strong> 10:24
+				<div {...stylex.props(s.body)}>
+					<span {...stylex.props(s.meta)}>
+						<strong {...stylex.props(s.author)}>Alex Lindqvist</strong> 10:24
 					</span>
-					<p {...stylex.attrs(s.text)}>
+					<p {...stylex.props(s.text)}>
 						<Mention id="maya">@Maya</Mention> can you check the new onboarding
 						with <Mention id="jonas">@Jonas</Mention> before Friday?{' '}
 						<Mention id="priya">@Priya</Mention> has the launch checklist.
@@ -296,19 +296,19 @@ export default function MentionPreviews() {
 				aria-hidden={open() ? undefined : 'true'}
 				onPointerEnter={() => clearTimeout(timer)}
 				onPointerLeave={closeSoon}
-				{...stylex.attrs(
+				{...stylex.props(
 					s.card,
 					open() !== null && s.cardOpen,
 					open() !== null && !place().fresh && s.cardMoving,
 				)}
 				style={{ translate: `${place().x}px ${place().y}px` }}
 			>
-				<span aria-hidden="true" {...stylex.attrs(s.avatar, s.cardAvatar)}>
+				<span aria-hidden="true" {...stylex.props(s.avatar, s.cardAvatar)}>
 					{initials(shown().name)}
 				</span>
-				<span {...stylex.attrs(s.cardName)}>{shown().name}</span>
-				<span {...stylex.attrs(s.cardRole)}>{shown().role}</span>
-				<span {...stylex.attrs(s.cardTime)}>{shown().time}</span>
+				<span {...stylex.props(s.cardName)}>{shown().name}</span>
+				<span {...stylex.props(s.cardRole)}>{shown().role}</span>
+				<span {...stylex.props(s.cardTime)}>{shown().time}</span>
 			</div>
 		</div>
 	)

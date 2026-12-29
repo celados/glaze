@@ -124,7 +124,7 @@ export function ExpandableActionBar(props: ExpandableActionBarProps) {
 	const highlightRef = motion<HTMLDivElement>(attachCompactHighlight)
 	return (
 		<div
-			class={[stylex.attrs(s.root).class, props.classNames?.root, props.class]}
+			class={[stylex.props(s.root).class, props.classNames?.root, props.class]}
 			onPointerEnter={(event) => {
 				if (hover.enter(event) && (props.expandOnHover ?? true)) open()
 			}}
@@ -152,11 +152,11 @@ export function ExpandableActionBar(props: ExpandableActionBarProps) {
 				}}
 				data-expanded={expanded() ? 'true' : 'false'}
 				class={[
-					stylex.attrs(s.track, small() && s.smallTrack).class,
+					stylex.props(s.track, small() && s.smallTrack).class,
 					props.classNames?.track,
 				]}
 			>
-				<span data-compact-highlight {...stylex.attrs(s.highlight)} />
+				<span data-compact-highlight {...stylex.props(s.highlight)} />
 				<For each={props.items} keyed={(item) => item.id}>
 					{(item) => (
 						<ActionBarButton
@@ -235,7 +235,7 @@ function ActionBarButton(props: {
 				if (!props.item.disabled) props.onActivate()
 			}}
 			class={[
-				stylex.attrs(
+				stylex.props(
 					s.item,
 					props.small && s.smallItem,
 					props.highlighted && s.active,
@@ -250,7 +250,7 @@ function ActionBarButton(props: {
 					<>
 						<span
 							class={[
-								stylex.attrs(s.icon, props.small && s.smallIcon).class,
+								stylex.props(s.icon, props.small && s.smallIcon).class,
 								props.classNames?.icon,
 							]}
 						>
@@ -259,9 +259,9 @@ function ActionBarButton(props: {
 						<span
 							data-expand-label
 							aria-hidden={!props.expanded ? 'true' : undefined}
-							class={[stylex.attrs(s.label).class, props.classNames?.label]}
+							class={[stylex.props(s.label).class, props.classNames?.label]}
 						>
-							<span {...stylex.attrs(s.labelInner)}>{props.item.label}</span>
+							<span {...stylex.props(s.labelInner)}>{props.item.label}</span>
 						</span>
 						<Show when={props.item.shortcut}>
 							<span
@@ -270,11 +270,11 @@ function ActionBarButton(props: {
 								data-expand-gap="4"
 								aria-hidden={!props.expanded ? 'true' : undefined}
 								class={[
-									stylex.attrs(s.shortcut).class,
+									stylex.props(s.shortcut).class,
 									props.classNames?.shortcut,
 								]}
 							>
-								<span {...stylex.attrs(s.labelInner)}>
+								<span {...stylex.props(s.labelInner)}>
 									{props.item.shortcut}
 								</span>
 							</span>
@@ -282,7 +282,7 @@ function ActionBarButton(props: {
 						<Show when={props.item.badge}>
 							<span
 								class={[
-									stylex.attrs(s.badge, !props.expanded && s.badgeClosed).class,
+									stylex.props(s.badge, !props.expanded && s.badgeClosed).class,
 									props.classNames?.badge,
 								]}
 							>

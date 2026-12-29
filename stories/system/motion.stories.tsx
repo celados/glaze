@@ -72,7 +72,7 @@ function Body() {
 function BadPanel() {
 	const [open, setOpen] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -108,7 +108,7 @@ function GoodPanel() {
 		)
 	}
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -138,21 +138,21 @@ function TierTracks() {
 		})
 	}
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<button type="button" {...button()} onClick={play}>
 				Play
 			</button>
-			<div {...stylex.attrs(s.tiers)}>
+			<div {...stylex.props(s.tiers)}>
 				<For each={tiers}>
 					{(tier, i) => (
-						<div {...stylex.attrs(s.track)}>
+						<div {...stylex.props(s.track)}>
 							<span {...text({ role: 'caption', tone: 'muted' })}>
 								{tier} {fluidSpring[tier].duration}s
 							</span>
-							<div {...stylex.attrs(s.rail)}>
+							<div {...stylex.props(s.rail)}>
 								<div
 									ref={(el) => (dots[untrack(i)] = el)}
-									{...stylex.attrs(s.dot)}
+									{...stylex.props(s.dot)}
 								/>
 							</div>
 						</div>

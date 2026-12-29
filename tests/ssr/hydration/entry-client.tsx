@@ -3,6 +3,7 @@ import { hydrate } from '@solidjs/web'
 import { App, fixtures } from './app'
 import { sectionId } from './fixture'
 
+import '@stylexjs/stylex/sheet.css'
 import './capture'
 
 // Server nodes, per fixture, saved before hydration so a client remount

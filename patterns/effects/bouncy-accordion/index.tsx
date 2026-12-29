@@ -66,7 +66,7 @@ export function BouncyAccordion(props: BouncyAccordionProps) {
 			collapsible={props.collapsible ?? true}
 			keepMounted
 			class={classes(
-				stylex.props(s.accordion).className,
+				stylex.props(s.accordion).class,
 				props.class,
 				props.classNames?.root,
 			)}
@@ -81,21 +81,21 @@ export function BouncyAccordion(props: BouncyAccordionProps) {
 						data-has-description={item().description ? 'true' : 'false'}
 						class={classes(
 							stylex.props(s.accordionItem, item().disabled && s.disabled)
-								.className,
+								.class,
 							props.classNames?.item,
 						)}
 					>
-						<AccordionHeader class={stylex.props(s.accordionHeader).className}>
+						<AccordionHeader class={stylex.props(s.accordionHeader).class}>
 							<AccordionTrigger
 								class={classes(
-									stylex.props(s.accordionTrigger).className,
+									stylex.props(s.accordionTrigger).class,
 									props.classNames?.trigger,
 								)}
 							>
 								<Show when={item().icon}>
 									<span
 										class={classes(
-											stylex.props(s.accordionIcon).className,
+											stylex.props(s.accordionIcon).class,
 											props.classNames?.icon,
 										)}
 									>
@@ -104,7 +104,7 @@ export function BouncyAccordion(props: BouncyAccordionProps) {
 								</Show>
 								<span
 									class={classes(
-										stylex.props(s.accordionTitle).className,
+										stylex.props(s.accordionTitle).class,
 										props.classNames?.title,
 									)}
 								>
@@ -114,7 +114,7 @@ export function BouncyAccordion(props: BouncyAccordionProps) {
 									data-bouncy-chevron
 									aria-hidden="true"
 									class={classes(
-										stylex.props(s.chevron).className,
+										stylex.props(s.chevron).class,
 										props.classNames?.chevron,
 									)}
 								>
@@ -125,7 +125,7 @@ export function BouncyAccordion(props: BouncyAccordionProps) {
 										stroke-width="2"
 										stroke-linecap="round"
 										stroke-linejoin="round"
-										{...stylex.attrs(s.icon)}
+										{...stylex.props(s.icon)}
 									>
 										<path d="m6 9 6 6 6-6" />
 									</svg>
@@ -135,14 +135,14 @@ export function BouncyAccordion(props: BouncyAccordionProps) {
 						<AccordionPanel
 							data-bouncy-content
 							class={classes(
-								stylex.props(s.accordionContent).className,
+								stylex.props(s.accordionContent).class,
 								props.classNames?.content,
 							)}
 						>
-							<div data-bouncy-inner {...stylex.attrs(s.accordionInner)}>
+							<div data-bouncy-inner {...stylex.props(s.accordionInner)}>
 								<div
 									class={classes(
-										stylex.props(s.accordionDescription).className,
+										stylex.props(s.accordionDescription).class,
 										props.classNames?.description,
 									)}
 								>

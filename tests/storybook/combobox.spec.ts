@@ -231,8 +231,11 @@ test('variant: borderless has no border at rest, the hairline under the pointer 
 	await expect.poll(() => edge('Borderless')).toBe(bordered)
 	await page.mouse.move(0, 0)
 	await page.getByRole('combobox', { name: 'Borderless', exact: true }).focus()
-	await expect.poll(() => edge('Borderless')).not.toBe('rgba(0, 0, 0, 0)')
-	expect(await edge('Borderless')).not.toBe(bordered)
+	await expect
+		.poll(async () =>
+			['rgba(0, 0, 0, 0)', bordered].includes(await edge('Borderless')),
+		)
+		.toBe(false)
 	expect(errors).toEqual([])
 })
 

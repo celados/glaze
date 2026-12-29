@@ -28,7 +28,7 @@ const secondary = () => button({ variant: 'secondary' })
 
 function Answers(props: { confirm: string; pending?: () => Promise<void> }) {
 	return (
-		<div {...stylex.attrs(styles.actions)}>
+		<div {...stylex.props(styles.actions)}>
 			<AlertDialogClose
 				render={(close) => (
 					<button {...close} {...button({ variant: 'ghost' })}>
@@ -53,7 +53,7 @@ function Answers(props: { confirm: string; pending?: () => Promise<void> }) {
 export function AlertDialogBasic() {
 	const [answer, setAnswer] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<AlertDialog
 				onOpenChange={(open, details) => {
 					if (!open) setAnswer(details.returnValue ?? details.reason)
@@ -89,7 +89,7 @@ export function AlertDialogBasic() {
 export function AlertDialogPending() {
 	let release: (() => void) | undefined
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<AlertDialog pendingAnnouncement="Deleting">
 				<AlertDialogTrigger
 					render={(trigger) => (
@@ -130,7 +130,7 @@ export function AlertDialogConfirm() {
 	const confirm = createConfirm<Project>()
 	const [log, setLog] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<For each={projects}>
 				{(project) => (
 					<button

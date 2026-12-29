@@ -46,7 +46,7 @@ function Slides(props: { items?: string[] }) {
 				<For each={props.items ?? photos}>
 					{(photo) => (
 						<CarouselItem>
-							<div {...stylex.attrs(styles.tile)}>{photo}</div>
+							<div {...stylex.props(styles.tile)}>{photo}</div>
 						</CarouselItem>
 					)}
 				</For>
@@ -65,7 +65,7 @@ export function CarouselDefault(props: {
 	const look = carouselStyle()
 	return (
 		<DemoColumn width={420}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Carousel
 					aria-label="Photos"
 					slidesPerView={props.slidesPerView}
@@ -97,7 +97,7 @@ export function CarouselAutoplay() {
 	const look = carouselStyle()
 	return (
 		<DemoColumn width={420}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Carousel
 					aria-label="Featured"
 					defaultPlaying
@@ -127,7 +127,7 @@ export function CarouselControllerCase() {
 	const look = carouselStyle()
 	return (
 		<DemoColumn width={420}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<div {...look.controls()}>
 					<button
 						type="button"

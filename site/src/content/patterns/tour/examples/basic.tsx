@@ -34,7 +34,7 @@ export default function TourBasic() {
 		],
 	})
 	return (
-		<div {...stylex.attrs(c.row)}>
+		<div {...stylex.props(c.row)}>
 			<Button
 				label="Start tour"
 				onClick={(event) => {

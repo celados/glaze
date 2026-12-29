@@ -273,7 +273,7 @@ const s = stylex.create({
 export function InputMessagePreview() {
 	const [value, setValue] = createSignal('')
 	return (
-		<div {...stylex.attrs(s.w440)}>
+		<div {...stylex.props(s.w440)}>
 			<InputMessage
 				value={value()}
 				onValueChange={setValue}
@@ -310,7 +310,7 @@ const switches = [
 
 export function SwitchPreview() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<For each={switches}>
 				{(item) => <Switch label={item.label} defaultChecked={item.on} />}
 			</For>
@@ -328,7 +328,7 @@ const cards = [
 /** A medium tile: four compact inline rows under one fluid hover. */
 export function CardPreview() {
 	return (
-		<div {...stylex.attrs(s.w520)}>
+		<div {...stylex.props(s.w520)}>
 			<CardGroup orientation="inline" fluidHover>
 				<For each={cards}>
 					{(item) => (
@@ -420,10 +420,10 @@ export function NavMenuPreview() {
 		setRoute(href)
 	}
 	return (
-		<div {...stylex.attrs(s.app)}>
-			<div {...stylex.attrs(s.rail)}>
-				<div {...stylex.attrs(s.workspace)}>
-					<span aria-hidden="true" {...stylex.attrs(s.logo)}>
+		<div {...stylex.props(s.app)}>
+			<div {...stylex.props(s.rail)}>
+				<div {...stylex.props(s.workspace)}>
+					<span aria-hidden="true" {...stylex.props(s.logo)}>
 						A
 					</span>
 					Acme Inc
@@ -442,7 +442,7 @@ export function NavMenuPreview() {
 					</For>
 				</NavMenu>
 				<div>
-					<p {...stylex.attrs(s.groupLabel)}>Threads</p>
+					<p {...stylex.props(s.groupLabel)}>Threads</p>
 					<NavMenu activeSlug={route()} aria-label="Threads">
 						<For each={threads}>
 							{(link, index) => (
@@ -459,14 +459,14 @@ export function NavMenuPreview() {
 					</NavMenu>
 				</div>
 			</div>
-			<div aria-hidden="true" {...stylex.attrs(s.inset)} />
+			<div aria-hidden="true" {...stylex.props(s.inset)} />
 		</div>
 	)
 }
 
 export function ChatMessagePreview() {
 	return (
-		<div {...stylex.attrs(s.column, s.gap4, s.w300)}>
+		<div {...stylex.props(s.column, s.gap4, s.w300)}>
 			<ChatMessage from="user" size="compact" entrance={false}>
 				Why is every other input box so stiff?
 			</ChatMessage>
@@ -479,7 +479,7 @@ export function ChatMessagePreview() {
 
 export function ThinkingStepsPreview() {
 	return (
-		<div {...stylex.attrs(s.w380)}>
+		<div {...stylex.props(s.w380)}>
 			<ThinkingSteps>
 				<ThinkingStepsHeader>Research agent</ThinkingStepsHeader>
 				<ThinkingStepsContent>
@@ -535,11 +535,11 @@ const revenueRows = revenue.map((value, i) => ({
 
 export function AreaChartPreview() {
 	return (
-		<div {...stylex.attrs(s.column, s.full)}>
-			<div {...stylex.attrs(s.chartHead)}>
+		<div {...stylex.props(s.column, s.full)}>
+			<div {...stylex.props(s.chartHead)}>
 				<div>
-					<p {...stylex.attrs(s.muted)}>Revenue, November</p>
-					<p {...stylex.attrs(s.stat)}>$24,000</p>
+					<p {...stylex.props(s.muted)}>Revenue, November</p>
+					<p {...stylex.props(s.stat)}>$24,000</p>
 				</div>
 				<Badge variant="dot" color="success">
 					+18%
@@ -574,7 +574,7 @@ export function SliderPreview() {
 	const [opacity, setOpacity] = createSignal(60)
 	const [volume, setVolume] = createSignal(50)
 	return (
-		<div {...stylex.attrs(s.column, s.gap32, s.w280)}>
+		<div {...stylex.props(s.column, s.gap32, s.w280)}>
 			{/* A pip per step: tens keep them apart at 280px. */}
 			<Slider
 				label="Opacity"
@@ -635,7 +635,7 @@ export function BannerPreview() {
 		},
 	)
 	return (
-		<div {...stylex.attrs(s.w440)}>
+		<div {...stylex.props(s.w440)}>
 			<Banner
 				status="info"
 				dismissible
@@ -674,14 +674,14 @@ const slides = ['Inbox', 'Drafts', 'Sent', 'Archive']
 
 export function CarouselPreview() {
 	return (
-		<div {...stylex.attrs(s.w420)}>
+		<div {...stylex.props(s.w420)}>
 			<Carousel aria-label="Mailboxes" defaultPlaying interval={2400}>
 				<CarouselViewport>
 					<CarouselContent>
 						<For each={slides}>
 							{(slide) => (
 								<CarouselItem>
-									<div {...stylex.attrs(s.slide)}>{slide}</div>
+									<div {...stylex.props(s.slide)}>{slide}</div>
 								</CarouselItem>
 							)}
 						</For>
@@ -723,11 +723,11 @@ const tocSections = [
 
 export function TocPreview() {
 	return (
-		<div {...stylex.attrs(s.tocTile)}>
+		<div {...stylex.props(s.tocTile)}>
 			<ScrollArea styles={s.tocPane}>
 				<ScrollAreaViewport fade="vertical">
 					<ScrollAreaContent>
-						<article {...stylex.attrs(s.tocArticle)}>
+						<article {...stylex.props(s.tocArticle)}>
 							<For each={tocSections}>
 								{([title, body], index) => (
 									<>
@@ -771,7 +771,7 @@ const buttons = [
 
 export function ButtonPreview() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<For each={buttons}>
 				{(item) => (
 					<button
@@ -805,7 +805,7 @@ const statusColor = {
 
 export function TablePreview() {
 	return (
-		<div {...stylex.attrs(s.w520)}>
+		<div {...stylex.props(s.w520)}>
 			<Table>
 				<TableHeader>
 					<TableRow>
@@ -884,7 +884,7 @@ const faq = [
 
 export function AccordionPreview() {
 	return (
-		<div {...stylex.attrs(s.w420)}>
+		<div {...stylex.props(s.w420)}>
 			<Accordion defaultValue={['start']}>
 				<For each={faq}>
 					{(item) => (
@@ -939,10 +939,10 @@ const shortcuts = [
 // A shortcuts sheet in 2 columns, drawn for the reader's platform.
 export function KbdPreview() {
 	return (
-		<div {...stylex.attrs(s.shortcuts)}>
+		<div {...stylex.props(s.shortcuts)}>
 			<For each={shortcuts}>
 				{(item) => (
-					<div {...stylex.attrs(s.shortcut)}>
+					<div {...stylex.props(s.shortcut)}>
 						<span {...text({ tone: 'muted' })}>{item.label}</span>
 						<KeyCaps keys={item.keys} />
 					</div>
@@ -974,7 +974,7 @@ const componentNames = [
 
 export function AutocompletePreview() {
 	return (
-		<div {...stylex.attrs(s.w280)}>
+		<div {...stylex.props(s.w280)}>
 			<Autocomplete items={componentNames}>
 				<AutocompleteInput
 					placeholder="Find a component…"

@@ -16,7 +16,7 @@ const s = stylex.create({
 
 export default function MagneticButtons() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<MagneticButton strength={0.35} trailingIcon>
 				Hover me
 				<IconArrowRight {...buttonStyle().icon()} />

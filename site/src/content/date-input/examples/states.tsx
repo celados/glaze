@@ -14,7 +14,7 @@ const s = stylex.create({
 
 export default function DateInputStates() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field invalid>
 				<FieldLabel>Due date</FieldLabel>
 				<DateInput defaultValue="2026-11-02" />

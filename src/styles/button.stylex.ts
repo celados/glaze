@@ -80,10 +80,6 @@ const destructiveRest = redWash('15%', '20%')
 const destructiveHover = redWash('25%', '30%')
 const busy = '[aria-busy="true"]'
 const ariaDisabled = '[aria-disabled="true"]'
-// The busy button's element children. StyleX applies a condition to the
-// element carrying the class, so the child combinator rides inside the
-// condition: `.x:where([aria-busy=true]) > *`.
-const busyChildren = ':where([aria-busy="true"]) > *'
 const restOpacity = {
 	default: 1,
 	':disabled': { default: 0.5, [busy]: 1 },
@@ -144,8 +140,10 @@ export const buttonStyles = stylex.create({
 		// A loading button is disabled too, but stays at full strength: aria-busy
 		// marks it as working, not unavailable. Its element children (glyphs,
 		// label, keycaps, a count chip: FF's whole content row) fade out in place
-		// beside the transparent text, keeping their boxes and their names.
-		opacity: { ...restOpacity, [busyChildren]: 0 },
+		// beside the transparent text, keeping their boxes and their names. A
+		// style cannot reach them, so `reset.css` reads this variable for them.
+		opacity: restOpacity,
+		'--glaze-busy-content': { default: null, [busy]: 0 },
 		forcedColorAdjust: {
 			default: null,
 			[busy]: { default: null, [forced]: 'none' },
@@ -441,6 +439,7 @@ export const buttonStyles = stylex.create({
 	busyContent: {
 		color: v.fg,
 		opacity: restOpacity,
+		'--glaze-busy-content': null,
 		forcedColorAdjust: null,
 		'::after': {
 			content: { default: 'none', [coarse]: '""' },

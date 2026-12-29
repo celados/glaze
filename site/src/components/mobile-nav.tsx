@@ -328,8 +328,8 @@ function pageName(pathname: string): string {
 /** The surface, and over it the ghost button's fill. */
 function FloatingSurface(props: { held: boolean }) {
 	return (
-		<span aria-hidden="true" {...stylex.attrs(...floatingLift, s.surface)}>
-			<span {...stylex.attrs(s.fill, props.held && s.held)} />
+		<span aria-hidden="true" {...stylex.props(...floatingLift, s.surface)}>
+			<span {...stylex.props(s.fill, props.held && s.held)} />
 		</span>
 	)
 }
@@ -420,11 +420,11 @@ export function MobileNav() {
 				<div
 					aria-hidden="true"
 					onClick={() => setOpenAt(undefined)}
-					{...stylex.attrs(s.catcher)}
+					{...stylex.props(s.catcher)}
 				/>
 			</Show>
-			<div {...stylex.attrs(s.bar)}>
-				<nav aria-label="Site" {...stylex.attrs(s.nav)}>
+			<div {...stylex.props(s.bar)}>
+				<nav aria-label="Site" {...stylex.props(s.nav)}>
 					<Popover
 						open={pagesOpen()}
 						onOpenChange={(next) => {
@@ -438,7 +438,7 @@ export function MobileNav() {
 									{...trigger}
 									type="button"
 									aria-label={`${name()}, change page`}
-									{...stylex.attrs(
+									{...stylex.props(
 										floatingMarker,
 										s.floating,
 										s.pill,
@@ -449,18 +449,18 @@ export function MobileNav() {
 									)}
 								>
 									<FloatingSurface held={pagesOpen()} />
-									<span {...stylex.attrs(s.clip)}>
+									<span {...stylex.props(s.clip)}>
 										<span
 											ref={(el) => (sizer = el)}
 											aria-hidden="true"
-											{...stylex.attrs(s.sizer)}
+											{...stylex.props(s.sizer)}
 										>
 											<span>{name()}</span>
-											<span {...stylex.attrs(s.sizerGlyph)} />
+											<span {...stylex.props(s.sizerGlyph)} />
 										</span>
 										<span
 											aria-hidden={pagesOpen() ? 'true' : undefined}
-											{...stylex.attrs(
+											{...stylex.props(
 												s.named,
 												s.swap,
 												pagesOpen() ? [s.away, s.still] : s.shown,
@@ -468,25 +468,25 @@ export function MobileNav() {
 													s.width(`min(${natural()}px, ${PILL_MAX_W})`),
 											)}
 										>
-											<span {...stylex.attrs(s.name)}>{name()}</span>
-											<IconChevronsUpDown {...stylex.attrs(s.chevrons)} />
+											<span {...stylex.props(s.name)}>{name()}</span>
+											<IconChevronsUpDown {...stylex.props(s.chevrons)} />
 										</span>
 										<span
 											aria-hidden={pagesOpen() ? undefined : 'true'}
-											{...stylex.attrs(
+											{...stylex.props(
 												s.closeCell,
 												s.swap,
 												pagesOpen() ? s.shown : s.away,
 											)}
 										>
-											<IconX {...stylex.attrs(s.glyph)} />
+											<IconX {...stylex.props(s.glyph)} />
 										</span>
 									</span>
 								</button>
 							)}
 						/>
 						<BarMenu label="Pages" align="start">
-							<div {...stylex.attrs(s.pages)}>
+							<div {...stylex.props(s.pages)}>
 								{/* The field's own rule is the line the rows pass under. */}
 								<label {...field.search(s.search)}>
 									<IconSearch {...field.searchIcon()} />
@@ -539,7 +539,7 @@ export function MobileNav() {
 				</nav>
 
 				{/* "Make them yours", the right panel's settings on a small screen. */}
-				<div {...stylex.attrs(s.side)}>
+				<div {...stylex.props(s.side)}>
 					<Popover
 						open={settingsOpen()}
 						onOpenChange={(next) => setMenu('settings', next)}
@@ -550,7 +550,7 @@ export function MobileNav() {
 									{...trigger}
 									type="button"
 									aria-label="Settings"
-									{...stylex.attrs(
+									{...stylex.props(
 										floatingMarker,
 										s.floating,
 										s.square,
@@ -558,24 +558,24 @@ export function MobileNav() {
 									)}
 								>
 									<FloatingSurface held={settingsOpen()} />
-									<span {...stylex.attrs(s.cell)}>
+									<span {...stylex.props(s.cell)}>
 										<span
-											{...stylex.attrs(
+											{...stylex.props(
 												s.layer,
 												s.swap,
 												settingsOpen() ? s.away : s.shown,
 											)}
 										>
-											<IconSlidersHorizontal {...stylex.attrs(s.glyph)} />
+											<IconSlidersHorizontal {...stylex.props(s.glyph)} />
 										</span>
 										<span
-											{...stylex.attrs(
+											{...stylex.props(
 												s.layer,
 												s.swap,
 												settingsOpen() ? s.shown : s.away,
 											)}
 										>
-											<IconX {...stylex.attrs(s.glyph)} />
+											<IconX {...stylex.props(s.glyph)} />
 										</span>
 									</span>
 								</button>

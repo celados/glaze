@@ -8,7 +8,7 @@ export default function SliderSteps() {
 	const [quarters, setQuarters] = createSignal(50)
 	const [tenths, setTenths] = createSignal(50)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Slider
 				value={quarters()}
 				onValueChange={setQuarters}

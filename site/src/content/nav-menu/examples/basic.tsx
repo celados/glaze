@@ -18,7 +18,7 @@ export default function NavMenuBasic() {
 	// The app's router owns the current route; this demo keeps it in a signal.
 	const [route, setRoute] = createSignal('/inbox')
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<NavMenu activeSlug={route()} aria-label="Primary">
 				<For each={links}>
 					{(link, index) => (

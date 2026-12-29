@@ -104,13 +104,13 @@ const steps = [
 export const StatusScales = () => (
 	<div
 		data-testid="status-scales"
-		{...stylex.attrs(...statusScaleSystem, s.page)}
+		{...stylex.props(...statusScaleSystem, s.page)}
 	>
 		<For each={statuses}>
 			{(status) => (
-				<div {...stylex.attrs(s.stack)}>
-					<h3 {...stylex.attrs(s.heading)}>{status.name}</h3>
-					<div {...stylex.attrs(s.scale)}>
+				<div {...stylex.props(s.stack)}>
+					<h3 {...stylex.props(s.heading)}>{status.name}</h3>
+					<div {...stylex.props(s.scale)}>
 						<For each={steps}>
 							{(step) => (
 								<div
@@ -123,9 +123,9 @@ export const StatusScales = () => (
 							)}
 						</For>
 					</div>
-					<div {...stylex.attrs(s.roles)}>
+					<div {...stylex.props(s.roles)}>
 						<span
-							{...stylex.attrs(s.chip)}
+							{...stylex.props(s.chip)}
 							style={{
 								'background-color': status.roles.primary,
 								color: status.roles.primaryForeground,
@@ -135,7 +135,7 @@ export const StatusScales = () => (
 							primary
 						</span>
 						<span
-							{...stylex.attrs(s.chip)}
+							{...stylex.props(s.chip)}
 							style={{
 								'background-color': status.roles.primaryHover,
 								color: status.roles.primaryForeground,
@@ -145,7 +145,7 @@ export const StatusScales = () => (
 							primaryHover
 						</span>
 						<span
-							{...stylex.attrs(s.chip)}
+							{...stylex.props(s.chip)}
 							style={{
 								'background-color': status.roles.soft,
 								color: status.roles.text,
@@ -155,7 +155,7 @@ export const StatusScales = () => (
 							soft / text / border
 						</span>
 						<span
-							{...stylex.attrs(s.chip)}
+							{...stylex.props(s.chip)}
 							style={{
 								'background-color': status.roles.softActive,
 								color: status.roles.text,
@@ -183,8 +183,8 @@ const accents = [
 function Row(props: { name: string; color: Color; highContrast?: boolean }) {
 	const color = () => props.color
 	return (
-		<div data-color={props.name} {...stylex.attrs(s.row)}>
-			<span {...stylex.attrs(s.label)}>{props.name}</span>
+		<div data-color={props.name} {...stylex.props(s.row)}>
+			<span {...stylex.props(s.label)}>{props.name}</span>
 			<button
 				type="button"
 				{...button({ color: color(), highContrast: props.highContrast })}
@@ -223,7 +223,7 @@ function Row(props: { name: string; color: Color; highContrast?: boolean }) {
 				color={props.color}
 				highContrast={props.highContrast}
 			/>
-			<div {...stylex.attrs(s.wide)}>
+			<div {...stylex.props(s.wide)}>
 				<Slider
 					defaultValue={60}
 					aria-label="Slider"
@@ -231,7 +231,7 @@ function Row(props: { name: string; color: Color; highContrast?: boolean }) {
 					highContrast={props.highContrast}
 				/>
 			</div>
-			<div {...stylex.attrs(s.wide)}>
+			<div {...stylex.props(s.wide)}>
 				<Slider
 					variant="track"
 					defaultValue={60}
@@ -240,7 +240,7 @@ function Row(props: { name: string; color: Color; highContrast?: boolean }) {
 					highContrast={props.highContrast}
 				/>
 			</div>
-			<div {...stylex.attrs(s.wide)}>
+			<div {...stylex.props(s.wide)}>
 				<Progress
 					value={60}
 					color={props.color}
@@ -273,19 +273,19 @@ function Row(props: { name: string; color: Color; highContrast?: boolean }) {
  * `highContrast`.
  */
 export const PerComponentColor = () => (
-	<div data-testid="per-component-color" {...stylex.attrs(s.page)}>
-		<div {...stylex.attrs(s.stack)}>
+	<div data-testid="per-component-color" {...stylex.props(s.page)}>
+		<div {...stylex.props(s.stack)}>
 			<For each={accents}>
 				{([name, color]) => <Row name={name} color={color} />}
 			</For>
 		</div>
-		<div {...stylex.attrs(s.stack)}>
-			<h3 {...stylex.attrs(s.heading)}>highContrast</h3>
+		<div {...stylex.props(s.stack)}>
+			<h3 {...stylex.props(s.heading)}>highContrast</h3>
 			<For each={accents}>
 				{([name, color]) => <Row name={name} color={color} highContrast />}
 			</For>
 		</div>
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Banner color="danger">
 				<BannerTitle>A banner takes the same color</BannerTitle>
 				<BannerDescription>
@@ -308,8 +308,8 @@ export const PerComponentColor = () => (
  * token.
  */
 export const BrandAndInk = () => (
-	<div data-testid="brand-and-ink" {...stylex.attrs(...blue.system, s.page)}>
-		<div {...stylex.attrs(s.region)}>
+	<div data-testid="brand-and-ink" {...stylex.props(...blue.system, s.page)}>
+		<div {...stylex.props(s.region)}>
 			<button type="button" {...button()}>
 				Publish
 			</button>

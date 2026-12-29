@@ -198,12 +198,12 @@ export default function RenamePlaylists() {
 	)
 
 	return (
-		<div {...stylex.attrs(s.rename)}>
+		<div {...stylex.props(s.rename)}>
 			<ul
 				ref={(el: HTMLUListElement) => {
 					list = el
 				}}
-				{...stylex.attrs(s.list)}
+				{...stylex.props(s.list)}
 			>
 				<For each={playlistRows}>
 					{(row) => {
@@ -212,7 +212,7 @@ export default function RenamePlaylists() {
 							<li
 								data-row={row.id}
 								data-editing={state().editing === row.id ? '' : undefined}
-								{...stylex.attrs(s.row)}
+								{...stylex.props(s.row)}
 							>
 								<Cover hue={row.hue} size={30} />
 								<Show
@@ -224,10 +224,10 @@ export default function RenamePlaylists() {
 											aria-describedby={hint}
 											onKeyDown={(event) => edit.keydown(event, row.id)}
 											onDblClick={(event) => edit.dblclick(event, row.id)}
-											{...stylex.attrs(s.name)}
+											{...stylex.props(s.name)}
 										>
-											<span {...stylex.attrs(text.ellipsis)}>{name()}</span>
-											<span {...stylex.attrs(text.mono)}>{row.count}</span>
+											<span {...stylex.props(text.ellipsis)}>{name()}</span>
+											<span {...stylex.props(text.mono)}>{row.count}</span>
 										</button>
 									}
 								>
@@ -251,7 +251,7 @@ export default function RenamePlaylists() {
 					}}
 				</For>
 			</ul>
-			<p id={hint} {...stylex.attrs(text.sub, s.hint)}>
+			<p id={hint} {...stylex.props(text.sub, s.hint)}>
 				Double-click, Enter or F2 to rename
 			</p>
 		</div>

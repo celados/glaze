@@ -138,7 +138,7 @@ function Text(props: { id: string; children: string }) {
 			{(word, i) => (
 				<>
 					{i() > 0 ? ' ' : ''}
-					<span data-flip={`${props.id}.${i()}`} {...stylex.attrs(s.plain)}>
+					<span data-flip={`${props.id}.${i()}`} {...stylex.props(s.plain)}>
 						{word}
 					</span>
 				</>
@@ -170,7 +170,7 @@ function Word(props: {
 			data-flip={props.setting}
 			data-flip-value={current()}
 			data-changed={changed() ? '' : undefined}
-			{...stylex.attrs(s.word, changed() && s.changed)}
+			{...stylex.props(s.word, changed() && s.changed)}
 		>
 			<Select<string>
 				items={items}
@@ -192,12 +192,12 @@ function Word(props: {
 								{...fluidHoverIndex(props.index)}
 								{...look.trigger(s.trigger)}
 							>
-								<span {...stylex.attrs(s.value, props.lowercase && s.lower)}>
+								<span {...stylex.props(s.value, props.lowercase && s.lower)}>
 									<Show when={row.swatch}>
 										{(kind) => (
 											<span
 												aria-hidden="true"
-												{...stylex.attrs(
+												{...stylex.props(
 													...swatchStyles(
 														kind(),
 														current(),
@@ -228,7 +228,7 @@ function Word(props: {
 									row.swatch
 										? () => (
 												<span
-													{...stylex.attrs(
+													{...stylex.props(
 														...swatchStyles(
 															row.swatch!,
 															value,
@@ -377,7 +377,7 @@ export function SettingsSentence(props: {
 		/>
 	)
 	return (
-		<div ref={(el) => (root = el)} {...stylex.attrs(s.column, props.styles)}>
+		<div ref={(el) => (root = el)} {...stylex.props(s.column, props.styles)}>
 			<div
 				data-settings-sentence=""
 				ref={motion((list) =>

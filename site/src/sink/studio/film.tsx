@@ -121,23 +121,23 @@ const s = stylex.create({
 /** A virtualized horizontal reel: arrows, Page Up/Down, Home and End scroll; only the frames in view are rendered. */
 export default function FilmStrip() {
 	return (
-		<StripParts.Root {...stylex.attrs(s.film)}>
+		<StripParts.Root {...stylex.props(s.film)}>
 			{(state) => (
 				<>
-					<header {...stylex.attrs(s.head)}>
-						<span {...stylex.attrs(s.title)}>
+					<header {...stylex.props(s.head)}>
+						<span {...stylex.props(s.title)}>
 							<IconGalleryHorizontal
 								size={16}
 								aria-hidden="true"
-								{...stylex.attrs(s.titleIcon)}
+								{...stylex.props(s.titleIcon)}
 							/>
-							<span {...stylex.attrs(s.name)}>One frame a day</span>
+							<span {...stylex.props(s.name)}>One frame a day</span>
 						</span>
-						<span {...stylex.attrs(s.count)}>
-							<b {...stylex.attrs(s.countValue)}>{state.items.length}</b> of{' '}
+						<span {...stylex.props(s.count)}>
+							<b {...stylex.props(s.countValue)}>{state.items.length}</b> of{' '}
 							{DAYS} rendered
 						</span>
-						<span {...stylex.attrs(s.nav)}>
+						<span {...stylex.props(s.nav)}>
 							<StripParts.Nav
 								value="prev"
 								aria-label="Earlier frames"
@@ -170,15 +170,15 @@ export default function FilmStrip() {
 					</header>
 					<StripParts.Reel
 						aria-label="Frames, January to December"
-						{...stylex.attrs(s.reel)}
+						{...stylex.props(s.reel)}
 					>
-						<StripParts.Body aria-label="Frames" {...stylex.attrs(s.body)}>
+						<StripParts.Body aria-label="Frames" {...stylex.props(s.body)}>
 							<For each={state.items} keyed={(item) => item.key}>
 								{(item) => (
 									<StripParts.Frame
 										value={item().key}
 										start={item().start}
-										{...stylex.attrs(s.frame)}
+										{...stylex.props(s.frame)}
 										data-blank={item().index > LATEST ? '' : undefined}
 										data-latest={item().index === LATEST ? '' : undefined}
 										aria-label={
@@ -187,11 +187,11 @@ export default function FilmStrip() {
 												: frameDate.format(Date.UTC(2026, 0, item().index + 1))
 										}
 									>
-										<span {...stylex.attrs(s.no)} aria-hidden="true">
+										<span {...stylex.props(s.no)} aria-hidden="true">
 											{item().index + 1}
 										</span>
 										<span
-											{...stylex.attrs(s.photo)}
+											{...stylex.props(s.photo)}
 											// The frame's picture: a landscape drawn from its day, content not theme.
 											style={
 												item().index > LATEST
@@ -199,7 +199,7 @@ export default function FilmStrip() {
 													: frameLook(item().index)
 											}
 										/>
-										<span {...stylex.attrs(s.date)} aria-hidden="true">
+										<span {...stylex.props(s.date)} aria-hidden="true">
 											{frameDate.format(Date.UTC(2026, 0, item().index + 1))}
 										</span>
 									</StripParts.Frame>

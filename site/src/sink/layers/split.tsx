@@ -157,7 +157,7 @@ export default function Split() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.split)}>
+		<div {...stylex.props(s.split)}>
 			<Resizable
 				styles={s.group}
 				autoSaveId={splitId}
@@ -175,15 +175,15 @@ export default function Split() {
 						{(folder, index) => {
 							const Icon = dynamic(() => folder.icon)
 							return (
-								<span {...stylex.attrs(s.folder, index() === 0 && s.current)}>
+								<span {...stylex.props(s.folder, index() === 0 && s.current)}>
 									<Icon
 										size={14}
 										aria-hidden="true"
-										{...stylex.attrs(s.folderIcon)}
+										{...stylex.props(s.folderIcon)}
 									/>
-									<span {...stylex.attrs(s.folderLabel)}>{folder.label}</span>
+									<span {...stylex.props(s.folderLabel)}>{folder.label}</span>
 									<Show when={folder.count > 0}>
-										<span {...stylex.attrs(s.count)}>{folder.count}</span>
+										<span {...stylex.props(s.count)}>{folder.count}</span>
 									</Show>
 								</span>
 							)
@@ -192,22 +192,22 @@ export default function Split() {
 				</ResizablePanel>
 				<ResizableHandle aria-label="Resize folders" />
 				<ResizablePanel id="ly-message" styles={s.pane}>
-					<span {...stylex.attrs(s.from)}>
+					<span {...stylex.props(s.from)}>
 						<IconMail
 							size={14}
 							aria-hidden="true"
-							{...stylex.attrs(s.fromIcon)}
+							{...stylex.props(s.fromIcon)}
 						/>
 						Ines Moreau
 					</span>
-					<span {...stylex.attrs(s.subject)}>Friday review moved</span>
-					<span {...stylex.attrs(s.line)} />
-					<span {...stylex.attrs(s.line)} />
-					<span {...stylex.attrs(s.line, s.short)} />
+					<span {...stylex.props(s.subject)}>Friday review moved</span>
+					<span {...stylex.props(s.line)} />
+					<span {...stylex.props(s.line)} />
+					<span {...stylex.props(s.line, s.short)} />
 				</ResizablePanel>
 			</Resizable>
-			<div {...stylex.attrs(s.foot)}>
-				<span {...stylex.attrs(s.saved)} aria-live="polite">
+			<div {...stylex.props(s.foot)}>
+				<span {...stylex.props(s.saved)} aria-live="polite">
 					{savedWidth() === undefined
 						? 'Default layout'
 						: `Saved at ${Math.round(savedWidth()!)}%`}

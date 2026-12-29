@@ -57,7 +57,7 @@ export function attachPredictionAmount(root: HTMLElement) {
 			const fresh = !glyph
 			if (!glyph) {
 				const element = document.createElement('span')
-				element.className = stylex.attrs(s.digit).class ?? ''
+				element.className = stylex.props(s.digit).class ?? ''
 				element.textContent = char.char
 				glyph = { element, animations: [], generation: 0, active: true }
 				glyphs.set(char.id, glyph)

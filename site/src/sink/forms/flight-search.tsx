@@ -152,7 +152,7 @@ export default function FlightSearch() {
 		)
 	}
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<SegmentedControl
 				aria-label="Trip type"
 				value={trip()}
@@ -162,7 +162,7 @@ export default function FlightSearch() {
 				<SegmentedControlItem value="oneway" label="One way" />
 				<SegmentedControlItem value="multi" label="Multi-city" />
 			</SegmentedControl>
-			<div {...stylex.attrs(s.bar)}>
+			<div {...stylex.props(s.bar)}>
 				<AirportField
 					label="From"
 					icon={IconArrowUpRight}
@@ -202,7 +202,7 @@ export default function FlightSearch() {
 					<IconSearch aria-hidden="true" {...buttonStyle().icon()} /> Search
 				</Button>
 			</div>
-			<p {...stylex.attrs(s.status)} role="status">
+			<p {...stylex.props(s.status)} role="status">
 				{result()}
 			</p>
 		</div>

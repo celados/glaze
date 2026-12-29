@@ -4,7 +4,7 @@ import type { StyleXStyles } from '@stylexjs/stylex'
 import { IconBot, IconUser } from '@celados/glaze/icons'
 import { motion } from '@celados/glaze/motion'
 import { avatarStyle } from '@celados/glaze/stylex/avatar'
-import { withStyleX } from '@celados/glaze/stylex/compose'
+import { type StyleArg, withStyleX } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 import { Avatar, AvatarFallback, AvatarImage } from '@ui-sdk/solid/avatar'
 import {
@@ -65,7 +65,10 @@ export type MessageAvatarProps = Omit<
 	children?: JSX.Element
 }
 
-export type MessageContentProps = JSX.HTMLAttributes<HTMLDivElement>
+export type MessageContentProps = JSX.HTMLAttributes<HTMLDivElement> & {
+	/** Styles of the content column, after its own. */
+	styles?: StyleArg
+}
 export type MessageHeaderProps = JSX.HTMLAttributes<HTMLDivElement>
 export type MessageFooterProps = JSX.HTMLAttributes<HTMLDivElement>
 export type MessageMarkerProps = JSX.HTMLAttributes<HTMLDivElement>
@@ -86,7 +89,7 @@ export function Message(props: MessageProps) {
 		}),
 	)
 	const rest = omit(props, 'from', 'animateIn', 'children', 'class')
-	const attrs = () => stylex.attrs(s.messageRow, isUser() && s.messageRowUser)
+	const attrs = () => stylex.props(s.messageRow, isUser() && s.messageRowUser)
 	return (
 		<MessageSideContext value={{ side }}>
 			<MessageContext value={{ from }}>
@@ -111,7 +114,7 @@ export function MessageGroup(props: MessageGroupProps) {
 	const rest = omit(props, 'spacing', 'children', 'class')
 	const compact = createMemo(() => (props.spacing ?? 'compact') === 'compact')
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.messageGroup,
 			compact() ? s.messageGroupCompact : s.messageGroupDefault,
 		)
@@ -157,9 +160,13 @@ export function MessageAvatar(props: MessageAvatarProps) {
 export function MessageContent(props: MessageContentProps) {
 	const message = useContext(MessageContext)
 	const isUser = createMemo(() => message.from() === 'user')
-	const rest = omit(props, 'class')
+	const rest = omit(props, 'class', 'styles')
 	const attrs = () =>
-		stylex.attrs(s.messageContent, isUser() && s.messageContentUser)
+		stylex.props(
+			s.messageContent,
+			isUser() && s.messageContentUser,
+			props.styles,
+		)
 	return (
 		<div
 			data-slot="message-content"
@@ -177,7 +184,7 @@ export function MessageHeader(props: MessageHeaderProps) {
 	const isUser = createMemo(() => message.from() === 'user')
 	const rest = omit(props, 'class')
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.messageHeaderFooter,
 			s.messageHeader,
 			isUser() && s.messageHeaderUser,
@@ -194,7 +201,7 @@ export function MessageFooter(props: MessageFooterProps) {
 	const isUser = createMemo(() => message.from() === 'user')
 	const rest = omit(props, 'class')
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.messageHeaderFooter,
 			s.messageFooter,
 			isUser() && s.messageFooterUser,
@@ -208,7 +215,7 @@ export function MessageFooter(props: MessageFooterProps) {
 
 export function MessageMarker(props: MessageMarkerProps) {
 	const rest = omit(props, 'class')
-	const attrs = () => stylex.attrs(s.messageMarker)
+	const attrs = () => stylex.props(s.messageMarker)
 	return (
 		<div {...rest} {...attrs()} class={[attrs().class, props.class]}>
 			{props.children}
@@ -218,18 +225,18 @@ export function MessageMarker(props: MessageMarkerProps) {
 
 export function MessageTyping(props: MessageTypingProps) {
 	const rest = omit(props, 'label', 'children', 'class')
-	const attrs = () => stylex.attrs(s.messageTyping)
+	const attrs = () => stylex.props(s.messageTyping)
 	return (
 		<span {...rest} {...attrs()} class={[attrs().class, props.class]}>
-			<span {...stylex.attrs(s.srOnly)}>{props.label ?? 'Responding'}</span>
-			<span aria-hidden="true" {...stylex.attrs(s.messageTypingDot)} />
+			<span {...stylex.props(s.srOnly)}>{props.label ?? 'Responding'}</span>
+			<span aria-hidden="true" {...stylex.props(s.messageTypingDot)} />
 			<span
 				aria-hidden="true"
-				{...stylex.attrs(s.messageTypingDot, s.messageTypingDotDelay1)}
+				{...stylex.props(s.messageTypingDot, s.messageTypingDotDelay1)}
 			/>
 			<span
 				aria-hidden="true"
-				{...stylex.attrs(s.messageTypingDot, s.messageTypingDotDelay2)}
+				{...stylex.props(s.messageTypingDot, s.messageTypingDotDelay2)}
 			/>
 		</span>
 	)
@@ -241,10 +248,10 @@ export function DefaultMessageAvatar(props: { from: MessageFrom }) {
 			<Show
 				when={props.from === 'user'}
 				fallback={
-					<IconBot aria-hidden="true" {...stylex.attrs(s.messageAvatarGlyph)} />
+					<IconBot aria-hidden="true" {...stylex.props(s.messageAvatarGlyph)} />
 				}
 			>
-				<IconUser aria-hidden="true" {...stylex.attrs(s.messageAvatarGlyph)} />
+				<IconUser aria-hidden="true" {...stylex.props(s.messageAvatarGlyph)} />
 			</Show>
 		</MessageAvatar>
 	)

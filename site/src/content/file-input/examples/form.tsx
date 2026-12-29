@@ -25,7 +25,7 @@ export default function FileInputForm() {
 	const [sent, setSent] = createSignal<string[]>([])
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const files = new FormData(event.currentTarget).getAll('attachments')
@@ -37,7 +37,7 @@ export default function FileInputForm() {
 				<FieldLabel>Attachments</FieldLabel>
 				<FileInput multiple name="attachments" required />
 			</Field>
-			<div {...stylex.attrs(s.actions)}>
+			<div {...stylex.props(s.actions)}>
 				<button type="submit" {...button({ variant: 'primary' })}>
 					Send
 				</button>
@@ -46,7 +46,7 @@ export default function FileInputForm() {
 				</button>
 			</div>
 			<Show when={sent().length}>
-				<p {...stylex.attrs(s.note)}>Sent: {sent().join(', ')}</p>
+				<p {...stylex.props(s.note)}>Sent: {sent().join(', ')}</p>
 			</Show>
 		</form>
 	)

@@ -83,7 +83,7 @@ function Avatar(props: { account?: WalletAccount }) {
 						<img
 							src={`https://api.dicebear.com/9.x/glass/svg?seed=${encodeURIComponent(account().id || account().address)}`}
 							alt={account().name}
-							{...stylex.attrs(s.avatar)}
+							{...stylex.props(s.avatar)}
 						/>
 					}
 				>
@@ -120,18 +120,18 @@ function CopyButton(props: { value: string }) {
 				event.stopPropagation()
 				void copy()
 			}}
-			{...stylex.attrs(s.copy)}
+			{...stylex.props(s.copy)}
 		>
 			<ActionSwapIcon
 				value={copied() ? 'check' : 'copy'}
 				animation="cascade"
-				class={stylex.attrs(s.glyph14).class}
+				class={stylex.props(s.glyph14).class}
 			>
 				<Show
 					when={copied()}
-					fallback={<IconCopy {...stylex.attrs(s.glyph14)} />}
+					fallback={<IconCopy {...stylex.props(s.glyph14)} />}
 				>
-					<IconCheck {...stylex.attrs(s.glyph14, s.copied)} />
+					<IconCheck {...stylex.props(s.glyph14, s.copied)} />
 				</Show>
 			</ActionSwapIcon>
 		</button>
@@ -169,18 +169,18 @@ function AccountSwitcher(props: {
 		<div
 			ref={attach}
 			data-open={String(open())}
-			{...stylex.attrs(s.accountRoot)}
+			{...stylex.props(s.accountRoot)}
 		>
-			<div aria-hidden="true" {...stylex.attrs(s.head, s.sizer)}>
+			<div aria-hidden="true" {...stylex.props(s.head, s.sizer)}>
 				<Avatar account={props.active ?? props.accounts[0]} />
-				<span {...stylex.attrs(s.sizerGrid)}>
+				<span {...stylex.props(s.sizerGrid)}>
 					<For each={props.accounts}>
 						{(account) => (
-							<span {...stylex.attrs(s.sizerName)}>{account.name}</span>
+							<span {...stylex.props(s.sizerName)}>{account.name}</span>
 						)}
 					</For>
 				</span>
-				<IconChevronDown {...stylex.attrs(s.glyph16)} />
+				<IconChevronDown {...stylex.props(s.glyph16)} />
 			</div>
 			<button
 				type="button"
@@ -188,40 +188,40 @@ function AccountSwitcher(props: {
 				aria-haspopup="listbox"
 				aria-expanded={open() ? 'true' : 'false'}
 				onClick={() => setOpen(true)}
-				{...stylex.attrs(s.head, s.trigger)}
+				{...stylex.props(s.head, s.trigger)}
 			>
 				<Avatar account={props.active} />
-				<span {...stylex.attrs(s.name)}>
+				<span {...stylex.props(s.name)}>
 					{props.active?.name ?? 'Select account'}
 				</span>
-				<span {...stylex.attrs(s.muted)}>
-					<IconChevronDown {...stylex.attrs(s.glyph16)} />
+				<span {...stylex.props(s.muted)}>
+					<IconChevronDown {...stylex.props(s.glyph16)} />
 				</span>
 			</button>
 			<div
 				data-wallet-panel
 				role="listbox"
 				aria-label="Wallet accounts"
-				{...stylex.attrs(s.panel)}
+				{...stylex.props(s.panel)}
 			>
 				<div data-wallet-body>
 					<button
 						type="button"
 						onClick={() => setOpen(false)}
-						{...stylex.attrs(s.head, s.panelHead)}
+						{...stylex.props(s.head, s.panelHead)}
 					>
 						<Avatar account={props.active} />
-						<span {...stylex.attrs(s.name, s.panelName)}>
+						<span {...stylex.props(s.name, s.panelName)}>
 							{props.active?.name ?? 'Select account'}
 						</span>
-						<span data-wallet-chevron {...stylex.attrs(s.muted)}>
-							<IconChevronDown {...stylex.attrs(s.glyph16)} />
+						<span data-wallet-chevron {...stylex.props(s.muted)}>
+							<IconChevronDown {...stylex.props(s.glyph16)} />
 						</span>
 					</button>
 					<ScrollArea styles={s.scroll}>
 						<ScrollAreaViewport styles={s.scrollViewport}>
 							<ScrollAreaContent>
-								<ul {...stylex.attrs(s.list, !armed() && s.unarmed)}>
+								<ul {...stylex.props(s.list, !armed() && s.unarmed)}>
 									<For each={props.accounts}>
 										{(account) => {
 											const selected = () => account.id === props.active?.id,
@@ -229,7 +229,7 @@ function AccountSwitcher(props: {
 											return (
 												<li
 													data-wallet-item
-													{...stylex.attrs(
+													{...stylex.props(
 														s.accountRow,
 														selected() && s.selected,
 														hover() && s.rowHover,
@@ -243,20 +243,20 @@ function AccountSwitcher(props: {
 															props.onSelect(account.id)
 															setOpen(false)
 														}}
-														{...stylex.attrs(s.option)}
+														{...stylex.props(s.option)}
 													>
 														<Avatar account={account} />
-														<span {...stylex.attrs(s.accountText)}>
-															<span {...stylex.attrs(s.optionName)}>
+														<span {...stylex.props(s.accountText)}>
+															<span {...stylex.props(s.optionName)}>
 																{account.name}
 															</span>
-															<span {...stylex.attrs(s.address)}>
+															<span {...stylex.props(s.address)}>
 																{truncate(account.address)}
 															</span>
 														</span>
 														<Show when={selected()}>
 															<IconCheck
-																{...stylex.attrs(s.glyph16, s.check)}
+																{...stylex.props(s.glyph16, s.check)}
 															/>
 														</Show>
 													</button>
@@ -321,7 +321,7 @@ function SearchBar(props: {
 		<div
 			ref={attach}
 			data-open={String(open())}
-			{...stylex.attrs(s.searchRoot)}
+			{...stylex.props(s.searchRoot)}
 		>
 			<button
 				type="button"
@@ -329,15 +329,15 @@ function SearchBar(props: {
 				aria-label="Search"
 				aria-expanded={open() ? 'true' : 'false'}
 				onClick={() => setOpen(true)}
-				{...stylex.attrs(s.searchTrigger)}
+				{...stylex.props(s.searchTrigger)}
 			>
-				<IconSearch {...stylex.attrs(s.glyph16)} />
+				<IconSearch {...stylex.props(s.glyph16)} />
 			</button>
-			<div data-wallet-panel {...stylex.attrs(s.panel, s.searchPanel)}>
+			<div data-wallet-panel {...stylex.props(s.panel, s.searchPanel)}>
 				<div data-wallet-body>
-					<div {...stylex.attrs(s.searchHead)}>
-						<span data-wallet-glide {...stylex.attrs(s.searchIcon)}>
-							<IconSearch {...stylex.attrs(s.glyph16)} />
+					<div {...stylex.props(s.searchHead)}>
+						<span data-wallet-glide {...stylex.props(s.searchIcon)}>
+							<IconSearch {...stylex.props(s.glyph16)} />
 						</span>
 						<input
 							data-wallet-glide
@@ -352,16 +352,16 @@ function SearchBar(props: {
 									submit(value().trim())
 							}}
 							placeholder={props.placeholder ?? 'Search'}
-							{...stylex.attrs(s.searchInput)}
+							{...stylex.props(s.searchInput)}
 						/>
 					</div>
-					<div {...stylex.attrs(s.divider)} />
+					<div {...stylex.props(s.divider)} />
 					<Show
 						when={filtered().length > 0}
 						fallback={
-							<div {...stylex.attrs(s.empty)}>
-								<IconSearch {...stylex.attrs(s.emptyIcon)} />
-								<p {...stylex.attrs(s.emptyText)}>
+							<div {...stylex.props(s.empty)}>
+								<IconSearch {...stylex.props(s.emptyIcon)} />
+								<p {...stylex.props(s.emptyText)}>
 									{query() ? 'No matches' : 'No recent searches'}
 								</p>
 							</div>
@@ -370,7 +370,7 @@ function SearchBar(props: {
 						<ScrollArea styles={[s.scroll, s.searchList]}>
 							<ScrollAreaViewport styles={s.scrollViewport}>
 								<ScrollAreaContent>
-									<ul {...stylex.attrs(s.list, !armed() && s.unarmed)}>
+									<ul {...stylex.props(s.list, !armed() && s.unarmed)}>
 										<For each={filtered()}>
 											{(term) => (
 												<li data-wallet-item>
@@ -381,12 +381,12 @@ function SearchBar(props: {
 															props.onChange?.(term)
 															submit(term)
 														}}
-														{...stylex.attrs(s.term, armed() && s.rowHover)}
+														{...stylex.props(s.term, armed() && s.rowHover)}
 													>
 														<IconRotateCcwClock
-															{...stylex.attrs(s.glyph16, s.searchIcon)}
+															{...stylex.props(s.glyph16, s.searchIcon)}
 														/>
-														<span {...stylex.attrs(s.termText)}>{term}</span>
+														<span {...stylex.props(s.termText)}>{term}</span>
 													</button>
 												</li>
 											)}
@@ -419,7 +419,7 @@ function BalanceDelta(props: { balance: number; initialChange?: number }) {
 		},
 	)
 	return (
-		<div {...stylex.attrs(s.deltaRoot)}>
+		<div {...stylex.props(s.deltaRoot)}>
 			<Show when={delta()}>{(value) => <DeltaPill value={value()} />}</Show>
 		</div>
 	)
@@ -436,13 +436,13 @@ function DeltaPill(props: { value: { id: number; amount: number } }) {
 		<span
 			ref={attach}
 			data-delta-key={props.value.id}
-			{...stylex.attrs(s.delta, up() ? s.up : s.down)}
+			{...stylex.props(s.delta, up() ? s.up : s.down)}
 		>
 			<Show
 				when={up()}
-				fallback={<IconTrendingDown {...stylex.attrs(s.glyph14)} />}
+				fallback={<IconTrendingDown {...stylex.props(s.glyph14)} />}
 			>
-				<IconTrendingUp {...stylex.attrs(s.glyph14)} />
+				<IconTrendingUp {...stylex.props(s.glyph14)} />
 			</Show>
 			{up() ? '+' : '-'}$
 			{Math.abs(display().amount).toLocaleString(undefined, {
@@ -466,7 +466,7 @@ export function WalletCard(props: WalletCardProps) {
 		shown = () =>
 			`${props.balancePrefix ?? '$'}${props.balance.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`,
 		ping = motion(attachWalletPing),
-		attrs = () => stylex.attrs(s.root)
+		attrs = () => stylex.props(s.root)
 	const actions = [
 		{ label: 'Send', icon: IconArrowUp, run: () => props.onSend?.() },
 		{
@@ -479,7 +479,7 @@ export function WalletCard(props: WalletCardProps) {
 	]
 	return (
 		<div {...attrs()} class={[attrs().class, props.class]}>
-			<div data-wallet-header {...stylex.attrs(s.header)}>
+			<div data-wallet-header {...stylex.props(s.header)}>
 				<AccountSwitcher
 					accounts={props.accounts}
 					active={active()}
@@ -488,7 +488,7 @@ export function WalletCard(props: WalletCardProps) {
 						props.onAccountChange?.(next)
 					}}
 				/>
-				<div {...stylex.attrs(s.headerActions)}>
+				<div {...stylex.props(s.headerActions)}>
 					<SearchBar
 						placeholder={props.searchPlaceholder}
 						recent={props.searchRecent}
@@ -497,7 +497,7 @@ export function WalletCard(props: WalletCardProps) {
 					/>
 					{/* The dot sits beside the icon-only Button: Button content is
 					    its glyph only, so the badge is positioned over the wrapper. */}
-					<span {...stylex.attrs(s.bell)}>
+					<span {...stylex.props(s.bell)}>
 						<button
 							type="button"
 							onClick={() => props.onNotifications?.()}
@@ -507,44 +507,44 @@ export function WalletCard(props: WalletCardProps) {
 							<IconBell {...buttonStyle().icon()} />
 						</button>
 						<Show when={props.hasNotifications}>
-							<span {...stylex.attrs(s.notification)}>
-								<span ref={ping} {...stylex.attrs(s.ping)} />
-								<span {...stylex.attrs(s.dot)} />
+							<span {...stylex.props(s.notification)}>
+								<span ref={ping} {...stylex.props(s.ping)} />
+								<span {...stylex.props(s.dot)} />
 							</span>
 						</Show>
 					</span>
 				</div>
 			</div>
-			<div {...stylex.attrs(s.balance)}>
-				<div {...stylex.attrs(s.balanceLabel)}>
-					<p {...stylex.attrs(s.balanceTitle)}>Balance</p>
+			<div {...stylex.props(s.balance)}>
+				<div {...stylex.props(s.balanceLabel)}>
+					<p {...stylex.props(s.balanceTitle)}>Balance</p>
 					<button
 						type="button"
 						onClick={() => setHidden((value) => !value)}
 						aria-label={hidden() ? 'Show balance' : 'Hide balance'}
 						aria-pressed={hidden() ? 'true' : 'false'}
-						{...stylex.attrs(s.eye)}
+						{...stylex.props(s.eye)}
 					>
 						<Show
 							when={hidden()}
-							fallback={<IconEye {...stylex.attrs(s.glyph14)} />}
+							fallback={<IconEye {...stylex.props(s.glyph14)} />}
 						>
-							<IconEyeOff {...stylex.attrs(s.glyph14)} />
+							<IconEyeOff {...stylex.props(s.glyph14)} />
 						</Show>
 					</button>
 				</div>
 				<ActionSwapText
 					value={hidden() ? 'hidden' : shown()}
 					animation="cascade"
-					class={stylex.attrs(s.balanceValue).class}
+					class={stylex.props(s.balanceValue).class}
 				>
 					{hidden() ? '*******' : shown()}
 				</ActionSwapText>
 				<Show
 					when={!hidden()}
 					fallback={
-						<div {...stylex.attrs(s.deltaRoot)}>
-							<span {...stylex.attrs(s.mask)}>*****</span>
+						<div {...stylex.props(s.deltaRoot)}>
+							<span {...stylex.props(s.mask)}>*****</span>
 						</div>
 					}
 				>
@@ -554,7 +554,7 @@ export function WalletCard(props: WalletCardProps) {
 					/>
 				</Show>
 			</div>
-			<div {...stylex.attrs(s.actions)}>
+			<div {...stylex.props(s.actions)}>
 				<For each={actions}>
 					{(action) => {
 						const press = compactPress(0.94)
@@ -563,12 +563,12 @@ export function WalletCard(props: WalletCardProps) {
 								type="button"
 								ref={press}
 								onClick={action.run}
-								{...stylex.attrs(s.action)}
+								{...stylex.props(s.action)}
 							>
-								<span {...stylex.attrs(s.actionCircle)}>
-									<action.icon {...stylex.attrs(s.glyph20)} />
+								<span {...stylex.props(s.actionCircle)}>
+									<action.icon {...stylex.props(s.glyph20)} />
 								</span>
-								<span {...stylex.attrs(s.actionLabel)}>{action.label}</span>
+								<span {...stylex.props(s.actionLabel)}>{action.label}</span>
 							</button>
 						)
 					}}

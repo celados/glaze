@@ -12,7 +12,7 @@ const s = stylex.create({
 
 export default function BadgeDot() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Badge variant="dot" color={violet.system}>
 				Fiction
 			</Badge>

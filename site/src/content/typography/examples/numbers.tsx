@@ -78,7 +78,7 @@ function CountRow(props: {
 	})
 	const numerals = () => (props.tabular ? s.tabular : s.proportional)
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<div {...text({}, s.row, numerals())}>{label(props.count)}</div>
 			<span
 				ref={(el) => (sizer = el)}
@@ -111,18 +111,18 @@ export default function TypographyNumbers() {
 	})
 	return (
 		<div
-			{...stylex.attrs(s.pair)}
+			{...stylex.props(s.pair)}
 			onPointerEnter={() => (held = true)}
 			onPointerLeave={() => (held = false)}
 		>
-			<div {...stylex.attrs(s.specimen)}>
+			<div {...stylex.props(s.specimen)}>
 				<CountRow tabular={false} count={count()} onDrift={setProportional} />
 				<span {...text({ role: 'caption', tone: 'muted' }, s.caption)}>
 					<span aria-hidden="true">❌</span> Proportional digits
 					{drift(proportional())}
 				</span>
 			</div>
-			<div {...stylex.attrs(s.specimen)}>
+			<div {...stylex.props(s.specimen)}>
 				<CountRow tabular count={count()} onDrift={setTabular} />
 				<span {...text({ role: 'caption', tone: 'muted' }, s.caption)}>
 					<span aria-hidden="true">✅</span> Tabular digits{drift(tabular())}

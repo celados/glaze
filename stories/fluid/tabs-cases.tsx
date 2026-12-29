@@ -49,7 +49,7 @@ const s = stylex.create({
 })
 
 const Text = (props: { children: string }) => (
-	<p {...stylex.attrs(s.panel)}>{props.children}</p>
+	<p {...stylex.props(s.panel)}>{props.children}</p>
 )
 
 const pages = [
@@ -65,7 +65,7 @@ const pages = [
  */
 export function TabsDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs defaultValue="overview">
 				<TabsList aria-label="Dashboard">
 					<TabsTab value="overview" label="Overview" />
@@ -93,7 +93,7 @@ export function TabsDisabled() {
 export function TabsKeyboard() {
 	const ranges = ['Day', 'Week', 'Month', 'Year'] as const
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs defaultValue="Day" activation="automatic" loop={false}>
 				<TabsList aria-label="Range">
 					<For each={ranges}>
@@ -120,7 +120,7 @@ export function TabsKeyboard() {
 export function TabsUnderlineManual() {
 	const [loads, setLoads] = createSignal<string[]>([])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs
 				defaultValue="overview"
 				variant="underline"
@@ -163,8 +163,8 @@ export function TabsController() {
 	const [value, setValue] = createSignal<Folder | null>('inbox')
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -212,14 +212,14 @@ export function TabsController() {
 /** `keepMounted`: the Reply panel keeps its draft while Formatting shows. */
 export function TabsKeepMounted() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs defaultValue="reply">
 				<TabsList aria-label="Comment">
 					<TabsTab value="reply" label="Reply" />
 					<TabsTab value="formatting" label="Formatting" />
 				</TabsList>
 				<TabsPanel value="reply" keepMounted>
-					<textarea aria-label="Message" rows={3} {...stylex.attrs(s.field)} />
+					<textarea aria-label="Message" rows={3} {...stylex.props(s.field)} />
 				</TabsPanel>
 				<TabsPanel value="formatting">
 					<Text>Use **bold**, _italics_ and `code`.</Text>
@@ -240,7 +240,7 @@ export function TabsFindInPage() {
 		},
 	] as const
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs defaultValue="shipping" hiddenUntilFound variant="underline">
 				<TabsList aria-label="Policies">
 					<For each={policies}>
@@ -286,7 +286,7 @@ export function TabsLinks(props: {
 }) {
 	const route = useRoute()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs variant={props.variant} value={route()}>
 				<TabsList aria-label="Project">
 					<For each={pages}>
@@ -323,7 +323,7 @@ export function TabsLinks(props: {
 				<For each={pages}>
 					{(page) => (
 						<TabsPanel value={page.value}>
-							<p data-key="page" {...stylex.attrs(s.panel)}>
+							<p data-key="page" {...stylex.props(s.panel)}>
 								{route()}
 							</p>
 						</TabsPanel>
@@ -337,7 +337,7 @@ export function TabsLinks(props: {
 /** Right to left: the arrows follow the reading direction, the bar its start. */
 export function TabsRtl() {
 	return (
-		<div dir="rtl" {...stylex.attrs(s.column)}>
+		<div dir="rtl" {...stylex.props(s.column)}>
 			<Tabs defaultValue="overview" variant="underline">
 				<TabsList aria-label="RTL horizontal">
 					<For each={pages}>
@@ -378,8 +378,8 @@ export function TabsResize() {
 	const [long, setLong] = createSignal(false)
 	const [narrow, setNarrow] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -420,7 +420,7 @@ export function TabsResize() {
  */
 export function TabsPanelsFirst() {
 	return (
-		<div {...stylex.attrs(s.phone)}>
+		<div {...stylex.props(s.phone)}>
 			<Tabs defaultValue="tasks">
 				<For each={pages}>
 					{(page) => (
@@ -446,7 +446,7 @@ export function TabsNativeProps() {
 	const [view, setView] = createSignal('list')
 	const [keys, setKeys] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs
 				value={view()}
 				onValueChange={(next) => next !== null && setView(next)}

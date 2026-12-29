@@ -31,7 +31,7 @@ export default function DialogBasic() {
 					Add a new teamspace to organize your projects and collaborate with
 					your team.
 				</DialogDescription>
-				<div {...stylex.attrs(s.footer)}>
+				<div {...stylex.props(s.footer)}>
 					<DialogClose
 						render={(props) => (
 							<button {...props} {...button({ variant: 'ghost' })}>

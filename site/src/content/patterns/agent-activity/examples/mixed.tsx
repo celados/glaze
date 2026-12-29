@@ -58,7 +58,7 @@ export default function AgentActivityMixed() {
 		return () => clearTimeout(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<AgentActivity
 				items={frames[Math.min(tick(), frames.length - 1)]}
 				status={tick() >= frames.length ? 'complete' : 'working'}

@@ -10,7 +10,6 @@ import {
 	messageMarker,
 } from '../styles/chat-message.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/chat-message`: the Fluid Functionalism ChatMessage
 // look, one function per part. The raw styles are
@@ -87,7 +86,7 @@ export function chatMessageStyle(
 	const bind =
 		(part: ChatMessagePart): ChatMessagePartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		root: bind('root'),
 		files: bind('files'),

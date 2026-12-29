@@ -163,13 +163,13 @@ export default function BuildLog() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p data-status={status()} {...stylex.attrs(s.status)}>
-				<span aria-hidden="true" {...stylex.attrs(s.dot)} />
+		<div {...stylex.props(s.root)}>
+			<p data-status={status()} {...stylex.props(s.status)}>
+				<span aria-hidden="true" {...stylex.props(s.dot)} />
 				{statusLabel[status()]}
 			</p>
-			<p {...stylex.attrs(s.name)}>payments-gateway</p>
-			<p {...stylex.attrs(s.meta)}>Build 4821 · 48s</p>
+			<p {...stylex.props(s.name)}>payments-gateway</p>
+			<p {...stylex.props(s.meta)}>Build 4821 · 48s</p>
 			<Drawer snapPoints={[0.5, 1]} defaultSnapPoint={0.5}>
 				<DrawerTrigger
 					render={(props) => (
@@ -188,8 +188,8 @@ export default function BuildLog() {
 				<DrawerBackdrop />
 				<DrawerContent styles={s.sheet}>
 					<DrawerHandle aria-label="Resize log" />
-					<header {...stylex.attrs(s.head)}>
-						<div {...stylex.attrs(s.headText)}>
+					<header {...stylex.props(s.head)}>
+						<div {...stylex.props(s.headText)}>
 							<DrawerTitle>Build 4821</DrawerTitle>
 							<DrawerDescription>
 								payments-gateway failed after 48s.
@@ -208,11 +208,11 @@ export default function BuildLog() {
 					<ScrollArea styles={s.scroll}>
 						<ScrollAreaViewport role="region" aria-label="Build log">
 							<ScrollAreaContent>
-								<ol {...stylex.attrs(s.log)}>
+								<ol {...stylex.props(s.log)}>
 									<For each={logLines}>
 										{(line) => (
-											<li {...stylex.attrs(s.line, line.error && s.error)}>
-												<span {...stylex.attrs(s.time)}>{line.time}</span>
+											<li {...stylex.props(s.line, line.error && s.error)}>
+												<span {...stylex.props(s.time)}>{line.time}</span>
 												<span>{line.text}</span>
 											</li>
 										)}

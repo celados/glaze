@@ -1,5 +1,4 @@
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { input } from '@celados/glaze/stylex/input'
 import { popoverStyle, popoverStyleList } from '@celados/glaze/stylex/popover'
 import { scrollAreaStyle } from '@celados/glaze/stylex/scroll-area'
@@ -77,7 +76,7 @@ function ComposedPopover(props: { name: string }) {
 								Anyone with the link can view it.
 							</PopoverDescription>
 							<input aria-label="Link" value={link} readonly {...input()} />
-							<div {...toSolid(stylex.props(s.actions))}>
+							<div {...stylex.props(s.actions)}>
 								<PopoverClose
 									render={(close) => (
 										<button
@@ -116,7 +115,7 @@ function PreBoundPopover(props: { name: string }) {
 					Anyone with the link can view it.
 				</GlazePopoverDescription>
 				<input aria-label="Link" value={link} readonly {...input()} />
-				<div {...toSolid(stylex.props(s.actions))}>
+				<div {...stylex.props(s.actions)}>
 					<GlazePopoverClose
 						render={(close) => (
 							<button
@@ -135,7 +134,7 @@ function PreBoundPopover(props: { name: string }) {
 
 export function PopoverComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<ComposedPopover name="Composed" />
 			<PreBoundPopover name="Pre-bound" />
 		</div>

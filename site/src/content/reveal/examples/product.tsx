@@ -349,7 +349,7 @@ const between = (min: number, max: number) => min + Math.random() * (max - min)
 
 function Line(props: { width: string; tall?: boolean }) {
 	return (
-		<span {...stylex.attrs(s.line, props.tall && s.lineTall)}>
+		<span {...stylex.props(s.line, props.tall && s.lineTall)}>
 			<span
 				{...skeleton(
 					{ shape: 'line' },
@@ -382,12 +382,12 @@ function Swap(props: {
 /** The app: a sidebar beside the preset, and a main column that takes it. */
 function AppScreen(props: { preset: string; ready: Ready }) {
 	// The preset class joins the main column's StyleX class.
-	const main = stylex.attrs(s.main)
+	const main = stylex.props(s.main)
 	return (
-		<div {...stylex.attrs(s.app)}>
-			<aside {...stylex.attrs(s.aside)}>
-				<span {...stylex.attrs(s.brand)}>
-					<span {...stylex.attrs(s.logo)}>T</span>
+		<div {...stylex.props(s.app)}>
+			<aside {...stylex.props(s.aside)}>
+				<span {...stylex.props(s.brand)}>
+					<span {...stylex.props(s.logo)}>T</span>
 					<span {...text({ weight: 'semibold' })}>Tidepool</span>
 				</span>
 				<Swap
@@ -395,22 +395,22 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 					skeleton={
 						<div
 							aria-hidden="true"
-							class={[stylex.attrs(s.nav).class, 'reveal-items']}
+							class={[stylex.props(s.nav).class, 'reveal-items']}
 						>
 							<For each={nav}>
 								{(_, index) => (
-									<span {...stylex.attrs(s.navItem)}>
+									<span {...stylex.props(s.navItem)}>
 										<span {...skeleton({}, s.bone, s.boneIcon)} />
 										<Line width={['48px', '96px', '64px', '40px'][index()]!} />
 									</span>
 								)}
 							</For>
-							<span {...stylex.attrs(s.teams)}>
+							<span {...stylex.props(s.teams)}>
 								<Line width="40px" />
 							</span>
 							<For each={teams}>
 								{(_, index) => (
-									<span {...stylex.attrs(s.navItem)}>
+									<span {...stylex.props(s.navItem)}>
 										<span {...skeleton({}, s.bone, s.boneIcon)} />
 										<Line width={['56px', '48px', '40px'][index()]!} />
 									</span>
@@ -419,7 +419,7 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 						</div>
 					}
 				>
-					<nav class={[stylex.attrs(s.nav).class, 'reveal-items']}>
+					<nav class={[stylex.props(s.nav).class, 'reveal-items']}>
 						<For each={nav}>
 							{(item, index) => (
 								<span
@@ -429,9 +429,9 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 										index() === 0 && s.navActive,
 									)}
 								>
-									<item.icon {...stylex.attrs(s.glyph)} aria-hidden="true" />
-									<span {...stylex.attrs(s.grow)}>{item.label}</span>
-									<span {...stylex.attrs(s.tabular)}>{item.count}</span>
+									<item.icon {...stylex.props(s.glyph)} aria-hidden="true" />
+									<span {...stylex.props(s.grow)}>{item.label}</span>
+									<span {...stylex.props(s.tabular)}>{item.count}</span>
 								</span>
 							)}
 						</For>
@@ -441,8 +441,8 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 						<For each={teams}>
 							{(team) => (
 								<span {...text({ role: 'caption', tone: 'muted' }, s.navItem)}>
-									<span {...stylex.attrs(s.dotBox)}>
-										<span {...stylex.attrs(s.dot)} />
+									<span {...stylex.props(s.dotBox)}>
+										<span {...stylex.props(s.dot)} />
 									</span>
 									{team}
 								</span>
@@ -451,21 +451,21 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 					</nav>
 				</Swap>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.me)}>
-					<span {...stylex.attrs(s.avatar)}>AL</span>
+					<span {...stylex.props(s.avatar)}>AL</span>
 					Ana Lima
 				</span>
 			</aside>
 			<main {...main} class={[main.class, props.preset]}>
-				<div {...stylex.attrs(s.top)}>
-					<div {...stylex.attrs(s.titles)}>
-						<span {...stylex.attrs(s.inbox)}>Inbox</span>
+				<div {...stylex.props(s.top)}>
+					<div {...stylex.props(s.titles)}>
+						<span {...stylex.props(s.inbox)}>Inbox</span>
 						<span {...text({ role: 'caption', tone: 'muted' })}>
 							38 open, 5 waiting on you
 						</span>
 					</div>
-					<div {...stylex.attrs(s.tools)}>
+					<div {...stylex.props(s.tools)}>
 						<span {...text({ role: 'caption', tone: 'muted' }, s.search)}>
-							<IconSearch {...stylex.attrs(s.glyph)} aria-hidden="true" />
+							<IconSearch {...stylex.props(s.glyph)} aria-hidden="true" />
 							Search
 						</span>
 						<button
@@ -478,23 +478,23 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 					</div>
 				</div>
 				{/* Each metric is its own request, so each card swaps on its own. */}
-				<div class={[stylex.attrs(s.stats).class, 'reveal-items']}>
+				<div class={[stylex.props(s.stats).class, 'reveal-items']}>
 					<For each={stats}>
 						{(stat, index) => (
 							<Swap
 								ready={props.ready.stats[index()]!}
 								skeleton={
-									<div aria-hidden="true" {...stylex.attrs(s.stat)}>
+									<div aria-hidden="true" {...stylex.props(s.stat)}>
 										<Line width="56px" />
 										<Line width="40px" tall />
 									</div>
 								}
 							>
-								<div {...stylex.attrs(s.stat)}>
+								<div {...stylex.props(s.stat)}>
 									<span {...text({ role: 'caption', tone: 'muted' })}>
 										{stat.label}
 									</span>
-									<span {...stylex.attrs(s.statValue)}>{stat.value}</span>
+									<span {...stylex.props(s.statValue)}>{stat.value}</span>
 								</div>
 							</Swap>
 						)}
@@ -505,15 +505,15 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 					skeleton={
 						<div
 							aria-hidden="true"
-							class={[stylex.attrs(s.threads).class, 'reveal-items']}
+							class={[stylex.props(s.threads).class, 'reveal-items']}
 						>
 							<For each={threads}>
 								{(_, index) => (
-									<div {...stylex.attrs(s.thread)}>
-										<span {...stylex.attrs(s.gap)} />
+									<div {...stylex.props(s.thread)}>
+										<span {...stylex.props(s.gap)} />
 										<span {...skeleton({}, s.bone, s.boneAvatar)} />
 										<Line width="80px" />
-										<span {...stylex.attrs(s.grow)}>
+										<span {...stylex.props(s.grow)}>
 											<Line width="100%" />
 										</span>
 										<span
@@ -524,7 +524,7 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 												s.fade(1 - index() * 0.05),
 											)}
 										/>
-										<span {...stylex.attrs(s.boneEnd)}>
+										<span {...stylex.props(s.boneEnd)}>
 											<Line width="32px" />
 										</span>
 									</div>
@@ -533,14 +533,14 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 						</div>
 					}
 				>
-					<div class={[stylex.attrs(s.threads).class, 'reveal-items']}>
+					<div class={[stylex.props(s.threads).class, 'reveal-items']}>
 						<For each={threads}>
 							{(thread) => (
-								<div {...stylex.attrs(s.thread)}>
+								<div {...stylex.props(s.thread)}>
 									<span
-										{...stylex.attrs(s.unreadDot, thread.unread && s.unread)}
+										{...stylex.props(s.unreadDot, thread.unread && s.unread)}
 									/>
-									<span {...stylex.attrs(s.initials)}>{thread.initials}</span>
+									<span {...stylex.props(s.initials)}>{thread.initials}</span>
 									<span
 										{...text(
 											{ role: 'caption' },
@@ -561,7 +561,7 @@ function AppScreen(props: { preset: string; ready: Ready }) {
 									>
 										{thread.subject}
 									</span>
-									<span {...stylex.attrs(s.tag)}>{thread.tag}</span>
+									<span {...stylex.props(s.tag)}>{thread.tag}</span>
 									<span {...text({ role: 'caption', tone: 'muted' }, s.time)}>
 										{thread.time}
 									</span>
@@ -624,8 +624,8 @@ export default function RevealProduct() {
 		mode() === 'Subtle' ? 'reveal-product-subtle' : 'reveal-product'
 	const restart = () => scroller.scrollTo({ top: 0 })
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.bar)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.bar)}>
 				<Tabs
 					value={mode()}
 					onValueChange={(value) => {
@@ -670,14 +670,14 @@ export default function RevealProduct() {
 				</ScrollAreaViewport>
 				<ScrollAreaScrollbar />
 			</ScrollArea>
-			<div {...stylex.attrs(s.specs)}>
-				<div {...stylex.attrs(s.spec)}>
+			<div {...stylex.props(s.specs)}>
+				<div {...stylex.props(s.spec)}>
 					<span {...text({ role: 'caption', tone: 'muted' })}>Class</span>
 					<span {...text({ role: 'caption' }, s.mono)}>.{preset()}</span>
 				</div>
 				<For each={specs[preset()]}>
 					{([label, value]) => (
-						<div {...stylex.attrs(s.spec)}>
+						<div {...stylex.props(s.spec)}>
 							<span {...text({ role: 'caption', tone: 'muted' })}>{label}</span>
 							<span {...text({ role: 'caption' }, s.mono)}>{value}</span>
 						</div>

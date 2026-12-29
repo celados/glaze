@@ -41,20 +41,20 @@ export function MorphingModal(props: MorphingModalProps) {
 			onOpenChange={(open) => props.onOpenChange(open)}
 			container={props.container}
 		>
-			<DialogTrigger {...stylex.attrs(s.launch)}>{props.trigger}</DialogTrigger>
-			<DialogBackdrop {...stylex.attrs(s.backdrop)} />
+			<DialogTrigger {...stylex.props(s.launch)}>{props.trigger}</DialogTrigger>
+			<DialogBackdrop {...stylex.props(s.backdrop)} />
 			<DialogContent
 				ref={motion((element) => attachMorphPanel(element, placement()))}
-				{...stylex.attrs(
+				{...stylex.props(
 					s.panel,
 					props.placement === 'bottom' ? s.bottom : s.center,
 					props.placement === 'center' && s.centerPanel,
 				)}
 			>
-				<DialogTitle {...stylex.attrs(s.screenReader)}>
+				<DialogTitle {...stylex.props(s.screenReader)}>
 					{props.title ?? 'Wallet options'}
 				</DialogTitle>
-				<div data-modal-inner {...stylex.attrs(s.inner)}>
+				<div data-modal-inner {...stylex.props(s.inner)}>
 					{props.children}
 				</div>
 			</DialogContent>

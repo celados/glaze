@@ -1,6 +1,5 @@
 import { motion } from '@celados/glaze/motion'
 import { attachFluidHover } from '@celados/glaze/motion/fluid-hover'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { input } from '@celados/glaze/stylex/input'
 import { scrollAreaStyle } from '@celados/glaze/stylex/scroll-area'
 import {
@@ -100,7 +99,7 @@ function ComposedTriggerMenu() {
 export function TriggerMenuComposed() {
 	return (
 		<DemoColumn width={360}>
-			<div {...toSolid(stylex.props(s.column))}>
+			<div {...stylex.props(s.column)}>
 				<ComposedTriggerMenu />
 				<GlazeTriggerMenu triggers={[{ char: '@', items: people }]}>
 					<GlazeTriggerMenuInput

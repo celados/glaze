@@ -19,7 +19,7 @@ const files = [
 
 export default function ProgressRing() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<For each={files}>
 				{(file) => (
 					<Progress value={file.value} inline>

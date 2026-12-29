@@ -90,24 +90,24 @@ const s = stylex.create({
 /** Hover a color (or arrow to it) to preview it on the event; click or Enter keeps it, leaving restores the saved one. */
 export default function ThemePreview() {
 	return (
-		<ThemeParts.Root {...stylex.attrs(s.theme)}>
+		<ThemeParts.Root {...stylex.props(s.theme)}>
 			{(state) => (
 				<>
-					<div {...stylex.attrs(s.card(THEMES[state.shown]!))}>
-						<span {...stylex.attrs(s.bar)} />
-						<span {...stylex.attrs(s.text)}>
-							<span {...stylex.attrs(s.title)}>Sunday market run</span>
-							<span {...stylex.attrs(s.meta)}>Sat 9:30 · Mercado</span>
+					<div {...stylex.props(s.card(THEMES[state.shown]!))}>
+						<span {...stylex.props(s.bar)} />
+						<span {...stylex.props(s.text)}>
+							<span {...stylex.props(s.title)}>Sunday market run</span>
+							<span {...stylex.props(s.meta)}>Sat 9:30 · Mercado</span>
 						</span>
 					</div>
-					<ThemeParts.Group {...stylex.attrs(s.swatches)}>
+					<ThemeParts.Group {...stylex.props(s.swatches)}>
 						<For each={Object.keys(THEMES)}>
 							{(key) => (
-								<ThemeParts.Swatch value={key} {...stylex.attrs(s.swatch)} />
+								<ThemeParts.Swatch value={key} {...stylex.props(s.swatch)} />
 							)}
 						</For>
 					</ThemeParts.Group>
-					<p {...stylex.attrs(s.status)} aria-live="polite">
+					<p {...stylex.props(s.status)} aria-live="polite">
 						{state.previewing
 							? `Trying ${themeName(state.shown)}`
 							: `${themeName(state.shown)}, saved`}

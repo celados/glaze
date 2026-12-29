@@ -1,7 +1,6 @@
 import type { JSX } from '@solidjs/web'
 
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 import { Show } from 'solid-js'
 
@@ -169,27 +168,25 @@ export function ChartStage(props: {
 	readonly children: JSX.Element
 }) {
 	return (
-		<div {...toSolid(stylex.props(stage.page, props.narrow && stage.narrow))}>
+		<div {...stylex.props(stage.page, props.narrow && stage.narrow)}>
 			<Show when={props.title || props.subtitle || props.actions}>
-				<div {...toSolid(stylex.props(stage.header))}>
+				<div {...stylex.props(stage.header)}>
 					<Show when={props.title || props.subtitle}>
-						<div {...toSolid(stylex.props(stage.titleGroup))}>
+						<div {...stylex.props(stage.titleGroup)}>
 							<Show when={props.title}>
-								<h2 {...toSolid(stylex.props(stage.title))}>{props.title}</h2>
+								<h2 {...stylex.props(stage.title)}>{props.title}</h2>
 							</Show>
 							<Show when={props.subtitle}>
-								<p {...toSolid(stylex.props(stage.subtitle))}>
-									{props.subtitle}
-								</p>
+								<p {...stylex.props(stage.subtitle)}>{props.subtitle}</p>
 							</Show>
 						</div>
 					</Show>
 					<Show when={props.actions}>
-						<div {...toSolid(stylex.props(stage.actions))}>{props.actions}</div>
+						<div {...stylex.props(stage.actions)}>{props.actions}</div>
 					</Show>
 				</div>
 			</Show>
-			<div {...toSolid(stylex.props(props.centered && stage.centered))}>
+			<div {...stylex.props(props.centered && stage.centered)}>
 				{props.children}
 			</div>
 		</div>
@@ -229,15 +226,15 @@ export function ChartSplit(props: {
 	readonly children: JSX.Element
 }) {
 	return (
-		<div {...toSolid(stylex.props(stage.split))}>
-			<div {...toSolid(stylex.props(stage.splitMain))}>{props.children}</div>
-			<div {...toSolid(stylex.props(stage.splitSide))}>{props.side}</div>
+		<div {...stylex.props(stage.split)}>
+			<div {...stylex.props(stage.splitMain)}>{props.children}</div>
+			<div {...stylex.props(stage.splitSide)}>{props.side}</div>
 		</div>
 	)
 }
 
 export function ChartStack(props: { readonly children: JSX.Element }) {
-	return <div {...toSolid(stylex.props(stage.stack))}>{props.children}</div>
+	return <div {...stylex.props(stage.stack)}>{props.children}</div>
 }
 
 export function OverlayBadge(props: {
@@ -247,14 +244,12 @@ export function OverlayBadge(props: {
 }) {
 	return (
 		<div
-			{...toSolid(
-				stylex.props(
-					stage.badge,
-					props.position === 'bottom' && stage.badgeBottom,
-				),
+			{...stylex.props(
+				stage.badge,
+				props.position === 'bottom' && stage.badgeBottom,
 			)}
 		>
-			<span {...toSolid(stylex.props(stage.badgeMuted))}>{props.label}</span>
+			<span {...stylex.props(stage.badgeMuted)}>{props.label}</span>
 			<strong>{props.value}</strong>
 		</div>
 	)
@@ -268,21 +263,19 @@ export function SegmentStatsBar(props: {
 	readonly range: string
 }) {
 	return (
-		<div {...toSolid(stylex.props(stage.statHeader))}>
-			<div {...toSolid(stylex.props(stage.statLeft))}>
-				<span {...toSolid(stylex.props(stage.statValue))}>{props.value}</span>
-				<span {...toSolid(stylex.props(stage.statUnit))}>{props.unit}</span>
+		<div {...stylex.props(stage.statHeader)}>
+			<div {...stylex.props(stage.statLeft)}>
+				<span {...stylex.props(stage.statValue)}>{props.value}</span>
+				<span {...stylex.props(stage.statUnit)}>{props.unit}</span>
 				<span
-					{...toSolid(
-						stylex.props(
-							props.positive ? stage.statDeltaUp : stage.statDeltaDown,
-						),
+					{...stylex.props(
+						props.positive ? stage.statDeltaUp : stage.statDeltaDown,
 					)}
 				>
 					{props.delta}
 				</span>
 			</div>
-			<span {...toSolid(stylex.props(stage.statRange))}>{props.range}</span>
+			<span {...stylex.props(stage.statRange)}>{props.range}</span>
 		</div>
 	)
 }

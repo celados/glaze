@@ -126,7 +126,7 @@ export default function AvatarCrop() {
 	}
 	return (
 		<ImageCropper
-			{...stylex.attrs(s.cropper)}
+			{...stylex.props(s.cropper)}
 			aria-label="Profile photo"
 			src={portrait}
 			mode="frame"
@@ -136,39 +136,39 @@ export default function AvatarCrop() {
 			crop={crop()}
 			onCropChange={setCrop}
 		>
-			<ImageCropperViewport {...stylex.attrs(s.viewport)}>
+			<ImageCropperViewport {...stylex.props(s.viewport)}>
 				<ImageCropperImage
-					{...stylex.attrs(s.image)}
+					{...stylex.props(s.image)}
 					alt="Portrait at sunset"
 				/>
-				<ImageCropperSelection {...stylex.attrs(s.selection)} />
+				<ImageCropperSelection {...stylex.props(s.selection)} />
 			</ImageCropperViewport>
-			<div {...stylex.attrs(s.side)}>
-				<div {...stylex.attrs(s.profile)}>
+			<div {...stylex.props(s.side)}>
+				<div {...stylex.props(s.profile)}>
 					<Show
 						when={avatar()}
-						fallback={<span {...stylex.attrs(s.avatar, s.empty)}>MO</span>}
+						fallback={<span {...stylex.props(s.avatar, s.empty)}>MO</span>}
 					>
 						{(src) => (
 							<img
-								{...stylex.attrs(s.avatar, s.pop)}
+								{...stylex.props(s.avatar, s.pop)}
 								src={src()}
 								alt="Your new avatar"
 							/>
 						)}
 					</Show>
-					<div {...stylex.attrs(s.text)}>
-						<p {...stylex.attrs(s.line, s.name)}>Maya Okafor</p>
-						<p {...stylex.attrs(s.line, s.meta)}>
+					<div {...stylex.props(s.text)}>
+						<p {...stylex.props(s.line, s.name)}>Maya Okafor</p>
+						<p {...stylex.props(s.line, s.meta)}>
 							{avatar() ? 'Photo updated' : 'No photo yet'}
 						</p>
 					</div>
 				</div>
-				<label {...stylex.attrs(s.zoom)}>
-					<span {...stylex.attrs(s.zoomLabel)}>Zoom</span>
-					<ImageCropperZoom {...stylex.attrs(s.range)} />
+				<label {...stylex.props(s.zoom)}>
+					<span {...stylex.props(s.zoomLabel)}>Zoom</span>
+					<ImageCropperZoom {...stylex.props(s.range)} />
 				</label>
-				<div {...stylex.attrs(s.actions)}>
+				<div {...stylex.props(s.actions)}>
 					<ImageCropperRotate
 						{...button({ variant: 'secondary', iconOnly: true })}
 						aria-label="Rotate"

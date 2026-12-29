@@ -33,7 +33,7 @@ export default function ScrollAreaBoth() {
 		<ScrollArea type="auto" styles={s.box}>
 			<ScrollAreaViewport role="region" aria-label="Request log">
 				<ScrollAreaContent>
-					<pre {...stylex.attrs(s.lines)}>{log}</pre>
+					<pre {...stylex.props(s.lines)}>{log}</pre>
 				</ScrollAreaContent>
 			</ScrollAreaViewport>
 			<ScrollAreaScrollbar />

@@ -90,7 +90,7 @@ export function TextReveal(
 	return (
 		<Tag
 			ref={ref}
-			class={[stylex.attrs(s.block).class, props.class]}
+			class={[stylex.props(s.block).class, props.class]}
 			data-testid={props['data-testid']}
 		>
 			{props.children}
@@ -109,7 +109,7 @@ export function TextScramble(props: TextScrambleOptions & Presentation) {
 	return (
 		<span
 			ref={ref}
-			class={[stylex.attrs(s.group).class, props.class]}
+			class={[stylex.props(s.group).class, props.class]}
 			data-testid={props['data-testid']}
 		/>
 	)
@@ -119,7 +119,7 @@ export function TextCascade(props: { text: string } & Presentation) {
 	return (
 		<span
 			ref={ref}
-			class={[stylex.attrs(s.cascade).class, props.class]}
+			class={[stylex.props(s.cascade).class, props.class]}
 			data-testid={props['data-testid']}
 		/>
 	)
@@ -131,7 +131,7 @@ export function TextShimmer(
 		as?: ValidComponent
 	} & Presentation,
 ) {
-	const attrs = () => stylex.attrs(s.shimmer(props.duration ?? 2.5))
+	const attrs = () => stylex.props(s.shimmer(props.duration ?? 2.5))
 	const Tag = dynamic(() => props.as ?? 'span', {
 		static: isStatic(props, 'as'),
 	})
@@ -165,7 +165,7 @@ export function ChromaticTextReveal(props: ChromaticOptions & Presentation) {
 	return (
 		<span
 			ref={ref}
-			class={[stylex.attrs(s.chromatic).class, props.class]}
+			class={[stylex.props(s.chromatic).class, props.class]}
 			data-testid={props['data-testid']}
 		/>
 	)
@@ -183,7 +183,7 @@ export function AnimatedNumber(props: AnimatedNumberOptions & Presentation) {
 	return (
 		<span
 			ref={ref}
-			class={[stylex.attrs(s.number).class, props.class]}
+			class={[stylex.props(s.number).class, props.class]}
 			data-testid={props['data-testid']}
 		>
 			{isServer ? animatedNumberText(props) : undefined}
@@ -211,7 +211,7 @@ export function NumberTicker(props: NumberTickerOptions & Presentation) {
 	return (
 		<span
 			ref={ref}
-			class={[stylex.attrs(s.number).class, props.class]}
+			class={[stylex.props(s.number).class, props.class]}
 			data-testid={props['data-testid']}
 		>
 			{isServer ? numberTickerText(props) : undefined}
@@ -237,7 +237,7 @@ export function DigitSwap(props: DigitSwapOptions & Presentation) {
 	return (
 		<span
 			ref={ref}
-			class={[stylex.attrs(s.row).class, props.class]}
+			class={[stylex.props(s.row).class, props.class]}
 			data-testid={props['data-testid']}
 		>
 			{isServer ? digitSwapText(props) : undefined}

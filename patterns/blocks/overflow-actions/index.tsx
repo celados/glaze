@@ -75,15 +75,15 @@ export function OverflowActions(props: OverflowActionsProps) {
 			: (props.openLabel ?? 'Show extra actions')
 	return (
 		<div
-			class={[stylex.attrs(s.root).class, props.classNames?.root, props.class]}
+			class={[stylex.props(s.root).class, props.classNames?.root, props.class]}
 		>
 			<div
 				class={[
-					stylex.attrs(s.overflowTrack, small() && s.overflowSmall).class,
+					stylex.props(s.overflowTrack, small() && s.overflowSmall).class,
 					props.classNames?.track,
 				]}
 			>
-				<div {...stylex.attrs(s.group, small() && s.smallGroup)}>
+				<div {...stylex.props(s.group, small() && s.smallGroup)}>
 					<For each={props.primaryActions} keyed={(item) => item.id}>
 						{(item) => (
 							<OverflowAction
@@ -101,9 +101,9 @@ export function OverflowActions(props: OverflowActionsProps) {
 					data-gap={small() ? 4 : 6}
 					aria-hidden={expanded() ? undefined : 'true'}
 					inert={!expanded()}
-					{...stylex.attrs(s.overflowWrapper)}
+					{...stylex.props(s.overflowWrapper)}
 				>
-					<div {...stylex.attrs(s.group, small() && s.smallGroup)}>
+					<div {...stylex.props(s.group, small() && s.smallGroup)}>
 						<For each={props.overflowActions} keyed={(item) => item.id}>
 							{(item) => (
 								<OverflowAction
@@ -126,7 +126,7 @@ export function OverflowActions(props: OverflowActionsProps) {
 					title={label()}
 					onClick={() => setExpanded(!expanded())}
 					class={[
-						stylex.attrs(s.toggle, small() && s.smallToggle).class,
+						stylex.props(s.toggle, small() && s.smallToggle).class,
 						props.classNames?.toggle,
 					]}
 				>
@@ -162,7 +162,7 @@ function OverflowAction(props: {
 			}
 			onClick={() => props.onAction(props.item)}
 			class={[
-				stylex.attrs(s.action, props.small && s.smallAction).class,
+				stylex.props(s.action, props.small && s.smallAction).class,
 				props.classNames?.action,
 				props.overflow
 					? props.classNames?.overflowAction
@@ -172,14 +172,14 @@ function OverflowAction(props: {
 			<Show when={props.item.icon}>
 				<span
 					class={[
-						stylex.attrs(s.icon, props.small && s.smallIcon).class,
+						stylex.props(s.icon, props.small && s.smallIcon).class,
 						props.classNames?.icon,
 					]}
 				>
 					{props.item.icon}
 				</span>
 			</Show>
-			<span class={[stylex.attrs(s.labelInner).class, props.classNames?.label]}>
+			<span class={[stylex.props(s.labelInner).class, props.classNames?.label]}>
 				{props.item.label}
 			</span>
 		</button>

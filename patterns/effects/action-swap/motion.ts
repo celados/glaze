@@ -64,7 +64,7 @@ export function attachActionSwap(root: HTMLElement, icon = false) {
 		if (changed && !reduced.matches) {
 			const old = cleanClone(previous)
 			if (icon)
-				old.className = stylex.attrs(s.iconLayer, s.iconExit).class ?? ''
+				old.className = stylex.props(s.iconLayer, s.iconExit).class ?? ''
 			root.appendChild(old)
 			exits.add(old)
 			const blur = kind === 'blur'

@@ -70,8 +70,8 @@ export function CheckboxIndeterminate() {
 /** Every look at rest: labeled rows and bare squares, in each state. */
 export function CheckboxStates() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.stack)}>
 				<Checkbox label="Unchecked" />
 				<Checkbox label="Checked" defaultChecked />
 				<Checkbox label="Mixed" defaultChecked="indeterminate" />
@@ -79,7 +79,7 @@ export function CheckboxStates() {
 				<Checkbox label="Disabled checked" disabled defaultChecked />
 				<Checkbox label="Read-only" readOnly defaultChecked />
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Checkbox aria-label="Bare unchecked" />
 				<Checkbox aria-label="Bare checked" defaultChecked />
 				<Checkbox aria-label="Bare mixed" defaultChecked="indeterminate" />
@@ -234,10 +234,10 @@ export function CheckboxForm() {
 	const [submitted, setSubmitted] = createSignal('none')
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<form
 				id="checkbox-form"
-				{...stylex.attrs(s.stack)}
+				{...stylex.props(s.stack)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					const entries = [...new FormData(event.currentTarget)].map(
@@ -260,7 +260,7 @@ export function CheckboxForm() {
 				<Checkbox label="Accept the policy" name="policy" required />
 				<Checkbox label="Locked" name="locked" defaultChecked readOnly />
 				<Checkbox label="Off" name="off" defaultChecked disabled />
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button type="submit" {...button({ variant: 'primary' })}>
 						Save
 					</button>
@@ -288,13 +288,13 @@ export function CheckboxOutsideLabels() {
 	const [disabled, setDisabled] = createSignal(true)
 	const [submitted, setSubmitted] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<Checkbox id="checkbox-outside" />
 				<label for="checkbox-outside">Remember me</label>
 			</div>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					const entries = [...new FormData(event.currentTarget)].map(
@@ -308,7 +308,7 @@ export function CheckboxOutsideLabels() {
 					<Checkbox label="Photos" name="photos" defaultChecked />
 					<Checkbox aria-label="Videos" name="videos" defaultChecked />
 				</fieldset>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						{...button({ variant: 'secondary' })}
@@ -356,7 +356,7 @@ export function CheckboxController() {
 				}}
 				controller={terms}
 			/>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -420,7 +420,7 @@ export function CheckboxGroupForm() {
 	const [submitted, setSubmitted] = createSignal('none')
 	return (
 		<form
-			{...stylex.attrs(s.stack)}
+			{...stylex.props(s.stack)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const entries = [...new FormData(event.currentTarget)].map(
@@ -483,7 +483,7 @@ export function CheckboxGroupForm() {
 					<CheckboxItem index={1} value="drafts" label="Drafts" />
 				</CheckboxGroup>
 			</fieldset>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button({ variant: 'primary' })}>
 					Save groups
 				</button>
@@ -513,7 +513,7 @@ const toppings = [
 export function CheckboxGroupParent() {
 	const [value, setValue] = createSignal<string[]>(['cheese', 'peppers'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<DemoColumn>
 				<CheckboxGroup
 					aria-label="Toppings"
@@ -543,7 +543,7 @@ export function CheckboxGroupParent() {
 /** Right to left: the row reads from the right, the square leads. */
 export function CheckboxRtl() {
 	return (
-		<div dir="rtl" {...stylex.attrs(s.stack)}>
+		<div dir="rtl" {...stylex.props(s.stack)}>
 			<Checkbox label="تذكرني" defaultChecked />
 			<Checkbox aria-label="موافق" />
 		</div>
@@ -560,7 +560,7 @@ export function CheckboxNativeProps() {
 	const [keys, setKeys] = createSignal('none')
 	const [checked, setChecked] = createSignal('false')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<p id="checkbox-hint">Locked while a sync runs.</p>
 			<Checkbox
 				label="Click guarded"

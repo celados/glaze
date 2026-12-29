@@ -143,11 +143,11 @@ export default function FileTree() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.head)}>
-				<IconFolder aria-hidden="true" {...stylex.attrs(s.headIcon)} />
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.head)}>
+				<IconFolder aria-hidden="true" {...stylex.props(s.headIcon)} />
 				infra
-				<span {...stylex.attrs(s.hint)}>
+				<span {...stylex.props(s.hint)}>
 					or focus and <kbd {...kbd()}>⇧F10</kbd>
 				</span>
 			</p>
@@ -155,18 +155,18 @@ export default function FileTree() {
 				<ScrollArea styles={s.listFrame}>
 					<ScrollAreaViewport styles={s.fill}>
 						<ScrollAreaContent>
-							<ul {...stylex.attrs(s.list)}>
+							<ul {...stylex.props(s.list)}>
 								<For each={files()}>
 									{(file) => (
 										<li>
 											<MenuContextTrigger
 												payload={file}
 												tabindex={0}
-												{...stylex.attrs(s.row)}
+												{...stylex.props(s.row)}
 											>
 												<IconFileCode
 													aria-hidden="true"
-													{...stylex.attrs(s.rowIcon)}
+													{...stylex.props(s.rowIcon)}
 												/>
 												{file}
 											</MenuContextTrigger>
@@ -222,7 +222,7 @@ export default function FileTree() {
 					}}
 				</MenuContent>
 			</Menu>
-			<output {...stylex.attrs(s.note)}>{note()}</output>
+			<output {...stylex.props(s.note)}>{note()}</output>
 		</div>
 	)
 }

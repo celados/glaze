@@ -21,7 +21,7 @@ const frameworks = [
 export default function ComboboxBasic() {
 	const [framework, setFramework] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Combobox
 				autoHighlight
 				items={frameworks}

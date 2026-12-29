@@ -56,10 +56,10 @@ function ThumbnailCase(props: { mode: string }) {
 				/>
 			}
 		>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<For each={['image', 'text'] as const}>
 					{(kind) => (
-						<div data-row={kind} {...stylex.attrs(s.row)}>
+						<div data-row={kind} {...stylex.props(s.row)}>
 							<For each={thumbnailSizes}>
 								{(size) => (
 									<FileThumbnail

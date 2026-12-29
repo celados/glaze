@@ -77,7 +77,7 @@ function Trigger(props: { label: string }) {
 
 function Done() {
 	return (
-		<div {...stylex.attrs(styles.actions)}>
+		<div {...stylex.props(styles.actions)}>
 			<DrawerClose
 				render={(close) => (
 					<button {...close} {...button({ variant: 'primary' })}>
@@ -116,7 +116,7 @@ export function DrawerSides(props: { side: Side }) {
 			<DrawerBackdrop />
 			<DrawerContent>
 				<DrawerTitle>Navigation</DrawerTitle>
-				<nav aria-label="Sections" {...stylex.attrs(styles.column)}>
+				<nav aria-label="Sections" {...stylex.props(styles.column)}>
 					<a href="#inbox">Inbox</a>
 					<a href="#drafts">Drafts</a>
 					<a href="#sent">Sent</a>
@@ -134,7 +134,7 @@ export function DrawerSides(props: { side: Side }) {
 export function DrawerSnapPoints() {
 	const [point, setPoint] = createSignal<SnapPoint>(0.5)
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Drawer
 				snapPoints={[0.5, 1]}
 				snapPoint={point()}
@@ -158,7 +158,7 @@ export function DrawerSnapPoints() {
 export function DrawerNoDismiss() {
 	const [refused, setRefused] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Drawer
 				dismissible={false}
 				onDismissAttempt={(details) => setRefused(details.reason)}
@@ -199,7 +199,7 @@ export function DrawerScrollable() {
 					>
 						<ScrollAreaContent>
 							<For each={notes}>
-								{(note) => <p {...stylex.attrs(styles.paragraph)}>{note}</p>}
+								{(note) => <p {...stylex.props(styles.paragraph)}>{note}</p>}
 							</For>
 						</ScrollAreaContent>
 					</ScrollAreaViewport>
@@ -231,7 +231,7 @@ export function DrawerController() {
 		/>
 	)
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				{...secondary()}
@@ -249,7 +249,7 @@ export function DrawerController() {
 				<DrawerBackdrop />
 				<DrawerContent>
 					<DrawerTitle>Beach.jpg</DrawerTitle>
-					<div {...stylex.attrs(styles.column)}>
+					<div {...stylex.props(styles.column)}>
 						{action('share', 'Share')}
 						{action('duplicate', 'Duplicate')}
 						{action('delete', 'Delete')}
@@ -271,7 +271,7 @@ export function DrawerNestedOverlays() {
 			<DrawerContent>
 				<DrawerHandle aria-label="Resize" />
 				<DrawerTitle>Edit</DrawerTitle>
-				<div {...stylex.attrs(styles.stage)}>
+				<div {...stylex.props(styles.stage)}>
 					<Menu onAction={(value) => setPicked(value)}>
 						<MenuTrigger
 							render={(trigger) => (

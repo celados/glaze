@@ -87,7 +87,7 @@ after mount, never the render: pages are cached at the edge.
 The app shape `verification/start/` holds for the packed-consumer check:
 `@solidjs/vite-plugin` in start mode with `ssr: true`, `@solidjs/router` with
 `filesystem-routing` file routes, `@solidjs/meta`, `@cloudflare/vite-plugin` so dev, build and
-preview run in workerd, StyleX through `@celados/glaze/vite`. `site/vite.config.ts` imports
+preview run in workerd, StyleX through its Vite plugin. `site/vite.config.ts` imports
 that fixture's `tooling/` (`clientBuildOnce`, `stylexEntryCss`) instead of a third copy.
 
 Every page renders on the Worker: the visitor's theme comes from a cookie, so the first byte

@@ -23,13 +23,13 @@ export function SwipeableListPreview() {
 			{
 				id: 'done',
 				label: 'Done',
-				icon: () => <IconCheck {...stylex.attrs(s.icon)} />,
+				icon: () => <IconCheck {...stylex.props(s.icon)} />,
 				tone: 'success',
 			},
 			{
 				id: 'pin',
 				label: 'Pin',
-				icon: () => <IconPin {...stylex.attrs(s.icon)} />,
+				icon: () => <IconPin {...stylex.props(s.icon)} />,
 				tone: 'primary',
 			},
 		],
@@ -37,13 +37,13 @@ export function SwipeableListPreview() {
 			{
 				id: 'later',
 				label: 'Later',
-				icon: () => <IconClock3 {...stylex.attrs(s.icon)} />,
+				icon: () => <IconClock3 {...stylex.props(s.icon)} />,
 				tone: 'warning',
 			},
 			{
 				id: 'trash',
 				label: 'Trash',
-				icon: () => <IconTrash {...stylex.attrs(s.icon)} />,
+				icon: () => <IconTrash {...stylex.props(s.icon)} />,
 				tone: 'danger',
 			},
 		]
@@ -54,8 +54,8 @@ export function SwipeableListPreview() {
 			description: 'Finalize the announcement copy',
 			meta: '9:41',
 			leading: (
-				<div {...stylex.attrs(s.leading)}>
-					<IconFileText {...stylex.attrs(s.icon)} />
+				<div {...stylex.props(s.leading)}>
+					<IconFileText {...stylex.props(s.icon)} />
 				</div>
 			),
 			leftActions,
@@ -67,8 +67,8 @@ export function SwipeableListPreview() {
 			description: 'Three comments need a response',
 			meta: '11:08',
 			leading: (
-				<div {...stylex.attrs(s.leading)}>
-					<IconMail {...stylex.attrs(s.icon)} />
+				<div {...stylex.props(s.leading)}>
+					<IconMail {...stylex.props(s.icon)} />
 				</div>
 			),
 			leftActions,
@@ -80,8 +80,8 @@ export function SwipeableListPreview() {
 			description: 'Check spacing before handoff',
 			meta: '13:20',
 			leading: (
-				<div {...stylex.attrs(s.leading)}>
-					<IconUserRound {...stylex.attrs(s.icon)} />
+				<div {...stylex.props(s.leading)}>
+					<IconUserRound {...stylex.props(s.icon)} />
 				</div>
 			),
 			leftActions,
@@ -93,8 +93,8 @@ export function SwipeableListPreview() {
 			description: 'Retry queue has one failed job',
 			meta: 'Now',
 			leading: (
-				<div {...stylex.attrs(s.leading)}>
-					<IconFlag {...stylex.attrs(s.icon)} />
+				<div {...stylex.props(s.leading)}>
+					<IconFlag {...stylex.props(s.icon)} />
 				</div>
 			),
 			leftActions,
@@ -104,12 +104,12 @@ export function SwipeableListPreview() {
 	const [items, setItems] = createSignal(initial),
 		[last, setLast] = createSignal('Ready')
 	return (
-		<div {...stylex.attrs(s.swipeStage)}>
-			<div {...stylex.attrs(s.card)}>
-				<div {...stylex.attrs(s.header)}>
+		<div {...stylex.props(s.swipeStage)}>
+			<div {...stylex.props(s.card)}>
+				<div {...stylex.props(s.header)}>
 					<div>
-						<p {...stylex.attrs(s.title)}>Priority queue</p>
-						<p {...stylex.attrs(s.subtitle)}>{last()}</p>
+						<p {...stylex.props(s.title)}>Priority queue</p>
+						<p {...stylex.props(s.subtitle)}>{last()}</p>
 					</div>
 					<button
 						type="button"
@@ -117,9 +117,9 @@ export function SwipeableListPreview() {
 							setItems(initial)
 							setLast('Queue restored')
 						}}
-						{...stylex.attrs(s.reset)}
+						{...stylex.props(s.reset)}
 					>
-						<IconRotateCcw {...stylex.attrs(s.smallIcon)} />
+						<IconRotateCcw {...stylex.props(s.smallIcon)} />
 						Reset
 					</button>
 				</div>
@@ -133,7 +133,7 @@ export function SwipeableListPreview() {
 							)
 					}}
 				/>
-				<div {...stylex.attrs(s.footer)}>
+				<div {...stylex.props(s.footer)}>
 					<span>{items().length} open</span>
 					<span>Today</span>
 				</div>

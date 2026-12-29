@@ -49,8 +49,8 @@ export default function Verify() {
 	let timer: ReturnType<typeof setTimeout> | undefined
 	onSettled(() => () => clearTimeout(timer))
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.lead)}>Code sent to +1 415 ••• 0192</p>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.lead)}>Code sent to +1 415 ••• 0192</p>
 			<OTPInput
 				maxLength={6}
 				groups={[3, 3]}
@@ -66,8 +66,8 @@ export default function Verify() {
 					)
 				}}
 			/>
-			<div {...stylex.attrs(s.foot)}>
-				<p {...stylex.attrs(s.status)} role="status" data-state={status()}>
+			<div {...stylex.props(s.foot)}>
+				<p {...stylex.props(s.status)} role="status" data-state={status()}>
 					<Switch fallback="Didn’t get it?">
 						<Match when={status() === 'checking'}>
 							<Busy /> Checking

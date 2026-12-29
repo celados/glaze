@@ -43,7 +43,7 @@ export default function AlertDialogConfirm() {
 					</button>
 				)}
 			</For>
-			<p {...stylex.attrs(s.log)}>{log()}</p>
+			<p {...stylex.props(s.log)}>{log()}</p>
 			<AlertDialog controller={confirm.controller}>
 				<AlertDialogBackdrop />
 				<AlertDialogContent<Project>>
@@ -55,7 +55,7 @@ export default function AlertDialogConfirm() {
 							<AlertDialogDescription>
 								You can restore it from Archived.
 							</AlertDialogDescription>
-							<div {...stylex.attrs(s.footer)}>
+							<div {...stylex.props(s.footer)}>
 								<AlertDialogClose
 									render={(props) => (
 										<button {...props} {...button({ variant: 'ghost' })}>

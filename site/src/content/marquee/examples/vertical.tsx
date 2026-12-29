@@ -18,10 +18,10 @@ const updates = [
 
 export default function MarqueeVertical() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Marquee aria-label="Updates" vertical>
 				<For each={updates}>
-					{(update) => <span {...stylex.attrs(s.item)}>{update}</span>}
+					{(update) => <span {...stylex.props(s.item)}>{update}</span>}
 				</For>
 			</Marquee>
 		</div>

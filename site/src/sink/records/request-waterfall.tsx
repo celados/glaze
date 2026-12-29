@@ -169,9 +169,9 @@ export default function RequestWaterfall() {
 		shown().flatMap((item) => [item, ...(item.children ?? [])]).length
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.toolbar)}>
-				<span {...stylex.attrs(s.title)}>Network</span>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.toolbar)}>
+				<span {...stylex.props(s.title)}>Network</span>
 				<SegmentedControl
 					aria-label="Request type"
 					size="compact"
@@ -209,13 +209,13 @@ export default function RequestWaterfall() {
 				}
 				styles={s.waterfall}
 			/>
-			<p {...stylex.attrs(s.line)} aria-live="polite">
+			<p {...stylex.props(s.line)} aria-live="polite">
 				<Show when={chosen()} fallback={<span>Select a request.</span>}>
 					{(item) => (
 						<>
-							<span {...stylex.attrs(s.name)}>{item().label}</span>
+							<span {...stylex.props(s.name)}>{item().label}</span>
 							<span
-								{...stylex.attrs(
+								{...stylex.props(
 									requestInfo[item().value]!.status === 304 ? s.cached : s.ok,
 								)}
 							>
@@ -228,15 +228,15 @@ export default function RequestWaterfall() {
 					)}
 				</Show>
 			</p>
-			<p {...stylex.attrs(s.line, s.summary)}>
+			<p {...stylex.props(s.line, s.summary)}>
 				<span>
-					<span {...stylex.attrs(s.value)}>{count()}</span> requests
+					<span {...stylex.props(s.value)}>{count()}</span> requests
 				</span>
 				<span>
-					DOMContentLoaded <span {...stylex.attrs(s.value)}>572 ms</span>
+					DOMContentLoaded <span {...stylex.props(s.value)}>572 ms</span>
 				</span>
 				<span>
-					Load <span {...stylex.attrs(s.value)}>1.03 s</span>
+					Load <span {...stylex.props(s.value)}>1.03 s</span>
 				</span>
 			</p>
 		</div>

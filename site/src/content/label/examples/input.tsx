@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function LabelInput() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Label for="label-email">Email</Label>
 			<input id="label-email" type="email" {...input()} />
 		</div>

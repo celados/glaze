@@ -195,12 +195,12 @@ const screws = [
 function Plug(props: { at: { x: number; y: number }; source: string }) {
 	return (
 		<g
-			{...stylex.attrs(s.shadow)}
+			{...stylex.props(s.shadow)}
 			data-source={props.source}
 			transform={`translate(${props.at.x} ${props.at.y})`}
 		>
-			<circle r={7} {...stylex.attrs(s.plugRing, s.stroke)} />
-			<circle r={3.2} {...stylex.attrs(s.plugCore)} />
+			<circle r={7} {...stylex.props(s.plugRing, s.stroke)} />
+			<circle r={3.2} {...stylex.props(s.plugCore)} />
 		</g>
 	)
 }
@@ -208,18 +208,18 @@ function Plug(props: { at: { x: number; y: number }; source: string }) {
 /** Drag from a source jack into a channel; Enter on a source starts a keyboard patch. */
 export default function PatchDemo() {
 	return (
-		<BayParts.Root {...stylex.attrs(...hardwareGround(), s.bay)}>
+		<BayParts.Root {...stylex.props(...hardwareGround(), s.bay)}>
 			{(state) => (
 				<>
 					<For each={screws}>
 						{([top, left]) => (
 							<span
-								{...stylex.attrs(s.screw, s.at(top, left))}
+								{...stylex.props(s.screw, s.at(top, left))}
 								aria-hidden="true"
 							/>
 						)}
 					</For>
-					<p {...stylex.attrs(s.rail)} aria-hidden="true">
+					<p {...stylex.props(s.rail)} aria-hidden="true">
 						<span>SOURCE</span>
 						<span>CHANNEL</span>
 					</p>
@@ -227,10 +227,10 @@ export default function PatchDemo() {
 						{(source, index) => (
 							<BayParts.Source
 								value={source}
-								{...stylex.attrs(s.source, s.label, s.top(40 + index() * 38))}
+								{...stylex.props(s.source, s.label, s.top(40 + index() * 38))}
 							>
 								<span
-									{...stylex.attrs(s.swatch, s.cableColor)}
+									{...stylex.props(s.swatch, s.cableColor)}
 									aria-hidden="true"
 								/>
 								{PORTS[source].label}
@@ -240,7 +240,7 @@ export default function PatchDemo() {
 					<For each={CHANNELS}>
 						{(channel, index) => (
 							<span
-								{...stylex.attrs(s.channel, s.label, s.top(40 + index() * 38))}
+								{...stylex.props(s.channel, s.label, s.top(40 + index() * 38))}
 								data-on={
 									state.cables.some((cable) => cable.to === channel)
 										? ''
@@ -248,26 +248,26 @@ export default function PatchDemo() {
 								}
 							>
 								{PORTS[channel].label}
-								<span {...stylex.attrs(s.led)} aria-hidden="true" />
+								<span {...stylex.props(s.led)} aria-hidden="true" />
 							</span>
 						)}
 					</For>
 					<For each={[...SOURCES, ...CHANNELS]}>
-						{(port) => <BayParts.Jack value={port} {...stylex.attrs(s.jack)} />}
+						{(port) => <BayParts.Jack value={port} {...stylex.props(s.jack)} />}
 					</For>
-					<svg {...stylex.attrs(s.cables)} aria-hidden="true">
+					<svg {...stylex.props(s.cables)} aria-hidden="true">
 						<For
 							each={state.cables}
 							keyed={(cable) => `${cable.from}-${cable.to}`}
 						>
 							{(cable) => (
-								<g {...stylex.attrs(s.shadow)} data-source={cable().from}>
+								<g {...stylex.props(s.shadow)} data-source={cable().from}>
 									<path
-										{...stylex.attrs(s.wire, s.stroke)}
+										{...stylex.props(s.wire, s.stroke)}
 										d={cablePath(jackAt(cable().from), jackAt(cable().to))}
 									/>
 									<path
-										{...stylex.attrs(s.shine)}
+										{...stylex.props(s.shine)}
 										d={cablePath(jackAt(cable().from), jackAt(cable().to))}
 									/>
 								</g>
@@ -284,10 +284,10 @@ export default function PatchDemo() {
 								</g>
 							)}
 						</For>
-						<BayParts.Draft {...stylex.attrs(s.shadow, s.wire, s.stroke)} />
-						<BayParts.Tip {...stylex.attrs(s.shadow, s.tip)}>
-							<circle r={7} {...stylex.attrs(s.plugRing, s.stroke)} />
-							<circle r={3.2} {...stylex.attrs(s.plugCore)} />
+						<BayParts.Draft {...stylex.props(s.shadow, s.wire, s.stroke)} />
+						<BayParts.Tip {...stylex.props(s.shadow, s.tip)}>
+							<circle r={7} {...stylex.props(s.plugRing, s.stroke)} />
+							<circle r={3.2} {...stylex.props(s.plugCore)} />
 						</BayParts.Tip>
 					</svg>
 				</>

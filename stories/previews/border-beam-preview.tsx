@@ -14,32 +14,32 @@ export function BeamPreview() {
 	const [mounted, setMounted] = createSignal(true)
 	const controls = previewFlag('controls')
 	return (
-		<div {...stylex.attrs(s.layout)}>
+		<div {...stylex.props(s.layout)}>
 			<Show when={mounted()}>
-				<div {...stylex.attrs(s.hero)}>
+				<div {...stylex.props(s.hero)}>
 					<BorderBeam active={working()} paused={paused()}>
 						<form
-							{...stylex.attrs(s.composer)}
+							{...stylex.props(s.composer)}
 							onSubmit={(event) => {
 								event.preventDefault()
 								setWorking(true)
 								setPrompt('')
 							}}
 						>
-							<span {...stylex.attrs(s.mention)}>@</span>
+							<span {...stylex.props(s.mention)}>@</span>
 							<textarea
 								aria-label="Prompt"
 								placeholder="Build anything…"
 								value={prompt()}
 								onInput={(event) => setPrompt(event.currentTarget.value)}
-								{...stylex.attrs(s.textarea)}
+								{...stylex.props(s.textarea)}
 							/>
-							<div {...stylex.attrs(s.toolbar)}>
-								<select aria-label="Mode" {...stylex.attrs(s.select)}>
+							<div {...stylex.props(s.toolbar)}>
+								<select aria-label="Mode" {...stylex.props(s.select)}>
 									<option>Agent</option>
 									<option>Ask</option>
 								</select>
-								<select aria-label="Model" {...stylex.attrs(s.select)}>
+								<select aria-label="Model" {...stylex.props(s.select)}>
 									<option>Auto</option>
 									<option>Fast</option>
 									<option>Reasoning</option>
@@ -48,7 +48,7 @@ export function BeamPreview() {
 									type="submit"
 									aria-label="Send prompt"
 									disabled={!prompt().trim()}
-									{...stylex.attrs(s.send)}
+									{...stylex.props(s.send)}
 								>
 									<IconArrowUp size={16} />
 								</button>
@@ -56,7 +56,7 @@ export function BeamPreview() {
 						</form>
 					</BorderBeam>
 				</div>
-				<div {...stylex.attrs(s.examples)}>
+				<div {...stylex.props(s.examples)}>
 					<BorderBeam
 						variant="compact"
 						active={working()}
@@ -66,19 +66,19 @@ export function BeamPreview() {
 						<button
 							aria-label={working() ? 'Stop generation' : 'Start generation'}
 							onClick={() => setWorking(!working())}
-							{...stylex.attrs(s.stop)}
+							{...stylex.props(s.stop)}
 						>
 							<IconSquare size={14} fill="currentColor" />
 						</button>
 					</BorderBeam>
-					<div {...stylex.attrs(s.searchWidth)}>
+					<div {...stylex.props(s.searchWidth)}>
 						<BorderBeam variant="line" paused={paused()} radius={999}>
-							<label {...stylex.attrs(s.search)}>
+							<label {...stylex.props(s.search)}>
 								<IconSearch size={18} />
 								<input
 									aria-label="Search"
 									placeholder="Search"
-									{...stylex.attrs(s.input)}
+									{...stylex.props(s.input)}
 								/>
 							</label>
 						</BorderBeam>
@@ -90,19 +90,19 @@ export function BeamPreview() {
 						paused={paused()}
 						active={working()}
 					>
-						<div {...stylex.attrs(s.pulse)}>Inner glow</div>
+						<div {...stylex.props(s.pulse)}>Inner glow</div>
 					</BorderBeam>
 					<BorderBeam
 						variant="pulse-outside"
 						paused={paused()}
 						active={working()}
 					>
-						<div {...stylex.attrs(s.pulse)}>Outer glow</div>
+						<div {...stylex.props(s.pulse)}>Outer glow</div>
 					</BorderBeam>
 				</Show>
 			</Show>
 			<Show when={controls}>
-				<div {...stylex.attrs(s.examples)}>
+				<div {...stylex.props(s.examples)}>
 					<button
 						type="button"
 						onClick={() => setPaused(!paused())}

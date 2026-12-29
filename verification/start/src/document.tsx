@@ -6,15 +6,16 @@ import { shell } from './shell.styles'
 import { siteTheme } from './theme'
 
 import '@celados/glaze/reset.css'
+import '@stylexjs/stylex/sheet.css'
 
 export default function Document(props: ParentProps) {
 	return (
-		<html lang="en" {...stylex.attrs(shell.root)}>
+		<html lang="en" {...stylex.props(shell.root)}>
 			<head>
 				<Head />
 			</head>
 			{/* Theme on <body> so library portals inherit it. */}
-			<body {...stylex.attrs(...siteTheme, shell.body)}>{props.children}</body>
+			<body {...stylex.props(...siteTheme, shell.body)}>{props.children}</body>
 		</html>
 	)
 }
@@ -26,12 +27,6 @@ function Head() {
 			<meta name="viewport" content="width=device-width, initial-scale=1" />
 			{/* No /favicon.ico request: every failed request fails the check. */}
 			<link rel="icon" href="data:," />
-			{import.meta.env.DEV && (
-				<>
-					<link rel="stylesheet" href="/virtual:stylex.css" />
-					<script type="module" src="/@id/virtual:stylex:runtime" />
-				</>
-			)}
 			<HydrationScript />
 		</>
 	)

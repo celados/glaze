@@ -67,7 +67,7 @@ export const rescaleTypography = stylex.createTheme(typography, {
 
 /**
  * Scaling levels, by Radix's names: spread one into the root beside the mode,
- * density and radius bundles (`stylex.attrs(...themes.light,
+ * density and radius bundles (`stylex.props(...themes.light,
  * ...scalings['110%'])`). `100%` is the default and equals applying nothing.
  */
 export const scalings = {

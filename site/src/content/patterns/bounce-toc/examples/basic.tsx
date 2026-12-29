@@ -25,8 +25,8 @@ export default function BounceTocBasic() {
 			value={active()}
 			onValueChange={setActive}
 			ariaLabel="Contents"
-			class={stylex.attrs(s.toc).class}
-			listClass={stylex.attrs(s.list).class}
+			class={stylex.props(s.toc).class}
+			listClass={stylex.props(s.list).class}
 			itemStyles={s.item}
 		/>
 	)

@@ -48,7 +48,7 @@ function CalendarPlayground(props: { values: PlaygroundValues }) {
 	const pick = (next: CalendarValue) =>
 		isRange() ? setRange(next) : setDate(next)
 	return (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			{/* A new mode or month count is a new calendar; the picks stay. */}
 			<Show when={`${props.values.mode}-${props.values.months}`} keyed>
 				{(_key) => (

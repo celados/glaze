@@ -12,7 +12,6 @@ import { kbdStyles } from '../styles/kbd.stylex'
 import { scrollFadeStyles as fade } from '../styles/scroll-fade.stylex'
 import { selectStyles as s } from '../styles/select.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 /** A part's style list: StyleX's `StyleXStyles` rejects nested conditions. */
 const ordered = (...styles: unknown[]) => styles as StyleXStyles[]
@@ -199,6 +198,6 @@ export function commandStyle(
 	const list = commandStyleList(options)
 	const parts = {} as Record<CommandPart, CommandPartStyle>
 	for (const part of Object.keys(list) as CommandPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

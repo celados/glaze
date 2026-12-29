@@ -70,13 +70,13 @@ const leftActions: SwipeAction[] = [
 	{
 		id: 'done',
 		label: 'Done',
-		icon: () => <IconCheck {...stylex.attrs(s.icon)} />,
+		icon: () => <IconCheck {...stylex.props(s.icon)} />,
 		tone: 'success',
 	},
 	{
 		id: 'pin',
 		label: 'Pin',
-		icon: () => <IconPin {...stylex.attrs(s.icon)} />,
+		icon: () => <IconPin {...stylex.props(s.icon)} />,
 		tone: 'primary',
 	},
 ]
@@ -84,13 +84,13 @@ const rightActions: SwipeAction[] = [
 	{
 		id: 'later',
 		label: 'Later',
-		icon: () => <IconClock3 {...stylex.attrs(s.icon)} />,
+		icon: () => <IconClock3 {...stylex.props(s.icon)} />,
 		tone: 'warning',
 	},
 	{
 		id: 'trash',
 		label: 'Trash',
-		icon: () => <IconTrash {...stylex.attrs(s.icon)} />,
+		icon: () => <IconTrash {...stylex.props(s.icon)} />,
 		tone: 'danger',
 	},
 ]
@@ -108,8 +108,8 @@ export default function SwipeableListBasic() {
 		description,
 		meta,
 		leading: (
-			<div {...stylex.attrs(s.leading)}>
-				<Icon {...stylex.attrs(s.icon)} />
+			<div {...stylex.props(s.leading)}>
+				<Icon {...stylex.props(s.icon)} />
 			</div>
 		),
 		leftActions,
@@ -148,11 +148,11 @@ export default function SwipeableListBasic() {
 	const [items, setItems] = createSignal(initial)
 	const [last, setLast] = createSignal('Swipe a row either way')
 	return (
-		<div {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.header)}>
+		<div {...stylex.props(s.card)}>
+			<div {...stylex.props(s.header)}>
 				<div>
-					<p {...stylex.attrs(s.title)}>Priority queue</p>
-					<p {...stylex.attrs(s.subtitle)}>{last()}</p>
+					<p {...stylex.props(s.title)}>Priority queue</p>
+					<p {...stylex.props(s.subtitle)}>{last()}</p>
 				</div>
 				<button
 					type="button"
@@ -162,7 +162,7 @@ export default function SwipeableListBasic() {
 					}}
 					{...button({ variant: 'ghost', size: 'compact', leadingIcon: true })}
 				>
-					<IconRotateCcw {...stylex.attrs(s.icon)} />
+					<IconRotateCcw {...stylex.props(s.icon)} />
 					Reset
 				</button>
 			</div>
@@ -176,7 +176,7 @@ export default function SwipeableListBasic() {
 						)
 				}}
 			/>
-			<div {...stylex.attrs(s.footer)}>
+			<div {...stylex.props(s.footer)}>
 				<span>{items().length} open</span>
 				<span>Today</span>
 			</div>

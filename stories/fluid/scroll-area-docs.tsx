@@ -103,9 +103,9 @@ const s = stylex.create({
 
 function ReleaseRows() {
 	return (
-		<div {...stylex.attrs(s.rows)}>
+		<div {...stylex.props(s.rows)}>
 			<For each={scrollbarsDocsReleases}>
-				{(release) => <div {...stylex.attrs(s.row)}>{release}</div>}
+				{(release) => <div {...stylex.props(s.row)}>{release}</div>}
 			</For>
 		</div>
 	)
@@ -114,19 +114,19 @@ function ReleaseRows() {
 /** "The problem": native overflow beside the ScrollArea. */
 export function ScrollbarsProblem() {
 	return (
-		<div {...stylex.attrs(s.problem)}>
-			<div {...stylex.attrs(s.panel)}>
+		<div {...stylex.props(s.problem)}>
+			<div {...stylex.props(s.panel)}>
 				<div
 					data-native-scrollbar-demo
-					{...stylex.attrs(s.box, s.h56w64, s.native)}
+					{...stylex.props(s.box, s.h56w64, s.native)}
 				>
 					<ReleaseRows />
 				</div>
-				<span {...stylex.attrs(s.caption)}>
+				<span {...stylex.props(s.caption)}>
 					<span aria-hidden="true">❌</span> {scrollbarsDocsCaptions.native}
 				</span>
 			</div>
-			<div {...stylex.attrs(s.panel)}>
+			<div {...stylex.props(s.panel)}>
 				<ScrollArea
 					styles={[s.box, s.h56w64] as unknown as stylex.StyleXStyles}
 				>
@@ -141,7 +141,7 @@ export function ScrollbarsProblem() {
 					</ScrollAreaViewport>
 					<ScrollAreaScrollbar />
 				</ScrollArea>
-				<span {...stylex.attrs(s.caption)}>
+				<span {...stylex.props(s.caption)}>
 					<span aria-hidden="true">✅</span> {scrollbarsDocsCaptions.fluid}
 				</span>
 			</div>
@@ -170,9 +170,9 @@ export function ScrollbarsHorizontal() {
 			<ScrollArea styles={s.full}>
 				<ScrollAreaViewport role="region" aria-label="Months" fade="horizontal">
 					<ScrollAreaContent>
-						<div {...stylex.attrs(s.months)}>
+						<div {...stylex.props(s.months)}>
 							<For each={scrollbarsDocsMonths}>
-								{(month) => <div {...stylex.attrs(s.month)}>{month}</div>}
+								{(month) => <div {...stylex.props(s.month)}>{month}</div>}
 							</For>
 						</div>
 					</ScrollAreaContent>

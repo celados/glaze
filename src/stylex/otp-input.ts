@@ -7,7 +7,6 @@ import type { StyleArg, StyleProps } from './compose'
 
 import { otpInputStyles as s, otpMarker } from '../styles/otp-input.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/otp-input`: the OTP Input look, one function per
 // part, over UI SDK's OTP input (`@celados/glaze/primitives/otp-input`). The
@@ -81,6 +80,6 @@ export function otpInputStyle(
 	const list = otpInputStyleList(options)
 	const parts = {} as Record<OTPInputPart, OTPInputPartStyle>
 	for (const part of Object.keys(list) as OTPInputPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

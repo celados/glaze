@@ -87,13 +87,13 @@ export const buttonPlaygroundArgs: ButtonDocsArgs = {
 
 export function ButtonVariantsExample() {
 	return (
-		<div {...stylex.attrs(s.variants)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.variants)}>
+			<div {...stylex.props(s.row)}>
 				<For each={buttonDocsVariants}>
 					{(item) => <Button variant={item.variant} label={item.label} />}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<For each={buttonDocsVariants}>
 					{(item) => (
 						<Button variant={item.variant} label={item.label} styles={s.full} />
@@ -106,7 +106,7 @@ export function ButtonVariantsExample() {
 
 export function ButtonWithIconsExample() {
 	return (
-		<div {...stylex.attrs(s.wrapRow)}>
+		<div {...stylex.props(s.wrapRow)}>
 			<Button leadingIcon={IconPlus} label="Create" />
 			<Button variant="secondary" trailingIcon={IconArrowRight} label="Next" />
 			<Button
@@ -121,7 +121,7 @@ export function ButtonWithIconsExample() {
 
 export function ButtonLoadingDisabledExample() {
 	return (
-		<div {...stylex.attrs(s.wrapRow)}>
+		<div {...stylex.props(s.wrapRow)}>
 			<Button label="Click me" onClick={() => wait(2000)} />
 			<Button
 				variant="secondary"
@@ -140,7 +140,7 @@ export function ButtonLoadingDisabledExample() {
  */
 export function ButtonLinksExample() {
 	return (
-		<div {...stylex.attrs(s.wrapRow)}>
+		<div {...stylex.props(s.wrapRow)}>
 			<Button
 				trailingIcon={IconArrowRight}
 				label="Get started"
@@ -174,18 +174,18 @@ export function ButtonLinksExample() {
  */
 export function ButtonBrandPrimaryExample() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div data-testid="stock" {...stylex.attrs(s.wrapRow)}>
+		<div {...stylex.props(s.column)}>
+			<div data-testid="stock" {...stylex.props(s.wrapRow)}>
 				<Button label="Ink primary" />
 			</div>
-			<div data-testid="brand" {...stylex.attrs(s.wrapRow, appBrand)}>
+			<div data-testid="brand" {...stylex.props(s.wrapRow, appBrand)}>
 				<Button label="Brand primary" />
 				<Button active label="Brand active" />
 				<Button variant="secondary" label="Secondary" />
 			</div>
 			<div
 				data-testid="dark"
-				{...stylex.attrs(s.wrapRow, ...themes.dark, s.region)}
+				{...stylex.props(s.wrapRow, ...themes.dark, s.region)}
 			>
 				<Button label="Ink in a dark region" />
 			</div>
@@ -200,7 +200,7 @@ export function ButtonBrandPrimaryExample() {
  */
 export function ButtonInverseExample() {
 	return (
-		<div data-testid="night" {...stylex.attrs(s.wrapRow, s.night)}>
+		<div data-testid="night" {...stylex.props(s.wrapRow, s.night)}>
 			<span>Ready to ship?</span>
 			<Button variant="inverse" label="Deploy" />
 			<Button

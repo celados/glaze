@@ -16,7 +16,7 @@ export default function SegmentedControlForm() {
 	const [submitted, setSubmitted] = createSignal('')
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const data = new FormData(event.currentTarget)
@@ -30,7 +30,7 @@ export default function SegmentedControlForm() {
 			<button type="submit" {...button({ variant: 'secondary' })}>
 				Save
 			</button>
-			<p {...stylex.attrs(s.readout)}>{submitted()}</p>
+			<p {...stylex.props(s.readout)}>{submitted()}</p>
 		</form>
 	)
 }

@@ -70,8 +70,8 @@ const s = stylex.create({
 
 function Cell(props: { title: string; children: JSX.Element }) {
 	return (
-		<section aria-label={props.title} {...stylex.attrs(s.cell)}>
-			<div {...stylex.attrs(s.caption)}>{props.title}</div>
+		<section aria-label={props.title} {...stylex.props(s.cell)}>
+			<div {...stylex.props(s.caption)}>{props.title}</div>
 			{props.children}
 		</section>
 	)
@@ -93,12 +93,12 @@ const Handle = (props: { label: string; reveal?: 'hover' }) => (
 export function DragAndDropVisuals() {
 	const edges: DropEdge[] = ['top', 'bottom']
 	return (
-		<div {...stylex.attrs(s.sheet)}>
+		<div {...stylex.props(s.sheet)}>
 			<Cell title="dropIndicator: edges top / bottom, gap 8">
-				<div {...stylex.attrs(s.stack)}>
+				<div {...stylex.props(s.stack)}>
 					<For each={edges}>
 						{(edge) => (
-							<div {...stylex.attrs(s.item)}>
+							<div {...stylex.props(s.item)}>
 								Item, {edge}
 								<div {...dropIndicator({ edge, gap: 8 })} />
 							</div>
@@ -107,66 +107,66 @@ export function DragAndDropVisuals() {
 				</div>
 			</Cell>
 			<Cell title="dropIndicator: edges left / right, gap 16">
-				<div {...stylex.attrs(s.row)}>
-					<div {...stylex.attrs(s.tile)}>
+				<div {...stylex.props(s.row)}>
+					<div {...stylex.props(s.tile)}>
 						<div {...dropIndicator({ edge: 'left', gap: 16 })} />
 					</div>
-					<div {...stylex.attrs(s.tile)}>
+					<div {...stylex.props(s.tile)}>
 						<div {...dropIndicator({ edge: 'right', gap: 16 })} />
 					</div>
 				</div>
 			</Cell>
 			<Cell title="terminal: bleed / inset / none">
-				<div {...stylex.attrs(s.stack)}>
+				<div {...stylex.props(s.stack)}>
 					<For each={['bleed', 'inset', 'none'] as const}>
 						{(terminal) => (
-							<div {...stylex.attrs(s.item)}>
+							<div {...stylex.props(s.item)}>
 								{terminal}
 								<div {...dropIndicator({ edge: 'bottom', gap: 8, terminal })} />
 							</div>
 						)}
 					</For>
-					<div {...stylex.attrs(s.item)}>spacer</div>
+					<div {...stylex.props(s.item)}>spacer</div>
 				</div>
 			</Cell>
 			<Cell title="tree: indent levels, outline (make child), blocked">
-				<div {...stylex.attrs(s.stack)}>
-					<div {...stylex.attrs(s.item)}>
+				<div {...stylex.props(s.stack)}>
+					<div {...stylex.props(s.item)}>
 						Level 0
 						<div {...dropIndicator({ edge: 'bottom', gap: 8, indent: 0 })} />
 					</div>
-					<div {...stylex.attrs(s.item)}>
+					<div {...stylex.props(s.item)}>
 						Level 1 (reparent line at 24px)
 						<div {...dropIndicator({ edge: 'bottom', gap: 8, indent: 24 })} />
 					</div>
-					<div {...stylex.attrs(s.item)}>
+					<div {...stylex.props(s.item)}>
 						Make child
 						<div {...dropOutline()} />
 					</div>
-					<div {...stylex.attrs(s.item)}>
+					<div {...stylex.props(s.item)}>
 						Blocked
 						<div {...dropOutline({ tone: 'blocked' })} />
 					</div>
 				</div>
 			</Cell>
 			<Cell title="dropTarget: idle / over">
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<div {...dropTarget({ state: 'idle' }, s.column)}>
-						<div {...stylex.attrs(s.card)}>Idle</div>
+						<div {...stylex.props(s.card)}>Idle</div>
 					</div>
 					<div {...dropTarget({ state: 'over' }, s.column)}>
-						<div {...stylex.attrs(s.card)}>Over</div>
+						<div {...stylex.props(s.card)}>Over</div>
 					</div>
 				</div>
 			</Cell>
 			<Cell title="dropTarget: group (innermost tree level)">
 				<div {...dropTarget({ state: 'group' }, s.stack)}>
-					<div {...stylex.attrs(s.item)}>Child A</div>
-					<div {...stylex.attrs(s.item)}>Child B</div>
+					<div {...stylex.props(s.item)}>Child A</div>
+					<div {...stylex.props(s.item)}>Child B</div>
 				</div>
 			</Cell>
 			<Cell title="dragSource: at rest / dragging">
-				<div {...stylex.attrs(s.stack)}>
+				<div {...stylex.props(s.stack)}>
 					<div {...dragSource({ grab: true }, s.item)}>
 						<Handle label="Item at rest" />
 						At rest (grab cursor)
@@ -178,7 +178,7 @@ export function DragAndDropVisuals() {
 				</div>
 			</Cell>
 			<Cell title="dragHandle: always / hover-revealed / menu open">
-				<div {...stylex.attrs(s.stack)}>
+				<div {...stylex.props(s.stack)}>
 					<div {...dragSource({}, s.item)}>
 						<Handle label="Always" />
 						Always visible
@@ -200,11 +200,11 @@ export function DragAndDropVisuals() {
 				</div>
 			</Cell>
 			<Cell title="dragPreview: item / card">
-				<div {...stylex.attrs(s.stack)}>
+				<div {...stylex.props(s.stack)}>
 					<div {...dragPreview()}>Organize a team-building event</div>
 					<div {...dragPreview({ kind: 'card' }, s.previewCard)}>
 						Design review
-						<div {...stylex.attrs(s.caption)}>ENG-142 · In progress</div>
+						<div {...stylex.props(s.caption)}>ENG-142 · In progress</div>
 					</div>
 				</div>
 			</Cell>

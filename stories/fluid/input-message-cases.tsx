@@ -104,7 +104,7 @@ export function InputMessageBasic() {
 	const [value, setValue] = createSignal('')
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					value={value()}
 					onValueChange={(next) => setValue(next)}
@@ -126,7 +126,7 @@ export function InputMessageUncontrolled() {
 	const [sent, setSent] = createSignal('none')
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					defaultValue="Keep this draft"
 					placeholder={inputMessageSendHandlerPlaceholder}
@@ -174,7 +174,7 @@ export function InputMessageHistory() {
 	])
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					history={history()}
 					onSend={(message) => setHistory((list) => [...list, message.text])}
@@ -192,7 +192,7 @@ export function InputMessageAttachments() {
 	const [sent, setSent] = createSignal('none')
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					files={files()}
 					onFilesChange={(next, details) => {
@@ -219,7 +219,7 @@ export function InputMessageStreaming() {
 	const [status, setStatus] = createSignal<'idle' | 'streaming'>('streaming')
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					status={status()}
 					onStop={() => setStatus('idle')}
@@ -246,8 +246,8 @@ export function InputMessageQueue() {
 	const [sent, setSent] = createSignal<string[]>([inputMessageQueuedSeed.turn])
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.transcript)}>
+			<div {...stylex.props(s.column)}>
+				<div {...stylex.props(s.transcript)}>
 					<For each={sent()}>
 						{(text) => (
 							<ChatMessage from="user" entrance={false}>
@@ -270,7 +270,7 @@ export function InputMessageQueue() {
 						setStatus('streaming')
 					}}
 				/>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						onClick={() => setStatus('idle')}
@@ -306,7 +306,7 @@ export function InputMessageSteer() {
 	const [queueReason, setQueueReason] = createSignal('none')
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					placeholder={inputMessageQueuedPlaceholder}
 					steer
@@ -414,8 +414,8 @@ export function InputMessagePlayground(props: InputMessageDocsArgs) {
 	const filesOn = () => props.leftSlot || props.attachments
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.transcript)}>
+			<div {...stylex.props(s.column)}>
+				<div {...stylex.props(s.transcript)}>
 					<For each={sent()}>
 						{(text) => (
 							<ChatMessage from="user" entrance={false}>
@@ -568,7 +568,7 @@ export function InputMessageMentions() {
 	const [value, setValue] = createSignal<TokenInputValue>([])
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					triggers={mentionTriggers}
 					tokenIcon={mentionIcon}
@@ -608,7 +608,7 @@ export function InputMessageMentionsQueue() {
 	const [reason, setReason] = createSignal('none')
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					triggers={mentionTriggers}
 					tokenIcon={mentionIcon}
@@ -623,7 +623,7 @@ export function InputMessageMentionsQueue() {
 						setStatus('streaming')
 					}}
 				/>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						onClick={() => setStatus('idle')}
@@ -676,7 +676,7 @@ export function InputMessageLocalized() {
 	const [announced, setAnnounced] = createSignal('none')
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					steer
 					status={status()}
@@ -703,7 +703,7 @@ export function InputMessageLocalized() {
 					suggestionsLabel="Suggestions"
 					suggestions={['Résume la page']}
 				/>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						onClick={() => setStatus('idle')}
@@ -732,7 +732,7 @@ export function InputMessageStatuses() {
 	const [ids, setIds] = createSignal<string[]>([])
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					status={status()}
 					queue={queue()}
@@ -743,7 +743,7 @@ export function InputMessageStatuses() {
 						if (details.queuedId) setIds((list) => [...list, details.queuedId!])
 					}}
 				/>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<For each={['ready', 'submitted', 'streaming', 'error'] as const}>
 						{(next) => (
 							<button
@@ -778,7 +778,7 @@ export function InputMessageAnyFile() {
 	const [files, setFiles] = createSignal<File[]>([])
 	return (
 		<DemoColumn width={width}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<InputMessage
 					accept=""
 					files={files()}

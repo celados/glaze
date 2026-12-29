@@ -255,7 +255,7 @@ const kinds = {
 function MapArt() {
 	return (
 		<svg
-			{...stylex.attrs(s.art)}
+			{...stylex.props(s.art)}
 			width={2600}
 			height={2000}
 			viewBox="-850 -650 2600 2000"
@@ -277,7 +277,7 @@ function MapArt() {
 						width="34"
 						height="34"
 						rx="2"
-						{...stylex.attrs(s.block)}
+						{...stylex.props(s.block)}
 					/>
 				</pattern>
 			</defs>
@@ -286,18 +286,18 @@ function MapArt() {
 				y={-650}
 				width={2600}
 				height={2000}
-				{...stylex.attrs(s.land)}
+				{...stylex.props(s.land)}
 			/>
 			<path
-				{...stylex.attrs(s.hill)}
+				{...stylex.props(s.hill)}
 				d="M-850 -650H1750V40C1500 70 1200 20 900 58S300 30 200 58 -300 30 -850 70Z"
 			/>
 			<path
-				{...stylex.attrs(s.hill)}
+				{...stylex.props(s.hill)}
 				d="M-850 100C-200 140 60 160 170 260S120 420 150 520 90 700 -60 1350H-850Z"
 			/>
 			<path
-				{...stylex.attrs(s.hill)}
+				{...stylex.props(s.hill)}
 				d="M1750 60C1100 100 840 160 846 300S800 460 842 560 860 760 1000 1350H1750Z"
 			/>
 			<rect
@@ -307,14 +307,14 @@ function MapArt() {
 				height={540}
 				fill="url(#st-map-blocks)"
 			/>
-			<g {...stylex.attrs(s.avenue)}>
+			<g {...stylex.props(s.avenue)}>
 				<line x1={296} y1={352} x2={780} y2={352} />
 				<line x1={516} y1={112} x2={516} y2={652} />
 				<line x1={436} y1={112} x2={436} y2={652} />
 				<line x1={296} y1={192} x2={780} y2={192} />
 			</g>
 			<rect
-				{...stylex.attrs(s.park)}
+				{...stylex.props(s.park)}
 				x={482}
 				y={150}
 				width={84}
@@ -322,26 +322,26 @@ function MapArt() {
 				rx={6}
 			/>
 			<path
-				{...stylex.attrs(s.river)}
+				{...stylex.props(s.river)}
 				d="M612 -650C600 120 628 210 616 320S640 520 628 1350"
 			/>
 			<path
-				{...stylex.attrs(s.river, s.riverWide)}
+				{...stylex.props(s.river, s.riverWide)}
 				d="M-400 -100C0 100 90 230 150 380S220 560 300 1350"
 			/>
 			<text
-				{...stylex.attrs(s.label)}
+				{...stylex.props(s.label)}
 				x={600}
 				y={560}
 				transform="rotate(-86 600 560)"
 			>
 				Kamo River
 			</text>
-			<text {...stylex.attrs(s.label)} x={10} y={430}>
+			<text {...stylex.props(s.label)} x={10} y={430}>
 				Arashiyama
 			</text>
 			<text
-				{...stylex.attrs(s.label)}
+				{...stylex.props(s.label)}
 				x={872}
 				y={250}
 				transform="rotate(90 872 250)"
@@ -355,41 +355,41 @@ function MapArt() {
 /** Drag or arrow to pan, wheel or +/- to zoom; Shift+1 fits all, Shift+2 the picks, Esc clears. */
 export default function SightMap() {
 	return (
-		<MapParts.Root {...stylex.attrs(s.map)}>
+		<MapParts.Root {...stylex.props(s.map)}>
 			{(state) => (
-				<MapParts.Frame aria-label="Sights map" {...stylex.attrs(s.frame)}>
-					<MapParts.World {...stylex.attrs(s.world)}>
+				<MapParts.Frame aria-label="Sights map" {...stylex.props(s.frame)}>
+					<MapParts.World {...stylex.props(s.world)}>
 						<MapArt />
 						<For each={SIGHTS}>
 							{(sight) => (
 								<div
-									{...stylex.attrs(s.anchor)}
+									{...stylex.props(s.anchor)}
 									style={{ left: `${sight.x}px`, top: `${sight.y}px` }}
 								>
 									<MapParts.Sight
 										value={sight.key}
 										data-kind={sight.kind}
-										{...stylex.attrs(s.pin, kinds[sight.kind])}
+										{...stylex.props(s.pin, kinds[sight.kind])}
 									>
-										<span {...stylex.attrs(s.pinTip)} aria-hidden="true" />
-										<span {...stylex.attrs(s.dot)} aria-hidden="true" />
-										<span {...stylex.attrs(s.pinName)}>{sight.name}</span>
+										<span {...stylex.props(s.pinTip)} aria-hidden="true" />
+										<span {...stylex.props(s.dot)} aria-hidden="true" />
+										<span {...stylex.props(s.pinName)}>{sight.name}</span>
 									</MapParts.Sight>
 								</div>
 							)}
 						</For>
 					</MapParts.World>
-					<div {...stylex.attrs(s.chrome, s.title)}>
+					<div {...stylex.props(s.chrome, s.title)}>
 						<IconEarth
 							size={16}
 							aria-hidden="true"
-							{...stylex.attrs(s.titleIcon)}
+							{...stylex.props(s.titleIcon)}
 						/>
 						<span>Day 3</span>
-						<span {...stylex.attrs(s.sub)}>{SIGHTS.length} sights</span>
+						<span {...stylex.props(s.sub)}>{SIGHTS.length} sights</span>
 					</div>
 					<div
-						{...stylex.attrs(s.chrome, s.tools)}
+						{...stylex.props(s.chrome, s.tools)}
 						role="toolbar"
 						aria-label="View"
 					>
@@ -417,21 +417,21 @@ export default function SightMap() {
 							<IconTarget size={16} aria-hidden="true" />
 							Selection
 							<Show when={state.selected.length > 0}>
-								<span {...stylex.attrs(s.badge)}>{state.selected.length}</span>
+								<span {...stylex.props(s.badge)}>{state.selected.length}</span>
 							</Show>
 						</MapParts.Action>
 					</div>
-					<p {...stylex.attrs(s.chrome, s.status)}>
+					<p {...stylex.props(s.chrome, s.status)}>
 						<Show
 							when={state.selected.length}
 							fallback="Click sights to select"
 						>
 							{state.selected.length} selected
-							<span {...stylex.attrs(s.esc)}>{' · Esc clears'}</span>
+							<span {...stylex.props(s.esc)}>{' · Esc clears'}</span>
 						</Show>
 					</p>
 					<div
-						{...stylex.attrs(s.chrome, s.zoom)}
+						{...stylex.props(s.chrome, s.zoom)}
 						role="group"
 						aria-label="Zoom"
 					>
@@ -442,7 +442,7 @@ export default function SightMap() {
 						>
 							<IconZoomOut size={16} aria-hidden="true" />
 						</MapParts.Action>
-						<MapParts.Zoom {...stylex.attrs(s.percent)} />
+						<MapParts.Zoom {...stylex.props(s.percent)} />
 						<MapParts.Action
 							value="in"
 							aria-label="Zoom in"

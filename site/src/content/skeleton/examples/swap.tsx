@@ -32,10 +32,10 @@ const s = stylex.create({
 export default function SkeletonSwap() {
 	const [loaded, setLoaded] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<div
 				aria-busy={loaded() ? undefined : 'true'}
-				{...stylex.attrs(s.profile)}
+				{...stylex.props(s.profile)}
 			>
 				<Show
 					when={loaded()}
@@ -45,7 +45,7 @@ export default function SkeletonSwap() {
 								aria-hidden="true"
 								{...skeleton({ shape: 'circle' }, s.avatar)}
 							/>
-							<div {...stylex.attrs(s.lines)}>
+							<div {...stylex.props(s.lines)}>
 								<span
 									aria-hidden="true"
 									{...skeleton({ shape: 'line' }, s.name)}
@@ -58,10 +58,10 @@ export default function SkeletonSwap() {
 						</>
 					}
 				>
-					<span {...stylex.attrs(s.photo)} />
+					<span {...stylex.props(s.photo)} />
 					<div>
-						<p {...stylex.attrs(s.text, s.strong)}>Inès Moreau</p>
-						<p {...stylex.attrs(s.text, s.muted)}>Design lead</p>
+						<p {...stylex.props(s.text, s.strong)}>Inès Moreau</p>
+						<p {...stylex.props(s.text, s.muted)}>Design lead</p>
 					</div>
 				</Show>
 			</div>

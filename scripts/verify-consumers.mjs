@@ -82,7 +82,6 @@ function verifyReadmeConsumer() {
 				devDependencies: {
 					'@solidjs/vite-plugin':
 						manifest.devDependencies['@solidjs/vite-plugin'],
-					'@stylexjs/unplugin': manifest.devDependencies['@stylexjs/unplugin'],
 				},
 			}),
 		)
@@ -265,7 +264,7 @@ const publicImports = ({ includeCharts = true } = {}) => {
  * the default theme alone, and the default theme with a component recipe (the
  * path a component's pins take). Budgets sit ~10% above the current builds
  * (25.8 and 49.5 KB minified at 0.33.1; 30.4 and 60.0 KB unminified at 0.33.0,
- * before `@celados/stylex-unplugin` minified the StyleX CSS). The 0.13.0 builds
+ * before the StyleX CSS was minified). The 0.13.0 builds
  * were 21.5 and 35.4 KB: since scaling, every space, type, radius and size
  * value is `calc(<n>*unit)` (~20 bytes longer than `<n>px`), the price of one
  * factor over all of them; the 90 KB catalogue it guards against would still
@@ -288,7 +287,7 @@ const themeBudgets = [
 		bytes: 30 * 1024,
 		source: `import * as stylex from '@stylexjs/stylex';
 import {brandDefault, themes} from '@celados/glaze/tokens/themes.stylex';
-document.body.className = stylex.props(...themes.light, ...brandDefault).className ?? '';`,
+document.body.className = stylex.props(...themes.light, ...brandDefault).class ?? '';`,
 	},
 	{
 		name: 'default theme + button',
@@ -306,7 +305,7 @@ document.body.className = stylex.props(...themes.light, ...brandDefault).classNa
 		source: `import * as stylex from '@stylexjs/stylex';
 import {button} from '@celados/glaze/stylex/button';
 import {brandDefault, themes} from '@celados/glaze/tokens/themes.stylex';
-document.body.className = stylex.props(...themes.light, ...brandDefault).className ?? '';
+document.body.className = stylex.props(...themes.light, ...brandDefault).class ?? '';
 const action = document.createElement('button');
 for (const [key, value] of Object.entries(button())) action.setAttribute(key, String(value));
 document.body.append(action);`,
@@ -323,9 +322,9 @@ import {button} from '@celados/glaze/stylex/button';
 import * as blue from '@celados/glaze/tokens/brands/blue.stylex';
 import {region} from '@celados/glaze/tokens/regions';
 import {brandDefault, themes} from '@celados/glaze/tokens/themes.stylex';
-document.body.className = stylex.props(...themes.light, ...brandDefault).className ?? '';
+document.body.className = stylex.props(...themes.light, ...brandDefault).class ?? '';
 const section = document.createElement('section');
-section.className = stylex.props(...region({ground: 'solid', brand: blue, mode: 'light'})).className ?? '';
+section.className = stylex.props(...region({ground: 'solid', brand: blue, mode: 'light'})).class ?? '';
 const action = document.createElement('button');
 for (const [key, value] of Object.entries(button())) action.setAttribute(key, String(value));
 section.append(action);
@@ -333,12 +332,11 @@ document.body.append(section);`,
 	},
 ]
 function verifyThemeBudget(cwd) {
-	writeFileSync(path.join(cwd, 'budget.css'), '')
 	for (const [index, budget] of themeBudgets.entries()) {
 		const entry = `budget-${index}`
 		writeFileSync(
 			path.join(cwd, `${entry}.tsx`),
-			`import './budget.css';\n${budget.source}\n`,
+			`import '@stylexjs/stylex/sheet.css';\n${budget.source}\n`,
 		)
 		writeFileSync(
 			path.join(cwd, `${entry}.html`),
@@ -396,7 +394,6 @@ for (const framework of ['solid']) {
 		vite: manifest.devDependencies.vite,
 		tsrs: manifest.devDependencies.tsrs,
 		'@types/node': manifest.devDependencies['@types/node'],
-		'@stylexjs/unplugin': manifest.devDependencies['@stylexjs/unplugin'],
 		// The optional peer pdfjs-dist is deliberately absent: FileThumbnail must
 		// type-check and build without it, and no consumer sets
 		// allowImportingTsExtensions (shipped src must not need it).
@@ -430,7 +427,7 @@ for (const framework of ['solid']) {
 	if (framework === 'solid') writeSolidConsumerPolicy(cwd, manifest)
 	writeFileSync(
 		path.join(cwd, 'vite.config.ts'),
-		`import {defineConfig} from 'vite-plus'; import stylex from '@stylexjs/unplugin'; import {viteOptions} from '@celados/glaze/vite'; ${framework === 'solid' ? "import solid from '@solidjs/vite-plugin';" : ''} export default defineConfig({plugins:[stylex.vite(viteOptions(import.meta.dirname,{shadowRoot:true})),${framework === 'solid' ? 'solid(),' : ''}${graphPlugin}],resolve:{dedupe:['solid-js','@solidjs/web']},build:{rollupOptions:{input:process.env.GLAZE_ENTRY??'index.html'}}})`,
+		`import {defineConfig} from 'vite-plus'; import {stylex} from '@stylexjs/stylex/vite'; import {layers} from '@celados/glaze/vite'; ${framework === 'solid' ? "import solid from '@solidjs/vite-plugin';" : ''} export default defineConfig({plugins:[stylex({layers,shadowRoot:true}),${framework === 'solid' ? 'solid(),' : ''}${graphPlugin}],resolve:{dedupe:['solid-js','@solidjs/web']},build:{rollupOptions:{input:process.env.GLAZE_ENTRY??'index.html'}}})`,
 	)
 	// Consume the public reset; checkout copies would hide a missing package
 	// asset. Glaze ships no font: the build must emit none.
@@ -520,14 +517,15 @@ export function PackedCharts() {
 		)
 	}
 	const common = `import * as stylex from '@stylexjs/stylex'; import './reset.css';
+import '@stylexjs/stylex/sheet.css';
 import {colors} from '@celados/glaze/tokens.stylex';
 import {themes} from '@celados/glaze/tokens/themes.stylex';
 const badgeStyles=stylex.create({root:{colorScheme:colors.scheme},badge:{color:'light-dark(oklch(66.6% 0.179 58.318), oklch(82.8% 0.189 84.429))'}});
 for(const [mode,theme] of [['light',themes.light],['dark',themes.dark]]) {
  const card=document.createElement('div');card.id='theme-'+mode;
- for(const [key,value] of Object.entries(stylex.attrs(...theme,badgeStyles.root))) card.setAttribute(key,value);
+ for(const [key,value] of Object.entries(stylex.props(...theme,badgeStyles.root))) card.setAttribute(key,value);
  const badge=document.createElement('span');badge.textContent='Input required';
- for(const [key,value] of Object.entries(stylex.attrs(badgeStyles.badge))) badge.setAttribute(key,value);
+ for(const [key,value] of Object.entries(stylex.props(badgeStyles.badge))) badge.setAttribute(key,value);
  card.append(badge);document.body.append(card);
 }`
 	const solid = `${common}
@@ -551,7 +549,7 @@ function PackedSwitch(){const sw=switchStyle({color:'danger'});const drag=create
 function PackedFoundations(){const [mounted,setMounted]=createSignal(true);const [disabled,setDisabled]=createSignal(false);const [progress,setProgress]=createSignal(25);const [page,setPage]=createSignal(1);return <><button onClick={()=>setMounted(!mounted())}>Toggle foundations</button><Show when={mounted()}><section data-testid="packed-foundations"><button onClick={()=>setDisabled(!disabled())}>Lock fields</button><fieldset disabled={disabled()}><legend>Packed settings</legend><Field><FieldLabel>Packed name</FieldLabel><FieldControl name="name" required ref={node=>{globalThis.__foundationInput=node;globalThis.__foundationRefCalls=(globalThis.__foundationRefCalls??0)+1}}/><FieldDescription>A portable field</FieldDescription></Field></fieldset><Progress value={progress()}><ProgressLabel>Packed progress</ProgressLabel><ProgressTrack><ProgressIndicator/></ProgressTrack><ProgressCircle/></Progress><button onClick={()=>setProgress(100)}>Complete packed progress</button><Pagination total={30} pageSize={10} page={page()} onPageChange={setPage}><PaginationList><PaginationItem><PaginationPrevious label="Previous"/></PaginationItem><PaginationItem><PaginationLink page={page()}/></PaginationItem><PaginationItem><PaginationNext label="Next"/></PaginationItem></PaginationList></Pagination></section></Show></>}
 
 const scrollStyles=stylex.create({root:{width:220,height:160},large:{width:600,height:800},small:{width:100,height:80}});
-function PackedScroll(){const [large,setLarge]=createSignal(true);return <><button onClick={()=>setLarge(!large())}>Resize scroll content</button><ScrollArea styles={scrollStyles.root} data-testid="packed-scroll"><ScrollAreaViewport role="region" aria-label="Packed scroll"><ScrollAreaContent><div {...stylex.attrs(large()?scrollStyles.large:scrollStyles.small)}>Packed scroll content</div></ScrollAreaContent></ScrollAreaViewport><ScrollAreaScrollbar/><ScrollAreaScrollbar orientation="horizontal"/><ScrollAreaCorner/></ScrollArea></>};
+function PackedScroll(){const [large,setLarge]=createSignal(true);return <><button onClick={()=>setLarge(!large())}>Resize scroll content</button><ScrollArea styles={scrollStyles.root} data-testid="packed-scroll"><ScrollAreaViewport role="region" aria-label="Packed scroll"><ScrollAreaContent><div {...stylex.props(large()?scrollStyles.large:scrollStyles.small)}>Packed scroll content</div></ScrollAreaContent></ScrollAreaViewport><ScrollAreaScrollbar/><ScrollAreaScrollbar orientation="horizontal"/><ScrollAreaCorner/></ScrollArea></>};
 function App(){const [rangeValue,setRangeValue]=createSignal(0);return <><button type="button" data-testid="packed-button" {...button()}>Packed Button</button><Button data-testid="packed-button-component" variant="secondary" size="compact" leadingIcon={IconSettings} label="Packed Settings"/><Slider value={rangeValue()} onValueChange={setRangeValue} min={0} max={10} step={2} label="Packed Range"/><Tabs defaultValue="a"><TabsList aria-label="Packed tabs"><TabsTab value="a" label="One"/><TabsTab value="b" label="Two"/></TabsList><TabsPanel value="a">First</TabsPanel><TabsPanel value="b">Second</TabsPanel></Tabs><PackedScroll/><PackedFoundations/><PackedSwitch/><PackedCharts/></>};render(()=> <App/>,document.getElementById('root'));`
 	writeFileSync(
 		path.join(cwd, `main.${framework === 'solid' ? 'tsx' : 'ts'}`),
@@ -1034,7 +1032,6 @@ export type GradientContract = Assert<SameShape<ReturnType<typeof userGradients>
 				vite: manifest.devDependencies.vite,
 				tsrs: manifest.devDependencies.tsrs,
 				'@types/node': manifest.devDependencies['@types/node'],
-				'@stylexjs/unplugin': manifest.devDependencies['@stylexjs/unplugin'],
 				'solid-js': manifest.devDependencies['solid-js'],
 				'@solidjs/web': manifest.devDependencies['@solidjs/web'],
 				'@solidjs/vite-plugin':
@@ -1048,7 +1045,7 @@ export type GradientContract = Assert<SameShape<ReturnType<typeof userGradients>
 	writeSolidConsumerPolicy(cwd, manifest)
 	writeFileSync(
 		path.join(cwd, 'vite.config.ts'),
-		`import {defineConfig} from 'vite-plus'; import stylex from '@stylexjs/unplugin'; import {viteOptions} from '@celados/glaze/vite'; import solid from '@solidjs/vite-plugin'; export default defineConfig({plugins:[stylex.vite(viteOptions(import.meta.dirname)),solid()],resolve:{dedupe:['solid-js','@solidjs/web']}})`,
+		`import {defineConfig} from 'vite-plus'; import {stylex} from '@stylexjs/stylex/vite'; import {layers} from '@celados/glaze/vite'; import solid from '@solidjs/vite-plugin'; export default defineConfig({plugins:[stylex({layers}),solid()],resolve:{dedupe:['solid-js','@solidjs/web']}})`,
 	)
 	writeFileSync(
 		path.join(cwd, 'index.html'),
@@ -1075,6 +1072,7 @@ export const gradientRadius: number | undefined = userGradients(tableOf([]))[0]?
 		path.join(cwd, 'main.tsx'),
 		`${nonChartImports}
 import '@celados/glaze/reset.css';
+import '@stylexjs/stylex/sheet.css';
 import { render } from '@solidjs/web';
 import { button } from '@celados/glaze/stylex/button';
 import { Switch } from '@celados/glaze/switch';

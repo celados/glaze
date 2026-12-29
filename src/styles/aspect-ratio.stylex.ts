@@ -14,7 +14,7 @@ export const aspectRatioStyles = stylex.create({
 	},
 	// A dynamic style: the ratio rides on one inline custom property, so any
 	// positive number (16 / 9, 1.618) works without a class per value. The
-	// property is spelled in lowercase: `stylex.attrs` kebab-cases the names of
+	// property is spelled in lowercase: `stylex.props` kebab-cases the names of
 	// generated variables (`--x-aspectRatio`), which then no longer match the
 	// rule's `var()`.
 	ratio: (ratio: number) => ({

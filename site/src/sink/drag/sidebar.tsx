@@ -370,8 +370,8 @@ const s = stylex.create({
 /** Drag the edge to resize; below the minimum it eases shut, Enter folds and unfolds it. */
 export default function SidebarDemo() {
 	return (
-		<div {...stylex.attrs(s.fill)}>
-			<SidebarParts.Root {...stylex.attrs(s.side)}>
+		<div {...stylex.props(s.fill)}>
+			<SidebarParts.Root {...stylex.props(s.side)}>
 				{(state) => {
 					const hint = () =>
 						sidebarHint(
@@ -384,35 +384,35 @@ export default function SidebarDemo() {
 					return (
 						<>
 							<nav
-								{...stylex.attrs(s.nav)}
+								{...stylex.props(s.nav)}
 								aria-label="Notebook"
 								inert={
 									state.committed === 0 && !state.dragging ? true : undefined
 								}
 							>
-								<div {...stylex.attrs(s.inner)}>
-									<p {...stylex.attrs(s.space)}>
-										<span {...stylex.attrs(s.mark)} aria-hidden="true">
+								<div {...stylex.props(s.inner)}>
+									<p {...stylex.props(s.space)}>
+										<span {...stylex.props(s.mark)} aria-hidden="true">
 											<IconEarth size={16} />
 										</span>
 										Cove survey
 									</p>
-									<ul {...stylex.attrs(s.list)}>
+									<ul {...stylex.props(s.list)}>
 										<For each={NAV}>
 											{(nav) => {
 												const Icon = dynamic(() => nav.icon)
 												return (
 													<li
-														{...stylex.attrs(s.item)}
+														{...stylex.props(s.item)}
 														data-active={nav.active ? '' : undefined}
 													>
 														<Icon
 															size={16}
 															aria-hidden="true"
-															{...stylex.attrs(s.itemIcon)}
+															{...stylex.props(s.itemIcon)}
 														/>
-														<span {...stylex.attrs(s.label)}>{nav.label}</span>
-														<span {...stylex.attrs(s.count)}>{nav.count}</span>
+														<span {...stylex.props(s.label)}>{nav.label}</span>
+														<span {...stylex.props(s.count)}>{nav.count}</span>
 													</li>
 												)
 											}}
@@ -421,34 +421,34 @@ export default function SidebarDemo() {
 								</div>
 							</nav>
 							<SidebarParts.Divider
-								{...stylex.attrs(s.handle, state.shown === 0 && s.handleClosed)}
+								{...stylex.props(s.handle, state.shown === 0 && s.handleClosed)}
 							>
-								<span {...stylex.attrs(s.grip)} aria-hidden="true" />
+								<span {...stylex.props(s.grip)} aria-hidden="true" />
 							</SidebarParts.Divider>
-							<section {...stylex.attrs(s.main)} aria-label="Note">
-								<header {...stylex.attrs(s.bar)}>
-									<SidebarParts.Toggle {...stylex.attrs(s.toggle)}>
+							<section {...stylex.props(s.main)} aria-label="Note">
+								<header {...stylex.props(s.bar)}>
+									<SidebarParts.Toggle {...stylex.props(s.toggle)}>
 										<IconPanelLeft size={16} aria-hidden="true" />
 									</SidebarParts.Toggle>
-									<span {...stylex.attrs(s.crumb)}>Field logs</span>
-									<span {...stylex.attrs(s.width)}>
+									<span {...stylex.props(s.crumb)}>Field logs</span>
+									<span {...stylex.props(s.width)}>
 										{state.shown ? `${state.shown} px` : 'Hidden'}
 									</span>
 								</header>
-								<article {...stylex.attrs(s.doc)}>
-									<p {...stylex.attrs(s.meta)}>Nov 3 · Low tide 06:42</p>
-									<h3 {...stylex.attrs(s.title)}>Ochre sea stars return</h3>
-									<p {...stylex.attrs(s.text)}>
+								<article {...stylex.props(s.doc)}>
+									<p {...stylex.props(s.meta)}>Nov 3 · Low tide 06:42</p>
+									<h3 {...stylex.props(s.title)}>Ochre sea stars return</h3>
+									<p {...stylex.props(s.text)}>
 										Fourteen adults on the north ledge of transect B, up from
 										three in March. Most sit just under the kelp line, out of
 										the afternoon sun.
 									</p>
-									<figure {...stylex.attrs(s.chart)}>
-										<span {...stylex.attrs(s.bars)} aria-hidden="true">
+									<figure {...stylex.props(s.chart)}>
+										<span {...stylex.props(s.bars)} aria-hidden="true">
 											<For each={COUNTS}>
 												{(count) => (
 													<span
-														{...stylex.attrs(
+														{...stylex.props(
 															s.column,
 															s.height(`${(count / 14) * 100}%`),
 														)}
@@ -456,13 +456,13 @@ export default function SidebarDemo() {
 												)}
 											</For>
 										</span>
-										<figcaption {...stylex.attrs(s.caption)}>
+										<figcaption {...stylex.props(s.caption)}>
 											Adults counted, March to November
 										</figcaption>
 									</figure>
 								</article>
 								<p
-									{...stylex.attrs(s.hint)}
+									{...stylex.props(s.hint)}
 									data-tone={hint().tone}
 									aria-live="polite"
 								>

@@ -51,7 +51,7 @@ const activity = [
 /** An activity list: dated events, newest first, no status. */
 export function TimelineActivity() {
 	return (
-		<div {...stylex.attrs(s.narrow)}>
+		<div {...stylex.props(s.narrow)}>
 			<Timeline aria-label="Activity">
 				<For each={activity}>{(event) => <TimelineItem {...event} />}</For>
 			</Timeline>
@@ -62,7 +62,7 @@ export function TimelineActivity() {
 /** The app's glyphs in the markers. */
 export function TimelineIcons() {
 	return (
-		<div {...stylex.attrs(s.narrow)}>
+		<div {...stylex.props(s.narrow)}>
 			<Timeline aria-label="Release">
 				<TimelineItem
 					label="Released"
@@ -95,7 +95,7 @@ const statusAt = (index: number, step: number): TimelineStatus =>
 /** Steps of a process in a row: one per `step` (0 first, 4 all complete). */
 export function TimelineSteps(props: { step: number; label?: string }) {
 	return (
-		<div {...stylex.attrs(s.wide)}>
+		<div {...stylex.props(s.wide)}>
 			<Timeline
 				aria-label={props.label ?? 'Checkout'}
 				orientation="horizontal"
@@ -118,7 +118,7 @@ export function TimelineSteps(props: { step: number; label?: string }) {
 /** The three step indicators: at the start, midway, all complete. */
 export function TimelineStepsStates() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<TimelineSteps step={0} label="First step" />
 			<TimelineSteps step={2} label="Third step" />
 			<TimelineSteps step={4} label="Done" />
@@ -168,7 +168,7 @@ const order = [
 export function TimelineOrderStatus() {
 	const timeline = createTimelineController()
 	return (
-		<div {...stylex.attrs(s.column, s.narrow)}>
+		<div {...stylex.props(s.column, s.narrow)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -195,7 +195,7 @@ export function TimelineRtl() {
 /** Toned: a status accent, and the ink. */
 export function TimelineToned() {
 	return (
-		<div {...stylex.attrs(s.column, s.wide)}>
+		<div {...stylex.props(s.column, s.wide)}>
 			<Timeline aria-label="Success" orientation="horizontal" color="success">
 				<TimelineItem label="Built" status="complete" />
 				<TimelineItem label="Tested" status="current" />

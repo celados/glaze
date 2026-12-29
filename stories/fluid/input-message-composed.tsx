@@ -71,7 +71,7 @@ export function InputMessageComposed() {
 	const [bound, setBound] = createSignal('none')
 	return (
 		<DemoColumn width={576}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<div data-testid="composed">
 					<ComposedComposer onSend={setComposed} />
 				</div>

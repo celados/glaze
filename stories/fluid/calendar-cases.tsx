@@ -29,7 +29,7 @@ export function CalendarSingle() {
 	const [value, setValue] = createSignal<CalendarValue>('2026-10-14')
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Calendar
 				locale="en-US"
 				today={today}
@@ -52,7 +52,7 @@ export function CalendarRange() {
 		'2026-10-17',
 	])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Calendar
 				locale="en-US"
 				mode="range"
@@ -133,7 +133,7 @@ export function CalendarMultiple() {
 		'2026-10-07',
 	])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Calendar
 				locale="en-US"
 				mode="multiple"
@@ -150,7 +150,7 @@ export function CalendarMultiple() {
 export function CalendarBooked() {
 	const [value, setValue] = createSignal<CalendarValue>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Calendar
 				locale="en-US"
 				mode="range"
@@ -181,7 +181,7 @@ export function CalendarDayDetail() {
 /** The compact size, without the neighbouring months' days. */
 export function CalendarCompact() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Calendar
 				locale="en-US"
 				size="compact"
@@ -215,7 +215,7 @@ export function CalendarBounds() {
 /** Disabled and read-only. */
 export function CalendarDisabled() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Calendar
 				locale="en-US"
 				aria-label="Disabled"
@@ -239,8 +239,8 @@ export function CalendarController() {
 	const calendar = createCalendarController()
 	const [month, setMonth] = createSignal('2026-10')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -270,7 +270,7 @@ export function CalendarController() {
 /** German names with a Monday start, and right to left. */
 export function CalendarLocale() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Calendar
 				locale="de-DE"
 				today={today}

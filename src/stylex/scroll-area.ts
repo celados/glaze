@@ -9,7 +9,6 @@ import {
 	scrollAreaStyles as s,
 } from '../styles/scroll-area.stylex'
 import { scrollFadeStyles as fade } from '../styles/scroll-fade.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/scroll-area`: the Fluid Functionalism scroll area
 // look, one function per part. The raw styles are
@@ -108,6 +107,6 @@ export function scrollAreaStyle(
 	const list = scrollAreaStyleList(options)
 	const bound = {} as Record<ScrollAreaPart, ScrollAreaPartStyle>
 	for (const part of Object.keys(list) as ScrollAreaPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

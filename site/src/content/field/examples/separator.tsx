@@ -15,7 +15,7 @@ const s = stylex.create({
 
 export default function FieldSeparator() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FieldGroup>
 				<Field name="sso-email">
 					<FieldLabel>Work email</FieldLabel>

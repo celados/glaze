@@ -31,18 +31,18 @@ const s = stylex.create({
 
 export default function Sink() {
 	return (
-		<section {...stylex.attrs(s.page)}>
+		<section {...stylex.props(s.page)}>
 			<Title>Sink · Glaze</Title>
 			<Meta
 				name="description"
 				content="Working surfaces built from UI SDK behaviors and Glaze components."
 			/>
-			<header {...stylex.attrs(s.head)}>
-				<h1 {...stylex.attrs(s.title)}>Sink</h1>
-				<p {...stylex.attrs(s.lede)}>
+			<header {...stylex.props(s.head)}>
+				<h1 {...stylex.props(s.title)}>Sink</h1>
+				<p {...stylex.props(s.lede)}>
 					Working surfaces built from UI SDK behaviors and Glaze components.
 					Ported from the{' '}
-					<a {...stylex.attrs(s.link)} href="https://ui-sdk.dev/sink">
+					<a {...stylex.props(s.link)} href="https://ui-sdk.dev/sink">
 						UI SDK sink
 					</a>{' '}
 					(Apache-2.0).

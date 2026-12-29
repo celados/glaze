@@ -27,7 +27,7 @@ const people = [
 export default function TriggerMenuMentions() {
 	const [picked, setPicked] = createSignal('nobody yet')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<TriggerMenu
 				triggers={[{ char: '@', type: 'mention', items: people }]}
 				onSelect={(value) => void setPicked(value)}
@@ -49,7 +49,7 @@ export default function TriggerMenuMentions() {
 					<TriggerMenuList />
 				</TriggerMenuContent>
 			</TriggerMenu>
-			<p {...stylex.attrs(s.readout)}>Mentioned: {picked()}</p>
+			<p {...stylex.props(s.readout)}>Mentioned: {picked()}</p>
 		</div>
 	)
 }

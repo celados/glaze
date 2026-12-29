@@ -50,7 +50,7 @@ export function ScrollReveal(props: ScrollRevealProps) {
 	})
 	return (
 		<div
-			class={[stylex.props(props.styles).className, props.class]
+			class={[stylex.props(props.styles).class, props.class]
 				.filter(Boolean)
 				.join(' ')}
 			style={stylex.props(props.styles).style}
@@ -88,7 +88,7 @@ export function Parallax(props: ParallaxProps) {
 	return (
 		<div
 			data-parallax
-			class={[stylex.props(props.styles).className, props.class]
+			class={[stylex.props(props.styles).class, props.class]
 				.filter(Boolean)
 				.join(' ')}
 			style={stylex.props(props.styles).style}
@@ -166,7 +166,7 @@ function ProgressRenderer(props: ScrollProgressProps & { circle: boolean }) {
 				width={size()}
 				height={size()}
 				viewBox={`0 0 ${size()} ${size()}`}
-				class={[stylex.props(s.circle, props.styles).className, props.class]
+				class={[stylex.props(s.circle, props.styles).class, props.class]
 					.filter(Boolean)
 					.join(' ')}
 				style={stylex.props(s.circle, props.styles).style}
@@ -177,7 +177,7 @@ function ProgressRenderer(props: ScrollProgressProps & { circle: boolean }) {
 					r={radius()}
 					fill="none"
 					stroke-width={thickness()}
-					{...stylex.attrs(s.track)}
+					{...stylex.props(s.track)}
 				/>
 				<circle
 					ref={ref}
@@ -189,7 +189,7 @@ function ProgressRenderer(props: ScrollProgressProps & { circle: boolean }) {
 					stroke-linecap="round"
 					stroke-dasharray={String(2 * Math.PI * radius())}
 					transform={`rotate(-90 ${size() / 2} ${size() / 2})`}
-					{...stylex.attrs(s.stroke)}
+					{...stylex.props(s.stroke)}
 				/>
 			</svg>
 		)
@@ -214,7 +214,7 @@ function ProgressRenderer(props: ScrollProgressProps & { circle: boolean }) {
 					aria-hidden="true"
 					data-scroll-progress
 					ref={ref}
-					class={[styles().className, props.class].filter(Boolean).join(' ')}
+					class={[styles().class, props.class].filter(Boolean).join(' ')}
 					style={styles().style}
 				/>
 			}
@@ -261,7 +261,7 @@ export function ScrollTo(props: ScrollToProps) {
 		<button
 			{...rest}
 			type={props.type ?? 'button'}
-			class={[stylex.props(props.styles).className, props.class]
+			class={[stylex.props(props.styles).class, props.class]
 				.filter(Boolean)
 				.join(' ')}
 			style={inlineStyle()}

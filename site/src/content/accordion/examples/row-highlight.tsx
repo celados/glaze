@@ -32,7 +32,7 @@ const items = [
 
 export default function AccordionRowHighlight() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion defaultValue={['item-1']} highlight="trigger">
 				<For each={items}>
 					{(item) => (

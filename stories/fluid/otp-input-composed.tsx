@@ -24,7 +24,7 @@ const s = stylex.create({
 export function OTPInputComposed() {
 	const o = otpInputStyle()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<OTPInput maxLength={4} aria-label="Composed" {...o.root()}>
 				<OTPInputGroup {...o.group()}>
 					<For each={[0, 1, 2, 3]}>

@@ -7,7 +7,7 @@ const s = stylex.create({ box: { width: 288 } })
 
 export default function States() {
 	return (
-		<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.box)}>
 			<FieldGroup>
 				<Editable
 					label="Slug"

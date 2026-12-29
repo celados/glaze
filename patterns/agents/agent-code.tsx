@@ -4,6 +4,7 @@ import {
 	ScrollAreaScrollbar,
 	ScrollAreaViewport,
 } from '@celados/glaze/scroll-area'
+import { type StyleArg } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 import { createEffect, createSignal, type Accessor, For, Show } from 'solid-js'
 
@@ -127,12 +128,14 @@ export function AgentCodeLine(props: {
 /**
  * A highlighted code run for agent surfaces (a command, a JSON response). It
  * keeps its lines unwrapped and scrolls sideways in Glaze's ScrollArea; a
- * `class` that sets `white-space: pre-wrap` wraps it instead.
+ * style that sets `whiteSpace: 'pre-wrap'` wraps it instead.
  */
 export function AgentCode(props: {
 	code: string
 	language?: AgentCodeLanguage
 	class?: string
+	/** Styles of the `<pre>`, after its own. */
+	styles?: StyleArg
 }) {
 	const tokens = useAgentCodeTokens(
 		() => props.code,
@@ -143,7 +146,12 @@ export function AgentCode(props: {
 		<ScrollArea>
 			<ScrollAreaViewport styles={s.agentCodeViewport}>
 				<ScrollAreaContent>
-					<pre class={[stylex.attrs(s.agentCodePre).class, props.class]}>
+					<pre
+						class={[
+							stylex.props(s.agentCodePre, props.styles).class,
+							props.class,
+						]}
+					>
 						<code>
 							<For each={lines()} keyed={false}>
 								{(line, index) => (

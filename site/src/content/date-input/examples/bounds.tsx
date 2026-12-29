@@ -14,7 +14,7 @@ const s = stylex.create({
 
 export default function DateInputBounds() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Check-in</FieldLabel>
 				<DateInput max="2026-12-31" defaultValue="2027-01-04" />

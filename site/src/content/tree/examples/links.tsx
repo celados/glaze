@@ -22,7 +22,7 @@ export default function TreeLinks() {
 	// The app's router owns the current page; this demo keeps it in a signal.
 	const [current, setCurrent] = createSignal('introduction')
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Tree
 				aria-label="Docs"
 				items={pages}

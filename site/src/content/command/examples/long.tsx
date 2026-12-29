@@ -17,7 +17,7 @@ const files = Array.from({ length: 30 }, (_, i) => ({
 
 export default function CommandLong() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Command items={files}>
 				<CommandInput aria-label="Search files" placeholder="Search files…" />
 				<CommandEmpty>No files.</CommandEmpty>

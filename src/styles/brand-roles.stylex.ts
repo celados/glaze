@@ -5,7 +5,7 @@ import { brandPalette, brandScale, palette } from './tokens.stylex'
 // The mapping from a brand's 12-step `brandScale` onto the page's brand roles
 // (`brandPalette`, which `pageRoles` maps `brand` onto). Every stock brand
 // (brands/<id>.stylex.ts) pairs its scale with it, and an app supplies its own
-// scale and reuses it: `stylex.attrs(myScaleLight, brandRoles, ...pageRoles)`.
+// scale and reuses it: `stylex.props(myScaleLight, brandRoles, ...pageRoles)`.
 
 /**
  * The brand roles on the scale, Radix Themes' step usage. Declared beside the

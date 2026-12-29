@@ -148,7 +148,7 @@ export function SettingsShortcuts() {
 	return (
 		<div
 			role="status"
-			{...stylex.attrs(s.toast, visible() && s.shown, pressed() && s.pressed)}
+			{...stylex.props(s.toast, visible() && s.shown, pressed() && s.pressed)}
 		>
 			{/* The last message stays while the toast fades out. */}
 			<Show when={toast()}>
@@ -157,7 +157,7 @@ export function SettingsShortcuts() {
 						<kbd aria-hidden="true" {...kbdInverted()}>
 							{last().key}
 						</kbd>
-						<span {...stylex.attrs(s.message)}>{last().message}</span>
+						<span {...stylex.props(s.message)}>{last().message}</span>
 					</>
 				)}
 			</Show>

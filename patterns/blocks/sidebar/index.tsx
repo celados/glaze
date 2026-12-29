@@ -79,7 +79,7 @@ function SidebarSheet(props: {
 				}}
 			>
 				{/* Names the dialog for assistive technology. */}
-				<DrawerTitle {...stylex.attrs(s.srOnly)}>Sidebar</DrawerTitle>
+				<DrawerTitle {...stylex.props(s.srOnly)}>Sidebar</DrawerTitle>
 				{props.children}
 			</DrawerContent>
 		</Drawer>
@@ -154,14 +154,14 @@ export function Sidebar(props: SidebarProps) {
 		sb.registerSide(next)
 	})
 	const staticAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			shellMarker,
 			s.staticColumn,
 			view.side === 'right' && s.shellRight,
 			props.styles,
 		)
 	const staticBody = () =>
-		stylex.attrs(
+		stylex.props(
 			s.body,
 			view.variant === 'sidebar' &&
 				(props.bordered ?? true) &&
@@ -252,7 +252,7 @@ export function SidebarContent(props: SidebarContentProps) {
 					<div
 						{...native}
 						data-sidebar="content"
-						{...stylex.attrs(s.contentInner)}
+						{...stylex.props(s.contentInner)}
 					>
 						{props.children}
 					</div>

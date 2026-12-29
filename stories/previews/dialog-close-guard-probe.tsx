@@ -68,7 +68,7 @@ function IconClose(props: { name: string; icon?: 'x' | 'check' }) {
 export function DialogCloseGuardProbe() {
 	const [step, setStep] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			{/* A second ✕ named as the built-in one: warns. */}
 			<Dialog>
 				<Trigger name="duplicate" label="Second ✕" />
@@ -86,7 +86,7 @@ export function DialogCloseGuardProbe() {
 				<DialogContent>
 					<DialogTitle>Save and close</DialogTitle>
 					<DialogDescription>An icon-only close that saves.</DialogDescription>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<IconClose name="Save and close" icon="check" />
 					</div>
 				</DialogContent>

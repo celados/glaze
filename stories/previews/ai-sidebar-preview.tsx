@@ -261,31 +261,31 @@ export function AISidebarPreview() {
 			</Sidebar>
 
 			<SidebarInset styles={s.inset}>
-				<header {...stylex.attrs(s.header)}>
-					<div {...stylex.attrs(s.heading)}>
+				<header {...stylex.props(s.header)}>
+					<div {...stylex.props(s.heading)}>
 						<SidebarTrigger />
-						<div {...stylex.attrs(s.titles)}>
-							<p {...stylex.attrs(s.eyebrow)}>Workspace</p>
-							<p {...stylex.attrs(s.title)}>Agent workspace</p>
+						<div {...stylex.props(s.titles)}>
+							<p {...stylex.props(s.eyebrow)}>Workspace</p>
+							<p {...stylex.props(s.title)}>Agent workspace</p>
 						</div>
 					</div>
-					<span {...stylex.attrs(s.badge)}>Draft</span>
+					<span {...stylex.props(s.badge)}>Draft</span>
 				</header>
 
 				<ScrollArea styles={s.body}>
 					<ScrollAreaViewport>
 						<ScrollAreaContent styles={s.bodyContent}>
-							<div {...stylex.attrs(s.article)}>
-								<p {...stylex.attrs(s.kicker)}>Selected resource</p>
-								<h3 {...stylex.attrs(s.resource)}>{activeLabel()}</h3>
-								<p {...stylex.attrs(s.lead)}>
+							<div {...stylex.props(s.article)}>
+								<p {...stylex.props(s.kicker)}>Selected resource</p>
+								<h3 {...stylex.props(s.resource)}>{activeLabel()}</h3>
+								<p {...stylex.props(s.lead)}>
 									Keep the resource tree predictable while files move between
 									projects, labels overflow, and folders expand around the
 									current selection.
 								</p>
-								<div {...stylex.attrs(s.notes)}>
-									<p {...stylex.attrs(s.notesTitle)}>Interaction notes</p>
-									<ul {...stylex.attrs(s.notesList)}>
+								<div {...stylex.props(s.notes)}>
+									<p {...stylex.props(s.notesTitle)}>Interaction notes</p>
+									<ul {...stylex.props(s.notesList)}>
 										<li>Folders only reveal their contents.</li>
 										<li>Files can be selected, moved, or renamed.</li>
 										<li>Rejected moves return to their previous location.</li>

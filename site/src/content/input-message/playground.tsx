@@ -89,7 +89,7 @@ function Demo(props: { values: PlaygroundValues }) {
 		}, 1600)
 	}
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<ScrollArea styles={s.scroll}>
 				<ScrollAreaViewport styles={s.fill}>
 					<ScrollAreaContent styles={s.transcript}>

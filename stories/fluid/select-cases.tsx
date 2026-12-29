@@ -66,7 +66,7 @@ export const fruits = [
 export function SelectMultiple() {
 	const [picked, setPicked] = createSignal<string[]>(['apple'])
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Select
 				multiple
 				items={fruits}
@@ -104,7 +104,7 @@ const languages = [
 export function SelectSearchable() {
 	const [language, setLanguage] = createSignal<string | null>('Auto detect')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Select
 				items={languages}
 				value={language()}
@@ -133,7 +133,7 @@ export function SelectSearchable() {
 export function SelectSearchableRecent() {
 	const [language, setLanguage] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Select
 				items={languages}
 				emptyItems={[
@@ -157,7 +157,7 @@ export function SelectSearchableRecent() {
 export function SelectSearchableMultiple() {
 	const [labels, setLabels] = createSignal<string[]>(['Bug', 'Feature'])
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Select
 				multiple
 				items={['Bug', 'Feature', 'Docs', 'Design', 'Performance', 'Security']}
@@ -184,8 +184,8 @@ export function SelectControlled() {
 	const [open, setOpen] = createSignal(false)
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.stage)}>
 				<Select
 					items={fruits}
 					value={value()}
@@ -235,8 +235,8 @@ export function SelectControllerCase() {
 	const select = createSelectController()
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.stage)}>
 				<Select
 					items={fruits}
 					controller={select}
@@ -300,7 +300,7 @@ export function SelectPlacement(props: {
 	alignItemWithTrigger: boolean
 }) {
 	return (
-		<div {...stylex.attrs(styles.cross)}>
+		<div {...stylex.props(styles.cross)}>
 			<Select
 				items={[
 					{ value: 'urgent', label: 'Urgent' },
@@ -326,7 +326,7 @@ export function SelectPlacement(props: {
 export function SelectInPopover() {
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Popover>
 				<PopoverTrigger
 					render={(trigger) => (
@@ -358,7 +358,7 @@ export function SelectInPopover() {
 /** Right to left: the list aligns to the trigger's start (its right edge). */
 export function SelectRtl() {
 	return (
-		<div dir="rtl" {...stylex.attrs(styles.stage)}>
+		<div dir="rtl" {...stylex.props(styles.stage)}>
 			<Select
 				items={[
 					{ value: 'apple', label: 'تفاحة' },
@@ -383,10 +383,10 @@ export function SelectForm() {
 	const [submitted, setSubmitted] = createSignal('')
 	const [fieldsetDisabled, setFieldsetDisabled] = createSignal(false)
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<form
 				id="select-form"
-				{...stylex.attrs(styles.form)}
+				{...stylex.props(styles.form)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(
@@ -396,7 +396,7 @@ export function SelectForm() {
 					)
 				}}
 			>
-				<label for="fruit-trigger" {...stylex.attrs(styles.label)}>
+				<label for="fruit-trigger" {...stylex.props(styles.label)}>
 					Fruit
 				</label>
 				<Select name="fruit" required items={fruits} placeholder="Pick a fruit">
@@ -426,14 +426,14 @@ export function SelectForm() {
 				</Select>
 				<fieldset
 					disabled={fieldsetDisabled()}
-					{...stylex.attrs(styles.fieldset)}
+					{...stylex.props(styles.fieldset)}
 				>
 					<Select name="inset" defaultValue="banana" items={fruits}>
 						<SelectTrigger aria-label="In fieldset" />
 						<SelectContent />
 					</Select>
 				</fieldset>
-				<div {...stylex.attrs(styles.stage)}>
+				<div {...stylex.props(styles.stage)}>
 					<button type="submit" {...secondary()}>
 						Submit
 					</button>
@@ -511,7 +511,7 @@ const members: Member[] = [
 export function SelectObjectValues() {
 	const [member, setMember] = createSignal<Member | null>({ ...members[1]! })
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Select
 				value={member()}
 				onValueChange={(next) => setMember(next)}
@@ -542,7 +542,7 @@ export function SelectObjectValues() {
 export function SelectNative() {
 	const [keys, setKeys] = createSignal('')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Select items={fruits} defaultValue="apple">
 				<SelectTrigger
 					id="native-trigger"
@@ -582,7 +582,7 @@ export function SelectComposed() {
 /** Editorial underline triggers (`variant="underline"`): default, invalid and disabled. */
 export function SelectUnderline() {
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Select defaultValue="apple" items={fruits}>
 				<SelectTrigger aria-label="Fruit" variant="underline" />
 				<SelectContent />

@@ -38,13 +38,13 @@ export default function StatefulButtonBasic() {
 		)
 	}
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<StatefulButton
 				state={saved()}
 				onClick={() => run(saved, setSaved, 'success')}
 				loadingText="Saving"
 				successText="Saved"
-				icon={<IconArrowRight aria-hidden="true" {...stylex.attrs(s.icon)} />}
+				icon={<IconArrowRight aria-hidden="true" {...stylex.props(s.icon)} />}
 			>
 				Save changes
 			</StatefulButton>

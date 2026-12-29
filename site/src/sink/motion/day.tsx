@@ -137,24 +137,24 @@ const s = stylex.create({
 /** Drag to move, drag the bottom edge to resize, drag the empty track to draw; arrows move, Shift + arrows resize. */
 export default function DayCalendar() {
 	return (
-		<DayParts.Root {...stylex.attrs(s.cal)}>
+		<DayParts.Root {...stylex.props(s.cal)}>
 			{(state) => (
 				<>
-					<header {...stylex.attrs(s.head)}>
+					<header {...stylex.props(s.head)}>
 						<IconCalendar
 							size={16}
 							aria-hidden="true"
-							{...stylex.attrs(s.headIcon)}
+							{...stylex.props(s.headIcon)}
 						/>
-						<span {...stylex.attrs(s.name)}>Thursday</span>
-						<span {...stylex.attrs(s.date)}>Nov 5</span>
+						<span {...stylex.props(s.name)}>Thursday</span>
+						<span {...stylex.props(s.date)}>Nov 5</span>
 					</header>
-					<div {...stylex.attrs(s.body)}>
-						<div {...stylex.attrs(s.hours)} aria-hidden="true">
+					<div {...stylex.props(s.body)}>
+						<div {...stylex.props(s.hours)} aria-hidden="true">
 							<For each={HOURS}>
 								{(hour) => (
 									<span
-										{...stylex.attrs(s.hour)}
+										{...stylex.props(s.hour)}
 										style={{
 											top: `${((hour * 60 - DAY_START) / (DAY_END - DAY_START)) * 100}%`,
 										}}
@@ -164,26 +164,26 @@ export default function DayCalendar() {
 								)}
 							</For>
 						</div>
-						<DayParts.Track {...stylex.attrs(s.track)}>
+						<DayParts.Track {...stylex.props(s.track)}>
 							<For each={state.plans} keyed={(plan) => plan.id}>
 								{(plan) => (
 									<DayParts.Plan
 										value={plan().id}
-										{...stylex.attrs(s.plan)}
+										{...stylex.props(s.plan)}
 										data-new={plan().title === 'New event' ? '' : undefined}
 									>
 										<span
-											{...stylex.attrs(
+											{...stylex.props(
 												s.planBody,
 												plan().title === 'New event' && s.planNew,
 											)}
 										>
-											<span {...stylex.attrs(s.planTitle)}>{plan().title}</span>
-											<span {...stylex.attrs(s.planTime)}>
+											<span {...stylex.props(s.planTitle)}>{plan().title}</span>
+											<span {...stylex.props(s.planTime)}>
 												{clock(plan().start)}–{clock(plan().end)}
 											</span>
 										</span>
-										<span data-span-edge="end" {...stylex.attrs(s.edge)} />
+										<span data-span-edge="end" {...stylex.props(s.edge)} />
 									</DayParts.Plan>
 								)}
 							</For>

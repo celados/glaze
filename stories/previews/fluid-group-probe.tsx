@@ -35,7 +35,7 @@ export function FluidGroupProbe() {
 	const dot = motion((element: HTMLElement) => attachFluidDot(element))
 	return (
 		<div>
-			<div ref={(element) => (list = element)} {...stylex.attrs(s.list)}>
+			<div ref={(element) => (list = element)} {...stylex.props(s.list)}>
 				<For each={rows}>
 					{(name, index) => (
 						<div
@@ -52,7 +52,7 @@ export function FluidGroupProbe() {
 										event.preventDefault()
 								})
 							}
-							{...stylex.attrs(s.row)}
+							{...stylex.props(s.row)}
 						>
 							{name}
 						</div>
@@ -76,7 +76,7 @@ export function FluidGroupProbe() {
 				ref={dot}
 				data-testid="dot"
 				data-checked={dotChecked() ? '' : undefined}
-				{...stylex.attrs(s.dot, s.tint('rgb(0, 0, 255)'))}
+				{...stylex.props(s.dot, s.tint('rgb(0, 0, 255)'))}
 			/>
 		</div>
 	)

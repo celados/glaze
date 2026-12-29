@@ -5,7 +5,7 @@ import '@celados/glaze/chart.css'
 
 export default function StatFlowFormats() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<StatFlow
 				value={428000}
 				label="ARR"

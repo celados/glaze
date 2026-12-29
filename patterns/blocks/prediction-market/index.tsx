@@ -66,13 +66,13 @@ function AmountInput(props: {
 		},
 		ref = motion(attachPredictionAmount)
 	return (
-		<div {...stylex.attrs(s.inputOuter)}>
+		<div {...stylex.props(s.inputOuter)}>
 			<Show when={props.mode === 'buy'}>
-				<span aria-hidden="true" {...stylex.attrs(s.currency, size())}>
+				<span aria-hidden="true" {...stylex.props(s.currency, size())}>
 					$
 				</span>
 			</Show>
-			<div {...stylex.attrs(s.inputSlot)}>
+			<div {...stylex.props(s.inputSlot)}>
 				<input
 					id={props.id}
 					value={props.value}
@@ -93,7 +93,7 @@ function AmountInput(props: {
 					inputmode="decimal"
 					aria-label={props.mode === 'buy' ? 'Amount' : 'Shares'}
 					autocomplete="off"
-					{...stylex.attrs(
+					{...stylex.props(
 						s.input,
 						size(),
 						s.amountChars(String((props.value || '0').length)),
@@ -103,7 +103,7 @@ function AmountInput(props: {
 					ref={ref}
 					data-amount={props.value}
 					aria-hidden="true"
-					{...stylex.attrs(s.amountText, !props.value && s.emptyAmount, size())}
+					{...stylex.props(s.amountText, !props.value && s.emptyAmount, size())}
 				/>
 			</div>
 		</div>
@@ -220,14 +220,14 @@ export function PredictionMarket(props: PredictionMarketProps) {
 	return (
 		<div
 			data-prediction-market
-			{...stylex.attrs(s.root)}
-			class={[stylex.attrs(s.root).class, props.class, props.classNames?.root]}
+			{...stylex.props(s.root)}
+			class={[stylex.props(s.root).class, props.class, props.classNames?.root]}
 		>
 			<div
-				{...stylex.attrs(s.header)}
-				class={[stylex.attrs(s.header).class, props.classNames?.header]}
+				{...stylex.props(s.header)}
+				class={[stylex.props(s.header).class, props.classNames?.header]}
 			>
-				<div {...stylex.attrs(s.headerRow)}>
+				<div {...stylex.props(s.headerRow)}>
 					<Tabs
 						value={order().mode}
 						onValueChange={(mode) =>
@@ -245,14 +245,14 @@ export function PredictionMarket(props: PredictionMarketProps) {
 					<button
 						type="button"
 						disabled={status() === 'placing'}
-						{...stylex.attrs(s.orderType)}
+						{...stylex.props(s.orderType)}
 					>
 						{props.orderTypeLabel ?? 'Market'}
-						<IconChevronDown {...stylex.attrs(s.icon)} />
+						<IconChevronDown {...stylex.props(s.icon)} />
 					</button>
 				</div>
 			</div>
-			<div {...stylex.attrs(s.body)}>
+			<div {...stylex.props(s.body)}>
 				<Tabs
 					value={selected()?.id ?? null}
 					onValueChange={(outcomeId) =>
@@ -275,14 +275,14 @@ export function PredictionMarket(props: PredictionMarketProps) {
 				<div
 					ref={ref}
 					data-shake={shake()}
-					{...stylex.attrs(s.amount)}
-					class={[stylex.attrs(s.amount).class, props.classNames?.amount]}
+					{...stylex.props(s.amount)}
+					class={[stylex.props(s.amount).class, props.classNames?.amount]}
 				>
-					<div {...stylex.attrs(s.amountGroup)}>
-						<label for={id} {...stylex.attrs(s.label)}>
+					<div {...stylex.props(s.amountGroup)}>
+						<label for={id} {...stylex.props(s.label)}>
 							{order().mode === 'buy' ? 'Amount' : 'Shares'}
 						</label>
-						<div {...stylex.attrs(s.inputRow)}>
+						<div {...stylex.props(s.inputRow)}>
 							<AmountInput
 								id={id}
 								mode={order().mode}
@@ -293,8 +293,8 @@ export function PredictionMarket(props: PredictionMarketProps) {
 						</div>
 					</div>
 					<div
-						{...stylex.attrs(s.chips)}
-						class={[stylex.attrs(s.chips).class, props.classNames?.chips]}
+						{...stylex.props(s.chips)}
+						class={[stylex.props(s.chips).class, props.classNames?.chips]}
 					>
 						<For each={props.quickAmounts ?? [10, 50, 100, 500]}>
 							{(amount) => (
@@ -306,7 +306,7 @@ export function PredictionMarket(props: PredictionMarketProps) {
 											amount: String(parseAmount(order().amount) + amount),
 										})
 									}
-									{...stylex.attrs(s.chip)}
+									{...stylex.props(s.chip)}
 								>
 									+
 									{order().mode === 'buy'
@@ -326,7 +326,7 @@ export function PredictionMarket(props: PredictionMarketProps) {
 											: position().toFixed(position() % 1 === 0 ? 0 : 2),
 								})
 							}
-							{...stylex.attrs(s.chip)}
+							{...stylex.props(s.chip)}
 						>
 							Max
 						</button>
@@ -336,7 +336,7 @@ export function PredictionMarket(props: PredictionMarketProps) {
 			<Show
 				when={props.authenticated !== false}
 				fallback={
-					<div {...stylex.attrs(s.connectFooter)}>
+					<div {...stylex.props(s.connectFooter)}>
 						<StatefulButton
 							state="idle"
 							variant="primary"
@@ -350,16 +350,16 @@ export function PredictionMarket(props: PredictionMarketProps) {
 				}
 			>
 				<div
-					{...stylex.attrs(s.footer)}
-					class={[stylex.attrs(s.footer).class, props.classNames?.footer]}
+					{...stylex.props(s.footer)}
+					class={[stylex.props(s.footer).class, props.classNames?.footer]}
 				>
-					<div {...stylex.attrs(s.payoutRow)}>
-						<div {...stylex.attrs(s.payoutCopy)}>
-							<div {...stylex.attrs(s.payoutLabel)}>
+					<div {...stylex.props(s.payoutRow)}>
+						<div {...stylex.props(s.payoutCopy)}>
+							<div {...stylex.props(s.payoutLabel)}>
 								{order().mode === 'buy' ? 'To win' : 'To receive'}
-								<IconBanknote {...stylex.attrs(s.icon, s.green)} />
+								<IconBanknote {...stylex.props(s.icon, s.green)} />
 							</div>
-							<p {...stylex.attrs(s.price)}>
+							<p {...stylex.props(s.price)}>
 								Avg. Price {formatCents(quote().price)}
 							</p>
 						</div>
@@ -369,7 +369,7 @@ export function PredictionMarket(props: PredictionMarketProps) {
 							duration={0.45}
 							stagger={0}
 							blur
-							class={stylex.attrs(s.ticker, payoutSize()).class}
+							class={stylex.props(s.ticker, payoutSize()).class}
 							format={(cents) => formatCurrency(cents / 100)}
 						/>
 					</div>

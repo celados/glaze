@@ -71,14 +71,14 @@ export default function ThinkingStepsTrace() {
 		timer = setTimeout(() => setStreaming(false), 2400)
 	}
 	return (
-		<div {...stylex.attrs(styles.stack)}>
-			<div {...stylex.attrs(styles.reasoning)}>
+		<div {...stylex.props(styles.stack)}>
+			<div {...stylex.props(styles.reasoning)}>
 				<ThinkingSteps running={streaming()}>
 					<ThinkingStepsHeader meta={streaming() ? undefined : '12s'}>
 						{streaming() ? 'Thinking' : 'Thought'}
 					</ThinkingStepsHeader>
 					<ThinkingStepsContent>
-						<p {...stylex.attrs(styles.thought)}>
+						<p {...stylex.props(styles.thought)}>
 							The build is slow because image optimization runs on every deploy:
 							its cache key includes the commit hash, so nothing is ever reused.
 						</p>
@@ -88,7 +88,7 @@ export default function ThinkingStepsTrace() {
 					type="button"
 					onClick={run}
 					disabled={streaming()}
-					{...stylex.attrs(styles.again)}
+					{...stylex.props(styles.again)}
 				>
 					Think again
 				</button>

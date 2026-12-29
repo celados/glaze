@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function OTPInputLengths() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<OTPInput maxLength={4} defaultValue="1234" aria-label="PIN" />
 			<OTPInput
 				maxLength={8}

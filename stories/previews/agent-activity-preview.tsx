@@ -364,7 +364,7 @@ function ActivityPreview(props: { kind: ActivityPreviewKind }) {
 	return (
 		<div
 			data-testid={`agent-activity-${props.kind}-preview`}
-			{...stylex.attrs(
+			{...stylex.props(
 				s.preview,
 				(props.kind === 'mixed' || props.kind === 'trace') && s.widePreview,
 				props.kind === 'trace' && s.tracePreview,

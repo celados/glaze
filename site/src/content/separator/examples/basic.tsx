@@ -11,13 +11,13 @@ const s = stylex.create({
 
 export default function SeparatorBasic() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<div>
-				<h3 {...stylex.attrs(s.name)}>Hollis Grant</h3>
-				<p {...stylex.attrs(s.hint)}>hollis@example.com</p>
+				<h3 {...stylex.props(s.name)}>Hollis Grant</h3>
+				<p {...stylex.props(s.hint)}>hollis@example.com</p>
 			</div>
 			<Separator />
-			<p {...stylex.attrs(s.text)}>Designs the billing and onboarding flows.</p>
+			<p {...stylex.props(s.text)}>Designs the billing and onboarding flows.</p>
 		</div>
 	)
 }

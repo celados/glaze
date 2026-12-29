@@ -46,12 +46,12 @@ export default function ShaderBackgroundBasic() {
 	const [variant, setVariant] =
 		createSignal<ShaderBackgroundVariant>('mesh-gradient')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.hero)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.hero)}>
 				<ShaderBackground variant={variant()} width="100%" height="100%" />
-				<p {...stylex.attrs(s.title)}>Shader backgrounds</p>
+				<p {...stylex.props(s.title)}>Shader backgrounds</p>
 			</div>
-			<div {...stylex.attrs(s.select)}>
+			<div {...stylex.props(s.select)}>
 				<Select
 					items={variants}
 					value={variant()}
@@ -61,7 +61,7 @@ export default function ShaderBackgroundBasic() {
 					<SelectContent />
 				</Select>
 			</div>
-			<span {...stylex.attrs(s.note)}>
+			<span {...stylex.props(s.note)}>
 				Every shader runs with its preset; pass its parameters to tune it.
 			</span>
 		</div>

@@ -72,32 +72,32 @@ const s = stylex.create({
 export default function ReadingGoal() {
 	const [read, setRead] = createSignal(34)
 	return (
-		<div {...stylex.attrs(s.goal)}>
+		<div {...stylex.props(s.goal)}>
 			<Meter
 				value={read()}
 				max={GOAL}
 				aria-label="2026 reading goal"
 				format={(value) => String(value)}
 				getValueLabel={(value) => `${value} of ${GOAL} books`}
-				{...stylex.attrs(s.ring)}
+				{...stylex.props(s.ring)}
 			>
-				<span aria-hidden="true" {...stylex.attrs(s.arc)} />
-				<span {...stylex.attrs(s.face)}>
-					<MeterValue {...stylex.attrs(s.num)} />
-					<span {...stylex.attrs(text.sub, s.of)}>of {GOAL} books</span>
+				<span aria-hidden="true" {...stylex.props(s.arc)} />
+				<span {...stylex.props(s.face)}>
+					<MeterValue {...stylex.props(s.num)} />
+					<span {...stylex.props(text.sub, s.of)}>of {GOAL} books</span>
 				</span>
 			</Meter>
-			<div {...stylex.attrs(s.side)}>
-				<span {...stylex.attrs(text.label)}>2026 reading goal</span>
-				<span {...stylex.attrs(s.left)}>
+			<div {...stylex.props(s.side)}>
+				<span {...stylex.props(text.label)}>2026 reading goal</span>
+				<span {...stylex.props(s.left)}>
 					{read() >= GOAL ? 'Goal met' : `${GOAL - read()} to go`}
 				</span>
-				<span {...stylex.attrs(text.sub, s.wrap)}>
+				<span {...stylex.props(text.sub, s.wrap)}>
 					{read() >= GOAL
 						? 'Every book now is a bonus.'
 						: 'Ahead of pace for December.'}
 				</span>
-				<div {...stylex.attrs(s.actions)}>
+				<div {...stylex.props(s.actions)}>
 					<button
 						type="button"
 						aria-label="Remove a book"

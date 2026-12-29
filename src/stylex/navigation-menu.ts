@@ -12,7 +12,6 @@ import { navigationMenuStyles as s } from '../styles/navigation-menu.stylex'
 import { surfaceBg, surfaceShadow } from '../styles/surface.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { touch } from '../styles/touch'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/navigation-menu`: the NavigationMenu look, one
 // function per part. The raw styles are src/styles/navigation-menu.stylex.ts.
@@ -166,6 +165,6 @@ export function navigationMenuStyle(
 	const list = navigationMenuStyleList(options)
 	const bound = {} as Record<NavigationMenuPart, NavigationMenuPartStyle>
 	for (const part of Object.keys(list) as NavigationMenuPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

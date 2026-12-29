@@ -355,7 +355,7 @@ function TreeRow(props: { tree: Tree; state: TreeState; row: Visible }) {
 				<>
 					<Show
 						when={props.row.parent}
-						fallback={<span {...stylex.attrs(s.spacer)} />}
+						fallback={<span {...stylex.props(s.spacer)} />}
 					>
 						<button
 							type="button"
@@ -370,7 +370,7 @@ function TreeRow(props: { tree: Tree; state: TreeState; row: Visible }) {
 							/>
 						</button>
 					</Show>
-					<span {...stylex.attrs(shared.grow)}>{node().label}</span>
+					<span {...stylex.props(shared.grow)}>{node().label}</span>
 					<Menu onAction={(value) => act(String(value))}>
 						<MenuTrigger
 							render={(trigger) => (
@@ -443,7 +443,7 @@ export function DragAndDropTree() {
 				{
 					ref: (el: HTMLElement) => (root = el),
 					'aria-describedby': help,
-					...stylex.attrs(s.tree),
+					...stylex.props(s.tree),
 					children: (state: TreeState) => {
 						createFlip(
 							() => root,

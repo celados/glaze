@@ -34,10 +34,10 @@ const s = stylex.create({
 /** Between a profile's header and its bio. */
 export function SeparatorProfile() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
-			<div {...stylex.attrs(s.stat)}>
+		<div {...stylex.props(s.stack)}>
+			<div {...stylex.props(s.stat)}>
 				<h3>Hollis Grant</h3>
-				<p {...stylex.attrs(s.hint)}>hollis@example.com</p>
+				<p {...stylex.props(s.hint)}>hollis@example.com</p>
 			</div>
 			<Separator data-testid="profile" />
 			<p>Designs the billing and onboarding flows.</p>
@@ -48,16 +48,16 @@ export function SeparatorProfile() {
 /** `orientation="vertical"` between links in a row. */
 export function SeparatorVertical() {
 	return (
-		<nav aria-label="Legal" {...stylex.attrs(s.row)}>
-			<a href="#privacy" {...stylex.attrs(s.link)}>
+		<nav aria-label="Legal" {...stylex.props(s.row)}>
+			<a href="#privacy" {...stylex.props(s.link)}>
 				Privacy
 			</a>
 			<Separator orientation="vertical" />
-			<a href="#terms" {...stylex.attrs(s.link)}>
+			<a href="#terms" {...stylex.props(s.link)}>
 				Terms
 			</a>
 			<Separator orientation="vertical" />
-			<a href="#cookies" {...stylex.attrs(s.link)}>
+			<a href="#cookies" {...stylex.props(s.link)}>
 				Cookies
 			</a>
 		</nav>
@@ -73,14 +73,14 @@ const stats = [
 /** A vertical line runs the full height of a number and its label. */
 export function SeparatorStacked() {
 	return (
-		<div {...stylex.attrs(s.row)} data-testid="stats">
+		<div {...stylex.props(s.row)} data-testid="stats">
 			<For each={stats}>
 				{([value, label], index) => (
 					<>
 						{index() > 0 && <Separator orientation="vertical" />}
-						<div {...stylex.attrs(s.stat)}>
+						<div {...stylex.props(s.stat)}>
 							<span>{value}</span>
-							<span {...stylex.attrs(s.hint)}>{label}</span>
+							<span {...stylex.props(s.hint)}>{label}</span>
 						</div>
 					</>
 				)}
@@ -98,14 +98,14 @@ const details = [
 /** Between rows of details; `inset` keeps a gap from the card's edges. */
 export function SeparatorRows() {
 	return (
-		<div {...stylex.attrs(s.card)}>
+		<div {...stylex.props(s.card)}>
 			<For each={details}>
 				{([term, value], index) => (
 					<>
 						{index() > 0 && <Separator inset />}
-						<dl {...stylex.attrs(s.dl, s.cardRow)}>
+						<dl {...stylex.props(s.dl, s.cardRow)}>
 							<dt>{term}</dt>
-							<dd {...stylex.attrs(s.dd)}>{value}</dd>
+							<dd {...stylex.props(s.dd)}>{value}</dd>
 						</dl>
 					</>
 				)}
@@ -117,13 +117,13 @@ export function SeparatorRows() {
 /** `decorative`: the word "or" already divides; screen readers skip the lines. */
 export function SeparatorDecorative() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<button type="button" {...button()}>
 				Sign in with passkey
 			</button>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Separator decorative styles={s.grow} data-testid="or-line" />
-				<span {...stylex.attrs(s.hint)}>or</span>
+				<span {...stylex.props(s.hint)}>or</span>
 				<Separator decorative styles={s.grow} />
 			</div>
 			<button type="button" {...button({ variant: 'secondary' })}>
@@ -136,7 +136,7 @@ export function SeparatorDecorative() {
 /** `strong`: the full border ink. */
 export function SeparatorStrong() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<span>Hairline</span>
 			<Separator data-testid="hairline" />
 			<span>Strong</span>
@@ -151,7 +151,7 @@ export function SeparatorStrong() {
  */
 export function SeparatorLabelled() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<span>Work email</span>
 			<Separator label="Or continue with" data-testid="labelled" />
 			<span>Continue with SSO</span>
@@ -167,7 +167,7 @@ export function SeparatorLabelled() {
 /** Native attributes, `class`, `style`, `styles` and `render` (an `<hr>`). */
 export function SeparatorNativeProps() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<span>Above</span>
 			<Separator
 				id="native-line"

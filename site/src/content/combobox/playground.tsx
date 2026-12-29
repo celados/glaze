@@ -149,8 +149,8 @@ function ComboboxPlayground(props: { values: PlaygroundValues }) {
 		content,
 	}
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.field)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.field)}>
 				{/* Two roots rather than one with a changing `multiple`: the value's shape differs. */}
 				<Show when={props.values.multiple} fallback={<Single {...parts} />}>
 					<Multiple {...parts} />

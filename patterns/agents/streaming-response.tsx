@@ -83,7 +83,7 @@ function ResponseAction(props: {
 			aria-label={props.label}
 			title={props.label}
 			onClick={() => props.onClick()}
-			{...stylex.attrs(
+			{...stylex.props(
 				s.responseAction,
 				props.active && s.responseActionActive,
 			)}
@@ -106,7 +106,7 @@ function FeedbackToggle(props: {
 			value={props.value}
 			aria-label={props.label}
 			title={props.label}
-			{...stylex.attrs(
+			{...stylex.props(
 				s.responseAction,
 				props.pressed && s.responseActionActive,
 			)}
@@ -123,11 +123,11 @@ function ResponseChevron(props: { open: boolean }) {
 			ref={attach}
 			data-open={props.open ? 'true' : 'false'}
 			aria-hidden="true"
-			{...stylex.attrs(responseStyles.chevron)}
+			{...stylex.props(responseStyles.chevron)}
 		>
 			<IconChevronDown
 				aria-hidden="true"
-				{...stylex.attrs(responseStyles.chevronGlyph)}
+				{...stylex.props(responseStyles.chevronGlyph)}
 			/>
 		</span>
 	)
@@ -202,9 +202,9 @@ export function StreamingResponse(props: StreamingResponseProps) {
 			/* A failed clipboard operation must not report success. */
 		}
 	}
-	const root = () => stylex.attrs(s.responseRoot)
-	const content = () => stylex.attrs(s.responseContent)
-	const row = () => stylex.attrs(s.responseActionRow)
+	const root = () => stylex.props(s.responseRoot)
+	const content = () => stylex.props(s.responseContent)
+	const row = () => stylex.props(s.responseActionRow)
 
 	return (
 		<div
@@ -227,7 +227,7 @@ export function StreamingResponse(props: StreamingResponseProps) {
 					ref={attachFooter}
 					open={currentSourcesOpen()}
 					onOpenChange={setSourcesOpen}
-					{...stylex.attrs(responseStyles.footer)}
+					{...stylex.props(responseStyles.footer)}
 				>
 					<div {...row()} class={[row().class, props.actionsClassName]}>
 						<Show when={canCopy()}>
@@ -241,13 +241,13 @@ export function StreamingResponse(props: StreamingResponseProps) {
 									fallback={
 										<IconCopy
 											aria-hidden="true"
-											{...stylex.attrs(s.responseGlyph)}
+											{...stylex.props(s.responseGlyph)}
 										/>
 									}
 								>
 									<IconCheck
 										aria-hidden="true"
-										{...stylex.attrs(s.responseGlyph)}
+										{...stylex.props(s.responseGlyph)}
 									/>
 								</Show>
 							</ResponseAction>
@@ -259,7 +259,7 @@ export function StreamingResponse(props: StreamingResponseProps) {
 							>
 								<IconRotateCcw
 									aria-hidden="true"
-									{...stylex.attrs(s.responseGlyph)}
+									{...stylex.props(s.responseGlyph)}
 								/>
 							</ResponseAction>
 						</Show>
@@ -270,7 +270,7 @@ export function StreamingResponse(props: StreamingResponseProps) {
 								onValueChange={(value) =>
 									setFeedback((value[0] as 'up' | 'down' | undefined) ?? null)
 								}
-								{...stylex.attrs(responseStyles.feedback)}
+								{...stylex.props(responseStyles.feedback)}
 							>
 								<FeedbackToggle
 									value="up"
@@ -279,7 +279,7 @@ export function StreamingResponse(props: StreamingResponseProps) {
 								>
 									<IconThumbsUp
 										aria-hidden="true"
-										{...stylex.attrs(s.responseGlyph)}
+										{...stylex.props(s.responseGlyph)}
 									/>
 								</FeedbackToggle>
 								<FeedbackToggle
@@ -289,20 +289,20 @@ export function StreamingResponse(props: StreamingResponseProps) {
 								>
 									<IconThumbsDown
 										aria-hidden="true"
-										{...stylex.attrs(s.responseGlyph)}
+										{...stylex.props(s.responseGlyph)}
 									/>
 								</FeedbackToggle>
 							</ToggleGroup>
 						</Show>
 						<Show when={hasSources()}>
 							<CollapsibleTrigger
-								{...stylex.attrs(
+								{...stylex.props(
 									s.responseSourceButton,
 									responseStyles.sourceButton,
 								)}
 							>
 								<CitationStack citations={props.sources ?? []} />
-								<span {...stylex.attrs(s.responseSourceCount)}>
+								<span {...stylex.props(s.responseSourceCount)}>
 									{props.sources?.length}{' '}
 									{props.sources?.length === 1 ? 'source' : 'sources'}
 								</span>
@@ -311,11 +311,11 @@ export function StreamingResponse(props: StreamingResponseProps) {
 						</Show>
 					</div>
 					<Show when={hasSources()}>
-						<CollapsiblePanel keepMounted {...stylex.attrs(s.disclosurePanel)}>
+						<CollapsiblePanel keepMounted {...stylex.props(s.disclosurePanel)}>
 							<CitationList
 								citations={props.sources ?? []}
 								idPrefix={sourcePrefix()}
-								class={stylex.attrs(responseStyles.sourceList).class}
+								class={stylex.props(responseStyles.sourceList).class}
 							/>
 						</CollapsiblePanel>
 					</Show>

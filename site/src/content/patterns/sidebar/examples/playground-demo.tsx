@@ -371,7 +371,7 @@ export function SidebarPlaygroundDemo(props: {
 							fallback={
 								<>
 									{brand()}
-									<div {...stylex.attrs(s.stack)}>
+									<div {...stylex.props(s.stack)}>
 										<SearchField />
 										<Show when={headerActionSet().length > 0}>
 											<SidebarMenu aria-label="Actions">
@@ -390,8 +390,8 @@ export function SidebarPlaygroundDemo(props: {
 								</>
 							}
 						>
-							<div {...stylex.attrs(local.row)}>
-								<div {...stylex.attrs(s.grow)}>{brand()}</div>
+							<div {...stylex.props(local.row)}>
+								<div {...stylex.props(s.grow)}>{brand()}</div>
 								<HeaderIconButton
 									icon={icons.search}
 									label="Search"
@@ -467,7 +467,7 @@ export function SidebarPlaygroundDemo(props: {
 							>
 								<div
 									{...(footerHorizontal()
-										? stylex.attrs(local.row)
+										? stylex.props(local.row)
 										: { style: 'display:contents' })}
 								>
 									<Show when={st().footerPrimary === 'dropdown'}>

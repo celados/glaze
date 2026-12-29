@@ -9,7 +9,6 @@ import type { StyleArg, StyleProps } from './compose'
 import { colorStyles } from '../styles/color'
 import { progressStyles as s } from '../styles/progress.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/progress`: the Fluid Functionalism Progress look (the
 // capsule and the ring), one function per part. The raw styles are
@@ -152,6 +151,6 @@ export function progressStyle(
 	const list = progressStyleList(options)
 	const bound = {} as Record<ProgressPart, ProgressPartStyle>
 	for (const part of Object.keys(list) as ProgressPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

@@ -51,7 +51,7 @@ function Demo(props: {
 	const [selected, setSelected] = createSignal('0')
 	return (
 		<div style={{ width: `${tabsDocsFrame.width}px` }}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Tabs
 					activeLabel={props.activeLabel}
 					value={selected()}
@@ -71,7 +71,7 @@ function Demo(props: {
 					<For each={props.tabs}>
 						{(tab, i) => (
 							<TabsPanel value={String(i())}>
-								<p {...stylex.attrs(s.panel)}>{tab.label} content goes here.</p>
+								<p {...stylex.props(s.panel)}>{tab.label} content goes here.</p>
 							</TabsPanel>
 						)}
 					</For>

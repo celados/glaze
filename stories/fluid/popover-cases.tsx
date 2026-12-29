@@ -69,8 +69,8 @@ export type Align = 'start' | 'center' | 'end'
 /** One trigger and panel; the args pick `side` and `align`. */
 export function PopoverPlacement(props: { side: Side; align: Align }) {
 	return (
-		<div {...stylex.attrs(styles.cross)}>
-			<div {...stylex.attrs(styles.center)}>
+		<div {...stylex.props(styles.cross)}>
+			<div {...stylex.props(styles.center)}>
 				<Popover>
 					<PopoverTrigger
 						render={(trigger) => (
@@ -95,10 +95,10 @@ export function PopoverPlacement(props: { side: Side; align: Align }) {
 export function PopoverSides() {
 	const sides: Side[] = ['top', 'left', 'right', 'bottom']
 	return (
-		<div {...stylex.attrs(styles.cross)}>
+		<div {...stylex.props(styles.cross)}>
 			<For each={sides}>
 				{(side) => (
-					<div {...stylex.attrs(styles.center)}>
+					<div {...stylex.props(styles.center)}>
 						<Popover>
 							<PopoverTrigger
 								render={(trigger) => (
@@ -132,7 +132,7 @@ export function PopoverModal(props: { modal: ModalMode }) {
 				? false
 				: 'trap-focus'
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button type="button" {...secondary()}>
 				Before
 			</button>
@@ -147,7 +147,7 @@ export function PopoverModal(props: { modal: ModalMode }) {
 				<PopoverContent>
 					<PopoverTitle>Add a comment</PopoverTitle>
 					<input aria-label="Comment" value="Looks good." {...input()} />
-					<div {...stylex.attrs(styles.actions)}>
+					<div {...stylex.props(styles.actions)}>
 						<PopoverClose
 							render={(close) => (
 								<button
@@ -184,8 +184,8 @@ export function PopoverControlled() {
 	const [log, setLog] = createSignal('none')
 	let toggle: HTMLButtonElement | undefined
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.stage)}>
 				<button
 					type="button"
 					data-testid="toggle-open"
@@ -240,7 +240,7 @@ export function PopoverControlled() {
 export function PopoverNoDismiss() {
 	const [attempt, setAttempt] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Popover
 				dismissible={false}
 				onDismissAttempt={(details) => setAttempt(details.reason)}
@@ -283,8 +283,8 @@ export function PopoverController() {
 	]
 	const [result, setResult] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.stage)}>
 				<button
 					type="button"
 					{...secondary()}
@@ -341,7 +341,7 @@ export function PopoverInScroll() {
 		<ScrollArea styles={styles.scroller}>
 			<ScrollAreaViewport data-testid="scroller">
 				<ScrollAreaContent>
-					<p {...stylex.attrs(styles.spacer)}>Scroll down to the trigger.</p>
+					<p {...stylex.props(styles.spacer)}>Scroll down to the trigger.</p>
 					<Popover>
 						<PopoverTrigger
 							render={(trigger) => (
@@ -355,8 +355,8 @@ export function PopoverInScroll() {
 							<PopoverDescription>Last updated today.</PopoverDescription>
 						</PopoverContent>
 					</Popover>
-					<p {...stylex.attrs(styles.spacer)}>More content below.</p>
-					<p {...stylex.attrs(styles.spacer)}>The end.</p>
+					<p {...stylex.props(styles.spacer)}>More content below.</p>
+					<p {...stylex.props(styles.spacer)}>The end.</p>
 				</ScrollAreaContent>
 			</ScrollAreaViewport>
 			<ScrollAreaScrollbar />
@@ -412,7 +412,7 @@ export function PopoverNative() {
 	const [keep, setKeep] = createSignal(false)
 	const [keys, setKeys] = createSignal(0)
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Checkbox
 				label="Keep open on Escape"
 				checked={keep()}
@@ -429,7 +429,7 @@ export function PopoverNative() {
 						</button>
 					)}
 				/>
-				<p id="native-hint" {...stylex.attrs(styles.output)}>
+				<p id="native-hint" {...stylex.props(styles.output)}>
 					Opens a panel with forwarded attributes.
 				</p>
 				<PopoverContent
@@ -522,7 +522,7 @@ export function PopoverPresentation(props: { presentation: Presentation }) {
 					value="Send the roadmap"
 					{...input()}
 				/>
-				<div {...stylex.attrs(styles.actions)}>
+				<div {...stylex.props(styles.actions)}>
 					<PopoverClose
 						render={(close) => (
 							<button

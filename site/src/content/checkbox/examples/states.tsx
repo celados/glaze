@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function CheckboxStates() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FieldGroup>
 				<Field orientation="horizontal" invalid>
 					<Checkbox required />

@@ -43,7 +43,7 @@ const copy = {
 function Lines() {
 	return (
 		<For each={copy.lines}>
-			{(line) => <p {...stylex.attrs(s.line)}>{line}</p>}
+			{(line) => <p {...stylex.props(s.line)}>{line}</p>}
 		</For>
 	)
 }
@@ -58,7 +58,7 @@ export function CollapsibleBasic(props: {
 }) {
 	const [done, setDone] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.stage, s.column)}>
+		<div {...stylex.props(s.stage, s.column)}>
 			<Collapsible
 				defaultOpen={props.defaultOpen}
 				highlight={props.highlight}
@@ -77,7 +77,7 @@ export function CollapsibleBasic(props: {
 /** `disabled`: the trigger stays focusable, says so, and never opens. */
 export function CollapsibleDisabled() {
 	return (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<Collapsible disabled>
 				<CollapsibleTrigger label="Gift options" />
 				<CollapsiblePanel>Add a gift message and wrapping.</CollapsiblePanel>
@@ -96,7 +96,7 @@ export function CollapsibleController() {
 	const [open, setOpen] = createSignal(false)
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.stage, s.column)}>
+		<div {...stylex.props(s.stage, s.column)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -114,8 +114,8 @@ export function CollapsibleController() {
 			>
 				<CollapsibleTrigger label="Recovery codes" />
 				<CollapsiblePanel>
-					<div {...stylex.attrs(s.column)}>
-						<p {...stylex.attrs(s.line)}>7KQ2-M9XD · P4TR-8HZC</p>
+					<div {...stylex.props(s.column)}>
+						<p {...stylex.props(s.line)}>7KQ2-M9XD · P4TR-8HZC</p>
 						<button
 							type="button"
 							{...button({ variant: 'secondary' })}
@@ -136,7 +136,7 @@ export function CollapsibleController() {
 export function CollapsibleCanceled() {
 	const [asked, setAsked] = createSignal(0)
 	return (
-		<div {...stylex.attrs(s.stage, s.column)}>
+		<div {...stylex.props(s.stage, s.column)}>
 			<Collapsible
 				onOpenChange={(_open, details) => {
 					setAsked((count) => count + 1)
@@ -157,11 +157,11 @@ export function CollapsibleCanceled() {
  */
 export function CollapsibleKeepMounted() {
 	return (
-		<div {...stylex.attrs(s.stage, s.column)}>
+		<div {...stylex.props(s.stage, s.column)}>
 			<Collapsible>
 				<CollapsibleTrigger label="Add a delivery note" />
 				<CollapsiblePanel keepMounted>
-					<label {...stylex.attrs(s.field)}>
+					<label {...stylex.props(s.field)}>
 						Delivery note
 						<textarea rows={2} />
 					</label>
@@ -177,7 +177,7 @@ export function CollapsibleKeepMounted() {
 /** `hiddenUntilFound`: find in page reaches the closed panel and opens it. */
 export function CollapsibleHiddenUntilFound() {
 	return (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<Collapsible>
 				<CollapsibleTrigger label="Ingredients" />
 				<CollapsiblePanel hiddenUntilFound>
@@ -191,7 +191,7 @@ export function CollapsibleHiddenUntilFound() {
 /** Right to left: the chevron points to the start and still turns down. */
 export function CollapsibleRtl() {
 	return (
-		<div dir="rtl" {...stylex.attrs(s.stage, s.column)}>
+		<div dir="rtl" {...stylex.props(s.stage, s.column)}>
 			<Collapsible>
 				<CollapsibleTrigger label="إعدادات متقدمة" />
 				<CollapsiblePanel>تُعاد المحاولة مرتين قبل الفشل.</CollapsiblePanel>
@@ -214,7 +214,7 @@ export function CollapsibleRtl() {
 export function CollapsibleNativeProps() {
 	const [keys, setKeys] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.stage, s.column)}>
+		<div {...stylex.props(s.stage, s.column)}>
 			<Collapsible
 				id="native-collapsible"
 				data-testid="native-root"

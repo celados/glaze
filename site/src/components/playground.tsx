@@ -331,8 +331,8 @@ function ControlRow(props: {
 						</label>
 					}
 				>
-					<label {...stylex.attrs(s.row, props.disabled && s.disabled)}>
-						<span {...stylex.attrs(s.label)}>{props.control.label}</span>
+					<label {...stylex.props(s.row, props.disabled && s.disabled)}>
+						<span {...stylex.props(s.label)}>{props.control.label}</span>
 						<input
 							type="text"
 							value={String(props.value)}
@@ -340,7 +340,7 @@ function ControlRow(props: {
 							autocomplete="off"
 							spellcheck="false"
 							onInput={(event) => props.onChange(event.currentTarget.value)}
-							{...stylex.attrs(s.text)}
+							{...stylex.props(s.text)}
 						/>
 					</label>
 				</Show>
@@ -356,8 +356,8 @@ function ControlRow(props: {
 								: option.label,
 					}))
 				return (
-					<div {...stylex.attrs(s.row, props.disabled && s.disabled)}>
-						<span {...stylex.attrs(s.label)}>{select().label}</span>
+					<div {...stylex.props(s.row, props.disabled && s.disabled)}>
+						<span {...stylex.props(s.label)}>{select().label}</span>
 						<Select<string>
 							items={items()}
 							value={String(props.value)}
@@ -370,7 +370,7 @@ function ControlRow(props: {
 								{...off()}
 								{...look.trigger(rowMarker, s.trigger)}
 							>
-								<SelectValue {...stylex.attrs(s.value)} />
+								<SelectValue {...stylex.props(s.value)} />
 								<svg
 									width="16"
 									height="16"
@@ -462,16 +462,16 @@ function Controls(props: {
 	return (
 		<section
 			aria-label="Playground controls"
-			{...stylex.attrs(s.panel, props.inline && s.inline)}
+			{...stylex.props(s.panel, props.inline && s.inline)}
 		>
-			<div {...stylex.attrs(s.head)}>
-				<h2 {...stylex.attrs(s.title)}>Playground variant</h2>
+			<div {...stylex.props(s.head)}>
+				<h2 {...stylex.props(s.title)}>Playground variant</h2>
 				<button
 					type="button"
 					aria-label="Shuffle the playground"
 					aria-keyshortcuts="X"
 					onClick={() => props.shuffle()}
-					{...stylex.attrs(s.shuffle)}
+					{...stylex.props(s.shuffle)}
 				>
 					<kbd aria-hidden="true" {...kbd(s.key)}>
 						X
@@ -479,14 +479,14 @@ function Controls(props: {
 					<IconShuffle size={16} stroke-width={1.5} />
 				</button>
 			</div>
-			<div aria-hidden="true" {...stylex.attrs(s.hairline)} />
+			<div aria-hidden="true" {...stylex.props(s.hairline)} />
 			<Show when={searchable()}>
-				<div {...stylex.attrs(s.search)}>
+				<div {...stylex.props(s.search)}>
 					<IconSearch
 						size={16}
 						stroke-width={1.5}
 						aria-hidden="true"
-						{...stylex.attrs(s.searchIcon)}
+						{...stylex.props(s.searchIcon)}
 					/>
 					<input
 						ref={(el) => (search = el)}
@@ -507,7 +507,7 @@ function Controls(props: {
 							event.stopPropagation()
 							setQuery('')
 						}}
-						{...stylex.attrs(s.searchInput)}
+						{...stylex.props(s.searchInput)}
 					/>
 					<Show
 						when={query()}
@@ -524,7 +524,7 @@ function Controls(props: {
 								setQuery('')
 								search?.focus()
 							}}
-							{...stylex.attrs(s.clear)}
+							{...stylex.props(s.clear)}
 						>
 							<IconX size={16} stroke-width={1.5} />
 						</button>
@@ -546,10 +546,10 @@ function Controls(props: {
 						<Show when={visible()[index()]}>
 							<Show when={firstOfGroup(index()) === index()}>
 								<Show when={anyBefore(index())}>
-									<div aria-hidden="true" {...stylex.attrs(s.divider)} />
+									<div aria-hidden="true" {...stylex.props(s.divider)} />
 								</Show>
 								<Show when={groups()[index()]!.title}>
-									{(title) => <div {...stylex.attrs(s.section)}>{title()}</div>}
+									{(title) => <div {...stylex.props(s.section)}>{title()}</div>}
 								</Show>
 							</Show>
 							<ControlRow
@@ -562,7 +562,7 @@ function Controls(props: {
 					)}
 				</For>
 				<Show when={searchable() && !visible().some(Boolean)}>
-					<p role="status" {...stylex.attrs(s.empty)}>
+					<p role="status" {...stylex.props(s.empty)}>
 						No option matches.
 					</p>
 				</Show>
@@ -674,7 +674,7 @@ export function PlaygroundView(props: { playground: Playground }) {
 		/>
 	)
 	return (
-		<div ref={(el) => (root = el)} {...stylex.attrs(s.layout)}>
+		<div ref={(el) => (root = el)} {...stylex.props(s.layout)}>
 			<Preview example={example} />
 			<Show when={mounted()}>
 				<Show when={wide() && rail()} fallback={controls(true)}>

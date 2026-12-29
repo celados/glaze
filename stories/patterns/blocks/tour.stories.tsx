@@ -59,9 +59,9 @@ const steps: TourStep[] = [
 function Scene(props: SceneProps) {
 	const [mounted, setMounted] = createSignal(true)
 	return (
-		<div {...stylex.attrs(layout.column)}>
+		<div {...stylex.props(layout.column)}>
 			<Show when={props.controls}>
-				<div {...stylex.attrs(layout.row)}>
+				<div {...stylex.props(layout.row)}>
 					<Button
 						variant="tertiary"
 						label={mounted() ? 'Unmount tour' : 'Mount tour'}
@@ -92,7 +92,7 @@ function Session(props: SceneProps) {
 	})
 	return (
 		<>
-			<div {...stylex.attrs(layout.row)}>
+			<div {...stylex.props(layout.row)}>
 				<Button
 					label="Start tour"
 					onClick={(event) => {
@@ -105,7 +105,7 @@ function Session(props: SceneProps) {
 				<Button id="tour-share" variant="tertiary" label="Share" />
 			</div>
 			<Show when={props.controls}>
-				<div {...stylex.attrs(layout.row)}>
+				<div {...stylex.props(layout.row)}>
 					<Button
 						variant="tertiary"
 						label={targetPresent() ? 'Remove target' : 'Restore target'}
@@ -159,7 +159,7 @@ function TargetToDialogScene() {
 		],
 	})
 	return (
-		<div {...stylex.attrs(layout.row)}>
+		<div {...stylex.props(layout.row)}>
 			<Button
 				label="Start tour"
 				onClick={(event) => {

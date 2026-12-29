@@ -43,25 +43,25 @@ export default function NumbersExample() {
 		return () => clearInterval(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.column)}>
-				<p {...stylex.attrs(s.label)}>Monthly recurring revenue</p>
-				<div {...stylex.attrs(s.number)}>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.column)}>
+				<p {...stylex.props(s.label)}>Monthly recurring revenue</p>
+				<div {...stylex.props(s.number)}>
 					<AnimatedNumber
 						value={129480}
 						format={(n) => `$${Math.round(n).toLocaleString()}`}
 					/>
 				</div>
-				<p {...stylex.attrs(s.label)}>Counts up when it scrolls in</p>
+				<p {...stylex.props(s.label)}>Counts up when it scrolls in</p>
 			</div>
-			<div {...stylex.attrs(s.column)}>
-				<p {...stylex.attrs(s.label)}>Active users</p>
+			<div {...stylex.props(s.column)}>
+				<p {...stylex.props(s.label)}>Active users</p>
 				<NumberTicker
 					value={users()}
-					class={stylex.attrs(s.number).class}
+					class={stylex.props(s.number).class}
 					format={(n) => n.toLocaleString()}
 				/>
-				<p {...stylex.attrs(s.label)}>Live · updates every 2.5s</p>
+				<p {...stylex.props(s.label)}>Live · updates every 2.5s</p>
 			</div>
 		</div>
 	)

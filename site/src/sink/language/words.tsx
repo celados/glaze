@@ -104,12 +104,12 @@ export default function Words() {
 
 	function Column(props: { title: string; items: typeof WORDS }) {
 		return (
-			<section aria-label={props.title} {...stylex.attrs(s.col)}>
-				<p {...stylex.attrs(s.title)}>
+			<section aria-label={props.title} {...stylex.props(s.col)}>
+				<p {...stylex.props(s.title)}>
 					{props.title}{' '}
-					<span {...stylex.attrs(s.count)}>{props.items.length}</span>
+					<span {...stylex.props(s.count)}>{props.items.length}</span>
 				</p>
-				<ul {...stylex.attrs(s.list)}>
+				<ul {...stylex.props(s.list)}>
 					<For each={props.items}>
 						{(item) => (
 							<li>
@@ -118,10 +118,10 @@ export default function Words() {
 									id={idOf(item.word)}
 									lang=""
 									onClick={() => move(item.word)}
-									{...stylex.attrs(s.word)}
+									{...stylex.props(s.word)}
 								>
-									<span {...stylex.attrs(s.text)}>{item.word}</span>
-									<small {...stylex.attrs(s.language)}>{item.language}</small>
+									<span {...stylex.props(s.text)}>{item.word}</span>
+									<small {...stylex.props(s.language)}>{item.language}</small>
 								</button>
 							</li>
 						)}
@@ -132,8 +132,8 @@ export default function Words() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.cols)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.cols)}>
 				<Column
 					title="Learning"
 					items={WORDS.filter(({ word }) => !known().includes(word))}

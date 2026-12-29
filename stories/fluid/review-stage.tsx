@@ -20,8 +20,8 @@ export function ReviewStage(props: { children: JSX.Element }) {
 		setReady(true)
 	})
 	return (
-		<div {...stylex.attrs(s.stage)}>
-			<div data-ready={ready() ? '' : undefined} {...stylex.attrs(s.region)}>
+		<div {...stylex.props(s.stage)}>
+			<div data-ready={ready() ? '' : undefined} {...stylex.props(s.region)}>
 				{props.children}
 			</div>
 		</div>

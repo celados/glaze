@@ -32,7 +32,7 @@ const s = stylex.create({
  */
 export function ToggleDefault() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Toggle label="Pin" icon={IconPin} />
 			<Toggle label="Starred" icon={IconStar} defaultPressed />
 			<Toggle label="Bold" />
@@ -47,8 +47,8 @@ export function ToggleDefault() {
  */
 export function ToggleDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<Toggle label="Archive" disabled />
 				<Toggle label="Pinned" icon={IconPin} disabled defaultPressed />
 				<Toggle
@@ -66,7 +66,7 @@ export function ToggleDisabled() {
 /** Each accent's pressed tint and text, and high contrast. */
 export function ToggleToned() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Toggle label="Brand" defaultPressed />
 			<Toggle label="Danger" color="danger" defaultPressed />
 			<Toggle label="Success" color="success" defaultPressed />
@@ -85,8 +85,8 @@ export function ToggleController() {
 	const [pressed, setPressed] = createSignal(false)
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<Toggle
 					label="Star"
 					icon={IconStar}
@@ -118,7 +118,7 @@ export function ToggleController() {
 export function ToggleGroupSingle() {
 	const [value, setValue] = createSignal<string[]>(['start'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ToggleGroup
 				aria-label="Text alignment"
 				value={value()}
@@ -142,8 +142,8 @@ export function ToggleGroupMultiple() {
 	const formats = createToggleGroupController()
 	const [value, setValue] = createSignal<string[]>(['bold'])
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<ToggleGroup
 					multiple
 					aria-label="Text formatting"
@@ -188,7 +188,7 @@ export function ToggleGroupVertical() {
  */
 export function ToggleGroupDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ToggleGroup multiple aria-label="Formatting">
 				<Toggle value="bold" label="Bold" />
 				<Toggle value="italic" label="Italic" disabled />
@@ -221,8 +221,8 @@ export function ToggleRtl() {
  */
 export function ToggleSecondary() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<Toggle variant="secondary" label="Pin" icon={IconPin} />
 				<Toggle
 					variant="secondary"
@@ -250,7 +250,7 @@ export function ToggleSecondary() {
 				<Toggle value="subject" label="Subject first (info)" />
 				<Toggle value="background" label="Background first (info)" />
 			</ToggleGroup>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Toggle
 					variant="secondary"
 					color="danger"

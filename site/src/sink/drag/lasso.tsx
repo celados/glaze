@@ -171,16 +171,16 @@ const s = stylex.create({
 /** Drag across the photos to select; locked ones stay out, Shift adds to the selection. */
 export default function LassoDemo() {
 	return (
-		<PhotoParts.Root {...stylex.attrs(s.photos)}>
+		<PhotoParts.Root {...stylex.props(s.photos)}>
 			{(state) => (
 				<>
-					<p {...stylex.attrs(s.head)}>
+					<p {...stylex.props(s.head)}>
 						<span aria-live="polite">
 							{state.count
 								? `${state.count} ${state.count === 1 ? 'photo' : 'photos'} selected`
 								: 'Drag across the photos'}
 						</span>
-						<PhotoParts.Clear {...stylex.attrs(s.clear)}>
+						<PhotoParts.Clear {...stylex.props(s.clear)}>
 							Clear
 						</PhotoParts.Clear>
 					</p>
@@ -188,15 +188,15 @@ export default function LassoDemo() {
 						{(name) => (
 							<PhotoParts.Photo
 								value={name}
-								{...stylex.attrs(s.photo, art[name.toLowerCase() as Art])}
+								{...stylex.props(s.photo, art[name.toLowerCase() as Art])}
 							>
 								<span
-									{...stylex.attrs(s.name)}
+									{...stylex.props(s.name)}
 									data-light={light.has(name) ? '' : undefined}
 								>
 									{name}
 								</span>
-								<span {...stylex.attrs(s.badge)} aria-hidden="true">
+								<span {...stylex.props(s.badge)} aria-hidden="true">
 									<Show
 										when={LOCKED.includes(name)}
 										fallback={<IconCheck size={14} />}
@@ -207,7 +207,7 @@ export default function LassoDemo() {
 							</PhotoParts.Photo>
 						)}
 					</For>
-					<PhotoParts.Rect {...stylex.attrs(s.lasso)} />
+					<PhotoParts.Rect {...stylex.props(s.lasso)} />
 				</>
 			)}
 		</PhotoParts.Root>

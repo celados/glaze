@@ -49,11 +49,11 @@ export default function Promo() {
 	}
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => event.preventDefault()}
 		>
 			<Field name="promo" invalid={error() ? true : undefined}>
-				<div {...stylex.attrs(ui.head)}>
+				<div {...stylex.props(ui.head)}>
 					<FieldLabel>Promo code</FieldLabel>
 					<FieldError match="valueMissing" styles={ui.error}>
 						Enter a code
@@ -66,7 +66,7 @@ export default function Promo() {
 						)}
 					</Show>
 				</div>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<FieldControl
 						icon={IconBanknote}
 						value={code()}
@@ -107,12 +107,12 @@ export default function Promo() {
 					</Button>
 				</div>
 			</Field>
-			<p {...stylex.attrs(s.result)} data-applied={applied() ? '' : undefined}>
+			<p {...stylex.props(s.result)} data-applied={applied() ? '' : undefined}>
 				<Show
 					when={applied()}
 					fallback={
 						<>
-							Try <span {...stylex.attrs(ui.mono)}>WANDER15</span>
+							Try <span {...stylex.props(ui.mono)}>WANDER15</span>
 						</>
 					}
 				>

@@ -72,7 +72,7 @@ export function AgentProgress(props: AgentProgressProps) {
 		'running',
 		'class',
 	)
-	const attrs = () => stylex.attrs(s.progressRoot)
+	const attrs = () => stylex.props(s.progressRoot)
 	return (
 		<span
 			role="status"
@@ -81,21 +81,21 @@ export function AgentProgress(props: AgentProgressProps) {
 			{...attrs()}
 			class={[attrs().class, props.class]}
 		>
-			<span aria-hidden="true" {...stylex.attrs(s.progressGrid)}>
-				<span {...stylex.attrs(s.progressCell)} />
-				<span {...stylex.attrs(s.progressCell, s.progressCell1)} />
-				<span {...stylex.attrs(s.progressCell, s.progressCell2)} />
-				<span {...stylex.attrs(s.progressCell, s.progressCell3)} />
-				<span {...stylex.attrs(s.progressCell, s.progressCell4)} />
-				<span {...stylex.attrs(s.progressCell, s.progressCell5)} />
-				<span {...stylex.attrs(s.progressCell, s.progressCell6)} />
-				<span {...stylex.attrs(s.progressCell, s.progressCell7)} />
-				<span {...stylex.attrs(s.progressCell, s.progressCell8)} />
+			<span aria-hidden="true" {...stylex.props(s.progressGrid)}>
+				<span {...stylex.props(s.progressCell)} />
+				<span {...stylex.props(s.progressCell, s.progressCell1)} />
+				<span {...stylex.props(s.progressCell, s.progressCell2)} />
+				<span {...stylex.props(s.progressCell, s.progressCell3)} />
+				<span {...stylex.props(s.progressCell, s.progressCell4)} />
+				<span {...stylex.props(s.progressCell, s.progressCell5)} />
+				<span {...stylex.props(s.progressCell, s.progressCell6)} />
+				<span {...stylex.props(s.progressCell, s.progressCell7)} />
+				<span {...stylex.props(s.progressCell, s.progressCell8)} />
 			</span>
-			<span {...stylex.attrs(s.progressLabel)}>
+			<span {...stylex.props(s.progressLabel)}>
 				{props.label ?? 'Churning'}
 			</span>
-			<span aria-hidden="true" {...stylex.attrs(s.progressElapsed)}>
+			<span aria-hidden="true" {...stylex.props(s.progressElapsed)}>
 				{formatElapsed(props.elapsedSeconds ?? internalSeconds())}
 			</span>
 		</span>
@@ -151,7 +151,7 @@ export function ReasoningText(props: ReasoningTextProps) {
 		'indicator',
 		'class',
 	)
-	const attrs = () => stylex.attrs(s.reasoningRoot)
+	const attrs = () => stylex.props(s.reasoningRoot)
 	const phrase = () => safePhrases()[index() % safePhrases().length]
 	const longestPhrase = () =>
 		safePhrases().reduce((longest, current) =>
@@ -194,15 +194,15 @@ export function ReasoningText(props: ReasoningTextProps) {
 			{...attrs()}
 			class={[attrs().class, props.class]}
 		>
-			<span aria-hidden="true" {...stylex.attrs(s.reasoningIndicator)}>
+			<span aria-hidden="true" {...stylex.props(s.reasoningIndicator)}>
 				{props.indicator ?? indicator()}
 			</span>
-			<span aria-hidden="true" {...stylex.attrs(s.reasoningPhraseGrid)}>
-				<span {...stylex.attrs(s.reasoningMeasure)}>{longestPhrase()}…</span>
+			<span aria-hidden="true" {...stylex.props(s.reasoningPhraseGrid)}>
+				<span {...stylex.props(s.reasoningMeasure)}>{longestPhrase()}…</span>
 				<Show when={phrase()} keyed>
 					{(current) => (
 						<span
-							{...stylex.attrs(
+							{...stylex.props(
 								s.reasoningPhrase,
 								s.reasoningPhraseAnimated,
 								s.loadingShimmer,
@@ -219,7 +219,7 @@ export function ReasoningText(props: ReasoningTextProps) {
 					)}
 				</Show>
 			</span>
-			<span id={statusId} {...stylex.attrs(s.srOnly)}>
+			<span id={statusId} {...stylex.props(s.srOnly)}>
 				{phrase()}
 			</span>
 		</span>

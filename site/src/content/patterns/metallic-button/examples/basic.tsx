@@ -17,17 +17,17 @@ const s = stylex.create({
 
 export default function MetallicButtonBasic() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<MetallicButton>
 				Continue
-				<IconArrowUpRight aria-hidden="true" {...stylex.attrs(s.icon)} />
+				<IconArrowUpRight aria-hidden="true" {...stylex.props(s.icon)} />
 			</MetallicButton>
 			<MetallicButton size="sm">
-				<IconSparkles aria-hidden="true" {...stylex.attrs(s.small)} />
+				<IconSparkles aria-hidden="true" {...stylex.props(s.small)} />
 				Generate
 			</MetallicButton>
 			<MetallicButton size="icon" aria-label="Magic tools">
-				<IconSparkles aria-hidden="true" {...stylex.attrs(s.icon)} />
+				<IconSparkles aria-hidden="true" {...stylex.props(s.icon)} />
 			</MetallicButton>
 		</div>
 	)

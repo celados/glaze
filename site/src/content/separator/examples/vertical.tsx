@@ -18,14 +18,14 @@ const stats = [
 
 export default function SeparatorVertical() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<For each={stats}>
 				{([value, label], index) => (
 					<>
 						{index() > 0 && <Separator orientation="vertical" />}
-						<div {...stylex.attrs(s.stat)}>
-							<span {...stylex.attrs(s.value)}>{value}</span>
-							<span {...stylex.attrs(s.label)}>{label}</span>
+						<div {...stylex.props(s.stat)}>
+							<span {...stylex.props(s.value)}>{value}</span>
+							<span {...stylex.props(s.label)}>{label}</span>
 						</div>
 					</>
 				)}

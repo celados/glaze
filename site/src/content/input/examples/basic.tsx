@@ -5,7 +5,7 @@ const s = stylex.create({ column: { width: 320, maxWidth: '100%' } })
 
 export default function InputBasic() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<input
 				type="email"
 				placeholder="you@company.com"

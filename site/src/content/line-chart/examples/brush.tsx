@@ -6,7 +6,7 @@ import '@celados/glaze/chart.css'
 
 export default function LineChartBrush() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<ChartBrushLayout
 				data={data}
 				enabled

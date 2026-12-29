@@ -84,9 +84,8 @@ export function ToolResultOutput(props: {
 		<AgentCode
 			code={props.children}
 			language={props.language ?? 'bash'}
-			class={[stylex.attrs(s.toolOutput).class, props.class]
-				.filter(Boolean)
-				.join(' ')}
+			styles={s.toolOutput}
+			class={props.class}
 		/>
 	)
 }
@@ -153,13 +152,13 @@ export function ToolResult(props: ToolResultProps) {
 			onOpenChange={setOpen}
 			data-status={status()}
 			aria-busy={running() ? 'true' : 'false'}
-			class={[stylex.attrs(s.diffRoot).class, props.class]}
+			class={[stylex.props(s.diffRoot).class, props.class]}
 		>
 			<CollapsibleTrigger
 				id={`${id}-trigger`}
-				{...stylex.attrs(disclosureTriggerMarker, s.diffTrigger)}
+				{...stylex.props(disclosureTriggerMarker, s.diffTrigger)}
 			>
-				<span aria-hidden="true" {...stylex.attrs(s.toolKind)}>
+				<span aria-hidden="true" {...stylex.props(s.toolKind)}>
 					<Show
 						when={props.icon}
 						fallback={
@@ -176,27 +175,27 @@ export function ToolResult(props: ToolResultProps) {
 						{props.icon}
 					</Show>
 				</span>
-				<span {...stylex.attrs(s.toolHeading)}>
-					<span {...stylex.attrs(s.toolTitle)}>
+				<span {...stylex.props(s.toolHeading)}>
+					<span {...stylex.props(s.toolTitle)}>
 						<ActionSwapRollText value={keyOf(title())}>
 							{title()}
 						</ActionSwapRollText>
 					</span>
 					<Show when={meta.toArray().length}>
-						<span {...stylex.attrs(s.toolMeta)}>
+						<span {...stylex.props(s.toolMeta)}>
 							<ActionSwapRollText value={keyOf(meta())}>
 								{meta()}
 							</ActionSwapRollText>
 						</span>
 					</Show>
-					<span {...stylex.attrs(s.toolName)}>
+					<span {...stylex.props(s.toolName)}>
 						<ActionSwapRollText value={keyOf(tool())}>
 							{tool()}
 						</ActionSwapRollText>
 					</span>
 				</span>
 				<span
-					{...stylex.attrs(
+					{...stylex.props(
 						s.toolStatus,
 						running() && s.codeStatusStreaming,
 						status() === 'success' && s.diffAddedText,
@@ -205,7 +204,7 @@ export function ToolResult(props: ToolResultProps) {
 				>
 					<Switch fallback={<IconBan size={12} />}>
 						<Match when={running()}>
-							<IconLoaderCircle size={12} {...stylex.attrs(s.codeSpinner)} />
+							<IconLoaderCircle size={12} {...stylex.props(s.codeSpinner)} />
 						</Match>
 						<Match when={status() === 'success'}>
 							<IconCircleCheck size={12} />
@@ -221,17 +220,17 @@ export function ToolResult(props: ToolResultProps) {
 				<IconChevronDown
 					aria-hidden="true"
 					size={14}
-					{...stylex.attrs(s.diffChevron)}
+					{...stylex.props(s.diffChevron)}
 				/>
 			</CollapsibleTrigger>
 			<CollapsiblePanel
 				keepMounted
 				role="region"
 				aria-labelledby={`${id}-trigger`}
-				{...stylex.attrs(s.disclosurePanel)}
+				{...stylex.props(s.disclosurePanel)}
 			>
-				<div {...stylex.attrs(s.diffIndent)}>
-					<div {...stylex.attrs(s.diffPanel)}>
+				<div {...stylex.props(s.diffIndent)}>
+					<div {...stylex.props(s.diffPanel)}>
 						<ScrollArea stickToEnd={running()}>
 							<ScrollAreaViewport
 								role="log"
@@ -240,7 +239,7 @@ export function ToolResult(props: ToolResultProps) {
 							>
 								<ScrollAreaContent
 									class={[
-										stylex.attrs(s.toolContent).class,
+										stylex.props(s.toolContent).class,
 										props.contentClass,
 									]}
 								>
@@ -250,12 +249,12 @@ export function ToolResult(props: ToolResultProps) {
 							<ScrollAreaScrollbar orientation="vertical" />
 						</ScrollArea>
 						<Show when={props.copyText || props.onCopy || props.onRetry}>
-							<div {...stylex.attrs(s.toolFooter)}>
+							<div {...stylex.props(s.toolFooter)}>
 								<Show when={props.copyText || props.onCopy}>
 									<Button
 										aria-label={copied() ? 'Copied' : 'Copy result'}
 										onClick={copy}
-										{...stylex.attrs(s.codeCopy)}
+										{...stylex.props(s.codeCopy)}
 									>
 										<Show when={copied()} fallback={<IconCopy size={14} />}>
 											<IconCheck size={14} />
@@ -268,12 +267,12 @@ export function ToolResult(props: ToolResultProps) {
 										// One run at a time: retry opens once this one has ended.
 										disabled={running()}
 										onClick={() => props.onRetry?.()}
-										{...stylex.attrs(s.codeCopy)}
+										{...stylex.props(s.codeCopy)}
 									>
 										<IconRotateCcw size={14} />
 									</Button>
 								</Show>
-								<span {...stylex.attrs(s.toolFooterLabel)}>
+								<span {...stylex.props(s.toolFooterLabel)}>
 									<ActionSwapRollText value={status()}>
 										{labels[status()]}
 									</ActionSwapRollText>

@@ -10,7 +10,6 @@ import { surfaceScope } from '../styles/elevation.stylex'
 import { onPage } from '../styles/ground.stylex'
 import { surfaceBg, surfaceShadow } from '../styles/surface.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 import { surfaceLevel } from './surface'
 
 // `@celados/glaze/stylex/drawer`: the Fluid drawer, one function per part, for
@@ -89,6 +88,6 @@ export function drawerStyle(
 	const list = drawerStyleList(options)
 	const parts = {} as Record<DrawerPart, DrawerPartStyle>
 	for (const part of Object.keys(list) as DrawerPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

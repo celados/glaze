@@ -146,7 +146,7 @@ function TocPlayground(props: { values: PlaygroundValues }) {
 	const items = createHeadings(article, { selector: () => SELECTOR[levels()] })
 	const side = () => (props.values.side === 'right' ? 'right' : 'left')
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<ScrollArea styles={s.pane}>
 				<ScrollAreaViewport>
 					<ScrollAreaContent>
@@ -155,7 +155,7 @@ function TocPlayground(props: { values: PlaygroundValues }) {
 							contenteditable="true"
 							spellcheck="false"
 							aria-label="Document"
-							{...stylex.attrs(s.article)}
+							{...stylex.props(s.article)}
 						>
 							<For each={DOCUMENT}>
 								{(block) => {

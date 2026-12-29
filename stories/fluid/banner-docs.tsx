@@ -119,10 +119,10 @@ function frame(width: number) {
 
 function SkeletonLines(props: { widths: readonly number[] }) {
 	return (
-		<div aria-hidden="true" {...stylex.attrs(s.lines)}>
+		<div aria-hidden="true" {...stylex.props(s.lines)}>
 			<For each={props.widths}>
 				{(width) => (
-					<div {...stylex.attrs(s.line)} style={`width: ${width}%`} />
+					<div {...stylex.props(s.line)} style={`width: ${width}%`} />
 				)}
 			</For>
 		</div>
@@ -132,26 +132,26 @@ function SkeletonLines(props: { widths: readonly number[] }) {
 /** FF's `MockPage`: a skeleton page around a fixed banner. */
 function MockPage(props: { height: number; children: JSX.Element }) {
 	return (
-		<div {...stylex.attrs(s.mock)} style={`height: ${props.height}px`}>
-			<div aria-hidden="true" {...stylex.attrs(s.mockHeader)}>
-				<div {...stylex.attrs(s.mockLogo)} />
-				<div {...stylex.attrs(s.mockNav)}>
-					<div {...stylex.attrs(s.mockPill)} style="width: 40px" />
-					<div {...stylex.attrs(s.mockPill)} style="width: 48px" />
-					<div {...stylex.attrs(s.mockPill)} style="width: 36px" />
+		<div {...stylex.props(s.mock)} style={`height: ${props.height}px`}>
+			<div aria-hidden="true" {...stylex.props(s.mockHeader)}>
+				<div {...stylex.props(s.mockLogo)} />
+				<div {...stylex.props(s.mockNav)}>
+					<div {...stylex.props(s.mockPill)} style="width: 40px" />
+					<div {...stylex.props(s.mockPill)} style="width: 48px" />
+					<div {...stylex.props(s.mockPill)} style="width: 36px" />
 				</div>
-				<div {...stylex.attrs(s.mockAvatar)} />
+				<div {...stylex.props(s.mockAvatar)} />
 			</div>
 			{props.children}
 			<ScrollArea styles={s.mockBody}>
 				<ScrollAreaViewport>
 					<ScrollAreaContent>
-						<div aria-hidden="true" {...stylex.attrs(s.mockContent)}>
-							<div {...stylex.attrs(s.mockTitle)} />
+						<div aria-hidden="true" {...stylex.props(s.mockContent)}>
+							<div {...stylex.props(s.mockTitle)} />
 							<For each={bannerDocsMockRows}>
 								{(width) => (
 									<div
-										{...stylex.attrs(s.mockRow)}
+										{...stylex.props(s.mockRow)}
 										style={`width: ${width}%`}
 									/>
 								)}
@@ -216,7 +216,7 @@ export function BannerPlayground(props: BannerDocsArgs) {
 			<Show
 				when={props.variant === 'fixed'}
 				fallback={
-					<div {...stylex.attrs(s.page)}>
+					<div {...stylex.props(s.page)}>
 						<SkeletonLines widths={bannerDocsSkeleton.above} />
 						{banner()}
 						<SkeletonLines widths={bannerDocsSkeleton.below} />
@@ -229,7 +229,7 @@ export function BannerPlayground(props: BannerDocsArgs) {
 			</Show>
 			{/* A dismissed banner leaves a way back (FF pins it under the preview). */}
 			<Show when={!open()}>
-				<div {...stylex.attrs(s.showAgain)}>
+				<div {...stylex.props(s.showAgain)}>
 					<button
 						type="button"
 						onClick={() => setOpen(true)}
@@ -246,11 +246,11 @@ export function BannerPlayground(props: BannerDocsArgs) {
 export function BannerStatusesExample() {
 	return (
 		<div style={frame(bannerDocsFrames.statuses)} data-docs-frame>
-			<div {...stylex.attrs(s.statuses)}>
+			<div {...stylex.props(s.statuses)}>
 				<For each={['low', 'high'] as const}>
 					{(contrast) => (
-						<div {...stylex.attrs(s.column)}>
-							<span {...stylex.attrs(s.columnLabel)}>
+						<div {...stylex.props(s.column)}>
+							<span {...stylex.props(s.columnLabel)}>
 								{contrast === 'low' ? 'Low contrast' : 'High contrast'}
 							</span>
 							<For each={bannerDocsStatuses}>
@@ -271,7 +271,7 @@ export function BannerStatusesExample() {
 export function BannerActionsExample() {
 	return (
 		<div style={frame(bannerDocsFrames.actions)} data-docs-frame>
-			<div {...stylex.attrs(s.actions)}>
+			<div {...stylex.props(s.actions)}>
 				<Banner status="info">
 					<BannerTitle>Enjoying Fluid Functionalism?</BannerTitle>
 					<BannerActions>

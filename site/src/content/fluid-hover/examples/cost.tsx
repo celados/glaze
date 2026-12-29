@@ -85,7 +85,7 @@ const budget = 1000 / 60
 
 function Stat(props: { value: string; label: string; hint: string }) {
 	return (
-		<div {...stylex.attrs(s.stat)}>
+		<div {...stylex.props(s.stat)}>
 			<span {...text({}, s.value)}>{props.value}</span>
 			<span {...text({ role: 'caption', tone: 'muted' })}>{props.label}</span>
 			<span {...text({ role: 'caption', tone: 'muted' }, s.hint)}>
@@ -128,8 +128,8 @@ export default function FluidHoverCost() {
 		return () => cancelAnimationFrame(raf)
 	})
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.frame)}>
 				<ScrollArea styles={s.scroll}>
 					<ScrollAreaViewport styles={s.fill}>
 						<ScrollAreaContent>
@@ -158,7 +158,7 @@ export default function FluidHoverCost() {
 					<ScrollAreaScrollbar />
 				</ScrollArea>
 			</div>
-			<div {...stylex.attrs(s.stats)}>
+			<div {...stylex.props(s.stats)}>
 				<Stat
 					value={String(moves())}
 					label="moves"

@@ -22,7 +22,7 @@ const s = stylex.create({
 export default function FieldsetDisabled() {
 	const [same, setSame] = createSignal(true)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Checkbox
 				label="Billing same as shipping"
 				checked={same()}

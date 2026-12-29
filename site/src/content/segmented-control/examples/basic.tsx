@@ -14,7 +14,7 @@ const s = stylex.create({
 export default function SegmentedControlBasic() {
 	const [range, setRange] = createSignal<string | null>('week')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<SegmentedControl
 				aria-label="Range"
 				value={range()}
@@ -24,7 +24,7 @@ export default function SegmentedControlBasic() {
 				<SegmentedControlItem value="week" label="Week" />
 				<SegmentedControlItem value="month" label="Month" />
 			</SegmentedControl>
-			<p {...stylex.attrs(s.readout)}>Showing one {range()}.</p>
+			<p {...stylex.props(s.readout)}>Showing one {range()}.</p>
 		</div>
 	)
 }

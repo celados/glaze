@@ -117,7 +117,7 @@ same tokens and own no theme of their own.
 # Visual and compilation contract
 
 StyleX source is the authoring API; generated CSS is an application build output.
-Style functions spread `stylex.props()` under Solid's names (`toSolid`: `class` and an object `style`). The StyleX plugin precedes the Solid compiler;
+Style functions return `stylex.props()`: `class` and an object `style`, Solid's own names. The StyleX plugin precedes the Solid compiler;
 the reset layer precedes generated layers. Dynamic animation values may write DOM styles,
 while static recipes remain in StyleX. Border Beam retains its upstream per-instance CSS
 paint engine (typed animated properties, gradient masks and bloom); reconstructing it as

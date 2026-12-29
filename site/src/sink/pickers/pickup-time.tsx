@@ -65,12 +65,12 @@ export default function PickupTime() {
 	const [date, setDate] = createSignal<string | null>('2026-11-20')
 	const [time, setTime] = createSignal<string | null>('14:30')
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.place)}>
-				<IconPin {...stylex.attrs(s.icon)} aria-hidden="true" />
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.place)}>
+				<IconPin {...stylex.props(s.icon)} aria-hidden="true" />
 				Lisbon Airport, Terminal 1
 			</p>
-			<div {...stylex.attrs(s.fields)}>
+			<div {...stylex.props(s.fields)}>
 				<Field>
 					<FieldLabel>Date</FieldLabel>
 					<DateInput min="2026-11-18" value={date()} onValueChange={setDate} />
@@ -85,7 +85,7 @@ export default function PickupTime() {
 					/>
 				</Field>
 			</div>
-			<p {...stylex.attrs(s.summary)} aria-live="polite">
+			<p {...stylex.props(s.summary)} aria-live="polite">
 				{pickupSummary(date(), time())}
 			</p>
 		</div>

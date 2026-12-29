@@ -7,7 +7,6 @@ import type { StyleArg, StyleProps } from './compose'
 
 import { sizeThemes } from '../styles/theme-names'
 import { tokenInputStyles as t } from '../styles/token-input.stylex'
-import { toSolid } from './compose'
 
 /** A part's style list: StyleX's `StyleXStyles` rejects nested conditions. */
 const ordered = (...styles: unknown[]) => styles as StyleXStyles[]
@@ -80,6 +79,6 @@ export function tokenInputStyle(
 	const list = tokenInputStyleList(options)
 	const parts = {} as Record<TokenInputPart, TokenInputPartStyle>
 	for (const part of Object.keys(list) as TokenInputPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

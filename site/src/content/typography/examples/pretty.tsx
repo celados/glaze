@@ -42,23 +42,23 @@ const sample =
 
 export default function TypographyPretty() {
 	return (
-		<div {...stylex.attrs(s.pair)}>
-			<div {...stylex.attrs(s.specimen)}>
-				<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.pair)}>
+			<div {...stylex.props(s.specimen)}>
+				<div {...stylex.props(s.frame)}>
 					<p {...text({ tone: 'muted' }, s.sample, s.wrap)}>{sample}</p>
 				</div>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.caption)}>
 					<span aria-hidden="true">❌</span>{' '}
-					<code {...stylex.attrs(s.code)}>wrap</code> leaves one word alone
+					<code {...stylex.props(s.code)}>wrap</code> leaves one word alone
 				</span>
 			</div>
-			<div {...stylex.attrs(s.specimen)}>
-				<div {...stylex.attrs(s.frame)}>
+			<div {...stylex.props(s.specimen)}>
+				<div {...stylex.props(s.frame)}>
 					<p {...text({ tone: 'muted' }, s.sample, s.pretty)}>{sample}</p>
 				</div>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.caption)}>
 					<span aria-hidden="true">✅</span>{' '}
-					<code {...stylex.attrs(s.code)}>pretty</code> brings a word down to
+					<code {...stylex.props(s.code)}>pretty</code> brings a word down to
 					join it
 				</span>
 			</div>

@@ -29,8 +29,9 @@ there is no compat layer, alias or shim to move through.
   pin `@solidjs/signals` (`2.0.6`), `@solidjs/compiler` (`2.0.5`) and `@solidjs/babel-plugin`
   (`2.0.5`) in `overrides` so core, web and signals resolve to one version
   ([README](../../README.md#downstream-package-contract)).
-- Keep `@stylexjs/stylex` aliased (and overridden) to `npm:@celados/stylex@0.19.1-celados.1` and
-  `@stylexjs/unplugin` to `npm:@celados/stylex-unplugin@0.19.1-celados.1`.
+- Alias (and override) `@stylexjs/stylex` to the `@celados/stylex` version Glaze depends on, remove
+  `@stylexjs/unplugin`, and import the sheet ([README](../../README.md#downstream-package-contract)).
+  `stylex.attrs` is gone: `stylex.props` returns `{ class, style }`.
 - Drop what only the Ark era needed: a `@celados/zag` or `@zag-js/*` override, an Ark
   dependency, the `headless` SSR or optimize-deps entries.
 
@@ -95,7 +96,6 @@ mechanical answer):
 | Select                          | `SelectTrigger` `placeholder` → the `Select` root; `value={[x]}` / `defaultValue={[x]}` → `x` (not with `multiple`); `<SelectItem>Text</SelectItem>` → `label`; the same text-to-`label` for `AccordionTrigger`                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | Toast                           | `<Toaster>` → `<ToastRegion>` (a `Toaster` type stays); `createToaster({ position })` → `side` / `align` on the file's `ToastRegion`; `action: { onClick }` / `cancel: { onClick }` in toast calls → `onAction` / `onCancel`                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | Handlers                        | `onOpenChange={(details) => … details.open}` and `onCheckedChange={(details) => … details.checked}` on Glaze elements → `(open) => … open` (UI SDK passes the value first); a handler that reads more of the details object is left to the type checker                                                                                                                                                                                                                                                                                                                                                                                                               |
-| StyleX                          | a JSX spread of a raw `stylex.props(…)` → `toSolid(stylex.props(…))` (`@celados/glaze/stylex/compose`)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
 | Motion                          | `NavMenuOptions` → `FluidNavMenuOptions`, `TableOptions` → `FluidTableOptions`, `ThinkingWordsState` → `ThinkingWordsOptions`; option keys `highlightClass`, `activeClass`, `ringClass`, `selectedClass`, `hintClass` → `highlight`, `active`, `ring`, `selected`, `hint` (the value is now the whole part result: reported)                                                                                                                                                                                                                                                                                                                                          |
 
 Reported at the import, the element or the call, with what to do:
@@ -189,14 +189,13 @@ own header and footer, once per app:
 ```tsx
 import type { JSX } from '@solidjs/web'
 
-import { toSolid } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 
 export const DialogHeader = (props: { children?: JSX.Element }) => (
-	<div {...toSolid(stylex.props(s.header))}>{props.children}</div>
+	<div {...stylex.props(s.header)}>{props.children}</div>
 )
 export const DialogFooter = (props: { children?: JSX.Element }) => (
-	<div {...toSolid(stylex.props(s.footer))}>{props.children}</div>
+	<div {...stylex.props(s.footer)}>{props.children}</div>
 )
 
 const s = stylex.create({
@@ -691,7 +690,7 @@ import {
 	{...button({ variant: 'ghost', leadingIcon: true, row: true }, s.line)}
 >
 	<IconCopy {...buttonIcon(s.icon)} />
-	<span {...stylex.attrs(s.lineText)}>{value}</span>
+	<span {...stylex.props(s.lineText)}>{value}</span>
 </button>
 
 const close = buttonStyleList(
@@ -713,7 +712,7 @@ import {
 	{...button({ variant: 'ghost', leadingIcon: true }, s.line)}
 >
 	<IconCopy aria-hidden="true" {...buttonStyle().icon(s.icon)} />
-	<span {...stylex.attrs(s.lineText)}>{value}</span>
+	<span {...stylex.props(s.lineText)}>{value}</span>
 </button>
 
 const close = [

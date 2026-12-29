@@ -12,7 +12,6 @@ import { menuStyles as s } from '../styles/menu.stylex'
 import { popupMotionStyles, popupStyles } from '../styles/popup.stylex'
 import { scrollFadeStyles as fade } from '../styles/scroll-fade.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 /** A part's style list: StyleX's `StyleXStyles` rejects nested conditions. */
 const ordered = (...styles: unknown[]) => styles as StyleXStyles[]
@@ -164,6 +163,6 @@ export function menuStyle(
 	const list = menuStyleList(options)
 	const parts = {} as Record<MenuPart, MenuPartStyle>
 	for (const part of Object.keys(list) as MenuPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

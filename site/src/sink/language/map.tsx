@@ -156,14 +156,14 @@ export default function CityMap() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<div
 				role="listbox"
 				tabindex="0"
 				aria-label="World cities"
 				aria-activedescendant={`${id}-${pin().name.replace(' ', '-')}`}
 				onKeyDown={onKeyDown}
-				{...stylex.attrs(s.board)}
+				{...stylex.props(s.board)}
 			>
 				<For each={PINS}>
 					{(item) => (
@@ -172,19 +172,19 @@ export default function CityMap() {
 							role="option"
 							aria-selected={item === pin() ? 'true' : 'false'}
 							onClick={() => setCurrent(item.name)}
-							{...stylex.attrs(s.pin, item.x > 0.62 && s.pinStart)}
+							{...stylex.props(s.pin, item.x > 0.62 && s.pinStart)}
 							style={{ left: `${item.x * 100}%`, top: `${item.y * 100}%` }}
 						>
-							<span {...stylex.attrs(s.dot)} />
-							<span {...stylex.attrs(s.name)}>{item.name}</span>
+							<span {...stylex.props(s.dot)} />
+							<span {...stylex.props(s.name)}>{item.name}</span>
 						</div>
 					)}
 				</For>
 			</div>
-			<div aria-live="polite" {...stylex.attrs(s.foot)}>
-				<p {...stylex.attrs(s.city)}>
+			<div aria-live="polite" {...stylex.props(s.foot)}>
+				<p {...stylex.props(s.city)}>
 					{pin().name}
-					<span {...stylex.attrs(s.time)}>
+					<span {...stylex.props(s.time)}>
 						{clockIn(pin().zone, now(), 'en-GB').time}
 					</span>
 				</p>

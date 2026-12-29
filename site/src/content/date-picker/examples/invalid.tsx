@@ -6,7 +6,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 
 export default function DatePickerInvalid() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field invalid>
 				<FieldLabel>Renewal</FieldLabel>
 				<DatePicker defaultValue="2026-09-30" />

@@ -19,7 +19,7 @@ const presets = [
 export default function ColorPickerSwatchRow() {
 	const [color, setColor] = createSignal('#7c3aed')
 	return (
-		<div role="group" aria-label="Background" {...stylex.attrs(s.row)}>
+		<div role="group" aria-label="Background" {...stylex.props(s.row)}>
 			<For each={presets}>
 				{(preset) => (
 					<button

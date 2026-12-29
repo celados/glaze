@@ -23,7 +23,7 @@ export function DockPreview() {
 		{ id: 'discover', icon: IconSparkles, label: 'Discover' },
 	]
 	return (
-		<div {...stylex.attrs(s.center)}>
+		<div {...stylex.props(s.center)}>
 			<Dock>
 				<For each={items}>
 					{(item) => (
@@ -32,7 +32,7 @@ export function DockPreview() {
 							active={active() === item.id}
 							onClick={() => setActive(item.id)}
 						>
-							<item.icon {...stylex.attrs(s.icon)} />
+							<item.icon {...stylex.props(s.icon)} />
 						</DockItem>
 					)}
 				</For>
@@ -42,10 +42,10 @@ export function DockPreview() {
 					active={active() === 'settings'}
 					onClick={() => setActive('settings')}
 				>
-					<IconSettings {...stylex.attrs(s.icon)} />
+					<IconSettings {...stylex.props(s.icon)} />
 				</DockItem>
 				<DockItem aria-label="GitHub">
-					<IconGithub {...stylex.attrs(s.icon)} />
+					<IconGithub {...stylex.props(s.icon)} />
 				</DockItem>
 			</Dock>
 		</div>
@@ -54,7 +54,7 @@ export function DockPreview() {
 export function BounceTocPreview() {
 	const [active, setActive] = createSignal('components')
 	return (
-		<div {...stylex.attrs(s.tocFrame)}>
+		<div {...stylex.props(s.tocFrame)}>
 			<BounceToc
 				items={[
 					'Overview',
@@ -66,8 +66,8 @@ export function BounceTocPreview() {
 				value={active()}
 				onValueChange={setActive}
 				ariaLabel="Contents"
-				class={stylex.attrs(s.toc).class}
-				listClass={stylex.attrs(s.full).class}
+				class={stylex.props(s.toc).class}
+				listClass={stylex.props(s.full).class}
 				itemStyles={s.tocItem}
 			/>
 		</div>

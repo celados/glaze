@@ -6,7 +6,6 @@ import {
 	markdownFrameStyles as frame,
 	markdownStyles as s,
 } from '../styles/markdown.stylex'
-import { toSolid } from './compose'
 
 export type MarkdownStyleOptions = {
 	/**
@@ -38,7 +37,7 @@ export function markdownStyleList(
 export const markdown = (
 	options: MarkdownStyleOptions = {},
 	...styles: StyleArg[]
-) => toSolid(stylex.props(...markdownStyleList(options).root, ...styles))
+) => stylex.props(...markdownStyleList(options).root, ...styles)
 
 /**
  * The viewport style of the ScrollArea a code block scrolls in (the styled

@@ -37,7 +37,7 @@ export default function FieldForm() {
 	const [sent, setSent] = createSignal(false)
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				setSent(true)

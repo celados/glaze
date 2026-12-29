@@ -28,7 +28,7 @@ export default function CommandControlled() {
 	const [query, setQuery] = createSignal('')
 	const [ran, setRan] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Command
 				items={commands}
 				controller={command}
@@ -43,7 +43,7 @@ export default function CommandControlled() {
 				<CommandEmpty>No results found.</CommandEmpty>
 				<CommandList />
 			</Command>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -59,7 +59,7 @@ export default function CommandControlled() {
 					Run highlighted
 				</button>
 			</div>
-			<p {...stylex.attrs(s.readout)}>Ran: {ran()}</p>
+			<p {...stylex.props(s.readout)}>Ran: {ran()}</p>
 		</div>
 	)
 }

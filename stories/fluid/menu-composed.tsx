@@ -1,7 +1,6 @@
 import { motion } from '@celados/glaze/motion'
 import { attachFluidHover } from '@celados/glaze/motion/fluid-hover'
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { menuStyle, menuStyleList } from '@celados/glaze/stylex/menu'
 import { scrollAreaStyle } from '@celados/glaze/stylex/scroll-area'
 import * as stylex from '@stylexjs/stylex'
@@ -82,7 +81,7 @@ function ComposedMenu(props: { onAction: (value: string) => void }) {
 export function MenuComposed() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<ComposedMenu onAction={setPicked} />
 			<GlazeMenu onAction={(value) => setPicked(`pre-bound ${value}`)}>
 				<GlazeMenuTrigger

@@ -1,5 +1,4 @@
 import { createSwitchDrag } from '@celados/glaze/motion/switch'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { switchStyle } from '@celados/glaze/stylex/switch'
 import * as stylex from '@stylexjs/stylex'
 import { Switch, SwitchThumb } from '@ui-sdk/solid/switch'
@@ -33,7 +32,7 @@ function ComposedSwitch(props: { label: string; defaultChecked?: boolean }) {
 
 export function SwitchComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<ComposedSwitch label="Composed" />
 			<GlazeSwitch label="Pre-bound" />
 		</div>

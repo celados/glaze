@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function LabelMuted() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Label for="label-project" muted>
 				Project name
 			</Label>

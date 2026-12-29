@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function ColorPickerOptions() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<ColorPicker
 				aria-label="Opaque color"
 				alpha={false}

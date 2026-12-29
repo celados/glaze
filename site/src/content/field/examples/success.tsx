@@ -23,7 +23,7 @@ export default function FieldSuccess() {
 	const error = () =>
 		code() && code().length < 7 ? 'Invite codes are 7 characters' : undefined
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field
 				name="invite"
 				reserveMessage
@@ -39,7 +39,7 @@ export default function FieldSuccess() {
 				/>
 				<FieldError match={!!error()}>{error()}</FieldError>
 			</Field>
-			<p {...stylex.attrs(s.below)}>Content below stays put.</p>
+			<p {...stylex.props(s.below)}>Content below stays put.</p>
 		</div>
 	)
 }

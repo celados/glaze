@@ -61,8 +61,8 @@ const s = stylex.create({
 		fontSize: size.text,
 		lineHeight: size.bodyLine,
 		textAlign: 'start',
-		cursor: 'pointer',
-		':disabled': { opacity: 0.5, cursor: 'default' },
+		cursor: { default: 'pointer', ':disabled': 'default' },
+		opacity: { default: null, ':disabled': 0.5 },
 	},
 	sub: { paddingInlineStart: 32 },
 	current: {
@@ -113,8 +113,8 @@ export default function FluidHoverSplit() {
 	// Rows are numbered in order: the chats only while Chat is open.
 	const after = (i: number) => 1 + (open() ? chats.length : 0) + i
 	return (
-		<nav aria-label="Agent" {...stylex.attrs(s.panel)}>
-			<div {...stylex.attrs(s.group)}>
+		<nav aria-label="Agent" {...stylex.props(s.panel)}>
+			<div {...stylex.props(s.group)}>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.label)}>
 					Workspace
 				</span>
@@ -130,7 +130,7 @@ export default function FluidHoverSplit() {
 						<IconChevronRight
 							size={16}
 							aria-hidden="true"
-							{...stylex.attrs(s.chevron, open() && s.open)}
+							{...stylex.props(s.chevron, open() && s.open)}
 						/>
 					</button>
 					<Show when={open()}>
@@ -173,7 +173,7 @@ export default function FluidHoverSplit() {
 				</List>
 			</div>
 			<Separator />
-			<div {...stylex.attrs(s.group)}>
+			<div {...stylex.props(s.group)}>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.label)}>
 					Account
 				</span>

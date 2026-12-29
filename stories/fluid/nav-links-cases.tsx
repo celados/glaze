@@ -37,7 +37,7 @@ export function NavLinksDefault() {
 	const [current, setCurrent] = createSignal('overview')
 	const n = navLinks()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Readout name="current">{current()}</Readout>
 			<nav
 				aria-label="Pages"
@@ -77,7 +77,7 @@ export function NavLinksWithIcons() {
 	const [current, setCurrent] = createSignal('pages')
 	const n = navLinks()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<nav
 				aria-label="Workspace sections"
 				{...n.list()}
@@ -135,7 +135,7 @@ export function NavLinksVertical() {
 	const [current, setCurrent] = createSignal('overview')
 	const n = navLinks({ orientation: 'vertical' })
 	return (
-		<div {...stylex.attrs(s.verticalBox)}>
+		<div {...stylex.props(s.verticalBox)}>
 			<nav
 				aria-label="Sidebar pages"
 				{...n.list()}
@@ -181,7 +181,7 @@ export function NavLinksOverflow() {
 	const [current, setCurrent] = createSignal('overview')
 	const n = navLinks()
 	return (
-		<div {...stylex.attrs(s.narrowBox)}>
+		<div {...stylex.props(s.narrowBox)}>
 			<nav
 				aria-label="Narrow pages"
 				{...n.list()}

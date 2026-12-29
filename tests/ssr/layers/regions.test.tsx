@@ -24,7 +24,7 @@ test('a tint and a solid region server-render their classes and an open list', (
 	for (const ground of ['tint', 'solid'] as const) {
 		const open = tag(html, `region-${ground}`)
 		const classes = open.match(/class="([^"]*)"/)?.[1]?.split(' ') ?? []
-		const expected = stylex.attrs(...region({ ground, brand: violet })).class
+		const expected = stylex.props(...region({ ground, brand: violet })).class
 		expect(expected, ground).toBeTruthy()
 		for (const name of expected!.split(' '))
 			expect(classes, `${ground} ${name}`).toContain(name)
@@ -42,8 +42,8 @@ test('a tint and a solid region server-render their classes and an open list', (
 		)
 	}
 	// The two grounds differ: the solid region's ground themes are not the tint's.
-	const tint = stylex.attrs(...region({ ground: 'tint', brand: violet })).class
-	const solid = stylex.attrs(
+	const tint = stylex.props(...region({ ground: 'tint', brand: violet })).class
+	const solid = stylex.props(
 		...region({ ground: 'solid', brand: violet }),
 	).class
 	expect(tint).not.toBe(solid)

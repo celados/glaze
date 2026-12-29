@@ -124,11 +124,11 @@ function Wheel(props: {
 			keepInView={false}
 			value={props.value}
 			onValueChange={(next) => next && props.onValueChange(next)}
-			{...stylex.attrs(s.wheel)}
+			{...stylex.props(s.wheel)}
 		>
 			<For each={props.options}>
 				{(option) => (
-					<ListboxItem value={option} {...stylex.attrs(s.item)}>
+					<ListboxItem value={option} {...stylex.props(s.item)}>
 						{option}
 					</ListboxItem>
 				)}
@@ -143,25 +143,25 @@ export default function AlarmWheels() {
 	const [minute, setMinute] = createSignal('30')
 	const [period, setPeriod] = createSignal('AM')
 	return (
-		<div {...stylex.attrs(s.alarm)}>
-			<div {...stylex.attrs(s.head)}>
+		<div {...stylex.props(s.alarm)}>
+			<div {...stylex.props(s.head)}>
 				<IconClock size={14} aria-hidden="true" />
 				<span>
 					Wake up at{' '}
-					<strong {...stylex.attrs(s.strong)}>
+					<strong {...stylex.props(s.strong)}>
 						{hour()}:{minute()} {period()}
 					</strong>
 				</span>
 			</div>
-			<div dir="ltr" {...stylex.attrs(s.wheels)}>
-				<span aria-hidden="true" {...stylex.attrs(s.band)} />
+			<div dir="ltr" {...stylex.props(s.wheels)}>
+				<span aria-hidden="true" {...stylex.props(s.band)} />
 				<Wheel
 					label="Hour"
 					options={HOURS}
 					value={hour()}
 					onValueChange={setHour}
 				/>
-				<span aria-hidden="true" {...stylex.attrs(s.colon)}>
+				<span aria-hidden="true" {...stylex.props(s.colon)}>
 					:
 				</span>
 				<Wheel

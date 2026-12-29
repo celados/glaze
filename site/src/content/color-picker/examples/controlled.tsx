@@ -21,13 +21,13 @@ const s = stylex.create({
 export default function ColorPickerControlled() {
 	const [color, setColor] = createSignal('#6B97FF')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ColorPicker
 				aria-label="Highlight"
 				value={color()}
 				onValueChange={setColor}
 			/>
-			<p {...stylex.attrs(s.note)}>Current: {color()}</p>
+			<p {...stylex.props(s.note)}>Current: {color()}</p>
 		</div>
 	)
 }

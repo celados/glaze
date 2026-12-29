@@ -154,9 +154,9 @@ export default function Editor() {
 	const onAction = (value: string) => setLast(menubarResults[value] ?? value)
 
 	return (
-		<div {...stylex.attrs(s.ide)}>
-			<div {...stylex.attrs(s.bar)}>
-				<span {...stylex.attrs(s.wordmark)}>relay</span>
+		<div {...stylex.props(s.ide)}>
+			<div {...stylex.props(s.bar)}>
+				<span {...stylex.props(s.wordmark)}>relay</span>
 				<Menubar aria-label="Editor">
 					<Menu onAction={onAction}>
 						<MenuTrigger>File</MenuTrigger>
@@ -234,33 +234,33 @@ export default function Editor() {
 						</MenuContent>
 					</Menu>
 				</Menubar>
-				<output {...stylex.attrs(s.status)}>{last()}</output>
+				<output {...stylex.props(s.status)}>{last()}</output>
 			</div>
 			<div
-				{...stylex.attrs(s.code)}
+				{...stylex.props(s.code)}
 				data-density={density()}
 				data-wrap={wrap() ? '' : undefined}
 			>
-				<ol {...stylex.attrs(s.lines, density() === 'compact' && s.compact)}>
+				<ol {...stylex.props(s.lines, density() === 'compact' && s.compact)}>
 					<For each={codeLines}>
 						{(line, index) => (
-							<li {...stylex.attrs(s.line, wrap() && s.wrap)}>
+							<li {...stylex.props(s.line, wrap() && s.wrap)}>
 								<Show when={numbers()}>
-									<span aria-hidden="true" {...stylex.attrs(s.number)}>
+									<span aria-hidden="true" {...stylex.props(s.number)}>
 										{index() + 1}
 									</span>
 								</Show>
-								<code {...stylex.attrs(s.text)}>{line}</code>
+								<code {...stylex.props(s.text)}>{line}</code>
 							</li>
 						)}
 					</For>
 				</ol>
 				<Show when={minimap()}>
-					<div aria-hidden="true" {...stylex.attrs(s.minimap)}>
+					<div aria-hidden="true" {...stylex.props(s.minimap)}>
 						<For each={minimapWidths}>
 							{(width) => (
 								<span
-									{...stylex.attrs(s.bar3)}
+									{...stylex.props(s.bar3)}
 									style={{ width: `${width}%` }}
 								/>
 							)}

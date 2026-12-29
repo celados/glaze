@@ -35,7 +35,7 @@ export default function ScrollbarsFade() {
 			{/* `fade` dissolves the edges with more to scroll; CSS only. */}
 			<ScrollAreaViewport role="region" aria-label="Releases" fade="vertical">
 				<ScrollAreaContent>
-					<div {...stylex.attrs(s.rows)}>
+					<div {...stylex.props(s.rows)}>
 						<For each={releases}>
 							{(release) => <div {...text({}, s.row)}>{release}</div>}
 						</For>

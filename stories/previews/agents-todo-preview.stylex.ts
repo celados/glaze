@@ -28,6 +28,9 @@ export const todoPreviewStyles = stylex.create({
 			':hover': { default: null, [canHover]: colors.muted },
 		},
 		outlineWidth: 0,
-		':focus-visible': { boxShadow: `0 0 0 2px ${brand.focusRing}` },
+		boxShadow: {
+			default: null,
+			':focus-visible': `0 0 0 2px ${brand.focusRing}`,
+		},
 	},
 })

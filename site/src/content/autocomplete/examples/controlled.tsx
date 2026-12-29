@@ -25,7 +25,7 @@ const fruits = [
 export default function AutocompleteControlled() {
 	const [value, setValue] = createSignal('Cherry')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Autocomplete items={fruits} value={value()} onValueChange={setValue}>
 				<AutocompleteInput
 					aria-label="Favorite fruit"

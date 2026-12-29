@@ -391,25 +391,6 @@ export function transform(code, filename, rules = loadRules()) {
 					imported: specifier.imported.name ?? specifier.imported.value,
 				})
 	const references = new Map() // local -> [{ start, type, namespace }]
-	let stylexNamespace = null
-	let stylexProps = null
-	for (const node of program.body)
-		if (
-			node.type === 'ImportDeclaration' &&
-			node.source.value === '@stylexjs/stylex'
-		)
-			for (const specifier of node.specifiers) {
-				if (
-					specifier.type === 'ImportNamespaceSpecifier' ||
-					specifier.type === 'ImportDefaultSpecifier'
-				)
-					stylexNamespace = specifier.local.name
-				else if (
-					(specifier.imported.name ?? specifier.imported.value) === 'props'
-				)
-					stylexProps = specifier.local.name
-			}
-	const rawSpreads = []
 	walk(program, (node, parent, key, ancestors) => {
 		if (
 			(node.type === 'Identifier' || node.type === 'JSXIdentifier') &&
@@ -427,33 +408,10 @@ export function transform(code, filename, rules = loadRules()) {
 					key === (parent.type === 'TSQualifiedName' ? 'left' : 'object'),
 			})
 		}
-		// `{...stylex.props(…)}` on JSX: Solid writes `className` as a plain
-		// attribute, so the class never applies.
-		if (node.type === 'JSXSpreadAttribute') {
-			const call = node.argument
-			const callee = call?.type === 'CallExpression' ? call.callee : null
-			if (
-				(callee?.type === 'MemberExpression' &&
-					callee.object.type === 'Identifier' &&
-					callee.object.name === stylexNamespace &&
-					!callee.computed &&
-					callee.property.name === 'props') ||
-				(callee?.type === 'Identifier' && callee.name === stylexProps)
-			)
-				rawSpreads.push(call)
-		}
 	})
 	const consumed = new Set() // reference starts rewritten away by the JSX pass
 	const consumedRanges = [] // spans whose references the JSX pass dropped
 	const added = new Map() // module -> Set(name), imports the JSX pass needs
-
-	for (const call of rawSpreads) {
-		edit(call.start, call.start, 'toSolid(')
-		edit(call.end, call.end, ')')
-		if (!added.has(`${glaze}stylex/compose`))
-			added.set(`${glaze}stylex/compose`, new Set())
-		added.get(`${glaze}stylex/compose`).add('toSolid')
-	}
 
 	const deferred = [] // replacements built from their inner edited text
 	jsxPass({

@@ -273,10 +273,10 @@ function Code(props: { text: string }) {
 					})),
 		)
 	return (
-		<code {...stylex.attrs(s.code)}>
+		<code {...stylex.props(s.code)}>
 			<For each={pieces()}>
 				{(piece) => (
-					<span {...stylex.attrs(s.token)} data-kind={piece.kind}>
+					<span {...stylex.props(s.token)} data-kind={piece.kind}>
 						{piece.text}
 					</span>
 				)}
@@ -408,16 +408,16 @@ export default function TabsDemo() {
 	const PathIcon = dynamic(() => file().icon)
 	const TabIcon = (props: { of: string }) => {
 		const Icon = dynamic(() => FILES[props.of].icon)
-		return <Icon size={14} aria-hidden="true" {...stylex.attrs(s.tabIcon)} />
+		return <Icon size={14} aria-hidden="true" {...stylex.props(s.tabIcon)} />
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.scroll)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.scroll)}>
 				<div
 					role="tablist"
 					aria-label="Open files"
-					{...stylex.attrs(s.list)}
+					{...stylex.props(s.list)}
 					data-dragging={drag() ? '' : undefined}
 					style={(() => {
 						const active = drag()
@@ -439,7 +439,7 @@ export default function TabsDemo() {
 								aria-controls="dg-tab-panel"
 								aria-keyshortcuts="Alt+ArrowLeft Alt+ArrowRight"
 								tabindex={key === selected() ? 0 : -1}
-								{...stylex.attrs(s.tab)}
+								{...stylex.props(s.tab)}
 								data-moving={drag()?.key === key ? '' : undefined}
 								onPointerDown={(event) => pointerdown(event, key)}
 								onKeyDown={(event) => keydown(event, key)}
@@ -463,41 +463,41 @@ export default function TabsDemo() {
 				role="tabpanel"
 				id="dg-tab-panel"
 				aria-labelledby={`dg-tab-${selected()}`}
-				{...stylex.attrs(s.panel)}
+				{...stylex.props(s.panel)}
 			>
-				<p {...stylex.attrs(s.path)}>
+				<p {...stylex.props(s.path)}>
 					<PathIcon
 						size={14}
 						aria-hidden="true"
-						{...stylex.attrs(s.pathIcon)}
+						{...stylex.props(s.pathIcon)}
 					/>
-					<span {...stylex.attrs(s.where)}>
+					<span {...stylex.props(s.where)}>
 						{file().path} /{' '}
-						<strong {...stylex.attrs(s.file)}>{file().name}</strong>
+						<strong {...stylex.props(s.file)}>{file().name}</strong>
 					</span>
-					<span {...stylex.attrs(s.pos)}>
+					<span {...stylex.props(s.pos)}>
 						Tab {order().indexOf(selected()) + 1} of {order().length}
 					</span>
 				</p>
-				<p {...stylex.attrs(s.line)}>
-					<span {...stylex.attrs(s.num)} aria-hidden="true">
+				<p {...stylex.props(s.line)}>
+					<span {...stylex.props(s.num)} aria-hidden="true">
 						1
 					</span>
 					<Code text={file().line} />
 				</p>
 			</div>
-			<p {...stylex.attrs(s.hint)}>
-				<span {...stylex.attrs(s.keys)}>
+			<p {...stylex.props(s.hint)}>
+				<span {...stylex.props(s.keys)}>
 					<kbd {...kbd()}>⌘</kbd>
-					<span {...stylex.attrs(s.words)}>
+					<span {...stylex.props(s.words)}>
 						while dragging places a tab freely
 					</span>
 				</span>
-				<span {...stylex.attrs(s.keys, s.keysLast)}>
+				<span {...stylex.props(s.keys, s.keysLast)}>
 					<kbd {...kbd()}>⌥</kbd>
 					<kbd {...kbd()}>←</kbd>
 					<kbd {...kbd()}>→</kbd>
-					<span {...stylex.attrs(s.words)}>moves the focused tab</span>
+					<span {...stylex.props(s.words)}>moves the focused tab</span>
 				</span>
 			</p>
 		</div>

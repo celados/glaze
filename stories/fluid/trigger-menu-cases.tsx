@@ -95,7 +95,7 @@ export function TriggerMenuMentions() {
 	const [picked, setPicked] = createSignal('none')
 	return (
 		<DemoColumn width={360}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<TriggerMenu
 					triggers={[{ char: '@', type: 'mention', items: people }]}
 					onSelect={(value) => void setPicked(value)}
@@ -187,7 +187,7 @@ export function TriggerMenuCommands() {
 	return (
 		<DemoColumn width={360}>
 			<form
-				{...stylex.attrs(styles.column)}
+				{...stylex.props(styles.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSent(String(new FormData(event.currentTarget).get('message')))
@@ -222,7 +222,7 @@ export function TriggerMenuRows() {
 	const [picked, setPicked] = createSignal('none')
 	return (
 		<DemoColumn width={360}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<TriggerMenu
 					triggers={[{ char: '@' }]}
 					onSelect={(value) => void setPicked(value)}
@@ -339,7 +339,7 @@ export function TriggerMenuControlled(props: Partial<TriggerMenuProps>) {
 	const [log, setLog] = createSignal('closed')
 	return (
 		<DemoColumn width={360}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<TriggerMenu
 					triggers={[{ char: '@', items: people }]}
 					open={open()}
@@ -365,7 +365,7 @@ export function TriggerMenuControllerCase() {
 	const menu = createTriggerMenuController()
 	return (
 		<DemoColumn width={360}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<TriggerMenu
 					triggers={[{ char: '@', items: people }]}
 					controller={menu}
@@ -374,7 +374,7 @@ export function TriggerMenuControllerCase() {
 					<TriggerMenuStatus />
 					<TriggerMenuContent />
 				</TriggerMenu>
-				<div {...stylex.attrs(styles.stage)}>
+				<div {...stylex.props(styles.stage)}>
 					<button
 						type="button"
 						onClick={() => void menu.open({ trigger: '@' })}
@@ -403,7 +403,7 @@ export function TriggerMenuNativeProps() {
 	const [moves, setMoves] = createSignal(0)
 	return (
 		<DemoColumn width={360}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<TriggerMenu triggers={[{ char: '@', items: people }]}>
 					<MessageField />
 					<TriggerMenuStatus />

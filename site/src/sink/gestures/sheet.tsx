@@ -374,16 +374,16 @@ export default function MapSheet() {
 	}
 
 	return (
-		<div ref={frame} {...stylex.attrs(s.map)}>
-			<div aria-hidden="true" {...stylex.attrs(s.ground)}>
-				<span {...stylex.attrs(s.road, s.roadA)} />
-				<span {...stylex.attrs(s.road, s.roadB)} />
-				<span {...stylex.attrs(s.road, s.roadC)} />
-				<span {...stylex.attrs(s.park)} />
+		<div ref={frame} {...stylex.props(s.map)}>
+			<div aria-hidden="true" {...stylex.props(s.ground)}>
+				<span {...stylex.props(s.road, s.roadA)} />
+				<span {...stylex.props(s.road, s.roadB)} />
+				<span {...stylex.props(s.road, s.roadC)} />
+				<span {...stylex.props(s.park)} />
 				<For each={PINS}>
 					{(pin) => (
 						<span
-							{...stylex.attrs(s.pin)}
+							{...stylex.props(s.pin)}
 							style={{ top: pin.top, left: pin.left }}
 						>
 							<IconCoffee size={11} />
@@ -391,47 +391,47 @@ export default function MapSheet() {
 					)}
 				</For>
 			</div>
-			<span aria-hidden="true" {...stylex.attrs(s.scrim)} />
-			<div ref={sheet} onPointerDown={down} {...stylex.attrs(s.sheet)}>
+			<span aria-hidden="true" {...stylex.props(s.scrim)} />
+			<div ref={sheet} onPointerDown={down} {...stylex.props(s.sheet)}>
 				<button
 					type="button"
 					aria-label="Resize results"
 					aria-describedby={heightId}
 					onClick={() => settle((snapIndex + 1) % SNAPS.length)}
 					onKeyDown={key}
-					{...stylex.attrs(s.handle)}
+					{...stylex.props(s.handle)}
 				>
-					<span {...stylex.attrs(s.grip)} />
+					<span {...stylex.props(s.grip)} />
 				</button>
-				<span id={heightId} aria-live="polite" {...stylex.attrs(s.srOnly)}>
+				<span id={heightId} aria-live="polite" {...stylex.props(s.srOnly)}>
 					{SNAPS[snap()]} height
 				</span>
-				<div {...stylex.attrs(s.head)}>
-					<span {...stylex.attrs(s.title)}>Coffee nearby</span>
-					<span {...stylex.attrs(s.sub)}>8 open now · walking</span>
+				<div {...stylex.props(s.head)}>
+					<span {...stylex.props(s.title)}>Coffee nearby</span>
+					<span {...stylex.props(s.sub)}>8 open now · walking</span>
 				</div>
-				<div {...stylex.attrs(s.filters)}>
+				<div {...stylex.props(s.filters)}>
 					<For each={FILTERS}>
-						{(filter) => <span {...stylex.attrs(s.filter)}>{filter}</span>}
+						{(filter) => <span {...stylex.props(s.filter)}>{filter}</span>}
 					</For>
 				</div>
-				<ul {...stylex.attrs(s.list)}>
+				<ul {...stylex.props(s.list)}>
 					<For each={CAFES}>
 						{(cafe) => (
-							<li {...stylex.attrs(s.row)}>
-								<span aria-hidden="true" {...stylex.attrs(s.cup)}>
+							<li {...stylex.props(s.row)}>
+								<span aria-hidden="true" {...stylex.props(s.cup)}>
 									<IconCoffee size={14} />
 								</span>
-								<span {...stylex.attrs(s.name)}>{cafe.name}</span>
-								<span {...stylex.attrs(s.rating)}>
+								<span {...stylex.props(s.name)}>{cafe.name}</span>
+								<span {...stylex.props(s.rating)}>
 									<IconStarFilled
 										size={10}
 										aria-hidden="true"
-										{...stylex.attrs(s.star)}
+										{...stylex.props(s.star)}
 									/>
 									{cafe.rating}
 								</span>
-								<span {...stylex.attrs(s.far)}>{cafe.far}</span>
+								<span {...stylex.props(s.far)}>{cafe.far}</span>
 							</li>
 						)}
 					</For>

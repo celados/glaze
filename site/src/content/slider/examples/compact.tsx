@@ -7,7 +7,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 export default function SliderCompact() {
 	const [value, setValue] = createSignal(25)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Slider
 				size="compact"
 				value={value()}

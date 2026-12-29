@@ -22,7 +22,7 @@ const s = stylex.create({
 export default function FieldValidation() {
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => event.preventDefault()}
 		>
 			<FieldGroup>
@@ -40,7 +40,7 @@ export default function FieldValidation() {
 					<FieldError />
 				</Field>
 			</FieldGroup>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button()}>
 					Save
 				</button>

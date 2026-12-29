@@ -125,17 +125,17 @@ const s = stylex.create({
 function Modal(props: { open: boolean; exit: stylex.StyleXStyles }) {
 	const state = () => (props.open ? s.open : [s.closed, props.exit])
 	return (
-		<div aria-hidden="true" {...stylex.attrs(s.frame)}>
-			<div {...stylex.attrs(s.backdrop, state())} />
-			<div {...stylex.attrs(s.card, state())}>
-				<div {...stylex.attrs(s.close)} />
-				<div {...stylex.attrs(s.bar, s.title)} />
-				<div {...stylex.attrs(s.bar, s.first)} />
-				<div {...stylex.attrs(s.bar)} />
-				<div {...stylex.attrs(s.bar, s.short)} />
-				<div {...stylex.attrs(s.footer)}>
-					<div {...stylex.attrs(s.action)} />
-					<div {...stylex.attrs(s.action)} />
+		<div aria-hidden="true" {...stylex.props(s.frame)}>
+			<div {...stylex.props(s.backdrop, state())} />
+			<div {...stylex.props(s.card, state())}>
+				<div {...stylex.props(s.close)} />
+				<div {...stylex.props(s.bar, s.title)} />
+				<div {...stylex.props(s.bar, s.first)} />
+				<div {...stylex.props(s.bar)} />
+				<div {...stylex.props(s.bar, s.short)} />
+				<div {...stylex.props(s.footer)}>
+					<div {...stylex.props(s.action)} />
+					<div {...stylex.props(s.action)} />
 				</div>
 			</div>
 		</div>
@@ -151,7 +151,7 @@ function Side(props: {
 	// difference back to back.
 	const [open, setOpen] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Modal open={open()} exit={props.exit} />
 			<button
 				type="button"
@@ -170,8 +170,8 @@ function Side(props: {
 
 export default function MotionExits() {
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.grid)}>
 				<Side exit={s.same} speed="same">
 					❌ Same exit time — drags on the way out
 				</Side>
@@ -181,7 +181,7 @@ export default function MotionExits() {
 			</div>
 			<p {...text({ role: 'caption', tone: 'muted' }, s.hint)}>
 				Toggle one, then the other — both open on{' '}
-				<span {...stylex.attrs(s.mono)}>spring.slow</span>; only the close
+				<span {...stylex.props(s.mono)}>spring.slow</span>; only the close
 				differs.
 			</p>
 		</div>

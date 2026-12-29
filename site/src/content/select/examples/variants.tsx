@@ -13,7 +13,7 @@ const fruits = [
 
 export default function SelectVariants() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Select items={fruits} placeholder="Bordered">
 				<SelectTrigger variant="bordered" aria-label="Fruit" />
 				<SelectContent />

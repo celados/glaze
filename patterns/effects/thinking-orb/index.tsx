@@ -31,7 +31,7 @@ export function ThinkingOrb(props: ThinkingOrbProps) {
 	return (
 		<canvas
 			ref={ref}
-			{...stylex.attrs(s.root, s.size(props.size ?? 64), props.styles)}
+			{...stylex.props(s.root, s.size(props.size ?? 64), props.styles)}
 			role={props.decorative ? undefined : 'img'}
 			aria-hidden={props.decorative ? 'true' : undefined}
 			aria-label={

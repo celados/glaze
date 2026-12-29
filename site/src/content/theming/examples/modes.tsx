@@ -37,10 +37,10 @@ const modes = [
 
 export default function ThemingModes() {
 	return (
-		<div {...stylex.attrs(s.modes)}>
+		<div {...stylex.props(s.modes)}>
 			<For each={modes}>
 				{(mode) => (
-					<div {...stylex.attrs(...mode.bundle, s.mode)}>
+					<div {...stylex.props(...mode.bundle, s.mode)}>
 						<span {...text({ role: 'caption', tone: 'muted' })}>
 							{mode.name}
 						</span>

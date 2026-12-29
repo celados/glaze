@@ -6,9 +6,9 @@ import { tiltStyles } from '../../patterns/effects/tilt-card/tilt'
 export function TiltCardPreview() {
 	return (
 		<TiltCard preview>
-			<div {...stylex.attrs(tiltStyles.label)}>Premium</div>
-			<h3 {...stylex.attrs(tiltStyles.title)}>Tilt me</h3>
-			<p {...stylex.attrs(tiltStyles.description)}>
+			<div {...stylex.props(tiltStyles.label)}>Premium</div>
+			<h3 {...stylex.props(tiltStyles.title)}>Tilt me</h3>
+			<p {...stylex.props(tiltStyles.description)}>
 				Move your cursor across the card to see 3D tilt + glare.
 			</p>
 		</TiltCard>

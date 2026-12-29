@@ -217,17 +217,17 @@ export default function RadialMenu() {
 	return (
 		<div
 			ref={(el) => (root = el)}
-			{...stylex.attrs(s.radial)}
+			{...stylex.props(s.radial)}
 			data-open={isOpen() ? '' : undefined}
 		>
-			<div {...stylex.attrs(s.ring)}>
+			<div {...stylex.props(s.ring)}>
 				<For each={ACTIONS}>
 					{(action, index) => {
 						const Icon = dynamic(() => action.icon)
 						return (
 							<button
 								type="button"
-								{...stylex.attrs(
+								{...stylex.props(
 									s.item,
 									index() === 0 && s.up,
 									index() === 1 && s.right,
@@ -247,7 +247,7 @@ export default function RadialMenu() {
 				</For>
 				<button
 					type="button"
-					{...stylex.attrs(s.pin)}
+					{...stylex.props(s.pin)}
 					aria-label="Pastéis de Belém, actions"
 					aria-expanded={isOpen() ? 'true' : 'false'}
 					onPointerDown={down}
@@ -256,7 +256,7 @@ export default function RadialMenu() {
 					<IconPin size={16} />
 				</button>
 			</div>
-			<p {...stylex.attrs(s.caption)} aria-live="polite">
+			<p {...stylex.props(s.caption)} aria-live="polite">
 				{isOpen()
 					? active() >= 0
 						? ACTIONS[active()]!.label

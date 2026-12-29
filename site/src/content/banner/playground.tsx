@@ -140,9 +140,9 @@ const ROWS = [92, 84, 88, 60, 95, 78, 86, 70, 50, 90, 82, 94, 66, 88, 74, 58]
 
 function Lines(props: { widths: number[] }) {
 	return (
-		<div aria-hidden="true" {...stylex.attrs(s.lines)}>
+		<div aria-hidden="true" {...stylex.props(s.lines)}>
 			<For each={props.widths}>
-				{(width) => <span {...stylex.attrs(s.bar(`${width}%`, 16))} />}
+				{(width) => <span {...stylex.props(s.bar(`${width}%`, 16))} />}
 			</For>
 		</div>
 	)
@@ -151,24 +151,24 @@ function Lines(props: { widths: number[] }) {
 /** A skeleton page: a header, the banner right under it, content that scrolls. */
 function MockPage(props: { children: JSX.Element }) {
 	return (
-		<div {...stylex.attrs(s.page)}>
-			<div aria-hidden="true" {...stylex.attrs(s.header)}>
-				<span {...stylex.attrs(s.square(20, 6))} />
-				<span {...stylex.attrs(s.nav)}>
-					<span {...stylex.attrs(s.bar('40px', 10))} />
-					<span {...stylex.attrs(s.bar('48px', 10))} />
-					<span {...stylex.attrs(s.bar('36px', 10))} />
+		<div {...stylex.props(s.page)}>
+			<div aria-hidden="true" {...stylex.props(s.header)}>
+				<span {...stylex.props(s.square(20, 6))} />
+				<span {...stylex.props(s.nav)}>
+					<span {...stylex.props(s.bar('40px', 10))} />
+					<span {...stylex.props(s.bar('48px', 10))} />
+					<span {...stylex.props(s.bar('36px', 10))} />
 				</span>
-				<span {...stylex.attrs(s.square(24, '50%'), s.end)} />
+				<span {...stylex.props(s.square(24, '50%'), s.end)} />
 			</div>
 			{props.children}
 			<ScrollArea styles={s.body}>
 				<ScrollAreaViewport styles={s.fill}>
 					<ScrollAreaContent>
-						<div aria-hidden="true" {...stylex.attrs(s.content)}>
-							<span {...stylex.attrs(s.bar('33.333%', 12))} />
+						<div aria-hidden="true" {...stylex.props(s.content)}>
+							<span {...stylex.props(s.bar('33.333%', 12))} />
 							<For each={ROWS}>
-								{(width) => <span {...stylex.attrs(s.bar(`${width}%`, 10))} />}
+								{(width) => <span {...stylex.props(s.bar(`${width}%`, 10))} />}
 							</For>
 						</div>
 					</ScrollAreaContent>
@@ -217,11 +217,11 @@ function BannerPlayground(props: { values: PlaygroundValues }) {
 	)
 	return (
 		<>
-			<div {...stylex.attrs(s.frame)}>
+			<div {...stylex.props(s.frame)}>
 				<Show
 					when={props.values.variant === 'fixed'}
 					fallback={
-						<div {...stylex.attrs(s.inline)}>
+						<div {...stylex.props(s.inline)}>
 							<Lines widths={[45]} />
 							{banner()}
 							<Lines widths={[85, 60]} />
@@ -232,7 +232,7 @@ function BannerPlayground(props: { values: PlaygroundValues }) {
 				</Show>
 			</div>
 			<Show when={!open()}>
-				<div {...stylex.attrs(s.overlay)}>
+				<div {...stylex.props(s.overlay)}>
 					<button
 						type="button"
 						onClick={() => setOpen(true)}

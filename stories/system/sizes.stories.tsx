@@ -69,9 +69,9 @@ function ViewSelect() {
 
 function Toolbar(props: { chip: typeof s.badChip | typeof s.goodChip }) {
 	return (
-		<div {...stylex.attrs(s.toolbar)}>
+		<div {...stylex.props(s.toolbar)}>
 			<ViewSelect />
-			<div {...stylex.attrs(s.chip, props.chip)}>
+			<div {...stylex.props(s.chip, props.chip)}>
 				<span {...text()}>Status: open</span>
 			</div>
 		</div>
@@ -80,11 +80,11 @@ function Toolbar(props: { chip: typeof s.badChip | typeof s.goodChip }) {
 
 function Region(props: { label: string; compact?: boolean }) {
 	return (
-		<div {...stylex.attrs(s.region, props.compact ? sizes.compact : null)}>
+		<div {...stylex.props(s.region, props.compact ? sizes.compact : null)}>
 			<span {...text({ role: 'caption', tone: 'muted' })}>{props.label}</span>
 			<span {...text({ role: 'title' })}>Issues</span>
 			<Toolbar chip={s.goodChip} />
-			<div {...stylex.attrs(s.toolbar)}>
+			<div {...stylex.props(s.toolbar)}>
 				<button type="button" {...button()}>
 					New issue
 				</button>
@@ -115,7 +115,7 @@ export const Rules: StoryObj = {
 export const Compact: StoryObj = {
 	render: () => (
 		<Page>
-			<div {...stylex.attrs(s.regions)}>
+			<div {...stylex.props(s.regions)}>
 				<Region label="default" />
 				<Region label="compact (sizes.compact on the region)" compact />
 			</div>

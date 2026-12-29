@@ -11,14 +11,14 @@ const s = stylex.create({
 
 export default function MagneticWrapper() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Magnetic strength={0.5}>
 				<button
 					type="button"
 					aria-label="Mail"
 					{...button({ variant: 'secondary', iconOnly: true })}
 				>
-					<IconMail {...stylex.attrs(s.icon)} />
+					<IconMail {...stylex.props(s.icon)} />
 				</button>
 			</Magnetic>
 			<Magnetic strength={0.5}>
@@ -27,7 +27,7 @@ export default function MagneticWrapper() {
 					aria-label="Music"
 					{...button({ variant: 'secondary', iconOnly: true })}
 				>
-					<IconMusic {...stylex.attrs(s.icon)} />
+					<IconMusic {...stylex.props(s.icon)} />
 				</button>
 			</Magnetic>
 			<Magnetic strength={0.5}>
@@ -36,7 +36,7 @@ export default function MagneticWrapper() {
 					aria-label="GitHub"
 					{...button({ variant: 'secondary', iconOnly: true })}
 				>
-					<IconGithub {...stylex.attrs(s.icon)} />
+					<IconGithub {...stylex.props(s.icon)} />
 				</button>
 			</Magnetic>
 		</div>

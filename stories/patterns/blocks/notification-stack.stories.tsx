@@ -27,7 +27,7 @@ const n = stylex.create({
 
 function NotificationStackPreview() {
 	return (
-		<div {...stylex.attrs(n.preview)}>
+		<div {...stylex.props(n.preview)}>
 			<NotificationStack
 				items={[
 					{
@@ -35,7 +35,7 @@ function NotificationStackPreview() {
 						title: 'Orders import failed',
 						description: '42s · TimeoutError at Step 2',
 						trailing: (
-							<span {...stylex.attrs(n.retry)}>
+							<span {...stylex.props(n.retry)}>
 								<IconRotateCw size={14} />2
 							</span>
 						),

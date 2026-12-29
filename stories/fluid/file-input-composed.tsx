@@ -35,7 +35,7 @@ const s = stylex.create({
 export function FileInputComposed() {
 	const f = fileInputStyle()
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<FileInput multiple {...f.root()}>
 				<FileInputList aria-label="Composed files" {...f.list()}>
 					<FileInputItem {...f.item()}>

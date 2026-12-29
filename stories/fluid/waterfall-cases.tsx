@@ -60,7 +60,7 @@ const statuses: Record<string, string> = { user: '503' }
 export function WaterfallNetwork() {
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Waterfall
 				aria-label="Network requests"
 				items={requests}
@@ -101,7 +101,7 @@ export function WaterfallCompact() {
 /** Status tones: a failed request in danger, a slow one in warning. */
 export function WaterfallTones() {
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Waterfall
 				aria-label="Requests by status"
 				items={requests}
@@ -184,8 +184,8 @@ export function WaterfallNested(props: {
 		props.collapsed ? [] : ['checkout', 'cart', 'payment'],
 	)
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.controls)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.controls)}>
 				<button
 					type="button"
 					onClick={() => spans.expandAll()}
@@ -223,7 +223,7 @@ export function WaterfallNested(props: {
 export function WaterfallReasons() {
 	const [log, setLog] = createSignal<string[]>([])
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Waterfall
 				aria-label="Checkout trace"
 				items={trace}
@@ -270,8 +270,8 @@ export function WaterfallZoom() {
 		setRange([from, from + half * 2])
 	}
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.controls)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.controls)}>
 				<button type="button" onClick={() => zoom(0.5)} {...secondary()}>
 					Zoom in
 				</button>
@@ -316,8 +316,8 @@ const large: WaterfallDataItem[] = Array.from(
 export function WaterfallLarge() {
 	const trace = createWaterfallController()
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.controls)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.controls)}>
 				<button
 					type="button"
 					onClick={() => trace.expandAll()}
@@ -359,7 +359,7 @@ export function WaterfallLarge() {
 export function WaterfallNative() {
 	const [keys, setKeys] = createSignal(0)
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Waterfall
 				aria-label="Bare requests"
 				data-testid="native-waterfall"

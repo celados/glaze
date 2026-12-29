@@ -71,13 +71,13 @@ const s = stylex.create({
 export default function SaveHotel() {
 	const [saved, setSaved] = createSignal(false)
 	return (
-		<article {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.top)}>
+		<article {...stylex.props(s.card)}>
+			<div {...stylex.props(s.top)}>
 				<div>
-					<p {...stylex.attrs(s.name)}>Casa Albergaria Dona Sofia</p>
-					<p {...stylex.attrs(s.place)}>
+					<p {...stylex.props(s.name)}>Casa Albergaria Dona Sofia</p>
+					<p {...stylex.props(s.place)}>
 						Porto, Ribeira ·{' '}
-						<IconStar size={12} aria-hidden="true" {...stylex.attrs(s.star)} />{' '}
+						<IconStar size={12} aria-hidden="true" {...stylex.props(s.star)} />{' '}
 						4.8
 					</p>
 				</div>
@@ -88,11 +88,11 @@ export default function SaveHotel() {
 					onPressedChange={setSaved}
 				/>
 			</div>
-			<div {...stylex.attrs(s.foot)}>
-				<p {...stylex.attrs(s.price)}>
-					€186<span {...stylex.attrs(s.per)}> / night</span>
+			<div {...stylex.props(s.foot)}>
+				<p {...stylex.props(s.price)}>
+					€186<span {...stylex.props(s.per)}> / night</span>
 				</p>
-				<p {...stylex.attrs(s.status)} role="status">
+				<p {...stylex.props(s.status)} role="status">
 					{saved() ? 'Saved to Summer in Portugal' : ''}
 				</p>
 			</div>

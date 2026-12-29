@@ -308,7 +308,7 @@ const s = stylex.create({
  * `class`, so the two are joined here.
  */
 const withClass = (reveal: string, ...styles: stylex.StyleXStyles[]) => {
-	const attrs = stylex.attrs(...styles)
+	const attrs = stylex.props(...styles)
 	return { ...attrs, class: `${reveal} ${attrs.class ?? ''}`.trim() }
 }
 
@@ -411,15 +411,15 @@ function SwapCell(props: {
 
 function Sidebar(props: { ready?: boolean }) {
 	const row = (label: string, on: () => boolean) => (
-		<span {...stylex.attrs(s.navRow, on() && s.navOn)}>
-			<span {...stylex.attrs(s.dot)} />
+		<span {...stylex.props(s.navRow, on() && s.navOn)}>
+			<span {...stylex.props(s.dot)} />
 			<span {...text({ role: 'caption', tone: on() ? 'default' : 'muted' })}>
 				{label}
 			</span>
 		</span>
 	)
 	return (
-		<aside {...stylex.attrs(s.sidebar)}>
+		<aside {...stylex.props(s.sidebar)}>
 			<span {...text({ role: 'body', weight: 'semibold' })}>Tidepool</span>
 			<SwapCell
 				ready={props.ready}
@@ -427,7 +427,7 @@ function Sidebar(props: { ready?: boolean }) {
 					<div aria-hidden="true" {...withClass('reveal-items', s.nav)}>
 						<For each={[...nav, ...teams]}>
 							{(label) => (
-								<span {...stylex.attrs(s.navRow)}>
+								<span {...stylex.props(s.navRow)}>
 									<span {...skeleton({}, s.skIcon)} />
 									<span {...skeleton({ shape: 'line' }, s.sk10)} />
 									<span hidden>{label}</span>
@@ -448,7 +448,7 @@ function Sidebar(props: { ready?: boolean }) {
 
 function Stat(props: { label: string; value: string }) {
 	return (
-		<div {...stylex.attrs(s.stat)}>
+		<div {...stylex.props(s.stat)}>
 			<span {...text({ role: 'caption', tone: 'muted' })}>{props.label}</span>
 			<span {...text({ role: 'heading' })}>{props.value}</span>
 		</div>
@@ -463,10 +463,10 @@ function Threads(props: { ready?: boolean }) {
 				<div aria-hidden="true" {...withClass('reveal-items', s.threads)}>
 					<For each={threads}>
 						{() => (
-							<div {...stylex.attrs(s.thread)}>
+							<div {...stylex.props(s.thread)}>
 								<span {...skeleton({ shape: 'circle' }, s.skAvatar)} />
 								<span {...skeleton({ shape: 'line' }, s.skFrom)} />
-								<span {...stylex.attrs(s.subject)}>
+								<span {...stylex.props(s.subject)}>
 									<span {...skeleton({ shape: 'line' }, s.skRow)} />
 								</span>
 								<span {...skeleton({ shape: 'line' }, s.skTime)} />
@@ -479,8 +479,8 @@ function Threads(props: { ready?: boolean }) {
 			<div {...withClass('reveal-items', s.threads)}>
 				<For each={threads}>
 					{(t) => (
-						<div {...stylex.attrs(s.thread)}>
-							<span {...stylex.attrs(s.avatar)}>
+						<div {...stylex.props(s.thread)}>
+							<span {...stylex.props(s.avatar)}>
 								<span {...text({ role: 'caption', tone: 'muted' })}>
 									{t.initials}
 								</span>
@@ -522,11 +522,11 @@ function Threads(props: { ready?: boolean }) {
  */
 function AppScreen(props: { preset?: RevealPresetName; ready?: Ready }) {
 	return (
-		<div {...stylex.attrs(s.app)}>
+		<div {...stylex.props(s.app)}>
 			<Sidebar ready={props.ready?.sidebar} />
 			<main {...withClass(props.preset ?? '', s.main)}>
-				<div {...stylex.attrs(s.mainHead)}>
-					<div {...stylex.attrs(s.stack)}>
+				<div {...stylex.props(s.mainHead)}>
+					<div {...stylex.props(s.stack)}>
 						<span {...text({ role: 'title' })}>Inbox</span>
 						<span {...text({ role: 'caption', tone: 'muted' })}>
 							38 open, 5 waiting on you
@@ -542,7 +542,7 @@ function AppScreen(props: { preset?: RevealPresetName; ready?: Ready }) {
 							<SwapCell
 								ready={props.ready?.stats[i()]}
 								skeleton={
-									<div aria-hidden="true" {...stylex.attrs(s.stat)}>
+									<div aria-hidden="true" {...stylex.props(s.stat)}>
 										<span {...skeleton({ shape: 'line' }, s.sk14)} />
 										<span {...skeleton({ shape: 'line' }, s.sk16)} />
 									</div>
@@ -594,14 +594,14 @@ function LoadingApp(props: { preset: RevealPresetName }) {
 function LandingPage(props: { preset: RevealPresetName }) {
 	return (
 		<div>
-			<header {...stylex.attrs(s.siteHeader)}>
+			<header {...stylex.props(s.siteHeader)}>
 				<span {...text({ role: 'body', weight: 'semibold' })}>Tidepool</span>
 				<span {...text({ role: 'caption', tone: 'muted' })}>
 					Product · Pricing · Sign in
 				</span>
 			</header>
 			<div {...withClass(props.preset, s.siteBody)}>
-				<section {...stylex.attrs(s.hero)}>
+				<section {...stylex.props(s.hero)}>
 					<span {...text({ role: 'caption', tone: 'muted' })}>
 						The shared inbox for support teams
 					</span>
@@ -609,19 +609,19 @@ function LandingPage(props: { preset: RevealPresetName }) {
 					<p {...text({ role: 'subtitle', tone: 'muted' })}>
 						Claim a thread, reply together, and see who is waiting on you.
 					</p>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<span {...button({ variant: 'primary' })}>Start free</span>
 						<span {...button({ variant: 'secondary' })}>Book a demo</span>
 					</div>
 					{/* On screen at first paint, so it belongs to the hero: it plays on
 					    load with the copy instead of waiting half revealed for a scroll. */}
-					<div {...stylex.attrs(s.shot)}>
-						<div aria-hidden="true" {...stylex.attrs(s.shotInner)}>
+					<div {...stylex.props(s.shot)}>
+						<div aria-hidden="true" {...stylex.props(s.shotInner)}>
 							<AppScreen />
 						</div>
 					</div>
 				</section>
-				<section {...stylex.attrs(s.features)}>
+				<section {...stylex.props(s.features)}>
 					<For each={features}>
 						{(f) => (
 							<div {...withClass('reveal-scroll', s.feature)}>
@@ -633,10 +633,10 @@ function LandingPage(props: { preset: RevealPresetName }) {
 						)}
 					</For>
 				</section>
-				<section {...stylex.attrs(s.numbers)}>
+				<section {...stylex.props(s.numbers)}>
 					<For each={numbers}>
 						{(n) => (
-							<div {...stylex.attrs(s.stack)}>
+							<div {...stylex.props(s.stack)}>
 								<span {...text({ role: 'heading' })}>{n.value}</span>
 								<span {...text({ role: 'caption', tone: 'muted' })}>
 									{n.label}
@@ -645,7 +645,7 @@ function LandingPage(props: { preset: RevealPresetName }) {
 						)}
 					</For>
 				</section>
-				<section {...stylex.attrs(s.quote)}>
+				<section {...stylex.props(s.quote)}>
 					<p {...text({ role: 'heading' })}>
 						“First reply went from 6 hours to 40 minutes. Nobody answers the
 						same customer twice.”
@@ -654,7 +654,7 @@ function LandingPage(props: { preset: RevealPresetName }) {
 						Ana Lima, Head of Support, Northwind
 					</span>
 				</section>
-				<section {...stylex.attrs(s.plans)}>
+				<section {...stylex.props(s.plans)}>
 					<For each={plans}>
 						{(plan) => (
 							<div {...withClass('reveal-scroll', s.plan)}>
@@ -669,12 +669,12 @@ function LandingPage(props: { preset: RevealPresetName }) {
 						)}
 					</For>
 				</section>
-				<section {...stylex.attrs(s.closing)}>
+				<section {...stylex.props(s.closing)}>
 					<h4 {...text({ role: 'heading' })}>Answer once.</h4>
 					<span {...button({ variant: 'primary' })}>Start free</span>
 				</section>
 			</div>
-			<footer {...stylex.attrs(s.siteFooter)}>
+			<footer {...stylex.props(s.siteFooter)}>
 				<span {...text({ role: 'caption', tone: 'muted' })}>© Tidepool</span>
 				<span {...text({ role: 'caption', tone: 'muted' })}>
 					Privacy · Terms
@@ -690,7 +690,7 @@ function LandingPage(props: { preset: RevealPresetName }) {
 
 function Spec(props: { label: string; value: string }) {
 	return (
-		<div {...stylex.attrs(s.spec)}>
+		<div {...stylex.props(s.spec)}>
 			<span {...text({ role: 'caption', tone: 'muted' })}>{props.label}</span>
 			<span {...text({ role: 'caption' }, s.mono)}>{props.value}</span>
 		</div>
@@ -706,7 +706,7 @@ function Specs(props: { name: RevealPresetName }) {
 			scrollStart?: number
 		}
 	return (
-		<div data-testid="reveal-specs" {...stylex.attrs(s.specs)}>
+		<div data-testid="reveal-specs" {...stylex.props(s.specs)}>
 			<Spec label="Class" value={`.${props.name}`} />
 			<Spec label="Spring" value={`spring.${p().spring}`} />
 			<Spec label="Rise" value={p().distance ? `${p().distance}px` : 'None'} />
@@ -727,8 +727,8 @@ function Window(props: {
 	const [run, setRun] = createSignal(0)
 	let scroller: HTMLDivElement | undefined
 	return (
-		<div {...stylex.attrs(s.window)}>
-			<div {...stylex.attrs(s.bar)}>
+		<div {...stylex.props(s.window)}>
+			<div {...stylex.props(s.bar)}>
 				<span {...text({ role: 'caption', tone: 'muted' })}>
 					Scroll the page
 				</span>
@@ -800,14 +800,14 @@ export const Swap = previewStory(() => {
 	const [ready, setReady] = createSignal(false)
 	return (
 		<div>
-			<div {...stylex.attrs(s.cardRow)}>
+			<div {...stylex.props(s.cardRow)}>
 				<div {...withClass('reveal-swap', s.cell)} data-testid="reveal-swap">
-					<div aria-hidden="true" {...stylex.attrs(s.card)}>
+					<div aria-hidden="true" {...stylex.props(s.card)}>
 						<span {...skeleton({ shape: 'line' }, s.sk14)} />
 						<span {...skeleton({ shape: 'line' }, s.sk16)} />
 					</div>
 					<Show when={ready()}>
-						<div {...stylex.attrs(s.card)}>
+						<div {...stylex.props(s.card)}>
 							<span {...text({ role: 'caption', tone: 'muted' })}>
 								First reply
 							</span>
@@ -841,8 +841,8 @@ export const Items = previewStory(() => {
 					>
 						<For each={threads}>
 							{(t) => (
-								<div {...stylex.attrs(s.listRow)}>
-									<span {...stylex.attrs(s.avatar)}>
+								<div {...stylex.props(s.listRow)}>
+									<span {...stylex.props(s.avatar)}>
 										<span {...text({ role: 'caption', tone: 'muted' })}>
 											{t.initials}
 										</span>
@@ -873,11 +873,11 @@ const railSections = ['Overview', 'Features', 'Numbers', 'Pricing']
  */
 export const FixedInHero = previewStory(() => (
 	<main {...withClass('reveal-landing-subtle', s.fixedPage)}>
-		<section {...stylex.attrs(s.fixedHero)}>
+		<section {...stylex.props(s.fixedHero)}>
 			<nav
 				aria-label="On this page"
 				data-testid="reveal-fixed-rail"
-				{...stylex.attrs(s.fixedRail)}
+				{...stylex.props(s.fixedRail)}
 			>
 				<For each={railSections}>
 					{(label, i) => (
@@ -902,7 +902,7 @@ export const FixedInHero = previewStory(() => (
 				Scroll down: the fixed rail inside the hero stays pinned to the viewport
 				while later sections enter and leave on scroll.
 			</p>
-			<div data-testid="reveal-hero-card" {...stylex.attrs(s.fixedBlock)}>
+			<div data-testid="reveal-hero-card" {...stylex.props(s.fixedBlock)}>
 				<span {...text({ role: 'heading' })}>Hero preview</span>
 				<span {...text({ role: 'body', tone: 'muted' })}>
 					The hero plays on load without leaving a transform on the first
@@ -914,7 +914,7 @@ export const FixedInHero = previewStory(() => (
 			{(title, i) => (
 				<section
 					data-testid={i() === 0 ? 'reveal-later-section' : undefined}
-					{...stylex.attrs(s.fixedBlock)}
+					{...stylex.props(s.fixedBlock)}
 				>
 					<h3 {...text({ role: 'heading' })}>{title}</h3>
 					<p {...text({ role: 'body', tone: 'muted' })}>

@@ -132,20 +132,20 @@ export const Raised = reviewStory(
 	() => {
 		const tile = card({ surface: 'raised' })
 		return (
-			<div data-testid="raised-cards" {...stylex.attrs(raisedLayout.stack)}>
-				<div {...stylex.attrs(raisedLayout.grid)}>
+			<div data-testid="raised-cards" {...stylex.props(raisedLayout.stack)}>
+				<div {...stylex.props(raisedLayout.grid)}>
 					<section data-key="freeform-stat" {...tile.root()}>
-						<span {...stylex.attrs(raisedLayout.statLabel)}>Stops routed</span>
-						<span {...stylex.attrs(raisedLayout.statValue)}>1,420</span>
+						<span {...stylex.props(raisedLayout.statLabel)}>Stops routed</span>
+						<span {...stylex.props(raisedLayout.statValue)}>1,420</span>
 					</section>
 					<Card surface="raised" size="compact" data-key="compact-tile">
-						<span {...stylex.attrs(raisedLayout.statLabel)}>Avg savings</span>
-						<span {...stylex.attrs(raisedLayout.statValue)}>18.4%</span>
+						<span {...stylex.props(raisedLayout.statLabel)}>Avg savings</span>
+						<span {...stylex.props(raisedLayout.statValue)}>18.4%</span>
 					</Card>
 				</div>
 				<Card surface="raised" data-key="freeform-form">
-					<h3 {...stylex.attrs(raisedLayout.heading)}>Route settings</h3>
-					<p {...stylex.attrs(raisedLayout.copy)}>
+					<h3 {...stylex.props(raisedLayout.heading)}>Route settings</h3>
+					<p {...stylex.props(raisedLayout.copy)}>
 						Free-form content sits inside a raised surface with no Card parts.
 					</p>
 					<div>
@@ -165,8 +165,8 @@ export const Raised = reviewStory(
 					onClick={() => {}}
 					data-key="interactive-raised"
 				>
-					<h3 {...stylex.attrs(raisedLayout.heading)}>Interactive tile</h3>
-					<p {...stylex.attrs(raisedLayout.copy)}>
+					<h3 {...stylex.props(raisedLayout.heading)}>Interactive tile</h3>
+					<p {...stylex.props(raisedLayout.copy)}>
 						Keeps its shadow2 elevation at rest and adds the hover wash on
 						pointer hover.
 					</p>
@@ -204,7 +204,7 @@ export const Raised = reviewStory(
 
 export const InlineMedia = reviewStory(
 	() => (
-		<div {...stylex.attrs(raisedLayout.stack)}>
+		<div {...stylex.props(raisedLayout.stack)}>
 			<Card orientation="inline" data-key="info">
 				<CardMedia data-testid="media" icon={IconShield} accent />
 				<CardHeader>
@@ -235,7 +235,7 @@ export const InlineMedia = reviewStory(
 
 export const FramedMedia = reviewStory(
 	() => (
-		<div {...stylex.attrs(raisedLayout.stack)}>
+		<div {...stylex.props(raisedLayout.stack)}>
 			<CardGroup orientation="inline" separated border="outlined">
 				<Card
 					data-key="group-hover"

@@ -24,8 +24,8 @@ const frameworks = [
 export default function ComboboxStates() {
 	const [framework, setFramework] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.column)}>
 				<Combobox
 					items={frameworks}
 					value={framework()}
@@ -39,7 +39,7 @@ export default function ComboboxStates() {
 					<ComboboxContent />
 				</Combobox>
 			</div>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Combobox items={frameworks} disabled>
 					<ComboboxInput aria-label="Disabled" placeholder="Disabled" />
 					<ComboboxContent />

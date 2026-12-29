@@ -35,11 +35,11 @@ const labels = {
 
 export default function BannerStatuses() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={['low', 'high'] as const}>
 				{(contrast) => (
-					<div {...stylex.attrs(s.column)}>
-						<span {...stylex.attrs(s.label)}>
+					<div {...stylex.props(s.column)}>
+						<span {...stylex.props(s.label)}>
 							{contrast === 'low' ? 'Low contrast' : 'High contrast'}
 						</span>
 						<For each={statuses}>

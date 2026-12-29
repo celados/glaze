@@ -53,7 +53,7 @@ export function TreeDefault(props: { collapsed?: boolean }) {
 	const [value, setValue] = createSignal<string | null>('app/page.tsx')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Tree
 					aria-label="Files"
 					items={files}
@@ -89,7 +89,7 @@ export function TreeMultiple() {
 	const [value, setValue] = createSignal<string[]>(['package.json'])
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Tree
 					aria-label="Files"
 					mode="multiple"
@@ -125,8 +125,8 @@ export function TreeControllerCase() {
 	const tree = createTreeController()
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
-				<div {...stylex.attrs(styles.stage)}>
+			<div {...stylex.props(styles.column)}>
+				<div {...stylex.props(styles.stage)}>
 					<button
 						type="button"
 						onClick={() => tree.expandAll()}
@@ -170,7 +170,7 @@ export function TreeCheckable() {
 	const [checked, setChecked] = createSignal<string[]>(['react'])
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Tree
 					aria-label="Stack"
 					items={stack}
@@ -241,7 +241,7 @@ export function TreeNative() {
 	const [keys, setKeys] = createSignal(0)
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Tree aria-label="Native">
 					<TreeItem
 						value="readme"

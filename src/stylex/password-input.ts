@@ -8,7 +8,6 @@ import type { ControlVariant } from './control-frame'
 
 import { passwordInputStyles as s } from '../styles/password-input.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 import { controlFrameStyleList } from './control-frame'
 
 // `@celados/glaze/stylex/password-input`: the Password Input look, one
@@ -88,6 +87,6 @@ export function passwordInputStyle(
 	const list = passwordInputStyleList(options)
 	const parts = {} as Record<PasswordInputPart, PasswordInputPartStyle>
 	for (const part of Object.keys(list) as PasswordInputPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

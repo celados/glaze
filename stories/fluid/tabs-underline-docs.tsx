@@ -67,7 +67,7 @@ function Frame(props: {
 }) {
 	return (
 		<div style={{ width: `${props.width ?? 560}px` }}>
-			<div {...stylex.attrs(s.column)}>{props.children}</div>
+			<div {...stylex.props(s.column)}>{props.children}</div>
 		</div>
 	)
 }
@@ -91,7 +91,7 @@ export function TabsUnderlineExample(props: { icons?: boolean }) {
 				<For each={items}>
 					{(item) => (
 						<TabsPanel value={item.value}>
-							<p {...stylex.attrs(s.panel)} style={{ 'padding-top': '16px' }}>
+							<p {...stylex.props(s.panel)} style={{ 'padding-top': '16px' }}>
 								{item.label} content.
 							</p>
 						</TabsPanel>
@@ -153,7 +153,7 @@ function DataTable(props: {
 export function TabsUnderlinePageExample() {
 	return (
 		<Frame width={640}>
-			<h2 {...stylex.attrs(s.heading)}>Workspace settings</h2>
+			<h2 {...stylex.props(s.heading)}>Workspace settings</h2>
 			<Tabs variant="underline" defaultValue="members">
 				<TabsList aria-label="Workspace settings">
 					<TabsTab value="members" label="Members" icon={IconUsers} />
@@ -204,7 +204,7 @@ export function TabsVariantSwitchExample() {
 	const [value, setValue] = createSignal('overview')
 	return (
 		<Frame>
-			<div {...stylex.attrs(s.row)} data-testid="variant-switch">
+			<div {...stylex.props(s.row)} data-testid="variant-switch">
 				<For each={variants}>
 					{(name) => (
 						<button
@@ -234,7 +234,7 @@ export function TabsVariantSwitchExample() {
 					</For>
 				</TabsList>
 			</Tabs>
-			<p {...stylex.attrs(s.caption)}>
+			<p {...stylex.props(s.caption)}>
 				{variant()} · {value()}
 			</p>
 		</Frame>

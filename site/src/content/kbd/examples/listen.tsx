@@ -32,14 +32,14 @@ export default function KbdListen() {
 
 	return (
 		<div
-			{...stylex.attrs(s.column)}
+			{...stylex.props(s.column)}
 			onFocusIn={() => shortcuts.setScope('draft', true)}
 			onFocusOut={(event) => {
 				if (!event.currentTarget.contains(event.relatedTarget as Node | null))
 					shortcuts.setScope('draft', false)
 			}}
 		>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<input
 					value="Release notes, December"
 					aria-label="Title"

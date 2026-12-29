@@ -28,7 +28,7 @@ export function Kbd(props: { children: JSX.Element }) {
 /** The muted line under a tile's surface that names its keys. */
 export function Hint(props: { children: JSX.Element; 'aria-live'?: 'polite' }) {
 	return (
-		<p aria-live={props['aria-live']} {...stylex.attrs(s.hint)}>
+		<p aria-live={props['aria-live']} {...stylex.props(s.hint)}>
 			{props.children}
 		</p>
 	)

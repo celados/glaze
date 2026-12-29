@@ -57,7 +57,7 @@ function MessageActions(props: { from: 'user' | 'assistant' }) {
 export function ChatMessageConversationExample() {
 	return (
 		<div style={frame()} data-docs-frame>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<For each={chatMessageConversation}>
 					{(message) => (
 						<ChatMessage
@@ -78,7 +78,7 @@ export function ChatMessageConversationExample() {
 export function ChatMessageRolesExample() {
 	return (
 		<div style={frame()} data-docs-frame>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<ChatMessage from="user">Right-aligned accent bubble.</ChatMessage>
 				<ChatMessage from="assistant">Left-aligned, no background.</ChatMessage>
 			</div>
@@ -90,7 +90,7 @@ export function ChatMessageRolesExample() {
 export function ChatMessageHistoryExample() {
 	return (
 		<div style={frame()} data-docs-frame>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<ChatMessage from="user" entrance={false}>
 					Already in the transcript.
 				</ChatMessage>
@@ -115,7 +115,7 @@ const portrait = (() => {
 export function ChatMessageAttachmentsExample() {
 	return (
 		<div style={frame()} data-docs-frame>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<ChatMessage from="user" files={[portrait]}>
 					Can you use this as my new avatar?
 				</ChatMessage>
@@ -146,7 +146,7 @@ const remoteFiles: RemoteFile[] = [
 export function ChatMessageRemoteFilesExample() {
 	return (
 		<div style={frame()} data-docs-frame>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<ChatMessage from="user" files={remoteFiles}>
 					Loaded back from a saved conversation.
 				</ChatMessage>

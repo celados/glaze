@@ -53,7 +53,7 @@ export default function Nights() {
 		return date
 	}
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<NumberInput value={nights()} onValueChange={setNights} min={1} max={21}>
 				<NumberInputGroup styles={s.group}>
 					<NumberInputControl aria-label="Nights" styles={s.control} />
@@ -61,10 +61,10 @@ export default function Nights() {
 					<NumberInputIncrement aria-label="One more night" />
 				</NumberInputGroup>
 			</NumberInput>
-			<span {...stylex.attrs(s.unit)}>
+			<span {...stylex.props(s.unit)}>
 				{nights() === 1 ? 'night' : 'nights'}
 			</span>
-			<p {...stylex.attrs(s.dates)}>
+			<p {...stylex.props(s.dates)}>
 				{shortDate(checkIn)} → {nights() ? shortDate(checkOut()) : '…'}
 			</p>
 		</div>

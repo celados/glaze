@@ -33,7 +33,7 @@ export default function TourStatusExample() {
 		},
 	})
 	return (
-		<div {...stylex.attrs(c.row)}>
+		<div {...stylex.props(c.row)}>
 			<Button
 				variant="secondary"
 				label="Show me around"
@@ -46,7 +46,7 @@ export default function TourStatusExample() {
 				variant="tertiary"
 				label="Search"
 			/>
-			<span {...stylex.attrs(c.status)}>Tour: {status()}</span>
+			<span {...stylex.props(c.status)}>Tour: {status()}</span>
 			<Tour tour={tour} labels={{ finish: 'Done', skip: 'Not now' }} />
 		</div>
 	)

@@ -24,7 +24,7 @@ export default function CollapsibleControlled() {
 	const codes = createCollapsibleController()
 	const [open, setOpen] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' }, s.toggle)}
@@ -35,7 +35,7 @@ export default function CollapsibleControlled() {
 			<Collapsible open={open()} onOpenChange={setOpen} controller={codes}>
 				<CollapsibleTrigger label="Recovery codes" />
 				<CollapsiblePanel>
-					<p {...stylex.attrs(s.codes)}>7KQ2-M9XD · P4TR-8HZC · L2WN-5QJA</p>
+					<p {...stylex.props(s.codes)}>7KQ2-M9XD · P4TR-8HZC · L2WN-5QJA</p>
 				</CollapsiblePanel>
 			</Collapsible>
 		</div>

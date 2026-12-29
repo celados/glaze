@@ -39,7 +39,7 @@ function StatefulLetters(props: { value: JSX.Element }) {
 			<Show when={!isString(props.value)}>{props.value}</Show>
 			<For each={letters()}>
 				{(character) => (
-					<span data-stateful-letter {...stylex.attrs(s.statefulLetter)}>
+					<span data-stateful-letter {...stylex.props(s.statefulLetter)}>
 						{character}
 					</span>
 				)}
@@ -52,12 +52,12 @@ function StatefulText(props: { value: JSX.Element }) {
 	return (
 		<>
 			<Show when={isString(props.value)}>
-				<span {...stylex.attrs(s.statefulSrOnly)}>{props.value}</span>
+				<span {...stylex.props(s.statefulSrOnly)}>{props.value}</span>
 			</Show>
 			<span
 				aria-hidden={isString(props.value) ? 'true' : undefined}
 				data-current-text
-				{...stylex.attrs(s.statefulText)}
+				{...stylex.props(s.statefulText)}
 			>
 				<StatefulLetters value={props.value} />
 			</span>
@@ -129,18 +129,18 @@ export function StatefulButton(props: StatefulButtonProps) {
 			<span
 				data-stateful-content
 				aria-live="polite"
-				{...stylex.attrs(s.statefulContent)}
+				{...stylex.props(s.statefulContent)}
 			>
 				<Show when={state() === 'loading'}>
 					<span
 						data-stateful-icon
 						data-icon-key="loading"
 						data-icon-position="left"
-						{...stylex.attrs(s.statefulIconSlot)}
+						{...stylex.props(s.statefulIconSlot)}
 					>
 						<IconLoaderCircle
 							aria-hidden="true"
-							{...stylex.attrs(s.statefulSpinner)}
+							{...stylex.props(s.statefulSpinner)}
 						/>
 					</span>
 				</Show>
@@ -149,9 +149,9 @@ export function StatefulButton(props: StatefulButtonProps) {
 						data-stateful-icon
 						data-icon-key="success"
 						data-icon-position="left"
-						{...stylex.attrs(s.statefulIconSlot)}
+						{...stylex.props(s.statefulIconSlot)}
 					>
-						<IconCheck aria-hidden="true" {...stylex.attrs(s.statefulGlyph)} />
+						<IconCheck aria-hidden="true" {...stylex.props(s.statefulGlyph)} />
 					</span>
 				</Show>
 				<Show when={state() === 'error'}>
@@ -159,16 +159,16 @@ export function StatefulButton(props: StatefulButtonProps) {
 						data-stateful-icon
 						data-icon-key="error"
 						data-icon-position="left"
-						{...stylex.attrs(s.statefulIconSlot)}
+						{...stylex.props(s.statefulIconSlot)}
 					>
-						<IconX aria-hidden="true" {...stylex.attrs(s.statefulGlyph)} />
+						<IconX aria-hidden="true" {...stylex.props(s.statefulGlyph)} />
 					</span>
 				</Show>
-				<span data-stateful-text-slot {...stylex.attrs(s.statefulTextSlot)}>
+				<span data-stateful-text-slot {...stylex.props(s.statefulTextSlot)}>
 					<span
 						aria-hidden="true"
 						data-stateful-measure
-						{...stylex.attrs(s.statefulMeasure)}
+						{...stylex.props(s.statefulMeasure)}
 					>
 						<StatefulLetters value={text()} />
 					</span>
@@ -181,7 +181,7 @@ export function StatefulButton(props: StatefulButtonProps) {
 							data-stateful-icon
 							data-icon-key="idle"
 							data-icon-position={props.iconPosition ?? 'right'}
-							{...stylex.attrs(
+							{...stylex.props(
 								s.statefulIconSlot,
 								props.iconPosition === 'left' && s.statefulIconLeft,
 							)}

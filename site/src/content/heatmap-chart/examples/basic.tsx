@@ -10,7 +10,7 @@ import '@celados/glaze/chart.css'
 
 export default function HeatmapChartBasic() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<HeatmapInteractionProvider>
 				<HeatmapInteractionBoundary>
 					<HeatmapChart

@@ -37,7 +37,7 @@ const rows: [string, string[]][] = [
 
 /** Single keys and combinations. */
 export const Default = previewStory(() => (
-	<div {...stylex.attrs(s.list)}>
+	<div {...stylex.props(s.list)}>
 		<For each={rows}>
 			{([label, keys]) => (
 				<>
@@ -73,7 +73,7 @@ const shortcuts: [string, string | readonly string[]][] = [
  * draws its caps as given. Symbol keys in the sans face.
  */
 export const Shortcuts = previewStory(() => (
-	<div {...stylex.attrs(s.list)}>
+	<div {...stylex.props(s.list)}>
 		<For each={shortcuts}>
 			{([label, keys]) => (
 				<>

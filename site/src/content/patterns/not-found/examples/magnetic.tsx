@@ -6,7 +6,7 @@ const s = stylex.create({ full: { width: '100%' } })
 
 export default function NotFoundMagneticExample() {
 	return (
-		<div {...stylex.attrs(s.full)}>
+		<div {...stylex.props(s.full)}>
 			<NotFoundMagnetic />
 		</div>
 	)

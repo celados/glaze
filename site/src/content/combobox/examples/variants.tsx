@@ -25,9 +25,9 @@ export default function ComboboxVariants() {
 	const [bordered, setBordered] = createSignal<string | null>(null)
 	const [borderless, setBorderless] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			{/* Bordered (default): framed at rest. */}
-			<div {...stylex.attrs(s.field)}>
+			<div {...stylex.props(s.field)}>
 				<Combobox
 					items={frameworks}
 					value={bordered()}
@@ -38,7 +38,7 @@ export default function ComboboxVariants() {
 				</Combobox>
 			</div>
 			{/* Borderless: invisible at rest. */}
-			<div {...stylex.attrs(s.field)}>
+			<div {...stylex.props(s.field)}>
 				<Combobox
 					items={frameworks}
 					value={borderless()}

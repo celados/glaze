@@ -120,7 +120,7 @@ export function SidebarMenu(props: SidebarMenuProps) {
 		}
 	})
 	const attrs = () =>
-		stylex.attrs(props.size && sizes[props.size], s.menu, props.styles)
+		stylex.props(props.size && sizes[props.size], s.menu, props.styles)
 	return (
 		<MenuScopeContext
 			value={{
@@ -193,7 +193,7 @@ export type SidebarMenuItemProps = Omit<
 export function SidebarMenuItem(props: SidebarMenuItemProps) {
 	const { state, setRow } = createItemState(false)
 	const native = omit(props, 'class', 'styles', 'children')
-	const attrs = () => stylex.attrs(itemMarker, s.item, s.itemRow, props.styles)
+	const attrs = () => stylex.props(itemMarker, s.item, s.itemRow, props.styles)
 	return (
 		<MenuItemContext value={state}>
 			<li
@@ -213,7 +213,7 @@ export function SidebarMenuSubItem(props: SidebarMenuItemProps) {
 	const { state, setRow } = createItemState(true)
 	const native = omit(props, 'class', 'styles', 'children')
 	const attrs = () =>
-		stylex.attrs(subItemMarker, s.item, s.subItemRow, props.styles)
+		stylex.props(subItemMarker, s.item, s.subItemRow, props.styles)
 	return (
 		<MenuItemContext value={state}>
 			<li
@@ -273,7 +273,7 @@ export function MenuRowLabel(props: {
 			when={parts().label}
 			fallback={
 				<span
-					{...stylex.attrs(
+					{...stylex.props(
 						s.plainLabel,
 						props.lit && s.plainLabelLit,
 						view.railed && s.labelRail,
@@ -285,14 +285,14 @@ export function MenuRowLabel(props: {
 				</span>
 			}
 		>
-			<span {...stylex.attrs(s.labelBox, view.railed && s.labelRail)}>
+			<span {...stylex.props(s.labelBox, view.railed && s.labelRail)}>
 				{/* Ghost: reserves width at the heaviest weight, hidden from AT. */}
-				<span aria-hidden="true" {...stylex.attrs(s.labelCell, s.ghost)}>
+				<span aria-hidden="true" {...stylex.props(s.labelCell, s.ghost)}>
 					{parts().label}
 				</span>
 				{/* Visible: animates between weights in the same cell. */}
 				<span
-					{...stylex.attrs(
+					{...stylex.props(
 						s.labelCell,
 						s.visible,
 						props.lit && s.visibleLit,
@@ -355,7 +355,7 @@ function gutterVars(item: ItemState | null) {
 export function RowGlyph(props: { icon: IconComponent; lit: boolean }) {
 	const Icon = dynamic(() => props.icon)
 	// Plain props, read where the icon renders them: a spread of a fresh
-	// `stylex.attrs()` object re-ran for every row whenever any row lit.
+	// `stylex.props()` object re-ran for every row whenever any row lit.
 	return (
 		<Icon
 			strokeWidth={props.lit ? 2 : 1.5}
@@ -378,8 +378,8 @@ function RowIcon(props: { icon: IconComponent | JSX.Element; lit: boolean }) {
 		</Show>
 	)
 }
-const glyphRest = stylex.attrs(s.icon).class
-const glyphLit = stylex.attrs(s.icon, s.iconLit).class
+const glyphRest = stylex.props(s.icon).class
+const glyphLit = stylex.props(s.icon, s.iconLit).class
 
 // ─── SidebarMenuButton ───────────────────────────────────────────────────────
 
@@ -487,7 +487,7 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
 		},
 	}
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			menuButtonMarker,
 			s.button,
 			props.size === 'sm' && s.buttonSm,
@@ -522,9 +522,9 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
 				when={props.icon}
 				fallback={
 					<Show when={dot()}>
-						<span {...stylex.attrs(s.dotBox)}>
+						<span {...stylex.props(s.dotBox)}>
 							<span
-								{...stylex.attrs(
+								{...stylex.props(
 									s.dot,
 									view.dotFilled
 										? view.lit
@@ -543,14 +543,14 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
 			</Show>
 			<Show when={props.description} fallback={label()}>
 				{(description) => (
-					<span {...stylex.attrs(s.textStack)}>
+					<span {...stylex.props(s.textStack)}>
 						{label()}
 						{/* Hidden from the name, read as the description through the
 						    button's aria-describedby. */}
 						<span
 							id={descriptionId}
 							aria-hidden="true"
-							{...stylex.attrs(
+							{...stylex.props(
 								s.description,
 								view.lit && s.descriptionLit,
 								view.railed && s.labelRail,
@@ -562,10 +562,10 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
 				)}
 			</Show>
 			<Show when={props.trailing}>
-				{(trailing) => <span {...stylex.attrs(s.trailing)}>{trailing()}</span>}
+				{(trailing) => <span {...stylex.props(s.trailing)}>{trailing()}</span>}
 			</Show>
 			<Show when={props.status === 'unread'}>
-				<span {...stylex.attrs(s.srOnly)}>, unread</span>
+				<span {...stylex.props(s.srOnly)}>, unread</span>
 			</Show>
 		</>
 	)
@@ -671,7 +671,7 @@ export function SidebarMenuAction(props: SidebarMenuActionProps) {
 		},
 	}
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			menuActionMarker,
 			s.action,
 			cluster ? s.actionFlow : view.sub ? s.actionPlacedSub : s.actionPlaced,
@@ -696,7 +696,7 @@ export function SidebarMenuAction(props: SidebarMenuActionProps) {
 	})
 	const inner = () => (
 		<Show when={props.icon} fallback={props.children}>
-			<Icon strokeWidth={1.5} {...stylex.attrs(s.actionIcon)} />
+			<Icon strokeWidth={1.5} {...stylex.props(s.actionIcon)} />
 		</Show>
 	)
 	const Icon = dynamic(() => props.icon)
@@ -747,7 +747,7 @@ export function SidebarMenuActions(props: SidebarMenuActionsProps) {
 		},
 	}
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			view.sub ? s.actionsSub : s.actions,
 			props.showOnHover && (view.sub ? s.actionsRevealSub : s.actionsReveal),
 			view.railed && s.railHidden,
@@ -797,7 +797,7 @@ export function SidebarMenuBadge(props: SidebarMenuBadgeProps) {
 		return () => item?.setHasBadge(false)
 	})
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.badge,
 			view.lit && s.badgeLit,
 			view.railed && s.railHidden,
@@ -845,7 +845,7 @@ export function SidebarMenuSkeleton(props: SidebarMenuSkeletonProps) {
 			return rail.collapsed
 		},
 	}
-	const attrs = () => stylex.attrs(s.skeleton, props.styles)
+	const attrs = () => stylex.props(s.skeleton, props.styles)
 	return (
 		<div
 			{...native}
@@ -902,13 +902,13 @@ export function SidebarMenuSub(props: SidebarMenuSubProps) {
 	const rail = useIconRail()
 	const open = createMemo(() => (props.open ?? true) && !rail.collapsed)
 	void scope
-	const attrs = () => stylex.attrs(s.sub, props.styles)
+	const attrs = () => stylex.props(s.sub, props.styles)
 	// UI SDK's Collapsible, controlled by `open`: the panel animates its measured
 	// height and unmounts the rows while closed, so they leave the hover and the
 	// keyboard order with it.
 	return (
 		<Collapsible open={open()} data-slot="sidebar-menu-sub-wrapper">
-			<CollapsiblePanel {...stylex.attrs(s.subWrapper)}>
+			<CollapsiblePanel {...stylex.props(s.subWrapper)}>
 				<ul
 					{...native}
 					data-sidebar="menu-sub"
@@ -951,7 +951,7 @@ export function SidebarMenuSubButton(props: SidebarMenuSubButtonProps) {
 	)
 	const lit = () => !!props.isActive || (item?.isHovered() ?? false)
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.subButton,
 			props.size === 'sm' && s.subButtonSm,
 			props.isActive && s.buttonActive,

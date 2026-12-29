@@ -200,9 +200,9 @@ export default function Sidebar() {
 
 	return (
 		<div {...surface({ level: 2 }, s.side)}>
-			<div {...stylex.attrs(s.ws)}>
-				<span {...stylex.attrs(s.wsName)}>Northwind</span>
-				<span {...stylex.attrs(s.muted)}>Pro workspace</span>
+			<div {...stylex.props(s.ws)}>
+				<span {...stylex.props(s.wsName)}>Northwind</span>
+				<span {...stylex.props(s.muted)}>Pro workspace</span>
 			</div>
 			<NavigationMenu
 				aria-label="Workspace"
@@ -232,11 +232,11 @@ export default function Sidebar() {
 					collisionPadding={12}
 				/>
 			</NavigationMenu>
-			<div {...stylex.attrs(s.user)}>
+			<div {...stylex.props(s.user)}>
 				<Avatar initials="DA" />
-				<span {...stylex.attrs(s.userText)}>
-					<span {...stylex.attrs(s.userName)}>Diego Alvarez</span>
-					<span {...stylex.attrs(s.muted)}>Owner</span>
+				<span {...stylex.props(s.userText)}>
+					<span {...stylex.props(s.userName)}>Diego Alvarez</span>
+					<span {...stylex.props(s.muted)}>Owner</span>
 				</span>
 			</div>
 		</div>
@@ -258,8 +258,8 @@ function SideLink(props: {
 				current={props.active === props.link.id}
 				onClick={props.go(props.link.id)}
 			>
-				<span {...stylex.attrs(s.triggerIcon)}>
-					<Icon aria-hidden="true" {...stylex.attrs(s.glyph)} />
+				<span {...stylex.props(s.triggerIcon)}>
+					<Icon aria-hidden="true" {...stylex.props(s.glyph)} />
 				</span>
 				{props.link.label}
 			</RailLink>
@@ -284,14 +284,14 @@ function SideSection(props: {
 						: undefined
 				}
 			>
-				<span {...stylex.attrs(s.triggerIcon)}>
-					<Icon aria-hidden="true" {...stylex.attrs(s.glyph)} />
+				<span {...stylex.props(s.triggerIcon)}>
+					<Icon aria-hidden="true" {...stylex.props(s.glyph)} />
 				</span>
 				{props.section.label}
-				<IconChevronRight aria-hidden="true" {...stylex.attrs(s.caret)} />
+				<IconChevronRight aria-hidden="true" {...stylex.props(s.caret)} />
 			</NavigationMenuTrigger>
 			<NavigationMenuContent styles={s.panel}>
-				<p {...stylex.attrs(s.panelTitle)}>{props.section.label}</p>
+				<p {...stylex.props(s.panelTitle)}>{props.section.label}</p>
 				<For each={props.section.items}>
 					{(item) => (
 						<NavigationMenuLink

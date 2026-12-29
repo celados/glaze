@@ -33,7 +33,7 @@ export default function AlertDialogPending() {
 				<AlertDialogDescription>
 					You lose access to its projects until someone invites you back.
 				</AlertDialogDescription>
-				<div {...stylex.attrs(s.footer)}>
+				<div {...stylex.props(s.footer)}>
 					<AlertDialogClose
 						render={(props) => (
 							<button {...props} {...button({ variant: 'ghost' })}>

@@ -209,19 +209,19 @@ const s = stylex.create({
 
 function WindowBody(props: { id: string }) {
 	return (
-		<Switch fallback={<p {...stylex.attrs(s.timer)}>24:59</p>}>
+		<Switch fallback={<p {...stylex.props(s.timer)}>24:59</p>}>
 			<Match when={props.id === 'reminders'}>
-				<ul {...stylex.attrs(s.todo)}>
-					<li {...stylex.attrs(s.item, s.done)} data-done="">
+				<ul {...stylex.props(s.todo)}>
+					<li {...stylex.props(s.item, s.done)} data-done="">
 						Renew passport
 					</li>
-					<li {...stylex.attrs(s.item)}>Call the vet</li>
+					<li {...stylex.props(s.item)}>Call the vet</li>
 				</ul>
 			</Match>
 			<Match when={props.id === 'console'}>
-				<p {...stylex.attrs(s.shell)}>
+				<p {...stylex.props(s.shell)}>
 					<span>$ npm run build</span>
-					<span {...stylex.attrs(s.ok)}>built in 1.84s</span>
+					<span {...stylex.props(s.ok)}>built in 1.84s</span>
 				</p>
 			</Match>
 		</Switch>
@@ -233,34 +233,34 @@ const windows = Object.entries(WINDOWS).map(([id, win]) => ({ id, ...win }))
 /** Move by the title bar, resize from any edge or corner; arrows move, the grip resizes by keys. */
 export default function WindowsDemo() {
 	return (
-		<DesktopParts.Root {...stylex.attrs(s.desk)}>
+		<DesktopParts.Root {...stylex.props(s.desk)}>
 			{(state) => (
 				<>
-					<p {...stylex.attrs(s.menu)}>
+					<p {...stylex.props(s.menu)}>
 						<strong>{WINDOWS[state.active].title}</strong>
-						<span {...stylex.attrs(s.size)}>
+						<span {...stylex.props(s.size)}>
 							{state.w} × {state.h}
 						</span>
 					</p>
-					<DesktopParts.Area {...stylex.attrs(s.area)}>
+					<DesktopParts.Area {...stylex.props(s.area)}>
 						<For each={windows}>
 							{(win) => (
-								<DesktopParts.Window value={win.id} {...stylex.attrs(s.win)}>
+								<DesktopParts.Window value={win.id} {...stylex.props(s.win)}>
 									<DesktopParts.Titlebar
 										value={win.id}
-										{...stylex.attrs(s.title)}
+										{...stylex.props(s.title)}
 									>
-										<span {...stylex.attrs(s.lights)} aria-hidden="true">
-											<span {...stylex.attrs(s.light, s.red)} />
-											<span {...stylex.attrs(s.light, s.amber)} />
-											<span {...stylex.attrs(s.light, s.green)} />
+										<span {...stylex.props(s.lights)} aria-hidden="true">
+											<span {...stylex.props(s.light, s.red)} />
+											<span {...stylex.props(s.light, s.amber)} />
+											<span {...stylex.props(s.light, s.green)} />
 										</span>
-										<span {...stylex.attrs(s.name)}>{win.title}</span>
+										<span {...stylex.props(s.name)}>{win.title}</span>
 										<Show when={win.locked}>
 											<IconLock
 												size={12}
 												aria-label="Locked"
-												{...stylex.attrs(s.lock)}
+												{...stylex.props(s.lock)}
 											/>
 										</Show>
 									</DesktopParts.Titlebar>
@@ -273,13 +273,13 @@ export default function WindowsDemo() {
 													box={win.id}
 													handle={handle}
 													data-at={handle}
-													{...stylex.attrs(s.edge, s[handle])}
+													{...stylex.props(s.edge, s[handle])}
 												/>
 											)}
 										</For>
 										<DesktopParts.Grip
 											value={win.id}
-											{...stylex.attrs(s.grip)}
+											{...stylex.props(s.grip)}
 										/>
 									</Show>
 								</DesktopParts.Window>

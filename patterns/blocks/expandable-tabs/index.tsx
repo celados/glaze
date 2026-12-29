@@ -75,9 +75,9 @@ export function ExpandableTabs(props: ExpandableTabsProps) {
 			}}
 			data-slot="expandable-tabs"
 			data-value={active() ?? ''}
-			class={[stylex.attrs(s.root).class, props.class, props.classNames?.root]}
+			class={[stylex.props(s.root).class, props.class, props.classNames?.root]}
 		>
-			<div {...stylex.attrs(s.panelClip)}>
+			<div {...stylex.props(s.panelClip)}>
 				<For each={items()} keyed={(item) => item.id}>
 					{(item) => (
 						<TabsPanel
@@ -95,7 +95,7 @@ export function ExpandableTabs(props: ExpandableTabsProps) {
 									/>
 								)
 							}}
-							class={[stylex.attrs(s.panel).class, props.classNames?.panel]}
+							class={[stylex.props(s.panel).class, props.classNames?.panel]}
 						>
 							{item().content}
 						</TabsPanel>
@@ -105,7 +105,7 @@ export function ExpandableTabs(props: ExpandableTabsProps) {
 			<TabsList
 				ref={(element) => (tablist = element)}
 				aria-label="Navigation tabs"
-				class={[stylex.attrs(s.bar).class, props.classNames?.bar]}
+				class={[stylex.props(s.bar).class, props.classNames?.bar]}
 			>
 				<For each={items()} keyed={(item) => item.id}>
 					{(item) => (
@@ -120,7 +120,7 @@ export function ExpandableTabs(props: ExpandableTabsProps) {
 								set(null)
 							}}
 							class={[
-								stylex.attrs(s.tab, active() === item().id ? s.active : null)
+								stylex.props(s.tab, active() === item().id ? s.active : null)
 									.class,
 								props.classNames?.tab,
 								active() === item().id
@@ -130,18 +130,18 @@ export function ExpandableTabs(props: ExpandableTabsProps) {
 						>
 							<span
 								hidden={active() !== item().id}
-								class={[stylex.attrs(s.pill).class, props.classNames?.pill]}
+								class={[stylex.props(s.pill).class, props.classNames?.pill]}
 							/>
 							<span
-								class={[stylex.attrs(s.icon).class, props.classNames?.icon]}
+								class={[stylex.props(s.icon).class, props.classNames?.icon]}
 							>
 								{item().icon}
 							</span>
 							<span
 								data-tab-label
-								class={[stylex.attrs(s.label).class, props.classNames?.label]}
+								class={[stylex.props(s.label).class, props.classNames?.label]}
 							>
-								<span {...stylex.attrs(s.labelInner)}>{item().label}</span>
+								<span {...stylex.props(s.labelInner)}>{item().label}</span>
 							</span>
 						</TabsTab>
 					)}

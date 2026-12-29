@@ -9,7 +9,7 @@ const s = stylex.create({
 
 export default function Placeholder() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Editable
 				label="Nickname"
 				placeholder="Add a nickname"

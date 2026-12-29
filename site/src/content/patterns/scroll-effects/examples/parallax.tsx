@@ -47,14 +47,14 @@ const s = stylex.create({
 
 export default function ParallaxExample() {
 	return (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<Parallax speed={-0.4} styles={[s.layer, s.far]}>
-				<div {...stylex.attrs(s.sun)} />
+				<div {...stylex.props(s.sun)} />
 			</Parallax>
 			<Parallax speed={0.15} styles={[s.layer, s.near]}>
-				<div {...stylex.attrs(s.hill)} />
+				<div {...stylex.props(s.hill)} />
 			</Parallax>
-			<div {...stylex.attrs(s.progress)}>
+			<div {...stylex.props(s.progress)}>
 				Page
 				<ScrollProgress variant="circle" size={28} thickness={3} />
 			</div>

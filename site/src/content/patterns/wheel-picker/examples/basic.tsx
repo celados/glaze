@@ -29,8 +29,8 @@ export default function WheelPickerBasic() {
 	const [hour, setHour] = createSignal('07'),
 		[minute, setMinute] = createSignal('30')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.wheels)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.wheels)}>
 				<WheelPicker
 					aria-label="Hour"
 					options={HOURS}
@@ -48,7 +48,7 @@ export default function WheelPickerBasic() {
 					styles={s.wheel}
 				/>
 			</div>
-			<span {...stylex.attrs(s.caption)}>
+			<span {...stylex.props(s.caption)}>
 				Alarm at {hour()}:{minute()}
 			</span>
 		</div>

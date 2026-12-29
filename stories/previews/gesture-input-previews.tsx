@@ -75,42 +75,42 @@ export function PullToRefreshPreview() {
 		setLatest(Date.now())
 	}
 	return (
-		<div {...stylex.attrs(s.refreshOuter)}>
-			<div {...stylex.attrs(s.phone)}>
+		<div {...stylex.props(s.refreshOuter)}>
+			<div {...stylex.props(s.phone)}>
 				<PullToRefresh
 					ariaLabel="Activity feed"
 					styles={s.refreshHeight}
 					onRefresh={refresh}
 				>
-					<header {...stylex.attrs(s.header)}>
+					<header {...stylex.props(s.header)}>
 						<div>
-							<p {...stylex.attrs(s.heading)}>Activity</p>
-							<p {...stylex.attrs(s.subtitle)}>
+							<p {...stylex.props(s.heading)}>Activity</p>
+							<p {...stylex.props(s.subtitle)}>
 								Pull down to check for updates
 							</p>
 						</div>
-						<span {...stylex.attrs(s.badge)}>
+						<span {...stylex.props(s.badge)}>
 							{count() ? `${count()} refreshed` : 'live'}
 						</span>
 					</header>
-					<div {...stylex.attrs(s.feed)}>
+					<div {...stylex.props(s.feed)}>
 						<For each={updates()}>
 							{(update, index) => (
 								<article
-									{...stylex.attrs(
+									{...stylex.props(
 										s.update,
 										index() === updates().length - 1 && s.last,
 									)}
 								>
-									<div {...stylex.attrs(s.iconBox)}>
-										<update.icon {...stylex.attrs(s.icon)} />
+									<div {...stylex.props(s.iconBox)}>
+										<update.icon {...stylex.props(s.icon)} />
 									</div>
-									<div {...stylex.attrs(s.updateBody)}>
-										<div {...stylex.attrs(s.updateHeading)}>
-											<p {...stylex.attrs(s.title)}>{update.title}</p>
-											<span {...stylex.attrs(s.time)}>{update.time}</span>
+									<div {...stylex.props(s.updateBody)}>
+										<div {...stylex.props(s.updateHeading)}>
+											<p {...stylex.props(s.title)}>{update.title}</p>
+											<span {...stylex.props(s.time)}>{update.time}</span>
 										</div>
-										<p {...stylex.attrs(s.detail)}>{update.detail}</p>
+										<p {...stylex.props(s.detail)}>{update.detail}</p>
 									</div>
 								</article>
 							)}
@@ -159,14 +159,14 @@ export function WheelPickerPreview() {
 		},
 	)
 	return (
-		<div {...stylex.attrs(s.wheelOuter)}>
-			<span {...stylex.attrs(s.born)}>
+		<div {...stylex.props(s.wheelOuter)}>
+			<span {...stylex.props(s.born)}>
 				Born{' '}
-				<span {...stylex.attrs(s.date)}>
+				<span {...stylex.props(s.date)}>
 					{month()} {day()}, {year()}
 				</span>
 			</span>
-			<div {...stylex.attrs(s.wheels)}>
+			<div {...stylex.props(s.wheels)}>
 				<WheelPicker
 					options={MONTHS}
 					value={month()}
@@ -198,7 +198,7 @@ export function WheelPickerPreview() {
 					aria-label="Year"
 				/>
 			</div>
-			<div {...stylex.attrs(s.switch)}>
+			<div {...stylex.props(s.switch)}>
 				<Switch
 					checked={sound()}
 					onCheckedChange={setSound}

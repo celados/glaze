@@ -25,7 +25,7 @@ export default function TabsVertical() {
 			<For each={items}>
 				{(item) => (
 					<TabsPanel value={item}>
-						<p {...stylex.attrs(s.panel)}>{item} settings.</p>
+						<p {...stylex.props(s.panel)}>{item} settings.</p>
 					</TabsPanel>
 				)}
 			</For>

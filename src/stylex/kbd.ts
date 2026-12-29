@@ -5,7 +5,6 @@ import * as stylex from '@stylexjs/stylex'
 import type { StyleArg } from './compose'
 
 import { kbdStyles } from '../styles/kbd.stylex'
-import { toSolid } from './compose'
 
 /**
  * The ordered StyleX styles of each part (`cap`, `group`), for composing this
@@ -39,14 +38,14 @@ export const isGlyphKey = (key: string) => !/[a-z0-9]/i.test(key)
  * compose after the recipe and win conflicts.
  */
 export const kbd = (...styles: StyleArg[]) =>
-	toSolid(stylex.props(...kbdStyleList().cap, ...styles))
+	stylex.props(...kbdStyleList().cap, ...styles)
 
 /**
  * The same cap on a dark surface (a tooltip, a toast, a primary button): a
  * light tint with the page color as its ink. `<kbd {...kbdInverted()}>⌘</kbd>`.
  */
 export const kbdInverted = (...styles: StyleArg[]) =>
-	toSolid(stylex.props(...kbdStyleList().capInverted, ...styles))
+	stylex.props(...kbdStyleList().capInverted, ...styles)
 
 /**
  * A cap for a symbol key (⌘ ⇧ ⌥ ↵ ↑ ↓, `isGlyphKey`): the same cap in the sans
@@ -54,8 +53,8 @@ export const kbdInverted = (...styles: StyleArg[]) =>
  * On a dark surface: `kbdInverted(kbdStyleList().glyph)`.
  */
 export const kbdGlyph = (...styles: StyleArg[]) =>
-	toSolid(stylex.props(...kbdStyleList().cap, kbdStyles.glyph, ...styles))
+	stylex.props(...kbdStyleList().cap, kbdStyles.glyph, ...styles)
 
 /** The row that holds a combination's caps (an outer `<kbd>`). */
 export const kbdGroup = (...styles: StyleArg[]) =>
-	toSolid(stylex.props(...kbdStyleList().group, ...styles))
+	stylex.props(...kbdStyleList().group, ...styles)

@@ -104,15 +104,15 @@ const s = stylex.create({
 /** Drag the frame or one of its eight handles; a focused handle resizes with the arrow keys. */
 export default function Artboard() {
 	return (
-		<div {...stylex.attrs(s.fill)}>
-			<ArtboardParts.Root {...stylex.attrs(s.surface)}>
+		<div {...stylex.props(s.fill)}>
+			<ArtboardParts.Root {...stylex.props(s.surface)}>
 				{(state) => (
-					<ArtboardParts.Box {...stylex.attrs(s.frame)}>
-						<span {...stylex.attrs(s.name)}>
+					<ArtboardParts.Box {...stylex.props(s.frame)}>
+						<span {...stylex.props(s.name)}>
 							<IconMaximize2 size={14} aria-hidden="true" />
 							Hero banner
 						</span>
-						<span {...stylex.attrs(s.size)}>
+						<span {...stylex.props(s.size)}>
 							{state.width} × {state.height}
 						</span>
 						<For each={Object.keys(HANDLES) as (keyof typeof HANDLES)[]}>
@@ -120,7 +120,7 @@ export default function Artboard() {
 								<ArtboardParts.Handle
 									value={handle}
 									data-at={handle}
-									{...stylex.attrs(s.handle, s[handle])}
+									{...stylex.props(s.handle, s[handle])}
 								/>
 							)}
 						</For>

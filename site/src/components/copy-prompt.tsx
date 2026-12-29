@@ -97,13 +97,13 @@ export function CopyPromptButton(props: {
 			onClick={() => void copy()}
 			{...button({ size: props.size, leadingIcon: true }, props.styles)}
 		>
-			<span aria-hidden="true" {...stylex.attrs(s.cell)}>
-				<IconCopy {...stylex.attrs(s.glyph, copied() ? s.hidden : s.shown)} />
-				<IconCheck {...stylex.attrs(s.glyph, copied() ? s.shown : s.hidden)} />
+			<span aria-hidden="true" {...stylex.props(s.cell)}>
+				<IconCopy {...stylex.props(s.glyph, copied() ? s.hidden : s.shown)} />
+				<IconCheck {...stylex.props(s.glyph, copied() ? s.shown : s.hidden)} />
 			</span>
 			{props.label ?? 'Copy install prompt'}
 			<Show when={copied()}>
-				<span {...stylex.attrs(s.hiddenText)}>Copied</span>
+				<span {...stylex.props(s.hiddenText)}>Copied</span>
 			</Show>
 		</button>
 	)

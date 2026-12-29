@@ -117,9 +117,9 @@ function ScrollFrame(props: {
 		<ScrollArea styles={s.frame}>
 			<ScrollAreaViewport ref={setViewport} aria-label={props.label}>
 				<ScrollAreaContent styles={s.content}>
-					<p {...stylex.attrs(s.hint)}>Scroll inside the box</p>
+					<p {...stylex.props(s.hint)}>Scroll inside the box</p>
 					{props.children(viewport)}
-					<div {...stylex.attrs(s.spacer)} />
+					<div {...stylex.props(s.spacer)} />
 				</ScrollAreaContent>
 			</ScrollAreaViewport>
 			<ScrollAreaScrollbar />
@@ -138,7 +138,7 @@ const steps = [
 export const Reveal = previewStory(() => (
 	<ScrollFrame label="Release steps">
 		{(viewport) => (
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<For each={steps}>
 					{(step, index) => (
 						<ScrollReveal
@@ -148,7 +148,7 @@ export const Reveal = previewStory(() => (
 							once={false}
 							root={viewport}
 						>
-							<div {...stylex.attrs(s.row)}>{step}</div>
+							<div {...stylex.props(s.row)}>{step}</div>
 						</ScrollReveal>
 					)}
 				</For>
@@ -171,22 +171,22 @@ export const ParallaxLayers = previewStory(
 					})
 					onCleanup(() => progress.destroy())
 					return (
-						<div {...stylex.attrs(s.stage)}>
+						<div {...stylex.props(s.stage)}>
 							<Parallax
 								speed={-0.4}
 								styles={[s.layer, s.far]}
 								container={viewport}
 							>
-								<div {...stylex.attrs(s.sun)} />
+								<div {...stylex.props(s.sun)} />
 							</Parallax>
 							<Parallax
 								speed={0.15}
 								styles={[s.layer, s.near]}
 								container={viewport}
 							>
-								<div {...stylex.attrs(s.hill)} />
+								<div {...stylex.props(s.hill)} />
 							</Parallax>
-							<div {...stylex.attrs(s.progress)}>
+							<div {...stylex.props(s.progress)}>
 								Box
 								<ScrollProgress
 									variant="circle"

@@ -19,7 +19,7 @@ const s = stylex.create({
 
 export default function FieldFieldset() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FieldSet>
 				<FieldLegend>Address</FieldLegend>
 				<FieldDescription>
@@ -33,7 +33,7 @@ export default function FieldFieldset() {
 							placeholder="123 Main St"
 						/>
 					</Field>
-					<div {...stylex.attrs(s.grid)}>
+					<div {...stylex.props(s.grid)}>
 						<Field name="city">
 							<FieldLabel>City</FieldLabel>
 							<FieldControl autocomplete="address-level2" placeholder="Paris" />

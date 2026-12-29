@@ -140,19 +140,19 @@ export default function Region() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.lead)}>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.lead)}>
 				<IconLayers
 					aria-hidden="true"
 					size={16}
-					{...stylex.attrs(s.leadIcon)}
+					{...stylex.props(s.leadIcon)}
 				/>
 				pg-main
 			</p>
-			<p {...stylex.attrs(s.city)}>
+			<p {...stylex.props(s.city)}>
 				{moving() ? 'Migrating…' : current().city}
 			</p>
-			<p {...stylex.attrs(s.meta)}>
+			<p {...stylex.props(s.meta)}>
 				{moving()
 					? `Copying to ${moving()}, writes paused`
 					: `${current().id} · primary · 2.4 GB`}
@@ -175,7 +175,7 @@ export default function Region() {
 							<DialogDescription>
 								Pick the region nearest your traffic.
 							</DialogDescription>
-							<div {...stylex.attrs(s.options)}>
+							<div {...stylex.props(s.options)}>
 								<For each={regionList}>
 									{(r) => (
 										<DialogClose
@@ -183,14 +183,14 @@ export default function Region() {
 											data-current={r.id === state.payload ? '' : undefined}
 											aria-current={r.id === state.payload ? 'true' : undefined}
 											render={(props) => (
-												<button {...props} {...stylex.attrs(s.option)}>
-													<span {...stylex.attrs(s.id)}>{r.id}</span>
-													<span {...stylex.attrs(s.name)}>{r.city}</span>
-													<span {...stylex.attrs(s.ms)}>{r.ms}</span>
+												<button {...props} {...stylex.props(s.option)}>
+													<span {...stylex.props(s.id)}>{r.id}</span>
+													<span {...stylex.props(s.name)}>{r.city}</span>
+													<span {...stylex.props(s.ms)}>{r.ms}</span>
 													<IconCheck
 														aria-hidden="true"
 														size={16}
-														{...stylex.attrs(s.check)}
+														{...stylex.props(s.check)}
 													/>
 												</button>
 											)}

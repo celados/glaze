@@ -1,5 +1,4 @@
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { dialogStyle, dialogStyleList } from '@celados/glaze/stylex/dialog'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -36,7 +35,7 @@ const s = stylex.create({
 
 function Answers(props: { Close: typeof AlertDialogClose }) {
 	return (
-		<div {...toSolid(stylex.props(s.actions))}>
+		<div {...stylex.props(s.actions)}>
 			<props.Close
 				render={(close) => (
 					<button {...close} {...button({ variant: 'ghost' })}>
@@ -104,7 +103,7 @@ function PreBoundAlertDialog() {
 
 export function AlertDialogComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<ComposedAlertDialog />
 			<PreBoundAlertDialog />
 		</div>

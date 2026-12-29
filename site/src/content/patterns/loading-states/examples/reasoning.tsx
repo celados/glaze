@@ -30,11 +30,11 @@ const variants: { variant: ReasoningTextVariant; phrases: string[] }[] = [
 
 export default function LoadingStatesReasoning() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={variants}>
 				{(row) => (
-					<div {...stylex.attrs(s.row)}>
-						<span {...stylex.attrs(s.name)}>{row.variant}</span>
+					<div {...stylex.props(s.row)}>
+						<span {...stylex.props(s.name)}>{row.variant}</span>
 						<ReasoningText variant={row.variant} phrases={row.phrases} />
 					</div>
 				)}

@@ -39,7 +39,7 @@ function Stage(props: { children: JSX.Element }) {
 		setReady(true)
 	})
 	return (
-		<div data-ready={ready() ? '' : undefined} {...stylex.attrs(s.stage)}>
+		<div data-ready={ready() ? '' : undefined} {...stylex.props(s.stage)}>
 			{props.children}
 		</div>
 	)

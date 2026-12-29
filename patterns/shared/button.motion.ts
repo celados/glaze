@@ -46,7 +46,7 @@ export function attachButtonMotion(
 		if (!options.ripple() || viewport) return viewport
 		viewport = document.createElement('span')
 		viewport.dataset.rippleViewport = ''
-		viewport.className = stylex.attrs(buttonStyles.rippleViewport).class ?? ''
+		viewport.className = stylex.props(buttonStyles.rippleViewport).class ?? ''
 		element.appendChild(viewport)
 		createdViewport = true
 		return viewport
@@ -95,7 +95,7 @@ export function attachButtonMotion(
 		if (!rippleViewport || !interactive()) return
 		const rect = element.getBoundingClientRect()
 		const ripple = document.createElement('span')
-		ripple.className = stylex.attrs(buttonStyles.ripple).class ?? ''
+		ripple.className = stylex.props(buttonStyles.ripple).class ?? ''
 		const size = Math.max(rect.width, rect.height) * 2
 		Object.assign(ripple.style, {
 			left: `${event.clientX - rect.left}px`,

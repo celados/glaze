@@ -51,7 +51,7 @@ const s = stylex.create({
 })
 
 const docs = (render: () => JSX.Element, name: string) =>
-	previewStory(() => <div {...stylex.attrs(s.stage)}>{render()}</div>, { name })
+	previewStory(() => <div {...stylex.props(s.stage)}>{render()}</div>, { name })
 
 const count = (max: 2 | 3, label: string, category: string) => ({
 	name: label,
@@ -87,7 +87,7 @@ export const Playground = previewStory<
 	Record<string, string | boolean | number>
 >(
 	(_, args) => (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<SidebarPlaygroundDemo values={args} />
 		</div>
 	),
@@ -153,7 +153,7 @@ export const Playground = previewStory<
 /** The Playground with every part on: nested menu rows, actions, a callout. */
 export const PlaygroundEverything = previewStory(
 	() => (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<SidebarPlaygroundDemo
 				values={{
 					design: 'sidebar',
@@ -176,7 +176,7 @@ export const PlaygroundEverything = previewStory(
 /** The Playground while its rows load: skeleton rows in the first section. */
 export const PlaygroundLoading = previewStory(
 	() => (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<SidebarPlaygroundDemo values={{ state: 'loading' }} />
 		</div>
 	),
@@ -229,7 +229,7 @@ export const InsideADialog = previewStory(() => <SettingsDialogDemo />, {
 })
 export const NoIconRailVersion = previewStory(
 	() => (
-		<div {...stylex.attrs(s.wide)}>
+		<div {...stylex.props(s.wide)}>
 			<IconRailVsPeekDemo />
 		</div>
 	),

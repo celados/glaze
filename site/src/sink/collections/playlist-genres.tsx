@@ -39,12 +39,12 @@ const s = stylex.create({
 export default function PlaylistGenres() {
 	const [picked, setPicked] = createSignal<string[]>(['dream-pop', 'post-rock'])
 	return (
-		<div {...stylex.attrs(s.genres)}>
-			<div {...stylex.attrs(s.head)}>
+		<div {...stylex.props(s.genres)}>
+			<div {...stylex.props(s.head)}>
 				<Cover hue={265} size={36} />
-				<span {...stylex.attrs(text.stack)}>
-					<span {...stylex.attrs(text.title)}>Night Bus Mix</span>
-					<span {...stylex.attrs(text.sub)}>
+				<span {...stylex.props(text.stack)}>
+					<span {...stylex.props(text.title)}>Night Bus Mix</span>
+					<span {...stylex.props(text.sub)}>
 						{picked().length
 							? `About ${picked().length * 37 + 12} songs match`
 							: 'Add a genre to fill it'}

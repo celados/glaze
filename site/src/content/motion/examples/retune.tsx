@@ -16,7 +16,7 @@ const slower = motionTheme({
 
 export default function MotionRetune() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Switch label="Stock moderate" />
 			<div style={slower}>
 				<Switch label="0.6s, bounce 0.3" />

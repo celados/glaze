@@ -17,7 +17,7 @@ export default function SliderValueDisplay() {
 	const [right, setRight] = createSignal(60)
 	const [zoom, setZoom] = createSignal(50)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Slider
 				value={left()}
 				onValueChange={setLeft}

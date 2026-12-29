@@ -45,8 +45,8 @@ function Raised(props: { children: JSX.Element }) {
 export default function SurfaceRaisedPart() {
 	return (
 		<Raised>
-			<p {...stylex.attrs(s.title)}>Shipping</p>
-			<p {...stylex.attrs(s.text)}>
+			<p {...stylex.props(s.title)}>Shipping</p>
+			<p {...stylex.props(s.text)}>
 				The popover opens 2 levels above this panel.
 			</p>
 			<Popover>

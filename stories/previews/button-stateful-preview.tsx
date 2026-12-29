@@ -30,7 +30,7 @@ export function ButtonStatefulPreview() {
 	return (
 		<div
 			data-testid="button-stateful-preview"
-			{...stylex.attrs(s.statefulPreview)}
+			{...stylex.props(s.statefulPreview)}
 		>
 			<StatefulButton
 				data-testid="stateful-ok"
@@ -41,7 +41,7 @@ export function ButtonStatefulPreview() {
 				icon={
 					<IconArrowRight
 						aria-hidden="true"
-						{...stylex.attrs(s.statefulGlyph)}
+						{...stylex.props(s.statefulGlyph)}
 					/>
 				}
 			>

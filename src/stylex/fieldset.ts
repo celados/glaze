@@ -7,7 +7,6 @@ import type { StyleArg, StyleProps } from './compose'
 
 import { fieldsetStyles as s } from '../styles/fieldset.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/fieldset`: the Field Set look, one function per part,
 // over UI SDK's `FieldSet` and `FieldLegend` (`@celados/glaze/primitives/
@@ -69,6 +68,6 @@ export function fieldsetStyle(
 	const list = fieldsetStyleList(options)
 	const parts = {} as Record<FieldsetPart, FieldsetPartStyle>
 	for (const part of Object.keys(list) as FieldsetPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

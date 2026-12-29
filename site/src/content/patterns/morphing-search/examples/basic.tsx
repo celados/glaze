@@ -75,9 +75,9 @@ const items: MorphingSearchItem[] = [
 export default function MorphingSearchBasic() {
 	const [picked, setPicked] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(c.preview)}>
-			<div {...stylex.attrs(c.row)}>
-				<div {...stylex.attrs(c.field)}>
+		<div {...stylex.props(c.preview)}>
+			<div {...stylex.props(c.row)}>
+				<div {...stylex.props(c.field)}>
 					<MorphingSearch
 						items={items}
 						placeholder="Find components"
@@ -92,7 +92,7 @@ export default function MorphingSearchBasic() {
 					onSelect={(item) => setPicked(item.title)}
 				/>
 			</div>
-			<p {...stylex.attrs(c.picked)}>Opened: {picked()}</p>
+			<p {...stylex.props(c.picked)}>Opened: {picked()}</p>
 		</div>
 	)
 }

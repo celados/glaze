@@ -15,6 +15,6 @@ const s = stylex.create({
  */
 export function DemoColumn(props: { width?: number; children: JSX.Element }) {
 	return (
-		<div {...stylex.attrs(s.column(props.width ?? 288))}>{props.children}</div>
+		<div {...stylex.props(s.column(props.width ?? 288))}>{props.children}</div>
 	)
 }

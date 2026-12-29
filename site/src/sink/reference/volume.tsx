@@ -28,8 +28,8 @@ const s = stylex.create({
 export default function Volume() {
 	const [volume, setVolume] = createSignal(64)
 	return (
-		<div {...stylex.attrs(s.volume)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.volume)}>
+			<div {...stylex.props(s.row)}>
 				<IconVolumeX size={16} aria-hidden="true" />
 				<Slider
 					variant="track"
@@ -41,7 +41,7 @@ export default function Volume() {
 				/>
 				<IconVolume2 size={16} aria-hidden="true" />
 			</div>
-			<p {...stylex.attrs(s.value)}>{volume()}%</p>
+			<p {...stylex.props(s.value)}>{volume()}%</p>
 		</div>
 	)
 }

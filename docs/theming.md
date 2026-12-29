@@ -53,7 +53,7 @@ import { sizes } from '@celados/glaze/tokens/sizes.stylex'
 import { themes } from '@celados/glaze/tokens/themes.stylex'
 import * as stylex from '@stylexjs/stylex'
 
-const root = stylex.attrs(...themes.dark, ...violet.dark, ...sizes.compact)
+const root = stylex.props(...themes.dark, ...violet.dark, ...sizes.compact)
 ```
 
 **Pay for what you apply.** StyleX writes every theme of each module an app's graph
@@ -109,7 +109,7 @@ region, like any other group:
 import { shapes } from '@celados/glaze/tokens/shapes.stylex'
 import { themes } from '@celados/glaze/tokens/themes.stylex'
 
-const root = stylex.attrs(...themes.light, ...shapes.small)
+const root = stylex.props(...themes.light, ...shapes.small)
 ```
 
 The same names pin one component (`button({ shape: 'large' })`, `shapeThemes`, `ShapeName`).
@@ -123,7 +123,7 @@ primary actions, neutral rows, FF's #6B97FF switch and focus ring. That one acce
 highlight read it, and the hover shade is `color-mix` of it with 8% black. `brandDefault` is
 a bundle like a brand module's `light` (one for every mode): FF's `brandPalette` theme with
 `pageRoles` beside it, so applied under another brand it maps the brand roles back onto FF's
-(`stylex.attrs(...themes.light, ...brandDefault)`). Restate its palette with another `accent`
+(`stylex.props(...themes.light, ...brandDefault)`). Restate its palette with another `accent`
 (the other roles keep referencing `brandPalette.accent`), with `pageRoles` beside it, and one
 override recolors all of them; hover and selected highlights stay neutral. Every brand bundle
 carries `pageRoles`: a `brandPalette` theme applied alone in a subtree changes nothing the
@@ -134,7 +134,7 @@ import * as blue from '@celados/glaze/tokens/brands/blue.stylex'
 import * as slate from '@celados/glaze/tokens/grays/slate.stylex'
 import { sizes } from '@celados/glaze/tokens/sizes.stylex'
 
-const root = stylex.attrs(
+const root = stylex.props(
 	...slate.dark, // in place of themes.dark
 	...blue.dark, // a Radix accent, in the mode's variant
 	...sizes.compact,
@@ -196,7 +196,7 @@ stock brand: `scaleLight`, `scaleDark`, `scaleSystem` (`brandScale` themes) and 
 ```tsx
 import * as ember from './ember.stylex'
 
-<html {...stylex.attrs(...themes.system, ...ember.system)}>
+<html {...stylex.props(...themes.system, ...ember.system)}>
 ```
 
 A hand-made scale works the same way: a `createTheme(brandScale, …)` per mode with
@@ -247,7 +247,7 @@ import { successScale } from '@celados/glaze/tokens/status-scales.stylex'
 export const tealSuccess = stylex.createTheme(successScale, {
 	/* 12 steps, 12 alpha, contrast */
 })
-// Root: stylex.attrs(...themes.light, tealSuccess, successRoles)  (same element, after the mode bundle)
+// Root: stylex.props(...themes.light, tealSuccess, successRoles)  (same element, after the mode bundle)
 ```
 
 (`.storybook/custom-status.stylex.ts` is a complete example.) Like any group, a status scale
@@ -362,9 +362,9 @@ import * as violet from '@celados/glaze/tokens/brands/violet.stylex'
 import { region } from '@celados/glaze/tokens/regions'
 import { themes } from '@celados/glaze/tokens/themes.stylex'
 
-<html {...stylex.attrs(...region({ gray: themes, brand: violet }))}>        // the root
-<section {...stylex.attrs(...region({ ground: 'solid', brand: violet }))}> // a colored block
-<aside {...stylex.attrs(...region({ ground: 'tint', brand: blue, mode: 'dark' }))}>
+<html {...stylex.props(...region({ gray: themes, brand: violet }))}>        // the root
+<section {...stylex.props(...region({ ground: 'solid', brand: violet }))}> // a colored block
+<aside {...stylex.props(...region({ ground: 'tint', brand: blue, mode: 'dark' }))}>
 ```
 
 - **Modules, never ids.** `gray` and `brand` take a module with `light`, `dark` and `system`
@@ -471,7 +471,7 @@ controls, text and rhythm grow as one:
 import { scalings } from '@celados/glaze/tokens/scaling.stylex'
 import { themes } from '@celados/glaze/tokens/themes.stylex'
 
-const root = stylex.attrs(...themes.light, ...scalings['110%']) // on <html>
+const root = stylex.props(...themes.light, ...scalings['110%']) // on <html>
 ```
 
 Every scaled length is written `calc(<n> * unit)` against one variable, `scaling.unit` (`1px`
@@ -563,8 +563,8 @@ The two ways to drive `color-scheme`:
 
 `light-dark()` is Baseline 2024: the `system` bundles need Chrome/Edge 123, Firefox 120 or
 Safari 17.5 and later (older browsers drop the values, so use `themes.light|dark` if you
-must support them). `viteOptions()` keeps `light-dark()` native; keep that option if you
-extend it.
+must support them). The StyleX plugin keeps `light-dark()` native; an app that sets its own
+`css.lightningcss.exclude` has to keep `Features.LightDark` in it.
 
 A scoped region switches the same way, by setting `color-scheme` on itself. The `system`
 bundles leave `colors.scheme` unset, so components inherit the root's scheme, and they
@@ -580,7 +580,7 @@ switches together:
 ```ts
 export const app = stylex.defineVars({ highlight: '#FDE68A' })
 export const appDark = stylex.createTheme(app, { highlight: '#854D0E' })
-// Root: stylex.attrs(...(dark ? themes.dark : themes.light), ...(dark ? [appDark] : []))
+// Root: stylex.props(...(dark ? themes.dark : themes.light), ...(dark ? [appDark] : []))
 ```
 
 A pinned mode is known only after the app's state is, so an SSR page can flash the
@@ -620,7 +620,7 @@ import { button } from '@celados/glaze/stylex/button'
 import * as blue from '@celados/glaze/tokens/brands/blue.stylex'
 
 // A blue app with one ink action and one destructive one beside the brand button.
-;<div {...stylex.attrs(...blue.system)}>
+;<div {...stylex.props(...blue.system)}>
 	<button type="button" {...button()}>
 		Publish
 	</button>

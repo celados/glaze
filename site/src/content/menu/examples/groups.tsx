@@ -19,7 +19,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 
 export default function MenuGroups() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Listbox aria-label="Settings" deselectable>
 				<ListboxGroup>
 					<ListboxGroupLabel>Account</ListboxGroupLabel>

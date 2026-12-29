@@ -38,7 +38,7 @@ const s = stylex.create({ column: { width: 360, maxWidth: '100%' } })
 export default function TokenInputBasic() {
 	const [value, setValue] = createSignal<TokenInputValue>(draft)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<TokenInput value={value()} onValueChange={setValue} tokenIcon={icon}>
 				<TokenInputEditor
 					aria-label="Message"

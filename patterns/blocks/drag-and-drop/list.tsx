@@ -198,7 +198,7 @@ export function DragAndDropList() {
 
 	return (
 		<>
-			<span id={help} {...stylex.attrs(s.help)}>
+			<span id={help} {...stylex.props(s.help)}>
 				Press Space to pick the task up, the arrow keys to move it, and Space
 				again to drop it.
 			</span>
@@ -208,7 +208,7 @@ export function DragAndDropList() {
 				undefined,
 				{
 					ref: (el: HTMLElement) => (root = el),
-					...stylex.attrs(s.list),
+					...stylex.props(s.list),
 					children: (state: {
 						order: string[]
 						moving: ReorderDraft | null
@@ -229,7 +229,7 @@ export function DragAndDropList() {
 										() => ({ value: key }),
 										{
 											ref: (el: HTMLElement) => rows.set(key, el),
-											...stylex.attrs(s.row),
+											...stylex.props(s.row),
 											children: (
 												<div
 													{...dragSource(
@@ -257,10 +257,10 @@ export function DragAndDropList() {
 														},
 														'button',
 													)}
-													<span {...stylex.attrs(shared.grow)}>
+													<span {...stylex.props(shared.grow)}>
 														{item.label}
 													</span>
-													<span {...stylex.attrs(s.meta)}>
+													<span {...stylex.props(s.meta)}>
 														<Badge>1</Badge>
 														<Avatar
 															name={item.label}

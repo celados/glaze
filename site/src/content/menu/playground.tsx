@@ -201,11 +201,11 @@ function Demo(props: { values: PlaygroundValues }) {
 				? `Filters · ${picked().length}`
 				: 'Open menu'
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<Show
 				when={props.values.mode === 'menu'}
 				fallback={
-					<div {...stylex.attrs(s.panel)}>
+					<div {...stylex.props(s.panel)}>
 						<Show
 							when={props.values.selection === 'multiple'}
 							fallback={

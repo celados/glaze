@@ -21,7 +21,7 @@ const s = stylex.create({
 function WalletCardPreview() {
 	const [balance, setBalance] = createSignal(12480.32)
 	return (
-		<div {...stylex.attrs(s.walletStage)}>
+		<div {...stylex.props(s.walletStage)}>
 			<WalletCard
 				accounts={[
 					{

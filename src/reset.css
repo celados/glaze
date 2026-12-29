@@ -58,6 +58,10 @@
 		outline: 2px solid currentColor;
 		outline-offset: 4px;
 	}
+	/* What a busy button holds, whoever made it: set by the button (`button.stylex.ts`). */
+	:where([aria-busy='true']) > * {
+		opacity: var(--glaze-busy-content, revert-layer);
+	}
 	[hidden] {
 		display: none !important;
 	}

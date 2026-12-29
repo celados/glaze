@@ -21,7 +21,7 @@ const frameworks = [
 export default function ComboboxMultiple() {
 	const [stack, setStack] = createSignal<string[]>(['next', 'astro'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Combobox
 				multiple
 				items={frameworks}

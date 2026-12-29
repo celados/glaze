@@ -16,7 +16,6 @@ import { colorStyles } from '../styles/color'
 import { fluidListStyles as list } from '../styles/fluid-list.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { touch } from '../styles/touch'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/checkbox`: the Fluid Functionalism checkbox look (the
 // square, its self-drawing tick, the labeled row and the group's rows), one
@@ -177,6 +176,6 @@ export function checkboxStyle(
 	const list = checkboxStyleList(options)
 	const bound = {} as Record<CheckboxPart, CheckboxPartStyle>
 	for (const part of Object.keys(list) as CheckboxPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

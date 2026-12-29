@@ -92,21 +92,21 @@ function Menu() {
 function Swatch(props: { label: string; value: string; hex?: string }) {
 	return (
 		<span {...text({ tone: 'muted' }, s.line)}>
-			{props.hex && <span {...stylex.attrs(s.chip, s.fill(props.hex))} />}
+			{props.hex && <span {...stylex.props(s.chip, s.fill(props.hex))} />}
 			{props.label}
-			<span {...stylex.attrs(s.value)}>{props.value}</span>
+			<span {...stylex.props(s.value)}>{props.value}</span>
 		</span>
 	)
 }
 
 export default function SurfacesSubstrate() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={scenarios}>
 				{(scenario) => {
 					const menu = hex[Math.min(scenario.substrate + 2, 8)]!
 					return (
-						<div {...stylex.attrs(s.column)}>
+						<div {...stylex.props(s.column)}>
 							<div
 								{...surface({ level: scenario.substrate, shadow: 1 }, s.panel)}
 							>
@@ -117,14 +117,14 @@ export default function SurfacesSubstrate() {
 									<Menu />
 								</SurfaceProvider>
 							</div>
-							<div {...stylex.attrs(s.readout)}>
+							<div {...stylex.props(s.readout)}>
 								<Swatch
 									label="BG"
 									value={hex[scenario.substrate]!}
 									hex={hex[scenario.substrate]}
 								/>
 								<Swatch label="Menu" value={menu} hex={menu} />
-								<span {...stylex.attrs(s.gap)}>
+								<span {...stylex.props(s.gap)}>
 									<Swatch label="Hover" value="+6%" />
 								</span>
 								<Swatch label="Selected" value="+10%" />

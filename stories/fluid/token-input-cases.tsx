@@ -70,7 +70,7 @@ export function TokenInputDefault(props: { empty?: boolean }) {
 	)
 	return (
 		<DemoColumn width={360}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<TokenInput
 					value={value()}
 					onValueChange={(next) => setValue(next)}
@@ -105,7 +105,7 @@ export function TokenInputSelectFirst() {
 export function TokenInputLocked() {
 	return (
 		<DemoColumn width={360}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<TokenInput defaultValue={draft} readOnly>
 					<TokenInputEditor aria-label="Read-only message" />
 				</TokenInput>
@@ -122,14 +122,14 @@ export function TokenInputControllerCase() {
 	const input = createTokenInputController()
 	return (
 		<DemoColumn width={360}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Field name="prompt">
 					<FieldLabel>Prompt</FieldLabel>
 					<TokenInput controller={input} tokenIcon={icon}>
 						<TokenInputEditor placeholder="Describe the change…" />
 					</TokenInput>
 				</Field>
-				<div {...stylex.attrs(styles.stage)}>
+				<div {...stylex.props(styles.stage)}>
 					<button
 						type="button"
 						onClick={() =>

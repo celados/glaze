@@ -47,7 +47,7 @@ export default function BreadcrumbExpand() {
 	const shown = () =>
 		expanded() ? trail : [trail[0]!, trail[trail.length - 1]!]
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<nav aria-label="Breadcrumb" {...b.root()}>
 				<ol {...b.list()}>
 					<For each={shown()}>
@@ -90,7 +90,7 @@ export default function BreadcrumbExpand() {
 				<button
 					type="button"
 					onClick={() => setExpanded(false)}
-					{...stylex.attrs(s.reset)}
+					{...stylex.props(s.reset)}
 				>
 					Collapse again
 				</button>

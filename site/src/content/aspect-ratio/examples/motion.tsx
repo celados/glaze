@@ -35,8 +35,8 @@ const landscape = `data:image/svg+xml,${encodeURIComponent(
 export default function AspectRatioMotion() {
 	const [ratio, setRatio] = createSignal(16 / 9)
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div role="group" aria-label="Aspect ratio" {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div role="group" aria-label="Aspect ratio" {...stylex.props(s.row)}>
 				<For each={ratios}>
 					{([label, value]) => (
 						<button

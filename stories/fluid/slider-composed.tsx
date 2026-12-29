@@ -1,5 +1,4 @@
 import { createSliderPointer } from '@celados/glaze/motion/slider'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { sliderStepAt, sliderStyle } from '@celados/glaze/stylex/slider'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -128,7 +127,7 @@ function ComposedSlider(props: { label: string }) {
 
 export function SliderComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<ComposedSlider label="Composed" />
 			<GlazeSlider defaultValue={40} step={step} label="Pre-bound" />
 		</div>

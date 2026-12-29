@@ -7,7 +7,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 export default function SliderDefault() {
 	const [value, setValue] = createSignal(2)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Slider
 				size="default"
 				label="Roundness"

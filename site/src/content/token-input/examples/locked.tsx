@@ -23,7 +23,7 @@ const s = stylex.create({
 
 export default function TokenInputLocked() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<TokenInput defaultValue={draft} readOnly>
 				<TokenInputEditor aria-label="Read-only message" />
 			</TokenInput>

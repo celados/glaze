@@ -233,12 +233,12 @@ export default function PullToRefresh() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.pull)}>
-			<header {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(s.title)}>Nearby</span>
+		<div {...stylex.props(s.pull)}>
+			<header {...stylex.props(s.head)}>
+				<span {...stylex.props(s.title)}>Nearby</span>
 				<button
 					type="button"
-					{...stylex.attrs(s.refresh)}
+					{...stylex.props(s.refresh)}
 					aria-label="Refresh"
 					onClick={refresh}
 					disabled={phase() === 'refreshing'}
@@ -246,17 +246,17 @@ export default function PullToRefresh() {
 					<IconRefreshCw size={16} />
 				</button>
 			</header>
-			<div {...stylex.attrs(s.viewport)}>
+			<div {...stylex.props(s.viewport)}>
 				<div
 					ref={(el) => (indicator = el)}
-					{...stylex.attrs(s.indicator)}
+					{...stylex.props(s.indicator)}
 					data-phase={phase()}
 					aria-live="polite"
 				>
 					<IconRefreshCw
 						size={16}
 						aria-hidden="true"
-						{...stylex.attrs(s.arrow)}
+						{...stylex.props(s.arrow)}
 					/>
 					<span>
 						{phase() === 'refreshing'
@@ -268,22 +268,22 @@ export default function PullToRefresh() {
 				</div>
 				<div
 					ref={(el) => (sheet = el)}
-					{...stylex.attrs(s.sheet)}
+					{...stylex.props(s.sheet)}
 					onPointerDown={down}
 					data-phase={phase()}
 				>
-					<span aria-hidden="true" {...stylex.attrs(s.grabber)} />
-					<ul {...stylex.attrs(s.list)}>
+					<span aria-hidden="true" {...stylex.props(s.grabber)} />
+					<ul {...stylex.props(s.list)}>
 						<For each={rows()}>
 							{(row, index) => (
-								<li {...stylex.attrs(s.row, index() > 0 && s.next)}>
+								<li {...stylex.props(s.row, index() > 0 && s.next)}>
 									<IconPin
 										size={16}
 										aria-hidden="true"
-										{...stylex.attrs(s.pin)}
+										{...stylex.props(s.pin)}
 									/>
-									<span {...stylex.attrs(s.name)}>{row.name}</span>
-									<span {...stylex.attrs(s.far)}>{row.far}</span>
+									<span {...stylex.props(s.name)}>{row.name}</span>
+									<span {...stylex.props(s.far)}>{row.far}</span>
 								</li>
 							)}
 						</For>

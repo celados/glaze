@@ -42,7 +42,7 @@ export default function ComboboxCreating() {
 	const [components, setComponents] = createSignal(initial)
 	const [picked, setPicked] = createSignal<string[]>(['button', 'combobox'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Combobox multiple value={picked()} onValueChange={setPicked}>
 				<ComboboxInput aria-label="Components" placeholder="Add components…" />
 				<ComboboxContent emptyText="No component found.">

@@ -105,25 +105,25 @@ export default function BrewTimer() {
 	const controller = createTimerController()
 	const [running, setRunning] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.timer)}>
+		<div {...stylex.props(s.timer)}>
 			<TimerParts.Root
 				controller={controller}
 				duration={BREW}
 				onRunningChange={(next) => setRunning(next)}
 				aria-label="French press timer"
-				{...stylex.attrs(s.face)}
+				{...stylex.props(s.face)}
 			>
 				{(state) => (
 					<>
-						<div {...stylex.attrs(s.top)}>
+						<div {...stylex.props(s.top)}>
 							<IconTimer
 								size={16}
 								aria-hidden="true"
-								{...stylex.attrs(s.topIcon)}
+								{...stylex.props(s.topIcon)}
 							/>
 							<span>French press</span>
 							<span
-								{...stylex.attrs(s.state, state.left === 0 && s.stateDone)}
+								{...stylex.props(s.state, state.left === 0 && s.stateDone)}
 								data-done={state.left === 0 || undefined}
 							>
 								{state.left === 0
@@ -136,42 +136,42 @@ export default function BrewTimer() {
 							</span>
 						</div>
 						<p
-							{...stylex.attrs(s.readout)}
+							{...stylex.props(s.readout)}
 							data-done={state.left === 0 || undefined}
 						>
 							<span
-								{...stylex.attrs(s.digits, s.ghost)}
+								{...stylex.props(s.digits, s.ghost)}
 								aria-hidden="true"
 								data-ghost
 							>
 								<For each={GHOST} keyed={false}>
 									{(char) => (
-										<span {...stylex.attrs(s.char, char() === ':' && s.colon)}>
+										<span {...stylex.props(s.char, char() === ':' && s.colon)}>
 											{char()}
 										</span>
 									)}
 								</For>
 							</span>
 							<span
-								{...stylex.attrs(
+								{...stylex.props(
 									s.digits,
 									!running() && state.left !== 0 && s.idle,
 								)}
 							>
 								<For each={readoutOf(state.left)} keyed={false}>
 									{(char) => (
-										<span {...stylex.attrs(s.char, char() === ':' && s.colon)}>
+										<span {...stylex.props(s.char, char() === ':' && s.colon)}>
 											{char()}
 										</span>
 									)}
 								</For>
 							</span>
 						</p>
-						<div {...stylex.attrs(s.bar)} aria-hidden="true">
+						<div {...stylex.props(s.bar)} aria-hidden="true">
 							<Repeat count={TIMER_CELLS}>
 								{(index) => (
 									<i
-										{...stylex.attrs(
+										{...stylex.props(
 											s.cell,
 											index <
 												Math.round(
@@ -185,7 +185,7 @@ export default function BrewTimer() {
 					</>
 				)}
 			</TimerParts.Root>
-			<div {...stylex.attrs(s.remote)} role="group" aria-label="Timer controls">
+			<div {...stylex.props(s.remote)} role="group" aria-label="Timer controls">
 				<button
 					type="button"
 					{...button({ variant: 'primary', leadingIcon: true }, s.go)}

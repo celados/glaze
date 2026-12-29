@@ -104,7 +104,7 @@ export default function Shortcuts() {
 	}
 
 	return (
-		<div onKeyDown={onKeyDown} {...stylex.attrs(s.root)}>
+		<div onKeyDown={onKeyDown} {...stylex.props(s.root)}>
 			<SegmentedControl
 				aria-label="Platform"
 				size="compact"
@@ -115,7 +115,7 @@ export default function Shortcuts() {
 				<SegmentedControlItem value="mac" label="Mac" />
 				<SegmentedControlItem value="windows" label="Windows" />
 			</SegmentedControl>
-			<ul {...stylex.attrs(s.list)}>
+			<ul {...stylex.props(s.list)}>
 				<For each={SHORTCUTS}>
 					{(item) => (
 						<li>
@@ -124,10 +124,10 @@ export default function Shortcuts() {
 								aria-keyshortcuts={ariaKeyshortcuts(item.keys, apple())}
 								data-hit={hit() === item.label ? '' : undefined}
 								onClick={() => flash(item.label)}
-								{...stylex.attrs(s.row)}
+								{...stylex.props(s.row)}
 							>
 								<span>{item.label}</span>
-								<span aria-hidden="true" {...stylex.attrs(s.caps)}>
+								<span aria-hidden="true" {...stylex.props(s.caps)}>
 									<For each={capsOf(item.keys, apple())} keyed={false}>
 										{(cap) => <Kbd>{cap()}</Kbd>}
 									</For>
@@ -137,7 +137,7 @@ export default function Shortcuts() {
 					)}
 				</For>
 			</ul>
-			<div {...stylex.attrs(s.hint)}>
+			<div {...stylex.props(s.hint)}>
 				<Hint aria-live="polite">
 					{hit() ? `${hit()} matched` : 'Focus a row, then press its keys'}
 				</Hint>

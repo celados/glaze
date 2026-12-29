@@ -59,12 +59,13 @@ is the contract. No JSX, no UI SDK, no motion.
 export function switchStyle(options?: SwitchStyleOptions): Record<SwitchPart, SwitchPartStyle> {
 	const list = switchStyleList(options)
 	const bind = (part: SwitchPart): SwitchPartStyle => (...styles) =>
-		toSolid(stylex.props(...list[part], ...styles)) // the app's styles last
+		stylex.props(...list[part], ...styles) // the app's styles last
 	return { row: bind('row'), track: bind('track'), thumb: bind('thumb'), label: bind('label') }
 }
 ```
 
-Always `stylex.props` (style as an object), never `stylex.attrs`; never `class` after a spread.
+Never `class` after a spread, and never two `stylex.props()` results on one element: which wins is
+then up to the sheet. Pass styles on (`styles`, `partStyles`) and merge once.
 
 **Component** `src/components/<name>.tsx`: imports only `../primitives/*`, `../stylex/*`,
 `../motion/*`, exported styles/tokens and other components (`lint-component-imports.mjs`). Props
@@ -136,9 +137,6 @@ fixture in `scripts/verify-consumers.mjs` only when the batch adds a new export 
 
 ## Rules
 
-- **Never spread `stylex.props()` on a Solid element**: it returns `className`, which Solid writes as
-  a plain attribute. Spread `toSolid(stylex.props(...))` or a style function
-  (`scripts/lint-raw-stylex-props.mjs`).
 - **Defects are triaged, not chased** (`docs/ui-sdk-migration/backlog.md`). Blocking (the
   component cannot be used as documented): reproduce on raw `@ui-sdk/solid/*`, write
   `docs/ui-sdk-migration/upstream/<slug>.issue.md`, search for a duplicate

@@ -9,7 +9,6 @@ import type { StyleArg, StyleProps } from './compose'
 import { colorStyles } from '../styles/color'
 import { sizeThemes } from '../styles/theme-names'
 import { timelineStyles as s } from '../styles/timeline.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/timeline`: the Timeline look (an activity list, or the
 // steps of a process), one function per part. The raw styles are
@@ -97,6 +96,6 @@ export function timelineStyle(
 	const list = timelineStyleList(options)
 	const bound = {} as Record<TimelinePart, TimelinePartStyle>
 	for (const part of Object.keys(list) as TimelinePart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

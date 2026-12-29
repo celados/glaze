@@ -9,7 +9,6 @@ import {
 	type BannerProps,
 } from '@celados/glaze/banner'
 import { IconCheck, IconX } from '@celados/glaze/icons'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 import { createUniqueId, omit, Show } from 'solid-js'
 
@@ -99,7 +98,7 @@ export function Confirmation(props: ConfirmationProps) {
 				{/* Mounted from the start, so the answer is a change inside a live
 				    region screen readers already watch; the visible answer below is
 				    hidden from them, so it is not read twice. */}
-				<span role="status" {...toSolid(stylex.props(s.srOnly))}>
+				<span role="status" {...stylex.props(s.srOnly)}>
 					{state() === 'approved'
 						? approved()
 						: state() === 'denied'
@@ -111,7 +110,7 @@ export function Confirmation(props: ConfirmationProps) {
 					fallback={
 						<Show when={state()} keyed>
 							{(answer) => (
-								<span aria-hidden="true" {...toSolid(stylex.props(s.result))}>
+								<span aria-hidden="true" {...stylex.props(s.result)}>
 									<Show
 										when={answer === 'approved'}
 										fallback={<IconX size={14} stroke-width={1.5} />}

@@ -34,12 +34,12 @@ const s = stylex.create({
 export default function MenuContext() {
 	const [picked, setPicked] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Menu onAction={(value) => setPicked(value)}>
 				<MenuContextTrigger
 					tabindex={0}
 					aria-label="Canvas"
-					{...stylex.attrs(s.area)}
+					{...stylex.props(s.area)}
 				>
 					Right-click here
 				</MenuContextTrigger>
@@ -51,7 +51,7 @@ export default function MenuContext() {
 					<MenuItem value="inspect" label="Inspect" />
 				</MenuContent>
 			</Menu>
-			<p {...stylex.attrs(s.readout)}>Picked: {picked()}</p>
+			<p {...stylex.props(s.readout)}>Picked: {picked()}</p>
 		</div>
 	)
 }

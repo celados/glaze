@@ -76,7 +76,7 @@ export function SelectDocsVariants() {
 	const [borderless, setBorderless] = createSignal<string | null>(null)
 	const items = data(selectDocsVariants.items)
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Select
 				items={items}
 				value={bordered()}
@@ -194,7 +194,7 @@ export function SelectDocsError() {
 
 export function SelectDocsDisabled() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Select
 				disabled
 				items={[{ value: 'a', label: 'Option A' }]}

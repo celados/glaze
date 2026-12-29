@@ -29,14 +29,14 @@ function cycle(tick: () => void, milliseconds: number) {
 export function TextRevealPreview() {
 	const [key, setKey] = createSignal(1)
 	return (
-		<div {...stylex.attrs(s.reveal)}>
+		<div {...stylex.props(s.reveal)}>
 			<Show when={key()} keyed>
 				{(_key) => (
-					<div {...stylex.attrs(s.revealText)}>
+					<div {...stylex.props(s.revealText)}>
 						<TextReveal
 							as="h2"
 							text={['Motion that feels', 'considered.']}
-							class={stylex.attrs(s.heading).class}
+							class={stylex.props(s.heading).class}
 						/>
 						<TextReveal
 							text="Word by word, with a soft blur."
@@ -44,14 +44,14 @@ export function TextRevealPreview() {
 							stagger={0.05}
 							blur={6}
 							yOffset="20%"
-							class={stylex.attrs(s.small).class}
+							class={stylex.props(s.small).class}
 						/>
 					</div>
 				)}
 			</Show>
 			<button
 				type="button"
-				{...stylex.attrs(s.replay)}
+				{...stylex.props(s.replay)}
 				onClick={() => setKey((k) => k + 1)}
 			>
 				Replay
@@ -67,14 +67,14 @@ export function TextScramblePreview() {
 		],
 		[index, setIndex] = createSignal(0)
 	return (
-		<div {...stylex.attrs(s.reveal)}>
+		<div {...stylex.props(s.reveal)}>
 			<TextScramble
 				text={phrases[index()]}
-				class={stylex.attrs(s.scramble).class}
+				class={stylex.props(s.scramble).class}
 			/>
 			<button
 				type="button"
-				{...stylex.attrs(s.replay)}
+				{...stylex.props(s.replay)}
 				onClick={() => setIndex((i) => (i + 1) % phrases.length)}
 			>
 				Next phrase
@@ -87,8 +87,8 @@ export function TextCascadePreview() {
 		[index, setIndex] = createSignal(0)
 	cycle(() => setIndex((i) => (i + 1) % phrases.length), 2400)
 	return (
-		<div {...stylex.attrs(s.center)}>
-			<p {...stylex.attrs(s.cascade)}>
+		<div {...stylex.props(s.center)}>
+			<p {...stylex.props(s.cascade)}>
 				<TextCascade text={phrases[index()]} />
 			</p>
 		</div>
@@ -96,11 +96,11 @@ export function TextCascadePreview() {
 }
 export function TextShimmerPreview() {
 	return (
-		<div {...stylex.attrs(s.textStack)}>
-			<TextShimmer class={stylex.attrs(s.shimmer).class}>
+		<div {...stylex.props(s.textStack)}>
+			<TextShimmer class={stylex.props(s.shimmer).class}>
 				Loading projects…
 			</TextShimmer>
-			<TextShimmer duration={1.5} class={stylex.attrs(s.shimmerSmall).class}>
+			<TextShimmer duration={1.5} class={stylex.props(s.shimmerSmall).class}>
 				Faster shimmer
 			</TextShimmer>
 		</div>
@@ -109,27 +109,27 @@ export function TextShimmerPreview() {
 const chromaticWords = ['natural.', 'intentional.', 'alive.']
 export function ChromaticTextRevealPreview() {
 	return (
-		<div {...stylex.attrs(s.chromaticContainer)}>
+		<div {...stylex.props(s.chromaticContainer)}>
 			<ChromaticTextReveal
 				prefix="Motion that feels"
 				words={chromaticWords}
 				startOnView={false}
-				class={stylex.attrs(s.chromatic).class}
+				class={stylex.props(s.chromatic).class}
 			/>
 		</div>
 	)
 }
 export function AnimatedNumberPreview() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<p {...stylex.attrs(s.label)}>Monthly recurring revenue</p>
-			<div {...stylex.attrs(s.number)}>
+		<div {...stylex.props(s.column)}>
+			<p {...stylex.props(s.label)}>Monthly recurring revenue</p>
+			<div {...stylex.props(s.number)}>
 				<AnimatedNumber
 					value={129480}
 					format={(n) => `$${Math.round(n).toLocaleString()}`}
 				/>
 			</div>
-			<p {...stylex.attrs(s.success)}>+12.4% vs last month</p>
+			<p {...stylex.props(s.success)}>+12.4% vs last month</p>
 		</div>
 	)
 }
@@ -137,24 +137,24 @@ export function NumberTickerPreview() {
 	const [value, setValue] = createSignal(48273)
 	cycle(() => setValue((v) => v + Math.floor(Math.random() * 50)), 2500)
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<p {...stylex.attrs(s.label)}>Active users</p>
+		<div {...stylex.props(s.column)}>
+			<p {...stylex.props(s.label)}>Active users</p>
 			<NumberTicker
 				value={value()}
 				prefix=""
-				class={stylex.attrs(s.number).class}
+				class={stylex.props(s.number).class}
 				format={(n) => n.toLocaleString()}
 			/>
-			<p {...stylex.attrs(s.label)}>live · updates every 2.5s</p>
+			<p {...stylex.props(s.label)}>live · updates every 2.5s</p>
 		</div>
 	)
 }
 export function DigitSwapPreview() {
 	const [revealed, setRevealed] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.cardNumber)}>
-			<div {...stylex.attrs(s.revealText)}>
-				<span {...stylex.attrs(s.label)}>Card number</span>
+		<div {...stylex.props(s.cardNumber)}>
+			<div {...stylex.props(s.revealText)}>
+				<span {...stylex.props(s.label)}>Card number</span>
 				<DigitSwap
 					value={revealed() ? '4242 4242 4242 0806' : '•••• •••• •••• 0806'}
 					animationKey={revealed() ? 'revealed' : 'masked'}
@@ -162,7 +162,7 @@ export function DigitSwapPreview() {
 					suffixLength={4}
 					glyphStyles={revealed() ? s.foreground : s.muted}
 					suffixStyles={s.foreground}
-					class={stylex.attrs(s.digits).class}
+					class={stylex.props(s.digits).class}
 				/>
 			</div>
 			<button
@@ -171,7 +171,7 @@ export function DigitSwapPreview() {
 					revealed() ? 'Animate masked number' : 'Animate card number'
 				}
 				aria-pressed={revealed() ? 'true' : 'false'}
-				{...stylex.attrs(s.animate)}
+				{...stylex.props(s.animate)}
 				onClick={() => setRevealed((v) => !v)}
 			>
 				Animate
@@ -197,8 +197,8 @@ export function AnimatedBadgePreview() {
 	const [index, setIndex] = createSignal(0)
 	cycle(() => setIndex((i) => (i + 1) % badgeStates.length), 1600)
 	return (
-		<div {...stylex.attrs(s.badges)}>
-			<div {...stylex.attrs(s.badgeStage)}>
+		<div {...stylex.props(s.badges)}>
+			<div {...stylex.props(s.badgeStage)}>
 				<AnimatedBadge
 					status={badgeStates[index()].status}
 					size="md"
@@ -207,7 +207,7 @@ export function AnimatedBadgePreview() {
 					{badgeStates[index()].label}
 				</AnimatedBadge>
 			</div>
-			<div {...stylex.attrs(s.badgeGrid)}>
+			<div {...stylex.props(s.badgeGrid)}>
 				<For each={badgeSamples}>
 					{(sample) => (
 						<AnimatedBadge status={sample.status} size="sm">
@@ -240,12 +240,12 @@ const loaderLabels = [
 ]
 export function LoaderPreview() {
 	return (
-		<div {...stylex.attrs(s.loaders)}>
+		<div {...stylex.props(s.loaders)}>
 			<For each={loaderVariants}>
 				{(variant, index) => (
-					<div {...stylex.attrs(s.loader)}>
+					<div {...stylex.props(s.loader)}>
 						<Loader variant={variant} size={36} />
-						<span {...stylex.attrs(s.label)}>{loaderLabels[index()]}</span>
+						<span {...stylex.props(s.label)}>{loaderLabels[index()]}</span>
 					</div>
 				)}
 			</For>
@@ -271,7 +271,7 @@ const baselineSizes = [14, 32, 64]
  */
 export function InlineNumbersPreview() {
 	return (
-		<div {...stylex.attrs(s.textStack)}>
+		<div {...stylex.props(s.textStack)}>
 			<For each={baselineSizes}>
 				{(size) => (
 					<p data-size={size} style={{ 'font-size': `${size}px`, margin: 0 }}>

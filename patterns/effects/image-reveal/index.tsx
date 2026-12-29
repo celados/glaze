@@ -33,24 +33,24 @@ export function ImageReveal(props: ImageRevealProps) {
 			ref={ref}
 			data-image-reveal=""
 			aria-busy="true"
-			{...stylex.attrs(s.root, props.styles)}
+			{...stylex.props(s.root, props.styles)}
 		>
 			<img
 				src={props.src || undefined}
 				alt={props.alt}
-				{...stylex.attrs(s.image)}
+				{...stylex.props(s.image)}
 			/>
 			<canvas
 				data-image-shader=""
 				aria-hidden="true"
-				{...stylex.attrs(s.canvas)}
+				{...stylex.props(s.canvas)}
 			/>
 			<canvas
 				data-image-overlay=""
 				aria-hidden="true"
-				{...stylex.attrs(s.canvas)}
+				{...stylex.props(s.canvas)}
 			/>
-			<span data-image-label="" role="status" {...stylex.attrs(s.label)}>
+			<span data-image-label="" role="status" {...stylex.props(s.label)}>
 				Generating image…
 			</span>
 		</div>

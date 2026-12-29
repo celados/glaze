@@ -34,7 +34,7 @@ export function FileInputDefault() {
 	const [reason, setReason] = createSignal('none')
 	return (
 		<DemoColumn width={400}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<FileInput
 					multiple
 					hint="Or paste them from your clipboard."
@@ -77,7 +77,7 @@ export function FileInputLimits() {
 	const [rejected, setRejected] = createSignal('none')
 	return (
 		<DemoColumn width={400}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<FileInput
 					multiple
 					accept="image/*"
@@ -104,7 +104,7 @@ export function FileInputSingle() {
 	const [files, setFiles] = createSignal<File[]>([])
 	return (
 		<DemoColumn width={400}>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<FileInput
 					heading="Drop your résumé"
 					triggerLabel="Choose file"
@@ -137,7 +137,7 @@ export function FileInputForm() {
 	return (
 		<DemoColumn width={400}>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(
@@ -154,7 +154,7 @@ export function FileInputForm() {
 					<FieldLabel>Attachments</FieldLabel>
 					<FileInput multiple name="attachments" required />
 				</Field>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button type="submit" {...button({ variant: 'primary' })}>
 						Send
 					</button>
@@ -176,8 +176,8 @@ export function FileInputController() {
 	const [value, setValue] = createSignal<File[]>([])
 	return (
 		<DemoColumn width={400}>
-			<div {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.column)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						{...button({ variant: 'secondary' })}

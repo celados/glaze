@@ -256,7 +256,7 @@ and its `references/interaction.md`). What Glaze adds:
   `touch.row` (`minHeight: 44` for stacked rows) and `touch.cell` (44px both
   ways for items packed edge to edge in a strip, such as tabs): neighbours with
   no gap cannot share an outside area, so those grow themselves. Compose them first so the control's own styles win:
-  `stylex.attrs(touch.target, s.iconButton)`. Write your own `(pointer: coarse)`
+  `stylex.props(touch.target, s.iconButton)`. Write your own `(pointer: coarse)`
   query only for something else (e.g. 16px field text). Style functions take them as
   extras: `badge().root(touch.target)` on a small link (`button()` already carries it).
   A component's `styles` prop still rejects it at the type level
@@ -266,10 +266,8 @@ and its `references/interaction.md`). What Glaze adds:
   and `focus-outline` for recipe files, `no-module-var-read` (a StyleX module reads no
   imported var outside `stylex.create`/`defineVars` calls: bundlers keep that declaration
   and pull the vars module into runtime JS; use a local function), `no-conflicting-attrs` for components
-  (a `class` or `style` beside a `stylex.attrs()`/`props()` spread, which the
-  upstream `@stylexjs/no-conflicting-props` misses), `no-raw-props-spread` (a JSX spread
-  of a raw `stylex.props()`, whose `className` Solid writes as a plain attribute: spread
-  `toSolid(stylex.props())` or `stylex.attrs()`). With `@celados/harness` 0.2 it is one
+  (a `class` or `style` beside a `stylex.props()` spread, which the upstream
+  `@stylexjs/no-conflicting-props` misses). With `@celados/harness` 0.2 it is one
   preset: `harness(..., glaze({ files: ['src/**'] }))` (`import { glaze } from
   '@celados/glaze/lint'`; `exclude` narrows it). Otherwise add it to `jsPlugins` and
   enable the rules for the app's own StyleX with the shareable config, not a hand-written

@@ -449,7 +449,7 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
 		if (column && UTILITY_COLUMNS.has(column)) return
 		props.onRowClick(row)
 	}
-	const rowFocus = stylex.attrs(s.rowFocus).class
+	const rowFocus = stylex.props(s.rowFocus).class
 	// Undo and redo from anywhere in the table, except inside a text field,
 	// whose own undo takes back its typing.
 	const onHistoryKeys = (event: KeyboardEvent) => {
@@ -863,7 +863,7 @@ function ResizeHandle(props: {
 			aria-valuemax={MAX_COLUMN_WIDTH}
 			tabindex={0}
 			data-resizing={dragging() ? '' : undefined}
-			{...stylex.attrs(
+			{...stylex.props(
 				touch.target,
 				s.resizeHandle,
 				view.dragging && s.resizeHandleActive,
@@ -978,11 +978,11 @@ export function DataTableColumnHeader<TData extends RowData>(
 	}
 	const label = () => (
 		<>
-			<span {...stylex.attrs(s.headerLabel)}>{props.title}</span>
+			<span {...stylex.props(s.headerLabel)}>{props.title}</span>
 			<Show when={view().canSort}>
-				<span aria-hidden="true" {...stylex.attrs(s.sortSlot)}>
+				<span aria-hidden="true" {...stylex.props(s.sortSlot)}>
 					<span
-						{...stylex.attrs(
+						{...stylex.props(
 							s.sortArrow,
 							!state.sorted && s.sortHidden,
 							state.sorted === 'desc' && s.sortDesc,
@@ -1007,13 +1007,13 @@ export function DataTableColumnHeader<TData extends RowData>(
 					else if (value === 'freeze') freeze()
 				}}
 			>
-				<span ref={shiftSort} {...stylex.attrs(s.headerTrigger)}>
+				<span ref={shiftSort} {...stylex.props(s.headerTrigger)}>
 					<MenuTrigger
 						render={(trigger) => (
 							<button
 								{...trigger}
 								type="button"
-								{...stylex.attrs(touch.target, s.headerButton)}
+								{...stylex.props(touch.target, s.headerButton)}
 							>
 								{label()}
 							</button>
@@ -1089,7 +1089,7 @@ export function selectColumn<
 				return { all, some: !all && rows.some((r) => r.getIsSelected()) }
 			})
 			return (
-				<span {...stylex.attrs(s.selectHit)}>
+				<span {...stylex.props(s.selectHit)}>
 					<Checkbox
 						aria-label={labelsOf(ctx.table).selectAllRows}
 						checked={
@@ -1144,7 +1144,7 @@ export function selectColumn<
 				)
 			}
 			return (
-				<span ref={range} {...stylex.attrs(s.selectHit, s.dragHit)}>
+				<span ref={range} {...stylex.props(s.selectHit, s.dragHit)}>
 					<Checkbox
 						aria-label={labelsOf(ctx.table).selectRow}
 						checked={state().checked}
@@ -1262,7 +1262,7 @@ export type DataTableTitleProps = {
 
 /** The table's name on the toolbar's row. */
 export function DataTableTitle(props: DataTableTitleProps) {
-	const attrs = () => stylex.attrs(s.title)
+	const attrs = () => stylex.props(s.title)
 	return (
 		<Show
 			when={props.as === 'h1'}
@@ -1282,11 +1282,11 @@ export function DataTableTitle(props: DataTableTitleProps) {
 
 /** Pushes what follows to the toolbar's end. */
 export function DataTableToolbar(props: { children: JSX.Element }) {
-	return <div {...stylex.attrs(s.toolbar)}>{props.children}</div>
+	return <div {...stylex.props(s.toolbar)}>{props.children}</div>
 }
 
 export function DataTableSpacer() {
-	return <span {...stylex.attrs(s.spacer)} />
+	return <span {...stylex.props(s.spacer)} />
 }
 
 export type DataTableSearchProps<TData extends RowData> = {
@@ -1328,7 +1328,7 @@ export function DataTableSearch<TData extends RowData>(
 	return (
 		<span
 			data-slot="data-table-search"
-			{...stylex.attrs(
+			{...stylex.props(
 				s.search,
 				s.searchWidth(view.expanded ? (props.width ?? 224) : 36),
 			)}
@@ -1336,7 +1336,7 @@ export function DataTableSearch<TData extends RowData>(
 			<IconSearch
 				size={16}
 				aria-hidden="true"
-				{...stylex.attrs(s.searchIcon)}
+				{...stylex.props(s.searchIcon)}
 			/>
 			<Show when={!view.expanded}>
 				<Tooltip>
@@ -1538,26 +1538,26 @@ export function DataTablePagination<TData extends RowData>(
 		</Tooltip>
 	)
 	return (
-		<div {...stylex.attrs(s.footer)}>
+		<div {...stylex.props(s.footer)}>
 			{/* Unknown rows count nothing: a placeholder, not "0 rows". */}
 			<Show
 				when={view().known}
 				fallback={
 					<span
 						aria-hidden="true"
-						{...stylex.attrs(s.footerCount, s.footerPlaceholder)}
+						{...stylex.props(s.footerCount, s.footerPlaceholder)}
 					>
 						<span {...skeleton({}, s.skeletonBar, s.skeletonWidth(100))} />
 					</span>
 				}
 			>
-				<span aria-live="polite" {...stylex.attrs(s.footerCount)}>
+				<span aria-live="polite" {...stylex.props(s.footerCount)}>
 					{view().count}
 				</span>
 			</Show>
-			<div {...stylex.attrs(s.footerGroup)}>
+			<div {...stylex.props(s.footerGroup)}>
 				<Show when={view().sizes.length > 0}>
-					<span {...stylex.attrs(s.footerItem)}>
+					<span {...stylex.props(s.footerItem)}>
 						{props.table.labels.rowsPerPage}
 						<Select
 							items={view().sizes.map(String)}
@@ -1574,7 +1574,7 @@ export function DataTablePagination<TData extends RowData>(
 						</Select>
 					</span>
 				</Show>
-				<span {...stylex.attrs(s.footerItem)}>
+				<span {...stylex.props(s.footerItem)}>
 					<Show when={view().known}>
 						<span>
 							{props.table.labels.page(view().page, view().pageCount)}
@@ -1666,12 +1666,12 @@ export function DataTableSelectionBar<TData extends RowData>(
 	// anchor's `pointer-events: none`.
 	return (
 		<>
-			<div {...stylex.attrs(s.barAnchor)}>
+			<div {...stylex.props(s.barAnchor)}>
 				<div
 					role="toolbar"
 					aria-label={props.table.labels.selectedRows}
 					inert={!view.up}
-					{...stylex.attrs(s.bar, !view.up && s.barHidden)}
+					{...stylex.props(s.bar, !view.up && s.barHidden)}
 					onKeyDown={(e) => {
 						if (e.key === 'Escape' && !menuOpen()) {
 							e.preventDefault()
@@ -1679,7 +1679,7 @@ export function DataTableSelectionBar<TData extends RowData>(
 						}
 					}}
 				>
-					<span aria-live="polite" {...stylex.attrs(s.barCount)}>
+					<span aria-live="polite" {...stylex.props(s.barCount)}>
 						{props.table.labels.selected(count())}
 					</span>
 					<Show when={items().length > 0}>
@@ -1724,7 +1724,7 @@ export function DataTableSelectionBar<TData extends RowData>(
 			<Show when={items().length > 0}>
 				<Dialog open={menuOpen()} onOpenChange={setMenuOpen}>
 					<DialogContent closeButton={false} contentStyles={s.dialogBody}>
-						<DialogTitle {...stylex.attrs(s.srOnly)}>
+						<DialogTitle {...stylex.props(s.srOnly)}>
 							{props.table.labels.selectionActions}
 						</DialogTitle>
 						<Command

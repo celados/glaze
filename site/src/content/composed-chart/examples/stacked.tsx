@@ -8,7 +8,7 @@ import '@celados/glaze/chart.css'
 export default function ComposedChartStacked() {
 	const [hovered, setHovered] = createSignal<number | null>(null)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<ComposedChart
 				data={data}
 				stacked

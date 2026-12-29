@@ -18,13 +18,13 @@ const s = stylex.create({
 export default function CopyCallback() {
 	const [copies, setCopies] = createSignal(0)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<InputCopy
 				label="Share link"
 				value="https://fluidfunctionalism.com/r/input-copy"
 				onCopy={() => setCopies((count) => count + 1)}
 			/>
-			<p {...stylex.attrs(s.count)}>
+			<p {...stylex.props(s.count)}>
 				Copied {copies()} {copies() === 1 ? 'time' : 'times'}
 			</p>
 		</div>

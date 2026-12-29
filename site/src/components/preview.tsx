@@ -405,13 +405,13 @@ function CodeFragment(props: { href: string }) {
 	return (
 		<Errored
 			fallback={(error) => (
-				<p {...stylex.attrs(s.code, s.pending)}>{String(error())}</p>
+				<p {...stylex.props(s.code, s.pending)}>{String(error())}</p>
 			)}
 		>
-			<Loading fallback={<p {...stylex.attrs(s.code, s.pending)}>Loading…</p>}>
+			<Loading fallback={<p {...stylex.props(s.code, s.pending)}>Loading…</p>}>
 				<div
 					data-preview-code=""
-					{...stylex.attrs(s.code)}
+					{...stylex.props(s.code)}
 					// oxlint-disable-next-line solid/no-innerhtml -- build-time highlighted source of our own example
 					innerHTML={html$()}
 				/>
@@ -460,9 +460,9 @@ export function Preview(props: { example: Example }) {
 					<>
 						<div
 							ref={(el) => (placeholder = el)}
-							{...stylex.attrs(s.placeholder(height()))}
+							{...stylex.props(s.placeholder(height()))}
 						/>
-						<div aria-hidden="true" {...stylex.attrs(s.backdrop)} />
+						<div aria-hidden="true" {...stylex.props(s.backdrop)} />
 					</>
 				)}
 			</Show>
@@ -472,7 +472,7 @@ export function Preview(props: { example: Example }) {
 				// A keyboard scope: keys pressed in the frame are the example's, not
 				// the site's shortcuts (the settings keys, the page arrows).
 				data-keyboard-scope=""
-				{...stylex.attrs(
+				{...stylex.props(
 					s.frame,
 					expand.box() && s.layer,
 					expand.box() &&
@@ -493,12 +493,12 @@ export function Preview(props: { example: Example }) {
 					}}
 				>
 					<Show when={!props.example.hideHeader}>
-						<div {...stylex.attrs(s.bar)}>
+						<div {...stylex.props(s.bar)}>
 							<TabsList aria-label="Example">
 								<TabsTab value="preview" label="Preview" />
 								<TabsTab value="code" label="Code" />
 							</TabsList>
-							<div {...stylex.attrs(s.tools)}>
+							<div {...stylex.props(s.tools)}>
 								<Show
 									when={tab() === 'preview'}
 									fallback={<CopyCode code={props.example.code.source} />}
@@ -556,7 +556,7 @@ export function Preview(props: { example: Example }) {
 											<IconMinimize2 size={16} stroke-width={1.5} />
 										</Show>
 										<Show when={!expand.expanded()}>
-											<span aria-hidden="true" {...stylex.attrs(s.hint)} />
+											<span aria-hidden="true" {...stylex.props(s.hint)} />
 										</Show>
 									</ToolButton>
 								</Show>
@@ -564,7 +564,7 @@ export function Preview(props: { example: Example }) {
 						</div>
 					</Show>
 					<div
-						{...stylex.attrs(
+						{...stylex.props(
 							s.body,
 							props.example.hideHeader && s.bodyHeadless,
 							expand.box() && s.fill,
@@ -581,7 +581,7 @@ export function Preview(props: { example: Example }) {
 										<div
 											ref={(el) => (stage = el)}
 											data-preview-stage=""
-											{...stylex.attrs(
+											{...stylex.props(
 												s.stage,
 												props.example.stage?.padding === 'compact' &&
 													s.padCompact,
@@ -617,7 +617,7 @@ export function Preview(props: { example: Example }) {
 												fallback={
 													<div
 														data-preview-code=""
-														{...stylex.attrs(s.code)}
+														{...stylex.props(s.code)}
 														// oxlint-disable-next-line solid/no-innerhtml -- a playground's code, escaped as it is written
 														innerHTML={written()}
 													/>
@@ -644,7 +644,7 @@ export function Preview(props: { example: Example }) {
 		<Show when={props.example.theme} fallback={view}>
 			{(theme) => (
 				<div
-					{...stylex.attrs(
+					{...stylex.props(
 						...themeStyles({ ...settings(), mode: theme() }),
 						s.forced,
 					)}
@@ -657,9 +657,9 @@ export function Preview(props: { example: Example }) {
 	return (
 		<Show when={props.example.caption} fallback={themed}>
 			{(caption) => (
-				<div {...stylex.attrs(s.captioned)}>
+				<div {...stylex.props(s.captioned)}>
 					{themed}
-					<p {...stylex.attrs(s.caption)}>{caption()}</p>
+					<p {...stylex.props(s.caption)}>{caption()}</p>
 				</div>
 			)}
 		</Show>

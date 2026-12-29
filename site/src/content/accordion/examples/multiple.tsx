@@ -32,7 +32,7 @@ const items = [
 
 export default function AccordionMultiple() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion multiple defaultValue={['item-1', 'item-3']}>
 				<For each={items}>
 					{(item) => (

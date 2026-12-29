@@ -40,7 +40,7 @@ export default function AutocompleteLimit() {
 			.slice(0, LIMIT)
 	})
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Autocomplete
 				items={shown()}
 				value={query()}

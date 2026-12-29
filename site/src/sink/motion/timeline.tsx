@@ -143,14 +143,14 @@ const s = stylex.create({
 /** Draw a booking on an empty track, drag one to move it, drag its edges to stretch it; Add hold finds the next free hour. */
 export default function Timeline() {
 	return (
-		<TimelineParts.Root {...stylex.attrs(s.timeline)}>
+		<TimelineParts.Root {...stylex.props(s.timeline)}>
 			{(state) => (
 				<>
-					<div {...stylex.attrs(s.room, s.hours)} aria-hidden="true">
+					<div {...stylex.props(s.room, s.hours)} aria-hidden="true">
 						<For each={HOURS}>
 							{(hour, i) => (
 								<span
-									{...stylex.attrs(s.hour)}
+									{...stylex.props(s.hour)}
 									style={{ left: `${(i() / (HOURS.length - 1)) * 100}%` }}
 								>
 									{hour}
@@ -160,9 +160,9 @@ export default function Timeline() {
 					</div>
 					<For each={Object.entries(ROOMS)}>
 						{([track, name]) => (
-							<div {...stylex.attrs(s.room, s.row)}>
-								<span {...stylex.attrs(s.roomName)}>{name}</span>
-								<TimelineParts.Track value={track} {...stylex.attrs(s.track)}>
+							<div {...stylex.props(s.room, s.row)}>
+								<span {...stylex.props(s.roomName)}>{name}</span>
+								<TimelineParts.Track value={track} {...stylex.props(s.track)}>
 									<For
 										each={state.spans.filter((b) => b.track === track)}
 										keyed={(b) => b.id}
@@ -171,23 +171,23 @@ export default function Timeline() {
 											<TimelineParts.Booking
 												value={b().id}
 												data-hold={b().title === 'Hold' ? '' : undefined}
-												{...stylex.attrs(
+												{...stylex.props(
 													s.booking,
 													b().title === 'Hold' && s.hold,
 												)}
 											>
 												<span
 													data-span-edge="start"
-													{...stylex.attrs(s.edge, s.start)}
+													{...stylex.props(s.edge, s.start)}
 												>
-													<span {...stylex.attrs(s.grip)} />
+													<span {...stylex.props(s.grip)} />
 												</span>
-												<span {...stylex.attrs(s.title)}>{b().title}</span>
+												<span {...stylex.props(s.title)}>{b().title}</span>
 												<span
 													data-span-edge="end"
-													{...stylex.attrs(s.edge, s.end)}
+													{...stylex.props(s.edge, s.end)}
 												>
-													<span {...stylex.attrs(s.grip)} />
+													<span {...stylex.props(s.grip)} />
 												</span>
 											</TimelineParts.Booking>
 										)}
@@ -196,8 +196,8 @@ export default function Timeline() {
 							</div>
 						)}
 					</For>
-					<div {...stylex.attrs(s.room, s.foot)}>
-						<span {...stylex.attrs(s.free)}>
+					<div {...stylex.props(s.room, s.foot)}>
+						<span {...stylex.props(s.free)}>
 							{state.free ? `Next free hour: ${state.free}` : 'Fully booked'}
 						</span>
 						<TimelineParts.Add

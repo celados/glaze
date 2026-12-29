@@ -52,7 +52,7 @@ export function ListboxSingle(props: { activation?: 'automatic' | 'manual' }) {
 	const [value, setValue] = createSignal<string | null>('mentions')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Listbox
 					aria-label="Topic"
 					items={topics}
@@ -73,7 +73,7 @@ export function ListboxMultiple() {
 	const [value, setValue] = createSignal<string[]>(['comments', 'mentions'])
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Listbox
 					aria-label="Email me about"
 					multiple
@@ -119,7 +119,7 @@ export function ListboxIcons() {
 /** A disabled list and a read-only one. */
 export function ListboxLocked() {
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<DemoColumn width={200}>
 				<Listbox
 					aria-label="Disabled"
@@ -194,7 +194,7 @@ export function ListboxControllerCase() {
 	const [value, setValue] = createSignal<string[]>([])
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Listbox
 					aria-label="Topics"
 					multiple
@@ -202,7 +202,7 @@ export function ListboxControllerCase() {
 					controller={listbox}
 					onValueChange={(next) => setValue(next)}
 				/>
-				<div {...stylex.attrs(styles.stage)}>
+				<div {...stylex.props(styles.stage)}>
 					<button
 						type="button"
 						onClick={() => listbox.selectAll()}
@@ -231,7 +231,7 @@ export function ListboxNative() {
 	const [keys, setKeys] = createSignal('')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Listbox
 					id="native-list"
 					data-probe="list"

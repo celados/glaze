@@ -169,7 +169,7 @@ export default function Aligned() {
 	return (
 		<div
 			ref={(element: HTMLDivElement) => setFrame(element)}
-			{...stylex.attrs(align.stage)}
+			{...stylex.props(align.stage)}
 			onPointerEnter={() => setCursorInside(true)}
 			onPointerMove={() => setCursorInside(true)}
 			onPointerDown={() => setCursorInside(true)}
@@ -177,11 +177,11 @@ export default function Aligned() {
 		>
 			<DemoRailShell>
 				<SidebarHeader>
-					<div {...stylex.attrs(align.row)}>
+					<div {...stylex.props(align.row)}>
 						{/* The workspace dropdown, on the grid: tile nudged onto the leading
 						    axis, chevron in a 24px slot, and the wrapper's negative margin
 						    puts that slot on the next 28px column beside the buttons. */}
-						<div {...stylex.attrs(align.grow)}>
+						<div {...stylex.props(align.grow)}>
 							<SidebarMenu aria-label="Workspace">
 								<SidebarMenuItem>
 									<Menu>
@@ -196,7 +196,7 @@ export default function Aligned() {
 														<span
 															aria-hidden="true"
 															data-guide-img=""
-															{...stylex.attrs(align.tile)}
+															{...stylex.props(align.tile)}
 														>
 															A
 														</span>
@@ -204,7 +204,7 @@ export default function Aligned() {
 													trailing={
 														<span
 															data-guide=""
-															{...stylex.attrs(s.trailingSlot)}
+															{...stylex.props(s.trailingSlot)}
 														>
 															<IconChevronDown size={16} strokeWidth={1.5} />
 														</span>
@@ -219,7 +219,7 @@ export default function Aligned() {
 								</SidebarMenuItem>
 							</SidebarMenu>
 						</div>
-						<div data-guide="" {...stylex.attrs(align.cluster)}>
+						<div data-guide="" {...stylex.props(align.cluster)}>
 							<For each={sidebarAlignHeaderIcons}>
 								{(entry) => (
 									<Button
@@ -299,11 +299,11 @@ export default function Aligned() {
 					{/* The header's inline pattern, mirrored: the user row keeps the
 					    leading run and the two icons sit past its chevron, on the same
 					    trailing axes as everything above. */}
-					<div {...stylex.attrs(align.row)}>
-						<div {...stylex.attrs(align.grow)}>
+					<div {...stylex.props(align.row)}>
+						<div {...stylex.props(align.grow)}>
 							<UserFooter />
 						</div>
-						<div data-guide="" {...stylex.attrs(align.cluster)}>
+						<div data-guide="" {...stylex.props(align.cluster)}>
 							<For each={sidebarAlignFooterIcons}>
 								{(entry) => (
 									<Button
@@ -327,7 +327,7 @@ export default function Aligned() {
 							{(x) => (
 								<span
 									aria-hidden="true"
-									{...stylex.attrs(align.guide)}
+									{...stylex.props(align.guide)}
 									style={`left:${frameBox().left + x - 0.5}px;top:${frameBox().top}px;height:${frameBox().height}px`}
 								/>
 							)}

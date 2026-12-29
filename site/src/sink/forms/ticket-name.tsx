@@ -62,7 +62,7 @@ export default function TicketName() {
 	const [status, setStatus] = createSignal('')
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				setStatus('Saved')
@@ -70,7 +70,7 @@ export default function TicketName() {
 			onReset={() => setStatus('')}
 		>
 			<Field name="ticket-name">
-				<div {...stylex.attrs(ui.head)}>
+				<div {...stylex.props(ui.head)}>
 					<FieldLabel>Name on ticket</FieldLabel>
 					<FieldError match="valueMissing" styles={ui.error}>
 						Required
@@ -91,10 +91,10 @@ export default function TicketName() {
 					Exactly as printed in your passport.
 				</FieldDescription>
 			</Field>
-			<div {...stylex.attrs(s.actions)}>
-				<i {...stylex.attrs(s.notch, s.notchStart)} aria-hidden="true" />
-				<i {...stylex.attrs(s.notch, s.notchEnd)} aria-hidden="true" />
-				<span {...stylex.attrs(s.status)} role="status">
+			<div {...stylex.props(s.actions)}>
+				<i {...stylex.props(s.notch, s.notchStart)} aria-hidden="true" />
+				<i {...stylex.props(s.notch, s.notchEnd)} aria-hidden="true" />
+				<span {...stylex.props(s.status)} role="status">
 					<Show when={status()}>
 						<IconCheck size={14} aria-hidden="true" />
 					</Show>

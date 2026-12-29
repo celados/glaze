@@ -21,7 +21,7 @@ const s = stylex.create({
 export default function ConfirmationBasic() {
 	const [state, setState] = createSignal<ConfirmationState>('requested')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Confirmation
 				title="Run bun run build?"
 				description="Builds the library and writes dist/ in the working directory."

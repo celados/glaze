@@ -131,7 +131,7 @@ export const tourStyles = stylex.create({
 	},
 	dots: { display: 'flex', alignItems: 'center', gap: 6 },
 	// The current step's dot carries `data-current` (a local condition inside
-	// `stylex.attrs` does not compile).
+	// `stylex.props` does not compile).
 	dot: {
 		display: 'block',
 		width: { default: 6, ':is([data-current])': 24 },

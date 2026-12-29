@@ -121,9 +121,9 @@ export function PageHeading(props: { href: string; children: JSX.Element }) {
 		return () => window.removeEventListener('keydown', onKeyDown)
 	})
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			{props.children}
-			<div {...stylex.attrs(s.arrows)}>
+			<div {...stylex.props(s.arrows)}>
 				<Arrow to={previous()} direction="previous" />
 				<Arrow to={next()} direction="next" />
 			</div>
@@ -136,7 +136,7 @@ export function PageTitle(props: { children: JSX.Element }) {
 	const { settings } = useContext(SettingsContext)
 	return (
 		<h1
-			{...stylex.attrs(
+			{...stylex.props(
 				pageHeader.title,
 				settings().size === 'compact' && pageHeader.titleCompact,
 			)}
