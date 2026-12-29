@@ -1,6 +1,6 @@
 {
 	"name": "@celados/glaze",
-	"version": "2.1.0",
+	"version": "3.0.0",
 	"description": "Styled Solid 2 components, unstyled Solid controls, and StyleX tokens",
 	"license": "MIT",
 	"repository": {
