@@ -13,7 +13,7 @@ const s = stylex.create({
 
 export default function RadioDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<RadioGroup aria-label="Plan" defaultValue="free">
 				<Radio index={0} value="free" label="Free" />
 				<Radio index={1} value="team" label="Team" disabled />

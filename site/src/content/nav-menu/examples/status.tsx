@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function NavMenuStatus() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<NavMenu activeSlug="/docs/tabs" aria-label="Components">
 				<NavItem index={0} href="/docs/menu" label="Menu" />
 				<NavItem index={1} href="/docs/tabs" label="Tabs" isUpdated />

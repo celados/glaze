@@ -20,14 +20,14 @@ const s = stylex.create({
 
 export default function ProgressFormat() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Progress
 				value={3}
 				min={1}
 				max={5}
 				format={(step: number) => `Step ${step} of 5`}
 			>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<ProgressLabel>Account setup</ProgressLabel>
 					<ProgressValue />
 				</div>
@@ -41,7 +41,7 @@ export default function ProgressFormat() {
 				format={{ style: 'unit', unit: 'gigabyte' }}
 				color="success"
 			>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<ProgressLabel>Download</ProgressLabel>
 					<ProgressValue />
 				</div>

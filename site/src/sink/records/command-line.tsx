@@ -173,32 +173,32 @@ export default function CommandLine() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.term)}>
-			<div {...stylex.attrs(s.bar)} aria-hidden="true">
-				<span {...stylex.attrs(s.dots)}>
-					<i {...stylex.attrs(s.dot)} />
-					<i {...stylex.attrs(s.dot)} />
-					<i {...stylex.attrs(s.dot)} />
+		<div {...stylex.props(s.term)}>
+			<div {...stylex.props(s.bar)} aria-hidden="true">
+				<span {...stylex.props(s.dots)}>
+					<i {...stylex.props(s.dot)} />
+					<i {...stylex.props(s.dot)} />
+					<i {...stylex.props(s.dot)} />
 				</span>
 				<span>~/atlas</span>
 			</div>
-			<ol {...stylex.attrs(s.log)} aria-live="polite" aria-label="Output">
+			<ol {...stylex.props(s.log)} aria-live="polite" aria-label="Output">
 				<For each={lines()} keyed={(line) => line.id}>
 					{(line) => (
-						<li {...stylex.attrs(s.line)}>
-							<span {...stylex.attrs(s.clip)}>
-								<span {...stylex.attrs(s.prompt)} aria-hidden="true">
+						<li {...stylex.props(s.line)}>
+							<span {...stylex.props(s.clip)}>
+								<span {...stylex.props(s.prompt)} aria-hidden="true">
 									›
 								</span>
 								{line().command}
 							</span>
-							<span {...stylex.attrs(s.clip, s.out)}>{line().output}</span>
+							<span {...stylex.props(s.clip, s.out)}>{line().output}</span>
 						</li>
 					)}
 				</For>
 			</ol>
-			<div {...stylex.attrs(s.input)}>
-				<span {...stylex.attrs(s.prompt)} aria-hidden="true">
+			<div {...stylex.props(s.input)}>
+				<span {...stylex.props(s.prompt)} aria-hidden="true">
 					›
 				</span>
 				<input
@@ -209,7 +209,7 @@ export default function CommandLine() {
 					autocomplete="off"
 					autocapitalize="off"
 					spellcheck="false"
-					{...stylex.attrs(s.field)}
+					{...stylex.props(s.field)}
 					onKeyDown={(event) => {
 						if (history.keydown(event)) return
 						if (event.key === 'Enter' && !isComposing(event)) {
@@ -219,7 +219,7 @@ export default function CommandLine() {
 					}}
 				/>
 			</div>
-			<p {...stylex.attrs(s.hint)} aria-hidden="true">
+			<p {...stylex.props(s.hint)} aria-hidden="true">
 				<kbd {...kbd()}>↑</kbd>
 				<kbd {...kbd()}>↓</kbd> history <kbd {...kbd(s.gap)}>⏎</kbd> run
 			</p>

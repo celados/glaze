@@ -30,18 +30,18 @@ const glyphs = [
 
 export default function IconsSizing() {
 	return (
-		<div {...stylex.attrs(s.rows)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.rows)}>
+			<div {...stylex.props(s.row)}>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.label)}>
 					1em of 13px text
 				</span>
 				<span {...text({ role: 'body' })}>
 					Move it to{' '}
-					<IconInbox aria-hidden="true" {...stylex.attrs(s.inline)} /> Inbox or{' '}
-					<IconTrash aria-hidden="true" {...stylex.attrs(s.inline)} /> Trash.
+					<IconInbox aria-hidden="true" {...stylex.props(s.inline)} /> Inbox or{' '}
+					<IconTrash aria-hidden="true" {...stylex.props(s.inline)} /> Trash.
 				</span>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.label)}>
 					size 20, stroke 1.5
 				</span>
@@ -49,7 +49,7 @@ export default function IconsSizing() {
 					{(Glyph) => <Glyph aria-hidden="true" size={20} strokeWidth={1.5} />}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.label)}>
 					size 20, stroke 2
 				</span>
@@ -57,7 +57,7 @@ export default function IconsSizing() {
 					{(Glyph) => <Glyph aria-hidden="true" size={20} />}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.label)}>
 					currentColor
 				</span>

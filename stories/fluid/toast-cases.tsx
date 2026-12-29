@@ -27,7 +27,7 @@ export function ToastDefault() {
 	const toast = useToaster()
 	let count = 0
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				{...secondary()}
@@ -49,7 +49,7 @@ export function ToastDefault() {
 export function ToastTypes() {
 	const toast = useToaster()
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				{...secondary()}
@@ -95,7 +95,7 @@ export function ToastActions() {
 	const toast = useToaster()
 	const [log, setLog] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				{...secondary()}
@@ -120,7 +120,7 @@ export function ToastPromise() {
 	const toast = useToaster()
 	let settle: ((ok: boolean) => void) | undefined
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				{...secondary()}
@@ -163,7 +163,7 @@ export type Align = 'start' | 'center' | 'end'
 export function ToastPosition(props: { side: Side; align: Align }) {
 	const toast = useToaster()
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				{...secondary()}
@@ -180,7 +180,7 @@ export function ToastPosition(props: { side: Side; align: Align }) {
 export function ToastCloseButton() {
 	const toast = useToaster()
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				{...secondary()}
@@ -199,7 +199,7 @@ export function ToastCloseButton() {
 export function ToastExpanded() {
 	const toast = useToaster()
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				{...secondary()}

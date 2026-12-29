@@ -30,9 +30,9 @@ export default function ScrollAreaVertical() {
 		<ScrollArea styles={s.box}>
 			<ScrollAreaViewport role="region" aria-label="Releases">
 				<ScrollAreaContent>
-					<ul {...stylex.attrs(s.rows)}>
+					<ul {...stylex.props(s.rows)}>
 						<For each={releases}>
-							{(release) => <li {...stylex.attrs(s.row)}>{release}</li>}
+							{(release) => <li {...stylex.props(s.row)}>{release}</li>}
 						</For>
 					</ul>
 				</ScrollAreaContent>

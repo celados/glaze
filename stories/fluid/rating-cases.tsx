@@ -19,7 +19,7 @@ export function RatingDefault() {
 	const [value, setValue] = createSignal<number | null>(3)
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Rating
 				aria-label="Stay"
 				value={value()}
@@ -38,7 +38,7 @@ export function RatingDefault() {
 export function RatingHalf() {
 	const [value, setValue] = createSignal<number | null>(3.5)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Rating
 				aria-label="Food"
 				step={0.5}
@@ -86,7 +86,7 @@ export function RatingForm() {
 	const [submitted, setSubmitted] = createSignal('none')
 	return (
 		<form
-			{...stylex.attrs(s.column)}
+			{...stylex.props(s.column)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const entries = [...new FormData(event.currentTarget)].map(
@@ -102,7 +102,7 @@ export function RatingForm() {
 				defaultValue={4}
 				getValueLabel={(value) => `Value ${value}`}
 			/>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button({ variant: 'primary' })}>
 					Send review
 				</button>
@@ -122,7 +122,7 @@ export function RatingController() {
 	const rating = createRatingController()
 	const [value, setValue] = createSignal<number | null>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -144,7 +144,7 @@ export function RatingController() {
 /** Gold (`color="warning"`) and right to left. */
 export function RatingToned() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Rating aria-label="Gold" color="warning" defaultValue={4} />
 			<div dir="rtl">
 				<Rating aria-label="Right to left" step={0.5} defaultValue={2.5} />

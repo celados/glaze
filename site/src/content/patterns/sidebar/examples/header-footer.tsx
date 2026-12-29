@@ -44,8 +44,8 @@ function HeaderFooter(props: { stack: 'vertical' | 'horizontal' }) {
 				<Show
 					when={vertical()}
 					fallback={
-						<div {...stylex.attrs(s.row)}>
-							<div {...stylex.attrs(s.grow)}>
+						<div {...stylex.props(s.row)}>
+							<div {...stylex.props(s.grow)}>
 								<WorkspaceHeader name={sidebarAiWorkspace} tile="A" menu />
 							</div>
 							<HeaderIconButton
@@ -66,7 +66,7 @@ function HeaderFooter(props: { stack: 'vertical' | 'horizontal' }) {
 					<WorkspaceHeader name={sidebarAiWorkspace} tile="A" menu />
 					{/* Search and the action rows are ONE block: the field reads as the
 					    list's first row. */}
-					<div {...stylex.attrs(s.stack)}>
+					<div {...stylex.props(s.stack)}>
 						<SearchField />
 						<SidebarMenu aria-label="Header actions">
 							<ActionRow
@@ -113,8 +113,8 @@ function HeaderFooter(props: { stack: 'vertical' | 'horizontal' }) {
 								}}
 								label={`${sidebarAiCallout.title} — ${sidebarAiCallout.media}`}
 							/>
-							<div {...stylex.attrs(s.row)}>
-								<div {...stylex.attrs(s.grow)}>
+							<div {...stylex.props(s.row)}>
+								<div {...stylex.props(s.grow)}>
 									<UserFooter />
 								</div>
 								<HeaderIconButton

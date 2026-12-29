@@ -118,9 +118,9 @@ function LogLine(props: { text: string; latest: boolean }) {
 		<li
 			ref={el}
 			data-line=""
-			{...stylex.attrs(s.line, props.latest && s.latest)}
+			{...stylex.props(s.line, props.latest && s.latest)}
 		>
-			<span aria-hidden="true" {...stylex.attrs(s.bullet)} />
+			<span aria-hidden="true" {...stylex.props(s.bullet)} />
 			{props.text}
 		</li>
 	)
@@ -161,12 +161,12 @@ export default function Announce() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.value)}>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.value)}>
 				{money(converted(amount(), fromPounds()), to())}
-				<span {...stylex.attrs(s.from)}>from {money(amount(), from())}</span>
+				<span {...stylex.props(s.from)}>from {money(amount(), from())}</span>
 			</p>
-			<div {...stylex.attrs(s.controls)}>
+			<div {...stylex.props(s.controls)}>
 				<For each={AMOUNTS}>
 					{(value) => (
 						<button
@@ -201,8 +201,8 @@ export default function Announce() {
 					<IconRepeat aria-hidden="true" {...buttonStyle().icon()} />
 				</button>
 			</div>
-			<div {...stylex.attrs(s.log)}>
-				<p {...stylex.attrs(s.head)}>
+			<div {...stylex.props(s.log)}>
+				<p {...stylex.props(s.head)}>
 					<span>Screen reader hears</span>
 					<Show when={log().length}>
 						<button
@@ -214,7 +214,7 @@ export default function Announce() {
 						</button>
 					</Show>
 				</p>
-				<ul ref={list} {...stylex.attrs(s.lines)}>
+				<ul ref={list} {...stylex.props(s.lines)}>
 					<For each={log()} keyed={(line) => line.id}>
 						{(line, index) => (
 							<LogLine
@@ -224,7 +224,7 @@ export default function Announce() {
 						)}
 					</For>
 					<Show when={!log().length}>
-						<li {...stylex.attrs(s.empty)}>Press an amount to hear it</li>
+						<li {...stylex.props(s.empty)}>Press an amount to hear it</li>
 					</Show>
 				</ul>
 			</div>

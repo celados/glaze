@@ -35,7 +35,7 @@ export default function LiveLineChartMomentum() {
 		return () => clearInterval(id)
 	})
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Switch label="Pause" checked={paused()} onCheckedChange={setPaused} />
 			<LiveLineChart
 				data={data()}

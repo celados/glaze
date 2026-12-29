@@ -26,7 +26,7 @@ export default function TextCascadeExample() {
 		return () => clearInterval(timer)
 	})
 	return (
-		<p {...stylex.attrs(s.text)}>
+		<p {...stylex.props(s.text)}>
 			<TextCascade text={phrases[index()]!} />
 		</p>
 	)

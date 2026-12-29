@@ -48,7 +48,7 @@ export function PullToRefresh(props: PullToRefreshProps) {
 		<section
 			data-pull-to-refresh
 			aria-label={props.ariaLabel ?? 'Refreshable content'}
-			class={[stylex.props(s.root, props.styles).className, props.class]
+			class={[stylex.props(s.root, props.styles).class, props.class]
 				.filter(Boolean)
 				.join(' ')}
 			style={stylex.props(s.root, props.styles).style}
@@ -68,34 +68,34 @@ export function PullToRefresh(props: PullToRefreshProps) {
 				aria-live="polite"
 				aria-atomic="true"
 				class={[
-					stylex.props(s.indicator, props.indicatorStyles).className,
+					stylex.props(s.indicator, props.indicatorStyles).class,
 					props.indicatorClass,
 				]
 					.filter(Boolean)
 					.join(' ')}
 				style={stylex.props(s.indicator, props.indicatorStyles).style}
 			>
-				<span data-refresh-buddy {...stylex.attrs(s.buddy)}>
+				<span data-refresh-buddy {...stylex.props(s.buddy)}>
 					<svg
 						data-refresh-svg
 						aria-hidden="true"
 						viewBox="0 0 36 36"
-						{...stylex.attrs(s.svg)}
+						{...stylex.props(s.svg)}
 					>
-						<g data-refresh-orbit {...stylex.attrs(s.orbit)}>
+						<g data-refresh-orbit {...stylex.props(s.orbit)}>
 							<path
 								d="M18 2.5a15.5 15.5 0 0 1 12.7 6.6"
 								fill="none"
 								stroke="currentColor"
 								stroke-width="1.5"
 								stroke-linecap="round"
-								{...stylex.attrs(s.muted)}
+								{...stylex.props(s.muted)}
 							/>
 							<circle
 								cx="31.3"
 								cy="10.2"
 								r="2.2"
-								{...stylex.attrs(s.fillForeground)}
+								{...stylex.props(s.fillForeground)}
 							/>
 						</g>
 						<rect
@@ -104,20 +104,20 @@ export function PullToRefresh(props: PullToRefreshProps) {
 							width="22"
 							height="22"
 							rx="9"
-							{...stylex.attrs(s.fillForeground)}
+							{...stylex.props(s.fillForeground)}
 						/>
-						<g data-refresh-eyes {...stylex.attrs(s.eyes)}>
+						<g data-refresh-eyes {...stylex.props(s.eyes)}>
 							<circle
 								cx="14.2"
 								cy="16"
 								r="1.45"
-								{...stylex.attrs(s.fillBackground)}
+								{...stylex.props(s.fillBackground)}
 							/>
 							<circle
 								cx="21.8"
 								cy="16"
 								r="1.45"
-								{...stylex.attrs(s.fillBackground)}
+								{...stylex.props(s.fillBackground)}
 							/>
 						</g>
 						<path
@@ -127,7 +127,7 @@ export function PullToRefresh(props: PullToRefreshProps) {
 							stroke="currentColor"
 							stroke-width="1.5"
 							stroke-linecap="round"
-							{...stylex.attrs(s.mouth)}
+							{...stylex.props(s.mouth)}
 						/>
 						<path
 							data-refresh-mouth="ready"
@@ -136,25 +136,25 @@ export function PullToRefresh(props: PullToRefreshProps) {
 							stroke="currentColor"
 							stroke-width="1.5"
 							stroke-linecap="round"
-							{...stylex.attrs(s.mouth)}
+							{...stylex.props(s.mouth)}
 						/>
 						<circle
 							data-refresh-mouth="refreshing"
 							cx="18"
 							cy="21"
 							r="1.6"
-							{...stylex.attrs(s.fillBackground)}
+							{...stylex.props(s.fillBackground)}
 						/>
 					</svg>
 				</span>
-				<span {...stylex.attrs(s.labelBox)}>
-					<span data-refresh-label="pulling" {...stylex.attrs(s.label)}>
+				<span {...stylex.props(s.labelBox)}>
+					<span data-refresh-label="pulling" {...stylex.props(s.label)}>
 						{props.pullingLabel ?? 'Pull to refresh'}
 					</span>
-					<span data-refresh-label="ready" {...stylex.attrs(s.label)}>
+					<span data-refresh-label="ready" {...stylex.props(s.label)}>
 						{props.releaseLabel ?? 'Release to refresh'}
 					</span>
-					<span data-refresh-label="refreshing" {...stylex.attrs(s.label)}>
+					<span data-refresh-label="refreshing" {...stylex.props(s.label)}>
 						{props.refreshingLabel ?? 'Refreshing'}
 					</span>
 				</span>
@@ -165,7 +165,7 @@ export function PullToRefresh(props: PullToRefreshProps) {
 						<div
 							data-refresh-content
 							class={[
-								stylex.props(s.content, props.contentStyles).className,
+								stylex.props(s.content, props.contentStyles).class,
 								props.contentClass,
 							]
 								.filter(Boolean)

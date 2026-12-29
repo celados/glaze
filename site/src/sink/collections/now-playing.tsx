@@ -263,7 +263,7 @@ function TrackList(props: {
 						onValueChange={(value) =>
 							typeof value === 'string' && props.onPick(value)
 						}
-						{...stylex.attrs(s.tracks)}
+						{...stylex.props(s.tracks)}
 					>
 						<For each={props.tracks}>
 							{(track, index) => (
@@ -272,7 +272,7 @@ function TrackList(props: {
 									label={track.title}
 									{...look.item(s.track)}
 								>
-									<span {...stylex.attrs(s.lead)}>
+									<span {...stylex.props(s.lead)}>
 										<Show
 											when={track.id === props.current && props.playing}
 											fallback={
@@ -286,11 +286,11 @@ function TrackList(props: {
 											<IconVolume2 size={16} aria-hidden="true" />
 										</Show>
 									</span>
-									<span {...stylex.attrs(text.stack)}>
-										<span {...stylex.attrs(text.title)}>{track.title}</span>
-										<span {...stylex.attrs(text.sub)}>{track.artist}</span>
+									<span {...stylex.props(text.stack)}>
+										<span {...stylex.props(text.title)}>{track.title}</span>
+										<span {...stylex.props(text.sub)}>{track.artist}</span>
 									</span>
-									<span {...stylex.attrs(text.mono)}>{clock(track.secs)}</span>
+									<span {...stylex.props(text.mono)}>{clock(track.secs)}</span>
 								</ListboxItem>
 							)}
 						</For>
@@ -335,13 +335,13 @@ export default function NowPlaying() {
 	}
 
 	return (
-		<div ref={view.ref} {...stylex.attrs(s.player)}>
-			<header {...stylex.attrs(s.head)}>
+		<div ref={view.ref} {...stylex.props(s.player)}>
+			<header {...stylex.props(s.head)}>
 				<Cover hue={210} size={92} title="Saltwater Hymns" />
-				<div {...stylex.attrs(text.stack, s.headStack)}>
-					<span {...stylex.attrs(s.kicker)}>Album</span>
-					<span {...stylex.attrs(s.title)}>Saltwater Hymns</span>
-					<span {...stylex.attrs(text.sub)}>
+				<div {...stylex.props(text.stack, s.headStack)}>
+					<span {...stylex.props(s.kicker)}>Album</span>
+					<span {...stylex.props(s.title)}>Saltwater Hymns</span>
+					<span {...stylex.props(text.sub)}>
 						The Low Orchard · 2026 · 8 songs, 32 min
 					</span>
 				</div>
@@ -381,7 +381,7 @@ export default function NowPlaying() {
 					/>
 				</TabsPanel>
 			</Tabs>
-			<div {...stylex.attrs(s.now)}>
+			<div {...stylex.props(s.now)}>
 				<button
 					type="button"
 					aria-label={sounding() ? 'Pause' : 'Play'}
@@ -395,10 +395,10 @@ export default function NowPlaying() {
 						<IconPause {...buttonStyle().icon()} />
 					</Show>
 				</button>
-				<div {...stylex.attrs(s.nowMain)}>
-					<div {...stylex.attrs(s.nowLine)}>
-						<span {...stylex.attrs(text.title)}>{track().title}</span>
-						<span {...stylex.attrs(text.sub)}>{track().artist}</span>
+				<div {...stylex.props(s.nowMain)}>
+					<div {...stylex.props(s.nowLine)}>
+						<span {...stylex.props(text.title)}>{track().title}</span>
+						<span {...stylex.props(text.sub)}>{track().artist}</span>
 					</div>
 					<Progress
 						value={Math.min(elapsed(), track().secs)}
@@ -413,7 +413,7 @@ export default function NowPlaying() {
 						</ProgressTrack>
 					</Progress>
 				</div>
-				<span {...stylex.attrs(text.mono)}>
+				<span {...stylex.props(text.mono)}>
 					{clock(Math.min(elapsed(), track().secs))} / {clock(track().secs)}
 				</span>
 			</div>

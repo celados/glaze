@@ -14,7 +14,7 @@ const items = setupSteps.map((item, index) =>
 
 export default function NonLinear() {
 	return (
-		<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.box)}>
 			<Steps items={items} completed={setupCompleted} defaultStep={1} />
 		</div>
 	)

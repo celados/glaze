@@ -10,7 +10,7 @@ const s = stylex.create({
 /** Type the date in Swiss order, or open the calendar from the button. */
 export default function Departure() {
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<Field>
 				<FieldLabel>Train from Zürich</FieldLabel>
 				<DatePicker locale="de-CH" defaultValue="2026-12-18" />

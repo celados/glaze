@@ -13,7 +13,7 @@ const s = stylex.create({
 
 export default function InputTypes() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<input
 				type="password"
 				placeholder="Password"

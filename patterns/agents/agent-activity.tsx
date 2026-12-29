@@ -62,7 +62,7 @@ function ActivityChevron(props: { open: boolean }) {
 		},
 	)
 	return (
-		<span ref={attach} aria-hidden="true" {...stylex.attrs(s.chevron)}>
+		<span ref={attach} aria-hidden="true" {...stylex.props(s.chevron)}>
 			<IconChevronDown size={14} />
 		</span>
 	)
@@ -94,7 +94,7 @@ function summary(
 		return (
 			<>
 				Thought for{' '}
-				<span {...stylex.attrs(s.numeric)}>{formatDuration(duration)}</span>
+				<span {...stylex.props(s.numeric)}>{formatDuration(duration)}</span>
 			</>
 		)
 	if (type === 'search') return 'Searched the web'
@@ -213,13 +213,13 @@ export function AgentActivity(props: AgentActivityProps) {
 			data-status={working() ? 'working' : expanded() ? 'open' : 'closed'}
 			data-content={type()}
 			aria-busy={working() ? 'true' : 'false'}
-			class={[stylex.attrs(s.root).class, props.class]}
+			class={[stylex.props(s.root).class, props.class]}
 		>
 			<Show
 				when={working()}
 				fallback={
-					<CollapsibleTrigger id={`${id}-trigger`} {...stylex.attrs(s.trigger)}>
-						<span {...stylex.attrs(s.truncate)}>
+					<CollapsibleTrigger id={`${id}-trigger`} {...stylex.props(s.trigger)}>
+						<span {...stylex.props(s.truncate)}>
 							{props.renderCompletedStatus
 								? props.renderCompletedStatus({
 										summary: completedSummary(),
@@ -231,7 +231,7 @@ export function AgentActivity(props: AgentActivityProps) {
 					</CollapsibleTrigger>
 				}
 			>
-				<div id={`${id}-trigger`} role="status" {...stylex.attrs(s.status)}>
+				<div id={`${id}-trigger`} role="status" {...stylex.props(s.status)}>
 					{props.renderWorkingStatus ? (
 						props.renderWorkingStatus({
 							label: label(),
@@ -251,7 +251,7 @@ export function AgentActivity(props: AgentActivityProps) {
 				keepMounted
 				role="region"
 				aria-labelledby={`${id}-trigger`}
-				{...stylex.attrs(agentStyles.disclosurePanel)}
+				{...stylex.props(agentStyles.disclosurePanel)}
 			>
 				<ScrollArea controller={scroll}>
 					<ScrollAreaViewport
@@ -265,7 +265,7 @@ export function AgentActivity(props: AgentActivityProps) {
 							<div
 								ref={attach}
 								role="list"
-								class={[stylex.attrs(s.content).class, props.contentClass]}
+								class={[stylex.props(s.content).class, props.contentClass]}
 							>
 								<For each={props.items} keyed={(item) => item.id}>
 									{(item) => (

@@ -106,9 +106,9 @@ function ResourceMarquee(props: { active: boolean; label: string }) {
 		<span
 			ref={attach}
 			data-active={props.active ? 'true' : 'false'}
-			{...stylex.attrs(s.label)}
+			{...stylex.props(s.label)}
 		>
-			<span data-marquee-track {...stylex.attrs(s.labelTrack)}>
+			<span data-marquee-track {...stylex.props(s.labelTrack)}>
 				<span data-marquee-label>{props.label}</span>
 				<span data-marquee-copy aria-hidden="true" hidden>
 					{props.label}
@@ -126,10 +126,10 @@ function ResourceMenuAction(props: {
 		<button
 			type="button"
 			onClick={() => props.onSelect()}
-			{...stylex.attrs(s.menuAction)}
+			{...stylex.props(s.menuAction)}
 		>
 			{props.icon}
-			<span {...stylex.attrs(s.truncate)}>{props.label}</span>
+			<span {...stylex.props(s.truncate)}>{props.label}</span>
 		</button>
 	)
 }
@@ -206,7 +206,7 @@ function ResourceRow(props: RowProps) {
 			data-menu-open={props.menuOpen ? 'true' : undefined}
 			data-drop={drop() ?? undefined}
 			data-dragging={faded() ? 'true' : undefined}
-			{...stylex.attrs(
+			{...stylex.props(
 				s.row,
 				selected() && s.selected,
 				disabled() && s.disabled,
@@ -249,18 +249,18 @@ function ResourceRow(props: RowProps) {
 			onDragOver={(event) => props.onDragOver(event, props.row)}
 			onDrop={(event) => props.onDrop?.(event)}
 		>
-			<span aria-hidden="true" {...stylex.attrs(s.icon)}>
+			<span aria-hidden="true" {...stylex.props(s.icon)}>
 				{props.renderIcon?.(props.row.item) ??
 					(accepts() ? (
 						props.expanded ? (
-							<IconFolderOpen {...stylex.attrs(s.glyph)} />
+							<IconFolderOpen {...stylex.props(s.glyph)} />
 						) : (
-							<IconFolder {...stylex.attrs(s.glyph)} />
+							<IconFolder {...stylex.props(s.glyph)} />
 						)
 					) : props.row.item.kind === 'bookmark' ? (
-						<IconBookmark {...stylex.attrs(s.glyph)} />
+						<IconBookmark {...stylex.props(s.glyph)} />
 					) : (
-						<IconFileText {...stylex.attrs(s.glyph)} />
+						<IconFileText {...stylex.props(s.glyph)} />
 					))}
 			</span>
 			<Show
@@ -296,7 +296,7 @@ function ResourceRow(props: RowProps) {
 							props.onRenameCancel()
 						}
 					}}
-					{...stylex.attrs(s.rename)}
+					{...stylex.props(s.rename)}
 				/>
 			</Show>
 			<Show when={!props.renaming && !props.row.item.disabled}>
@@ -310,11 +310,11 @@ function ResourceRow(props: RowProps) {
 						aria-label={`Actions for ${props.row.item.label}`}
 						onClick={(event) => event.stopPropagation()}
 						class={
-							stylex.attrs(s.menuTrigger, hideTrigger() && s.triggerHidden)
+							stylex.props(s.menuTrigger, hideTrigger() && s.triggerHidden)
 								.class
 						}
 					>
-						<IconMoreHorizontal aria-hidden="true" {...stylex.attrs(s.glyph)} />
+						<IconMoreHorizontal aria-hidden="true" {...stylex.props(s.glyph)} />
 					</PopoverTrigger>
 					<PopoverContent
 						aria-label={`Actions for ${props.row.item.label}`}
@@ -331,7 +331,7 @@ function ResourceRow(props: RowProps) {
 								<>
 									<ResourceMenuAction
 										label="Rename"
-										icon={<IconPencil {...stylex.attrs(s.menuGlyph)} />}
+										icon={<IconPencil {...stylex.props(s.menuGlyph)} />}
 										onSelect={run(props.onRenameStart)}
 									/>
 									<Show
@@ -342,13 +342,13 @@ function ResourceRow(props: RowProps) {
 											props.moves.out
 										}
 									>
-										<div aria-hidden="true" {...stylex.attrs(s.separator)} />
+										<div aria-hidden="true" {...stylex.props(s.separator)} />
 									</Show>
 									<Show when={props.moves.up}>
 										{(action) => (
 											<ResourceMenuAction
 												label="Move up"
-												icon={<IconArrowUp {...stylex.attrs(s.menuGlyph)} />}
+												icon={<IconArrowUp {...stylex.props(s.menuGlyph)} />}
 												onSelect={() => run(action())()}
 											/>
 										)}
@@ -357,7 +357,7 @@ function ResourceRow(props: RowProps) {
 										{(action) => (
 											<ResourceMenuAction
 												label="Move down"
-												icon={<IconArrowDown {...stylex.attrs(s.menuGlyph)} />}
+												icon={<IconArrowDown {...stylex.props(s.menuGlyph)} />}
 												onSelect={() => run(action())()}
 											/>
 										)}
@@ -367,7 +367,7 @@ function ResourceRow(props: RowProps) {
 											<ResourceMenuAction
 												label={`Move into ${action().label}`}
 												icon={
-													<IconFolderInput {...stylex.attrs(s.menuGlyph)} />
+													<IconFolderInput {...stylex.props(s.menuGlyph)} />
 												}
 												onSelect={() => run(action().run)()}
 											/>
@@ -377,7 +377,7 @@ function ResourceRow(props: RowProps) {
 										{(action) => (
 											<ResourceMenuAction
 												label="Move out"
-												icon={<IconUndo2 {...stylex.attrs(s.menuGlyph)} />}
+												icon={<IconUndo2 {...stylex.props(s.menuGlyph)} />}
 												onSelect={() => run(action())()}
 											/>
 										)}
@@ -691,9 +691,9 @@ export function AISidebar(props: AISidebarProps) {
 					setDrop({ id: null, position: 'after' })
 				}}
 				onDrop={finishDrop}
-				{...stylex.attrs(s.tree, dragging() !== null && s.dragging)}
+				{...stylex.props(s.tree, dragging() !== null && s.dragging)}
 				class={[
-					stylex.attrs(s.tree, dragging() !== null && s.dragging).class,
+					stylex.props(s.tree, dragging() !== null && s.dragging).class,
 					props.class,
 				]}
 			>
@@ -780,13 +780,13 @@ export function AISidebar(props: AISidebarProps) {
 					<div
 						aria-hidden="true"
 						data-active={drop()?.id === null ? 'true' : undefined}
-						{...stylex.attrs(s.topLevel, drop()?.id === null && s.topActive)}
+						{...stylex.props(s.topLevel, drop()?.id === null && s.topActive)}
 					>
 						Move to top level
 					</div>
 				</Show>
 			</div>
-			<span {...stylex.attrs(s.sr)} aria-live="polite">
+			<span {...stylex.props(s.sr)} aria-live="polite">
 				{announcement()}
 			</span>
 		</>

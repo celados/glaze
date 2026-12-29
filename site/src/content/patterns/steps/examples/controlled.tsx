@@ -22,7 +22,7 @@ const s = stylex.create({
 export default function Controlled() {
 	const [step, setStep] = createSignal(0)
 	return (
-		<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.box)}>
 			<div>
 				<Button
 					variant="secondary"
@@ -39,7 +39,7 @@ export default function Controlled() {
 				onStepChange={setStep}
 				linear
 			/>
-			<p {...stylex.attrs(s.caption)}>
+			<p {...stylex.props(s.caption)}>
 				{step() === setupSteps.length
 					? 'Complete'
 					: `On step ${step() + 1} of ${setupSteps.length}`}

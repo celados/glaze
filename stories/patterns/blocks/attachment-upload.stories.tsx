@@ -88,7 +88,7 @@ function AttachmentUploadPreview() {
 		for (const timer of timers) clearTimeout(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.attachment)}>
+		<div {...stylex.props(s.attachment)}>
 			<AttachmentUpload
 				value={items()}
 				onValueChange={setItems}
@@ -136,7 +136,7 @@ function AttachmentValidationPreview() {
 		[rejected, setRejected] = createSignal(''),
 		[locked, setLocked] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.attachment)}>
+		<div {...stylex.props(s.attachment)}>
 			<button
 				type="button"
 				aria-pressed={locked() ? 'true' : 'false'}

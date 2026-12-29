@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function SelectDisabled() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Select
 				disabled
 				items={[{ value: 'a', label: 'Option A' }]}

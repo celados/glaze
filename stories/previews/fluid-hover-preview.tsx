@@ -88,7 +88,7 @@ export function FluidHoverList(props: {
 }) {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<div
 				data-testid="fluid-hover-list"
 				ref={fluidHover({ axis: 'y', nearest: props.nearest })}
@@ -116,7 +116,7 @@ export function FluidHoverList(props: {
 /** A row that cannot take a click is never lit and lights no neighbour. */
 export function FluidHoverDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<div
 				data-testid="fluid-hover-list"
 				ref={fluidHover()}
@@ -148,7 +148,7 @@ export function FluidHoverDisabled() {
  */
 export function FluidHoverAxes() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<div
 				data-testid="fluid-hover-x"
 				ref={fluidHover({ axis: 'x', nearest: true })}
@@ -194,7 +194,7 @@ const people = [
 export function FluidHoverTable() {
 	const t = table()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<div
 				data-testid="fluid-hover-table"
 				ref={fluidHover({ highlightStyles: s.square })}

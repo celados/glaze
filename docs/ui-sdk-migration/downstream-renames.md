@@ -10,7 +10,7 @@ import or the call for a human.
 
 ## Style functions: `style` is an object
 
-Every style function now returns `stylex.props` under Solid's names: `{ class, style }` with
+Every style function now returns `stylex.props`: `{ class, style }` with
 `style` an **object** (custom properties as they are, other keys kebab-cased), where it was
 CSS text (`stylex.attrs`). Spreading the result on an element or a UI SDK part is unchanged.
 Code that read or concatenated `style` as a string merges objects instead
@@ -186,7 +186,6 @@ lists which are applied). Not read as rules: the code holds them, this table say
 | `Toaster` `closeButton`                                                                                                                                        | `ToastRegion` `closeLabel`                                                                                                                                                |
 | `createToaster({ position })`                                                                                                                                  | `ToastRegion` `side` + `align`                                                                                                                                            |
 | toast `action: { label, onClick }`, `cancel: { label, onClick }`                                                                                               | `onAction(event, details)`, `onCancel(event, details)`                                                                                                                    |
-| `{...stylex.props(…)}` on JSX                                                                                                                                  | `{...toSolid(stylex.props(…))}` (`@celados/glaze/stylex/compose`) or `stylex.attrs(…)`                                                                                    |
 | `NavigationMenuContent`, `CollapsiblePanel`, `TabsPanel` `class` for layout                                                                                    | `styles` (`StyleArg`), like the other parts                                                                                                                               |
 
 ## Ark namespace components

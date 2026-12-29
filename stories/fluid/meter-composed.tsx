@@ -22,7 +22,7 @@ const s = stylex.create({
 export function MeterComposed() {
 	const m = meterStyle()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Meter {...m.root()} value={68} data-testid="composed">
 				<MeterLabel {...m.label()}>Composed storage</MeterLabel>
 				<MeterValue {...m.value()} />

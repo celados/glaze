@@ -28,7 +28,7 @@ export default meta
 
 /** Three independent KPI metric cards (area, line with end dot, bar) that update live on scrub. */
 export const Default = previewStory(() => (
-	<div {...stylex.attrs(p.grid)}>
+	<div {...stylex.props(p.grid)}>
 		<MetricCard
 			label="Revenue"
 			data={sparklineRevenue}
@@ -55,7 +55,7 @@ export const Default = previewStory(() => (
 export const Synced = previewStory(() => {
 	const [hoverIndex, setHoverIndex] = createSignal<number | null>(null)
 	return (
-		<div {...stylex.attrs(p.grid)}>
+		<div {...stylex.props(p.grid)}>
 			<MetricCard
 				label="Revenue"
 				data={sparklineRevenue}

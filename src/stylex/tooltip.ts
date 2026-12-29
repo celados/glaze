@@ -10,7 +10,6 @@ import { kbdStyles } from '../styles/kbd.stylex'
 import { anchoredMotionStyles } from '../styles/popup.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { tooltipStyles as s } from '../styles/tooltip.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/tooltip`: the Fluid tooltip, one function per part,
 // for UI SDK's Tooltip (`@celados/glaze/primitives/tooltip`). The raw styles
@@ -78,11 +77,9 @@ export function tooltipStyle(
 ): Record<TooltipPart, TooltipPartStyle> {
 	const list = tooltipStyleList(options)
 	return {
-		content: (...styles) => toSolid(stylex.props(...list.content, ...styles)),
-		shortcut: (...styles) => toSolid(stylex.props(...list.shortcut, ...styles)),
-		shortcutCaps: (...styles) =>
-			toSolid(stylex.props(...list.shortcutCaps, ...styles)),
-		shortcutCap: (...styles) =>
-			toSolid(stylex.props(...list.shortcutCap, ...styles)),
+		content: (...styles) => stylex.props(...list.content, ...styles),
+		shortcut: (...styles) => stylex.props(...list.shortcut, ...styles),
+		shortcutCaps: (...styles) => stylex.props(...list.shortcutCaps, ...styles),
+		shortcutCap: (...styles) => stylex.props(...list.shortcutCap, ...styles),
 	}
 }

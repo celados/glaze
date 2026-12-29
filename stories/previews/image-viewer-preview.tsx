@@ -27,7 +27,7 @@ export function ImageViewerPreview(props: {
 	return (
 		<div
 			data-testid="image-viewer-preview"
-			{...stylex.attrs(s.root, props.count === 1 && s.single)}
+			{...stylex.props(s.root, props.count === 1 && s.single)}
 		>
 			<ImageViewer
 				images={images()}
@@ -37,7 +37,7 @@ export function ImageViewerPreview(props: {
 				container={props.portal}
 				defaultValue={props.defaultOpen ? 0 : null}
 			/>
-			<p {...stylex.attrs(s.hint)}>
+			<p {...stylex.props(s.hint)}>
 				Open a picture. Arrows or a swipe move through the set; double-tap, +/-
 				or the wheel zoom.
 			</p>

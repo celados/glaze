@@ -105,21 +105,21 @@ export default function Stops() {
 		setStops((list) => list.filter((stop) => stop.name !== name))
 	const restore = () => setStops(STOPS)
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<StopsRoot
 				aria-label="Itinerary"
 				onRemove={remove}
-				{...stylex.attrs(s.list, stops().length === 0 && s.empty)}
+				{...stylex.props(s.list, stops().length === 0 && s.empty)}
 			>
 				<For each={stops()} keyed={(stop) => stop.name}>
 					{(stop, index) => (
-						<Stop value={stop().name} index={index()} {...stylex.attrs(s.item)}>
-							<span {...stylex.attrs(s.day)}>{stop().day}</span>
-							<span {...stylex.attrs(s.name)}>{stop().name}</span>
+						<Stop value={stop().name} index={index()} {...stylex.props(s.item)}>
+							<span {...stylex.props(s.day)}>{stop().day}</span>
+							<span {...stylex.props(s.name)}>{stop().name}</span>
 							<span
 								aria-hidden="true"
 								onClick={() => remove(stop().name)}
-								{...stylex.attrs(s.remove)}
+								{...stylex.props(s.remove)}
 							>
 								<IconX size={14} />
 							</span>

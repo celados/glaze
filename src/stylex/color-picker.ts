@@ -13,7 +13,6 @@ import { fluidHoverStyles } from '../styles/fluid-hover.stylex'
 import { onPage } from '../styles/ground.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 import { surfaceStyleList } from './surface'
 
 // `@celados/glaze/stylex/color-picker`: the Color Picker look, one function
@@ -228,7 +227,7 @@ export function colorPickerStyle(
 	const list = colorPickerStyleList(options)
 	const parts = {} as Record<ColorPickerPart, ColorPickerPartStyle>
 	for (const part of Object.keys(list) as ColorPickerPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }
 
@@ -246,11 +245,9 @@ export function colorSwatch(
 	options: Pick<ColorPickerStyleOptions, 'size'> = {},
 	...styles: StyleArg[]
 ): StyleProps {
-	return toSolid(
-		stylex.props(
-			...colorPickerStyleList(options).swatchButton,
-			s.swatchButtonColor(color),
-			...styles,
-		),
+	return stylex.props(
+		...colorPickerStyleList(options).swatchButton,
+		s.swatchButtonColor(color),
+		...styles,
 	)
 }

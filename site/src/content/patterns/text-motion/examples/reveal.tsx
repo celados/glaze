@@ -29,15 +29,15 @@ const s = stylex.create({
 export default function TextRevealExample() {
 	const [run, setRun] = createSignal(1)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			{/* A new key remounts the text, which replays the reveal. */}
 			<Show when={run()} keyed>
 				{(_run) => (
-					<div {...stylex.attrs(s.text)}>
+					<div {...stylex.props(s.text)}>
 						<TextReveal
 							as="h2"
 							text={['Motion that feels', 'considered.']}
-							class={stylex.attrs(s.heading).class}
+							class={stylex.props(s.heading).class}
 						/>
 						<TextReveal
 							text="Word by word, with a soft blur."
@@ -45,7 +45,7 @@ export default function TextRevealExample() {
 							stagger={0.05}
 							blur={6}
 							yOffset="20%"
-							class={stylex.attrs(s.small).class}
+							class={stylex.props(s.small).class}
 						/>
 					</div>
 				)}

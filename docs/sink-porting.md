@@ -119,7 +119,7 @@ control looks pasted in, it is a block.
 
 ### The look
 
-StyleX only (`stylex.create` + `{...stylex.attrs(…)}`), Glaze tokens for every color, radius,
+StyleX only (`stylex.create` + `{...stylex.props(…)}`), Glaze tokens for every color, radius,
 font and duration (`@celados/glaze/tokens.stylex`: `colors`, `brand`, `brandScale`, `font`,
 `typography`, `shape`, `motion`). No `.css` files. Map upstream tile vars:
 `--tile-ink` → `colors.cardForeground`, `--tile-ink-2/3` → `colors.mutedForeground`,
@@ -134,7 +134,7 @@ Brand roles that FF's default brand leaves unset (`brand.soft`, `softActive`, `t
 style functions do: `stylex.firstThatWorks(brand.soft, colors.hover)`,
 `stylex.firstThatWorks(brand.text, colors.foreground)`.
 
-StyleX traps: any non-prop name inside a `stylex.attrs(…)` argument (a local arrow
+StyleX traps: any non-prop name inside a `stylex.props(…)` argument (a local arrow
 function, a signal, a variable, a module-level lookup table: `size() === 'wide' && s.x`,
 `col === status() && s.x`, `hue[current().kind]`, `set.has(x) && s.y`) can fail the build or
 the server render (a 500 for the whole page) with `Unsupported expression: Identifier` / `VariableDeclarator`. Read props directly

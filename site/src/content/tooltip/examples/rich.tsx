@@ -20,9 +20,9 @@ export default function TooltipRich() {
 				)}
 			/>
 			<TooltipContent>
-				<span {...stylex.attrs(s.stack)}>
-					<span {...stylex.attrs(s.title)}>Save changes</span>
-					<span {...stylex.attrs(s.detail)}>
+				<span {...stylex.props(s.stack)}>
+					<span {...stylex.props(s.title)}>Save changes</span>
+					<span {...stylex.props(s.detail)}>
 						Updates the draft on every device
 					</span>
 				</span>

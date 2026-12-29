@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function TreeIcons() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Tree aria-label="Project" defaultExpanded={['src']}>
 				<TreeItem value="src" label="src" icon={IconFolder}>
 					<TreeItem value="src/index.ts" label="index.ts" icon={IconFile} />

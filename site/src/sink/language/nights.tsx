@@ -96,34 +96,34 @@ const s = stylex.create({
 export default function Nights() {
 	const [days, setDays] = createSignal(30)
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.label)}>Days in the Schengen area</p>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.label)}>Days in the Schengen area</p>
 			<StepperRoot
 				value={days()}
 				onValueChange={setDays}
 				min={1}
 				max={90}
 				aria-label="Schengen days"
-				{...stylex.attrs(s.stepper)}
+				{...stylex.props(s.stepper)}
 			>
 				<StepperDecrement
 					aria-label="One day fewer"
-					{...stylex.attrs(s.button)}
+					{...stylex.props(s.button)}
 				>
 					<IconMinus size={16} aria-hidden="true" />
 				</StepperDecrement>
 				<StepperCount
 					aria-label="Days"
 					aria-valuetext={`${days()} days`}
-					{...stylex.attrs(s.count)}
+					{...stylex.props(s.count)}
 				>
 					{(state) => state.value}
 				</StepperCount>
-				<StepperIncrement aria-label="One day more" {...stylex.attrs(s.button)}>
+				<StepperIncrement aria-label="One day more" {...stylex.props(s.button)}>
 					<IconPlus size={16} aria-hidden="true" />
 				</StepperIncrement>
 			</StepperRoot>
-			<p {...stylex.attrs(s.out)}>
+			<p {...stylex.props(s.out)}>
 				In {short(ARRIVAL)} <span aria-hidden="true">→</span> out{' '}
 				{short(addDays(ARRIVAL, days()))}
 			</p>

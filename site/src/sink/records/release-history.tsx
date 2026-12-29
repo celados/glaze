@@ -200,14 +200,14 @@ export default function ReleaseHistory() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.card)} data-status={release().status}>
-				<div {...stylex.attrs(s.head)}>
-					<span {...stylex.attrs(s.version)}>v{release().version}</span>
-					<span {...stylex.attrs(s.status)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.card)} data-status={release().status}>
+				<div {...stylex.props(s.head)}>
+					<span {...stylex.props(s.version)}>v{release().version}</span>
+					<span {...stylex.props(s.status)}>
 						{statusText(release().status)}
 					</span>
-					<span {...stylex.attrs(s.meta)}>
+					<span {...stylex.props(s.meta)}>
 						{release().date} · {release().commits.toLocaleString('en-US')}{' '}
 						commits
 					</span>
@@ -221,9 +221,9 @@ export default function ReleaseHistory() {
 					</button>
 				</div>
 				<For each={[release()]} keyed={(item) => item.version}>
-					{(item) => <p {...stylex.attrs(s.name)}>{item().name}</p>}
+					{(item) => <p {...stylex.props(s.name)}>{item().name}</p>}
 				</For>
-				<p {...stylex.attrs(s.summary)}>{release().summary}</p>
+				<p {...stylex.props(s.summary)}>{release().summary}</p>
 			</div>
 			<Timeline
 				orientation="horizontal"
@@ -243,7 +243,7 @@ export default function ReleaseHistory() {
 							label={item.version}
 							time={item.date}
 							datetime={item.dateTime}
-							{...stylex.attrs(s.item)}
+							{...stylex.props(s.item)}
 							onFocus={() => setSelected(item.version)}
 						/>
 					)}

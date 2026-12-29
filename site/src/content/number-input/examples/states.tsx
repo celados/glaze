@@ -19,7 +19,7 @@ const s = stylex.create({
 
 export default function NumberInputStates() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<NumberInput defaultValue={4} disabled>
 				<NumberInputGroup>
 					<NumberInputControl aria-label="Columns" />

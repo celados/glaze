@@ -19,8 +19,8 @@ export default function DatePickerDateAndTime() {
 	const [start, setStart] = createSignal<string | null>('11:00')
 	const [end, setEnd] = createSignal<string | null>('12:45')
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.date)}>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.date)}>
 				<DatePicker
 					label="Date"
 					today={today}
@@ -28,14 +28,14 @@ export default function DatePickerDateAndTime() {
 					onValueChange={setDate}
 				/>
 			</div>
-			<div {...stylex.attrs(s.time)}>
+			<div {...stylex.props(s.time)}>
 				<TimeInput
 					aria-label="Start"
 					value={start()}
 					onValueChange={setStart}
 				/>
 			</div>
-			<div {...stylex.attrs(s.time)}>
+			<div {...stylex.props(s.time)}>
 				<TimeInput aria-label="End" value={end()} onValueChange={setEnd} />
 			</div>
 		</div>

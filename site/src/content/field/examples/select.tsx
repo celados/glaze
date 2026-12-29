@@ -14,7 +14,7 @@ const s = stylex.create({ column: { width: 384, maxWidth: '100%' } })
 export default function FieldSelect() {
 	const [department, setDepartment] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Department</FieldLabel>
 				<Select

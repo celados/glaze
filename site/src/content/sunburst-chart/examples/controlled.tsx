@@ -8,8 +8,8 @@ import '@celados/glaze/chart.css'
 export default function SunburstChartControlled() {
 	const [focusId, setFocusId] = createSignal('Revenue')
 	return (
-		<div {...stylex.attrs(s.stack)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.stack)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary', size: 'compact' })}

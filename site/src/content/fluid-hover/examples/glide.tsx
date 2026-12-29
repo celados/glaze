@@ -91,13 +91,13 @@ const rows = ['Inbox', 'Drafts', 'Sent', 'Archive', 'Trash']
 
 export default function FluidHoverGlide() {
 	return (
-		<div {...stylex.attrs(s.pair)}>
-			<div {...stylex.attrs(s.specimen)}>
-				<div {...stylex.attrs(s.frame)}>
-					<div {...stylex.attrs(s.list)}>
+		<div {...stylex.props(s.pair)}>
+			<div {...stylex.props(s.specimen)}>
+				<div {...stylex.props(s.frame)}>
+					<div {...stylex.props(s.list)}>
 						<For each={rows}>
 							{(label) => (
-								<button type="button" {...stylex.attrs(s.row, s.plainRow)}>
+								<button type="button" {...stylex.props(s.row, s.plainRow)}>
 									{label}
 								</button>
 							)}
@@ -106,11 +106,11 @@ export default function FluidHoverGlide() {
 				</div>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.caption)}>
 					<span aria-hidden="true">❌</span> Plain
-					<code {...stylex.attrs(s.code)}>:hover</code> blinks at every gap
+					<code {...stylex.props(s.code)}>:hover</code> blinks at every gap
 				</span>
 			</div>
-			<div {...stylex.attrs(s.specimen)}>
-				<div {...stylex.attrs(s.frame)}>
+			<div {...stylex.props(s.specimen)}>
+				<div {...stylex.props(s.frame)}>
 					<div
 						ref={motion((list) =>
 							attachFluidHover(list, {

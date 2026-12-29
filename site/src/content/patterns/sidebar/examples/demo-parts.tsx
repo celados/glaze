@@ -432,7 +432,7 @@ function Tile(props: {
 }) {
 	return (
 		<span
-			{...stylex.attrs(
+			{...stylex.props(
 				s.menuTile,
 				props.tone === 'foreground' && s.toneForeground,
 				props.tone === 'muted' && s.toneMuted,
@@ -489,7 +489,7 @@ export function WorkspaceHeader(props: {
 	const tile = () => (
 		<span
 			aria-hidden="true"
-			{...stylex.attrs(s.tile, peeking() && s.tileHidden)}
+			{...stylex.props(s.tile, peeking() && s.tileHidden)}
 		>
 			{props.tile}
 		</span>
@@ -498,10 +498,10 @@ export function WorkspaceHeader(props: {
 		<Show
 			when={props.menu}
 			fallback={
-				<div {...stylex.attrs(s.logoRow)}>
+				<div {...stylex.props(s.logoRow)}>
 					{trigger()}
 					{tile()}
-					<span {...stylex.attrs(s.name)}>{props.name}</span>
+					<span {...stylex.props(s.name)}>{props.name}</span>
 				</div>
 			}
 		>
@@ -519,7 +519,7 @@ export function WorkspaceHeader(props: {
 									label={props.name}
 									icon={tile()}
 									trailing={
-										<span {...stylex.attrs(s.chevronSlot)}>
+										<span {...stylex.props(s.chevronSlot)}>
 											<IconChevronDown size={iconSize} strokeWidth={1.5} />
 										</span>
 									}
@@ -544,7 +544,7 @@ export function SearchField(props: {
 	const [shown, setShown] = createSignal(false)
 	return (
 		<div
-			{...stylex.attrs(s.searchField)}
+			{...stylex.props(s.searchField)}
 			onPointerEnter={() => setShown(true)}
 			onPointerLeave={() => setShown(false)}
 			onFocusIn={() => setShown(true)}
@@ -553,7 +553,7 @@ export function SearchField(props: {
 			<IconSearch
 				size={iconSize}
 				strokeWidth={1.5}
-				{...stylex.attrs(s.searchGlyph)}
+				{...stylex.props(s.searchGlyph)}
 			/>
 			<SidebarInput
 				placeholder={props.placeholder ?? 'Search…'}
@@ -610,7 +610,7 @@ export function UserFooter(props: { grow?: boolean; name?: string }) {
 								labelStyles={s.identity}
 								label={name()}
 								icon={
-									<span {...stylex.attrs(s.avatarSlot)} data-guide-img="">
+									<span {...stylex.props(s.avatarSlot)} data-guide-img="">
 										<Avatar
 											size="sm"
 											name={name()}
@@ -620,7 +620,7 @@ export function UserFooter(props: { grow?: boolean; name?: string }) {
 									</span>
 								}
 								trailing={
-									<span data-guide="" {...stylex.attrs(s.trailingSlot)}>
+									<span data-guide="" {...stylex.props(s.trailingSlot)}>
 										<IconChevronsUpDown size={iconSize} strokeWidth={1.5} />
 									</span>
 								}
@@ -644,11 +644,11 @@ export function UserFooter(props: { grow?: boolean; name?: string }) {
 export function InsetTopbar(props: { title?: JSX.Element }) {
 	const sb = useSidebar()
 	return (
-		<header {...stylex.attrs(s.topbar)}>
+		<header {...stylex.props(s.topbar)}>
 			<SidebarTrigger
 				styles={[s.topbarTrigger, sb.isPeeking ? s.peekHidden : s.peekShown]}
 			/>
-			<span {...stylex.attrs(s.topbarCaption)}>{props.title}</span>
+			<span {...stylex.props(s.topbarCaption)}>{props.title}</span>
 		</header>
 	)
 }
@@ -656,12 +656,12 @@ export function InsetTopbar(props: { title?: JSX.Element }) {
 /** One chevron-right in an action-sized slot, turned while the row is open. */
 export function RowChevron(props: { open: boolean }) {
 	return (
-		<span {...stylex.attrs(s.chevronBox)}>
-			<span {...stylex.attrs(s.chevronTurn, props.open && s.chevronTurned)}>
+		<span {...stylex.props(s.chevronBox)}>
+			<span {...stylex.props(s.chevronTurn, props.open && s.chevronTurned)}>
 				<IconChevronRight
 					size={iconSize}
 					strokeWidth={1.5}
-					{...stylex.attrs(
+					{...stylex.props(
 						s.chevronIcon,
 						props.open ? s.chevronIconOpen : s.chevronIconClosed,
 					)}
@@ -679,7 +679,7 @@ export function ShellFrame(props: { children: JSX.Element; square?: boolean }) {
 	return (
 		<div
 			data-docs-frame=""
-			{...stylex.attrs(s.frame, props.square && s.frameSquare)}
+			{...stylex.props(s.frame, props.square && s.frameSquare)}
 		>
 			{props.children}
 		</div>
@@ -914,7 +914,7 @@ export function createSpotlight() {
 			onPointerMove: () => setCursorInside(true),
 			onPointerDown: () => setCursorInside(true),
 			onPointerLeave: () => setCursorInside(false),
-			...stylex.attrs(s.spotlight),
+			...stylex.props(s.spotlight),
 		},
 	}
 }

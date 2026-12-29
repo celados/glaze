@@ -8,7 +8,6 @@ import type { ControlVariant } from './control-frame'
 
 import { dateInputStyles as s } from '../styles/date-input.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 import { controlFrameStyleList } from './control-frame'
 
 // `@celados/glaze/stylex/date-input`: the Date Input look, one function per
@@ -79,6 +78,6 @@ export function dateInputStyle(
 	const list = dateInputStyleList(options)
 	const parts = {} as Record<DateInputPart, DateInputPartStyle>
 	for (const part of Object.keys(list) as DateInputPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

@@ -77,9 +77,9 @@ export default function AutoCheckIn() {
 				onCheckedChange={(checked) => {
 					setOn(checked)
 				}}
-				{...stylex.attrs(s.switch)}
+				{...stylex.props(s.switch)}
 			>
-				<SwitchThumb {...stylex.attrs(s.thumb)}>
+				<SwitchThumb {...stylex.props(s.thumb)}>
 					<Show when={on()} fallback={<IconX size={16} aria-hidden="true" />}>
 						<IconCheck size={16} aria-hidden="true" />
 					</Show>

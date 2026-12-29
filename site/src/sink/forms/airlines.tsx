@@ -49,11 +49,11 @@ const s = stylex.create({
 export default function Airlines() {
 	const [value, setValue] = createSignal<string[]>(['finnair', 'qantas'])
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<Field>
-				<div {...stylex.attrs(ui.head)}>
+				<div {...stylex.props(ui.head)}>
 					<FieldLabel>Preferred airlines</FieldLabel>
-					<span {...stylex.attrs(s.count)}>
+					<span {...stylex.props(s.count)}>
 						{value().length} of {most}
 					</span>
 				</div>
@@ -71,7 +71,7 @@ export default function Airlines() {
 					<ComboboxContent emptyText="No airline by that name." />
 				</Combobox>
 			</Field>
-			<p {...stylex.attrs(s.note)}>Their fares show first in results.</p>
+			<p {...stylex.props(s.note)}>Their fares show first in results.</p>
 		</div>
 	)
 }

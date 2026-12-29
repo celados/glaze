@@ -15,9 +15,8 @@ import { isElement } from '../utils/dom'
 // (`@celados/glaze/stylex/<name>`) are built from, and what an app needs to
 // layer them onto a UI SDK part of its own.
 //
-// - `toSolid(stylex.props(...))`: StyleX's style object under Solid's names
-//   (`{ class, style }`). Every style function returns this form; it is never
-//   `stylex.attrs()`, whose `style` is CSS text.
+// - `stylex.props(...)`: StyleX's style object under Solid's names
+//   (`{ class, style }`). Every style function returns this form.
 // - `part` / `bindParts`: a component's parts as `(...styles) => props`
 //   functions, the app's styles last.
 // - `withStyleX` and `chain`: Glaze's class, style and handler beside the app's
@@ -48,19 +47,6 @@ export function chain<T, E extends globalThis.Event>(
 }
 
 /**
- * What `stylex.props(...)` returns: a class and, for dynamic styles, the inline
- * custom properties as an object. Glaze reads this form, not `stylex.attrs()`,
- * whose `style` is CSS text: a value with `;` inside quotes or parentheses
- * (`url("data:image/svg+xml;base64,…")`) cannot be split back into declarations
- * safely, so styles stay structured end to end.
- */
-export type StyleXProps = Readonly<{
-	className?: string
-	style?: Readonly<Record<string, string | number>>
-	'data-style-src'?: string
-}>
-
-/**
  * What every style function returns, ready to spread on an element or a UI SDK
  * part: the StyleX class and, for dynamic styles, the inline properties as an
  * object (Solid's `style` form).
@@ -85,20 +71,6 @@ export type StyleArg = StyleXArray<
 	| null
 	| undefined
 >
-
-/**
- * `stylex.props(...)` under Solid's names: `className` becomes `class`, the
- * inline style keeps its object form with custom properties as they are and
- * other keys kebab-cased. Empty fields are left out, so a spread never clears a
- * `class` or `style` set before it.
- */
-export function toSolid(props: StyleXProps): StyleProps {
-	const result: StyleProps = {}
-	if (props.className) result.class = props.className
-	const style = solidStyle(props.style)
-	if (style) result.style = style
-	return result
-}
 
 /** Fixed `data-*` attributes of a part (`data-slot`, `data-status`, ...). */
 export type DataAttrs = { [name: `data-${string}`]: string | undefined }
@@ -137,7 +109,7 @@ export function bindParts<Name extends string>(
 		const def = defs[name]
 		bound[name] = (...extra) => ({
 			...def.attrs,
-			...toSolid(stylex.props(...(def.styles as StyleXStyles[]), ...extra)),
+			...stylex.props(...(def.styles as StyleXStyles[]), ...extra),
 		})
 	}
 	return bound as Parts<Name>
@@ -170,24 +142,6 @@ export type InlineStyle = JSX.CSSProperties | string
 type AppStyling<State> = {
 	readonly class?: OrState<State, JSX.ClassValue | undefined>
 	readonly style?: OrState<State, InlineStyle | undefined>
-}
-
-const kebab = (name: string) =>
-	name.startsWith('--')
-		? name
-		: name.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`)
-
-/**
- * StyleX's inline style under the names Solid sets: custom properties as they
- * are, other keys kebab-cased (as `stylex.attrs()` names them).
- */
-function solidStyle(style: StyleXProps['style']) {
-	if (!style) return undefined
-	const entries = Object.entries(style)
-	if (entries.length === 0) return undefined
-	const result: Record<string, string> = {}
-	for (const [name, value] of entries) result[kebab(name)] = String(value)
-	return result as JSX.CSSProperties
 }
 
 let warned = false
@@ -253,30 +207,23 @@ export function mergeStyle(
  *   style writes and the app's style (an object, CSS text, or a function of
  *   state returning either).
  *
- * `glaze` is a part function's call (`() => sw.track(props.styles)`, already `{
- * class, style }`) or `() => stylex.props(...)` (the components not yet on
- * `stylex/<name>` modules), and receives the part's state, so a recipe may
- * depend on it.
+ * `glaze` is a part function's call (`() => sw.track(props.styles)`) or `() =>
+ * stylex.props(...)`, and receives the part's state, so a recipe may depend on
+ * it.
  */
 export function withStyleX<State>(
-	glaze: (state: State) => StyleProps | StyleXProps,
+	glaze: (state: State) => StyleProps,
 	app: AppStyling<State>,
 ) {
 	const read = <V>(value: OrState<State, V>, state: State): V =>
 		typeof value === 'function' ? (value as (state: State) => V)(state) : value
-	const own = (state: State): StyleProps => {
-		const props = glaze(state)
-		return 'className' in props || !('class' in props)
-			? toSolid(props as StyleXProps)
-			: (props as StyleProps)
-	}
 	return {
 		class: (state: State): JSX.ClassValue => [
-			own(state).class,
+			glaze(state).class,
 			read(app.class, state),
 		],
 		style: (state: State): InlineStyle | undefined =>
-			mergeStyle(own(state).style, read(app.style, state)),
+			mergeStyle(glaze(state).style, read(app.style, state)),
 	}
 }
 

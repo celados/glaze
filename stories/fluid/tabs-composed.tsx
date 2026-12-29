@@ -1,7 +1,6 @@
 import { IconClock, IconStar, IconUsers } from '@celados/glaze/icons'
 import { motion } from '@celados/glaze/motion'
 import { attachFluidHover } from '@celados/glaze/motion/fluid-hover'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { tabsStyle } from '@celados/glaze/stylex/tabs'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -109,11 +108,11 @@ function PreBoundTabs(props: { name: string }) {
 
 export function TabsComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
-			<div data-key="composed" {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
+			<div data-key="composed" {...stylex.props(s.column)}>
 				<ComposedTabs name="Composed" />
 			</div>
-			<div data-key="pre-bound" {...toSolid(stylex.props(s.column))}>
+			<div data-key="pre-bound" {...stylex.props(s.column)}>
 				<PreBoundTabs name="Pre-bound" />
 			</div>
 		</div>

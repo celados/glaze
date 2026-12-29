@@ -140,7 +140,7 @@ export default function DataTableTasks() {
 		getRowId: (t) => t.id,
 	})
 	return (
-		<div {...stylex.attrs(s.page)}>
+		<div {...stylex.props(s.page)}>
 			<DataTableToolbar>
 				<DataTableTitle as="h3">Tasks</DataTableTitle>
 			</DataTableToolbar>
@@ -157,7 +157,7 @@ export default function DataTableTasks() {
 				onUndo={history.undo}
 				onRedo={history.redo}
 			/>
-			<p {...stylex.attrs(s.status)}>
+			<p {...stylex.props(s.status)}>
 				{history.lastStep() ?? 'Nothing to undo'}
 			</p>
 		</div>

@@ -45,7 +45,7 @@ export function SmoothScroll(props: SmoothScrollProps) {
 				fallback={
 					<div
 						data-smooth-scroll
-						class={[stylex.props(props.styles).className, props.class]
+						class={[stylex.props(props.styles).class, props.class]
 							.filter(Boolean)
 							.join(' ')}
 						style={stylex.props(props.styles).style}

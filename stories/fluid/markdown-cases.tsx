@@ -116,8 +116,8 @@ export function StreamingMarkdownExample(props: {
 	onCleanup(stop)
 	const streaming = () => length() < source().length
 	return (
-		<div {...stylex.attrs(s.frame)}>
-			<div {...stylex.attrs(s.bar)}>
+		<div {...stylex.props(s.frame)}>
+			<div {...stylex.props(s.bar)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary', size: 'compact' })}
@@ -126,7 +126,7 @@ export function StreamingMarkdownExample(props: {
 					Replay
 				</button>
 			</div>
-			<div {...stylex.attrs(s.card)}>
+			<div {...stylex.props(s.card)}>
 				<Markdown
 					data-testid="reply"
 					text={source().slice(0, length())}
@@ -142,7 +142,7 @@ export function StreamingMarkdownExample(props: {
 
 export function FinishedMarkdownExample(props: { text?: string }) {
 	return (
-		<div {...stylex.attrs(s.frame, s.card)}>
+		<div {...stylex.props(s.frame, s.card)}>
 			<Markdown data-testid="reply" text={props.text ?? supportReply} />
 		</div>
 	)
@@ -155,7 +155,7 @@ export function FinishedMarkdownExample(props: { text?: string }) {
 export function ServerHtmlMarkdownExample() {
 	const html = renderMarkdown(supportReply)
 	return (
-		<div {...stylex.attrs(s.frame, s.card)}>
+		<div {...stylex.props(s.frame, s.card)}>
 			<div
 				{...markdown()}
 				data-testid="reply"
@@ -170,7 +170,7 @@ export function ServerHtmlMarkdownExample() {
 /** The documented chat shape: a finished reply inside an assistant ChatMessage. */
 export function ChatMessageMarkdownExample() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<ChatMessage from="user" entrance={false}>
 				导出按钮是灰色的，怎么办？
 			</ChatMessage>
@@ -202,7 +202,7 @@ export function IslandMarkdownExample() {
 	const [edited, setEdited] = createSignal(false)
 	const [open, setOpen] = createSignal(true)
 	return (
-		<div {...stylex.attrs(s.frame, s.card)}>
+		<div {...stylex.props(s.frame, s.card)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary', size: 'compact' })}
@@ -288,13 +288,13 @@ const panel = stylex.create({
  */
 export function ReplySizesExample(props: { text: string }) {
 	return (
-		<div {...stylex.attrs(panel.column)}>
-			<div {...stylex.attrs(panel.label)}>default · 13px</div>
-			<div {...stylex.attrs(s.card)}>
+		<div {...stylex.props(panel.column)}>
+			<div {...stylex.props(panel.label)}>default · 13px</div>
+			<div {...stylex.props(s.card)}>
 				<Markdown data-testid="reply-default" text={props.text} />
 			</div>
-			<div {...stylex.attrs(panel.label)}>compact · 12px</div>
-			<div {...stylex.attrs(s.card)}>
+			<div {...stylex.props(panel.label)}>compact · 12px</div>
+			<div {...stylex.props(s.card)}>
 				<Markdown
 					data-testid="reply-compact"
 					size="compact"

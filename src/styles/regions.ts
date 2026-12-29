@@ -84,7 +84,7 @@ const grounds = {
 } as const
 
 /**
- * The styles of one region's element, for `stylex.attrs(...region(r))`: the
+ * The styles of one region's element, for `stylex.props(...region(r))`: the
  * named gray's and brand's bundles for `mode` (default `system`), the ground's
  * role themes, and the region's paint (its ground color and ink, and
  * `color-scheme` for a pinned mode; `system` follows the page's).

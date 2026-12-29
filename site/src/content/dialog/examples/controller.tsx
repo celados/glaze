@@ -48,7 +48,7 @@ export default function DialogController() {
 							<DialogDescription>
 								{state.payload?.files} files, shared with your team.
 							</DialogDescription>
-							<div {...stylex.attrs(s.footer)}>
+							<div {...stylex.props(s.footer)}>
 								<DialogClose
 									render={(props) => (
 										<button {...props} {...button({ variant: 'ghost' })}>

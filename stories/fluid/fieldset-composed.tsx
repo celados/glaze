@@ -30,7 +30,7 @@ const s = stylex.create({
 export function FieldsetComposed() {
 	const f = fieldsetStyle()
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<FieldSet disabled {...f.root()}>
 				<FieldLegend {...f.legend()}>Composed</FieldLegend>
 				<FieldGroup>

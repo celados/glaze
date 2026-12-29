@@ -12,7 +12,7 @@ import '@celados/glaze/chart.css'
 
 export default function HeatmapChartSeparators() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<HeatmapInteractionProvider>
 				<HeatmapInteractionBoundary>
 					<HeatmapChart

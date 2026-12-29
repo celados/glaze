@@ -8,8 +8,8 @@ import '@celados/glaze/chart.css'
 export default function RadarChartLegend() {
 	const [hovered, setHovered] = createSignal<number | null>(null)
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.chart)}>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.chart)}>
 				<RadarChart
 					data={data}
 					metrics={metrics}
@@ -22,7 +22,7 @@ export default function RadarChartLegend() {
 					ariaLabel="Channels compared"
 				/>
 			</div>
-			<div {...stylex.attrs(s.legend)}>
+			<div {...stylex.props(s.legend)}>
 				<ChartLegend
 					items={data.map((d) => ({
 						label: d.label,

@@ -15,7 +15,6 @@ export type GlazeStylexRule =
 	| 'media-siblings'
 	| 'no-conflicting-attrs'
 	| 'no-module-var-read'
-	| 'no-raw-props-spread'
 
 /** Every rule at `error`: spread into an Oxlint `rules` object. */
 export declare const recommendedRules: Readonly<

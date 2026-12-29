@@ -131,16 +131,16 @@ export default function Tokens() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.head)}>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.head)}>
 				<IconLock aria-hidden="true" size={14} />
 				API tokens
 			</p>
 			<Show
 				when={tokens().length}
 				fallback={
-					<div {...stylex.attrs(s.empty)}>
-						<p {...stylex.attrs(s.emptyText)}>No active tokens</p>
+					<div {...stylex.props(s.empty)}>
+						<p {...stylex.props(s.emptyText)}>No active tokens</p>
 						<button
 							ref={(element) => (reset = element)}
 							type="button"
@@ -152,13 +152,13 @@ export default function Tokens() {
 					</div>
 				}
 			>
-				<ul {...stylex.attrs(s.list)}>
+				<ul {...stylex.props(s.list)}>
 					<For each={tokens()} keyed={(token) => token.name}>
 						{(token, index) => (
-							<li {...stylex.attrs(s.row, index() > 0 && s.ruled)}>
-								<span {...stylex.attrs(s.text)}>
-									<span {...stylex.attrs(s.name)}>{token().name}</span>
-									<span {...stylex.attrs(s.id)}>{token().id}</span>
+							<li {...stylex.props(s.row, index() > 0 && s.ruled)}>
+								<span {...stylex.props(s.text)}>
+									<span {...stylex.props(s.name)}>{token().name}</span>
+									<span {...stylex.props(s.id)}>{token().id}</span>
 								</span>
 								<button
 									type="button"
@@ -181,14 +181,14 @@ export default function Tokens() {
 				<AlertDialogContent<{ name: string }>>
 					{(state) => (
 						<>
-							<span {...stylex.attrs(s.alertIcon)}>
+							<span {...stylex.props(s.alertIcon)}>
 								<IconLock aria-hidden="true" size={14} />
 							</span>
 							<AlertDialogTitle>Revoke {state.payload?.name}?</AlertDialogTitle>
 							<AlertDialogDescription>
 								Anything still using this token starts getting 401s right away.
 							</AlertDialogDescription>
-							<div {...stylex.attrs(s.actions)}>
+							<div {...stylex.props(s.actions)}>
 								<AlertDialogClose
 									render={(props) => (
 										<button {...props} {...button({ variant: 'secondary' })}>

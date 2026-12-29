@@ -8,8 +8,8 @@ import '@celados/glaze/chart.css'
 export default function LineChartLegend() {
 	const [hovered, setHovered] = createSignal<number | null>(null)
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.chart)}>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.chart)}>
 				<LineChart
 					data={data}
 					lines={[
@@ -23,7 +23,7 @@ export default function LineChartLegend() {
 					ariaLabel="Users and sessions"
 				/>
 			</div>
-			<div {...stylex.attrs(s.legend)}>
+			<div {...stylex.props(s.legend)}>
 				<ChartLegend
 					title="Series"
 					items={[

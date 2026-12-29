@@ -13,7 +13,7 @@ const response = `{
 
 export default function ToolResultRequest() {
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<ToolResult
 				tool="http.request"
 				kind="request"

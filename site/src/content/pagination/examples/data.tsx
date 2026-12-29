@@ -47,10 +47,10 @@ export default function PaginationData() {
 		projects.slice((page() - 1) * pageSize, page() * pageSize),
 	)
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<ul {...stylex.attrs(s.list)}>
+		<div {...stylex.props(s.column)}>
+			<ul {...stylex.props(s.list)}>
 				<For each={rows()}>
-					{(name) => <li {...stylex.attrs(s.row)}>{name}</li>}
+					{(name) => <li {...stylex.props(s.row)}>{name}</li>}
 				</For>
 			</ul>
 			<Pagination

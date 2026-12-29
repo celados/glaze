@@ -76,8 +76,8 @@ const s = stylex.create({
 export default function Seasons() {
 	const look = accordionStyle()
 	return (
-		<div {...stylex.attrs(s.seasons)}>
-			<span {...stylex.attrs(text.label, s.heading)}>Low Tide Radio</span>
+		<div {...stylex.props(s.seasons)}>
+			<span {...stylex.props(text.label, s.heading)}>Low Tide Radio</span>
 			<Accordion defaultValue={['s3']}>
 				<For each={seasons}>
 					{(season) => (
@@ -90,19 +90,19 @@ export default function Seasons() {
 										</span>
 										<span {...look.labelText()}>{season.label}</span>
 									</span>
-									<span {...stylex.attrs(text.sub, s.meta)}>{season.meta}</span>
+									<span {...stylex.props(text.sub, s.meta)}>{season.meta}</span>
 									<span aria-hidden="true" {...look.chevron()}>
 										<IconChevronRight {...look.glyph()} />
 									</span>
 								</AccordionTrigger>
 							</AccordionHeader>
 							<AccordionPanel>
-								<ul {...stylex.attrs(s.episodes)}>
+								<ul {...stylex.props(s.episodes)}>
 									<For each={season.episodes}>
 										{([title, length]) => (
-											<li {...stylex.attrs(s.episode)}>
-												<span {...stylex.attrs(text.ellipsis)}>{title}</span>
-												<span {...stylex.attrs(text.mono)}>{length}</span>
+											<li {...stylex.props(s.episode)}>
+												<span {...stylex.props(text.ellipsis)}>{title}</span>
+												<span {...stylex.props(text.mono)}>{length}</span>
 											</li>
 										)}
 									</For>

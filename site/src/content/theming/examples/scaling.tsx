@@ -22,12 +22,12 @@ const levels: ScalingId[] = ['90%', '100%', '110%']
 
 export default function ThemingScaling() {
 	return (
-		<div {...stylex.attrs(s.levels)}>
+		<div {...stylex.props(s.levels)}>
 			<For each={levels}>
 				{(level) => (
 					// A nested level restates the bundles that read the unit.
 					<div
-						{...stylex.attrs(
+						{...stylex.props(
 							...scalings[level],
 							...sizes.default,
 							...shapes.rounded,

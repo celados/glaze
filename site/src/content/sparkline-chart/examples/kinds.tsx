@@ -6,9 +6,9 @@ import '@celados/glaze/chart.css'
 
 export default function SparklineKinds() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
-			<div {...stylex.attrs(s.cell)}>
-				<span {...stylex.attrs(s.caption)}>Revenue</span>
+		<div {...stylex.props(s.grid)}>
+			<div {...stylex.props(s.cell)}>
+				<span {...stylex.props(s.caption)}>Revenue</span>
 				<SparklineChart
 					kind="area"
 					data={revenue}
@@ -17,8 +17,8 @@ export default function SparklineKinds() {
 					ariaLabel="Revenue"
 				/>
 			</div>
-			<div {...stylex.attrs(s.cell)}>
-				<span {...stylex.attrs(s.caption)}>Visitors</span>
+			<div {...stylex.props(s.cell)}>
+				<span {...stylex.props(s.caption)}>Visitors</span>
 				<SparklineChart
 					kind="line"
 					data={visitors}
@@ -28,8 +28,8 @@ export default function SparklineKinds() {
 					ariaLabel="Visitors"
 				/>
 			</div>
-			<div {...stylex.attrs(s.cell)}>
-				<span {...stylex.attrs(s.caption)}>Orders</span>
+			<div {...stylex.props(s.cell)}>
+				<span {...stylex.props(s.caption)}>Orders</span>
 				<SparklineChart
 					kind="bar"
 					data={orders}

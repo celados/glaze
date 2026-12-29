@@ -153,27 +153,27 @@ export default function SchemeScope() {
 	return (
 		<div
 			data-scheme={resolved()}
-			{...stylex.attrs(
+			{...stylex.props(
 				...grays[resolved() === 'dark' ? 'slate' : 'sand'][resolved()],
 				...brands[resolved() === 'dark' ? 'amber' : 'orange'][resolved()],
 				s.scope,
 			)}
 		>
-			<div {...stylex.attrs(s.ticket)}>
-				<span aria-hidden="true" {...stylex.attrs(s.stripe)} />
-				<p {...stylex.attrs(s.train)}>Nightjet 466</p>
-				<p {...stylex.attrs(s.route)}>Wien Hbf → Venezia</p>
-				<p {...stylex.attrs(s.meta)}>Couchette 4 · 21:27</p>
+			<div {...stylex.props(s.ticket)}>
+				<span aria-hidden="true" {...stylex.props(s.stripe)} />
+				<p {...stylex.props(s.train)}>Nightjet 466</p>
+				<p {...stylex.props(s.route)}>Wien Hbf → Venezia</p>
+				<p {...stylex.props(s.meta)}>Couchette 4 · 21:27</p>
 			</div>
 			<SchemeRoot
 				value={scheme()}
 				onValueChange={choose}
 				aria-label="Color scheme"
-				{...stylex.attrs(s.picker)}
+				{...stylex.props(s.picker)}
 			>
 				<For each={SCHEMES}>
 					{(option) => (
-						<SchemeOption value={option.value} {...stylex.attrs(s.option)}>
+						<SchemeOption value={option.value} {...stylex.props(s.option)}>
 							<option.icon size={14} aria-hidden="true" />
 							{option.label}
 						</SchemeOption>

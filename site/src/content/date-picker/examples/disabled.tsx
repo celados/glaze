@@ -13,7 +13,7 @@ const s = stylex.create({
 
 export default function DatePickerDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<DatePicker
 				label="Disabled"
 				triggerLabel="Choose disabled date"

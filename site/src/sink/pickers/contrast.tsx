@@ -155,10 +155,10 @@ function ColorField(props: {
 	return (
 		<Field invalid={color() ? undefined : true}>
 			<FieldLabel>
-				<span {...stylex.attrs(s.label)}>
+				<span {...stylex.props(s.label)}>
 					<span
 						aria-hidden="true"
-						{...stylex.attrs(
+						{...stylex.props(
 							s.dot,
 							s.dotFill(color() ? formatColor(color()!) : 'transparent'),
 						)}
@@ -184,28 +184,28 @@ export default function ContrastCheck() {
 	const passesAA = () => ratio() >= 4.5
 	const isWide = () => !isInGamut(fore.color()) || !isInGamut(back.color())
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<div
-				{...stylex.attrs(
+				{...stylex.props(
 					s.sample,
 					s.paint(formatColor(back.color()), formatColor(fore.color())),
 				)}
 			>
-				<p {...stylex.attrs(s.sampleHead)}>Your order is on its way.</p>
-				<p {...stylex.attrs(s.sampleBody)}>
+				<p {...stylex.props(s.sampleHead)}>Your order is on its way.</p>
+				<p {...stylex.props(s.sampleBody)}>
 					Track it any time from Orders. We’ll text you when it’s close.
 				</p>
 			</div>
-			<div {...stylex.attrs(s.score)}>
-				<p {...stylex.attrs(s.ratio)} aria-live="polite">
+			<div {...stylex.props(s.score)}>
+				<p {...stylex.props(s.ratio)} aria-live="polite">
 					{ratio().toFixed(2)}
-					<span {...stylex.attrs(s.unit)}>: 1</span>
+					<span {...stylex.props(s.unit)}>: 1</span>
 				</p>
-				<ul {...stylex.attrs(s.levels)} aria-label="WCAG levels">
+				<ul {...stylex.props(s.levels)} aria-label="WCAG levels">
 					<For each={levels}>
 						{(level) => (
 							<li
-								{...stylex.attrs(s.level)}
+								{...stylex.props(s.level)}
 								data-pass={ratio() >= level.min ? '' : undefined}
 							>
 								<Show
@@ -220,7 +220,7 @@ export default function ContrastCheck() {
 					</For>
 				</ul>
 			</div>
-			<div {...stylex.attrs(s.fields)}>
+			<div {...stylex.props(s.fields)}>
 				<ColorField
 					label="Text"
 					value={fore.text()}
@@ -232,8 +232,8 @@ export default function ContrastCheck() {
 					onValueChange={back.update}
 				/>
 			</div>
-			<div {...stylex.attrs(s.foot)}>
-				<p {...stylex.attrs(s.note)}>
+			<div {...stylex.props(s.foot)}>
+				<p {...stylex.props(s.note)}>
 					{isWide()
 						? 'Outside sRGB; checked as given.'
 						: passesAA()

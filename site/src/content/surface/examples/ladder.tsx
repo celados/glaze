@@ -27,7 +27,7 @@ const levels = [1, 2, 3, 4, 5, 6, 7, 8]
 
 export default function SurfaceLadder() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={levels}>
 				{(level) => <div {...surface({ level }, s.tile)}>Level {level}</div>}
 			</For>

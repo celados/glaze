@@ -10,7 +10,7 @@ const s = stylex.create({ column: { width: 320, maxWidth: '100%' } })
 
 export default function InputInvalid() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field invalid>
 				<FieldLabel>Work email address</FieldLabel>
 				<FieldControl type="email" defaultValue="ada@anthropic" />

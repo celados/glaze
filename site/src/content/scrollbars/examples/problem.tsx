@@ -45,7 +45,7 @@ const releases = Array.from(
 
 function Rows() {
 	return (
-		<div {...stylex.attrs(s.rows)}>
+		<div {...stylex.props(s.rows)}>
 			<For each={releases}>
 				{(release) => <div {...text({}, s.row)}>{release}</div>}
 			</For>
@@ -55,14 +55,14 @@ function Rows() {
 
 export default function ScrollbarsProblem() {
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.column)}>
 				<div
 					tabindex="0"
 					role="region"
 					aria-label="Releases, native scrollbar"
 					data-native-scrollbar-demo
-					{...stylex.attrs(s.box, s.native)}
+					{...stylex.props(s.box, s.native)}
 				>
 					<Rows />
 				</div>
@@ -71,7 +71,7 @@ export default function ScrollbarsProblem() {
 					you scroll, so the list looks cut off
 				</span>
 			</div>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<ScrollArea styles={s.box}>
 					<ScrollAreaViewport
 						role="region"

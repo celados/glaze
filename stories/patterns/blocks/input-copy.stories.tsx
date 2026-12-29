@@ -44,7 +44,7 @@ function Box(props: { stack?: boolean; children: JSX.Element }) {
 	return (
 		<div
 			data-testid="input-copy"
-			{...stylex.attrs(s.box, props.stack && s.stack)}
+			{...stylex.props(s.box, props.stack && s.stack)}
 		>
 			{props.children}
 		</div>
@@ -91,13 +91,13 @@ export const Disabled = previewStory(() => (
 export const CopyCallback = previewStory(() => {
 	const [copies, setCopies] = createSignal(0)
 	return (
-		<div data-testid="input-copy" {...stylex.attrs(s.box, s.callback)}>
+		<div data-testid="input-copy" {...stylex.props(s.box, s.callback)}>
 			<InputCopy
 				label="Share link"
 				value="https://fluidfunctionalism.com/r/input-copy"
 				onCopy={() => setCopies((count) => count + 1)}
 			/>
-			<p {...stylex.attrs(s.count)}>
+			<p {...stylex.props(s.count)}>
 				Copied {copies()} {copies() === 1 ? 'time' : 'times'}
 			</p>
 			<Readout name="copies">{copies()}</Readout>

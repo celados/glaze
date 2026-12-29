@@ -1,5 +1,4 @@
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { dialogStyle, dialogStyleList } from '@celados/glaze/stylex/dialog'
 import { scrollAreaStyle } from '@celados/glaze/stylex/scroll-area'
 import * as stylex from '@stylexjs/stylex'
@@ -74,7 +73,7 @@ function ComposedDialog(props: { name: string }) {
 							<DialogDescription {...d.description()}>
 								Built from the layers.
 							</DialogDescription>
-							<div {...toSolid(stylex.props(s.actions))}>
+							<div {...stylex.props(s.actions)}>
 								<DialogClose
 									render={(close) => (
 										<button {...close} {...button({ variant: 'primary' })}>
@@ -108,7 +107,7 @@ function PreBoundDialog(props: { name: string }) {
 			<GlazeDialogContent>
 				<GlazeDialogTitle>{props.name} dialog</GlazeDialogTitle>
 				<GlazeDialogDescription>Built from the layers.</GlazeDialogDescription>
-				<div {...toSolid(stylex.props(s.actions))}>
+				<div {...stylex.props(s.actions)}>
 					<GlazeDialogClose
 						render={(close) => (
 							<button {...close} {...button({ variant: 'primary' })}>
@@ -124,7 +123,7 @@ function PreBoundDialog(props: { name: string }) {
 
 export function DialogComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<ComposedDialog name="Composed" />
 			<PreBoundDialog name="Pre-bound" />
 		</div>

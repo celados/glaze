@@ -38,7 +38,7 @@ function PreviewStage(props: { children: JSX.Element }) {
 		setReady(true)
 	})
 	return (
-		<div data-ready={ready() ? '' : undefined} {...stylex.attrs(stage.root)}>
+		<div data-ready={ready() ? '' : undefined} {...stylex.props(stage.root)}>
 			{props.children}
 		</div>
 	)

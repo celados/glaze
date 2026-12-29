@@ -206,7 +206,7 @@ export function ShaderBackground(props: ShaderBackgroundProps) {
 					props.width !== undefined && s.width(dimension(props.width)!),
 					props.height !== undefined && s.height(dimension(props.height)!),
 					props.styles,
-				).className,
+				).class,
 				props.class,
 			]
 				.filter(Boolean)

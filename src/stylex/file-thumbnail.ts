@@ -5,7 +5,6 @@ import * as stylex from '@stylexjs/stylex'
 import type { StyleArg, StyleProps } from './compose'
 
 import { fileThumbnailStyles as s } from '../styles/file-thumbnail.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/file-thumbnail`: the Fluid Functionalism
 // FileThumbnail look, one function per part. The raw styles are
@@ -73,7 +72,7 @@ export function fileThumbnailStyle(
 	const bind =
 		(part: FileThumbnailPart): FileThumbnailPartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		root: bind('root'),
 		image: bind('image'),

@@ -63,7 +63,7 @@ export function CellEditor(props: CellEditorProps) {
 	return (
 		<Switch>
 			<Match when={type() === 'checkbox'}>
-				<span {...stylex.attrs(s.selectHit)}>
+				<span {...stylex.props(s.selectHit)}>
 					<Checkbox
 						{...{ [EDITOR_ATTR]: '' }}
 						tabindex={-1}
@@ -215,14 +215,14 @@ function SelectEditor(props: CellEditorProps) {
 								backToRow(el)
 							} else tabWithinRow(e, el)
 						}}
-						{...stylex.attrs(
+						{...stylex.props(
 							touch.target,
 							s.cellField,
 							s.cellFieldButton,
 							view.open && s.cellFieldFocus,
 						)}
 					>
-						<span {...stylex.attrs(s.cellFieldText)}>
+						<span {...stylex.props(s.cellFieldText)}>
 							{props.display ?? current()?.label ?? text(props.value)}
 						</span>
 					</button>

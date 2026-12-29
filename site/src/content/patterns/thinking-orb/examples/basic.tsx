@@ -44,18 +44,18 @@ export default function ThinkingOrbBasic() {
 	const [paused, setPaused] = createSignal(false)
 	const [size, setSize] = createSignal<20 | 64>(64)
 	return (
-		<div {...stylex.attrs(s.stack)}>
-			<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.stack)}>
+			<div {...stylex.props(s.grid)}>
 				<For each={states}>
 					{(state) => (
-						<div {...stylex.attrs(s.orb)}>
+						<div {...stylex.props(s.orb)}>
 							<ThinkingOrb state={state} size={size()} paused={paused()} />
 							<span>{state}</span>
 						</div>
 					)}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					onClick={() => setPaused(!paused())}

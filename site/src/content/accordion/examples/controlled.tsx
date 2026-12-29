@@ -41,7 +41,7 @@ const items = [
 export default function AccordionControlled() {
 	const [open, setOpen] = createSignal<string[]>(['returns'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion multiple value={open()} onValueChange={setOpen}>
 				<For each={items}>
 					{(item) => (
@@ -54,7 +54,7 @@ export default function AccordionControlled() {
 					)}
 				</For>
 			</Accordion>
-			<p {...stylex.attrs(s.log)}>Open: {open().join(', ') || 'none'}</p>
+			<p {...stylex.props(s.log)}>Open: {open().join(', ') || 'none'}</p>
 		</div>
 	)
 }

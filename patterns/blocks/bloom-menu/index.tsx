@@ -77,7 +77,7 @@ export function BloomMenu(props: BloomMenuProps) {
 				: { x: 0, y: 0, width: 0, height: 0 }
 		},
 	}
-	const rootStyle = () => stylex.attrs(s.root, props.styles)
+	const rootStyle = () => stylex.props(s.root, props.styles)
 	return (
 		<Menu open={open()} onOpenChange={(next) => change(next)} loop>
 			<div
@@ -87,23 +87,23 @@ export function BloomMenu(props: BloomMenuProps) {
 				{...rootStyle()}
 				class={[rootStyle().class, props.class]}
 			>
-				<div aria-hidden="true" {...stylex.attrs(s.spacer)} />
-				<div {...stylex.attrs(s.center)}>
+				<div aria-hidden="true" {...stylex.props(s.spacer)} />
+				<div {...stylex.props(s.center)}>
 					<div
 						ref={(element) => {
 							shellElement = element
 						}}
 						data-bloom-shell
-						{...stylex.attrs(s.shell)}
+						{...stylex.props(s.shell)}
 					>
 						<MenuTrigger
 							ref={press}
 							data-bloom-trigger
-							{...stylex.attrs(s.trigger)}
+							{...stylex.props(s.trigger)}
 						>
-							<span {...stylex.attrs(s.label)}>
+							<span {...stylex.props(s.label)}>
 								Create
-								<IconPlus {...stylex.attrs(s.icon)} />
+								<IconPlus {...stylex.props(s.icon)} />
 							</span>
 						</MenuTrigger>
 					</div>
@@ -117,20 +117,20 @@ export function BloomMenu(props: BloomMenuProps) {
 					collisionPadding={0}
 					data-bloom-panel
 					aria-label="Create"
-					{...stylex.attrs(s.panel)}
+					{...stylex.props(s.panel)}
 				>
-					<div {...stylex.attrs(s.header)}>
-						<span {...stylex.attrs(s.title)}>Create</span>
+					<div {...stylex.props(s.header)}>
+						<span {...stylex.props(s.title)}>Create</span>
 						<button
 							type="button"
 							onClick={() => change(false)}
 							aria-label="Close menu"
-							{...stylex.attrs(s.close)}
+							{...stylex.props(s.close)}
 						>
-							<IconX {...stylex.attrs(s.icon)} />
+							<IconX {...stylex.props(s.icon)} />
 						</button>
 					</div>
-					<div data-bloom-grid {...stylex.attrs(s.grid)}>
+					<div data-bloom-grid {...stylex.props(s.grid)}>
 						<For each={props.items ?? items}>
 							{(item, index) => {
 								// Plain item records keep their icon; a store-backed one may swap it.
@@ -141,7 +141,7 @@ export function BloomMenu(props: BloomMenuProps) {
 									<MenuItem
 										value={item.label}
 										onSelect={() => props.onSelect?.(item.label)}
-										{...stylex.attrs(
+										{...stylex.props(
 											s.item,
 											index() % 3 !== 2 && s.rightBorder,
 											index() < 3 && s.bottomBorder,
@@ -149,10 +149,10 @@ export function BloomMenu(props: BloomMenuProps) {
 									>
 										<span
 											data-bloom-item-content
-											{...stylex.attrs(s.itemContent)}
+											{...stylex.props(s.itemContent)}
 										>
-											<Icon class={stylex.attrs(s.itemIcon).class} />
-											<span {...stylex.attrs(s.itemLabel)}>{item.label}</span>
+											<Icon class={stylex.props(s.itemIcon).class} />
+											<span {...stylex.props(s.itemLabel)}>{item.label}</span>
 										</span>
 									</MenuItem>
 								)

@@ -90,12 +90,12 @@ export default function MorphingTabsBasic() {
 			id: room.id,
 			label: room.title,
 			content: (
-				<div {...stylex.attrs(s.room)}>
-					<p {...stylex.attrs(s.eyebrow)}>{room.eyebrow}</p>
-					<h3 {...stylex.attrs(s.title)}>{room.title}</h3>
-					<p {...stylex.attrs(s.detail)}>{room.detail}</p>
-					<div {...stylex.attrs(s.hint)}>
-						<span {...stylex.attrs(s.dot(room.color))} />
+				<div {...stylex.props(s.room)}>
+					<p {...stylex.props(s.eyebrow)}>{room.eyebrow}</p>
+					<h3 {...stylex.props(s.title)}>{room.title}</h3>
+					<p {...stylex.props(s.detail)}>{room.detail}</p>
+					<div {...stylex.props(s.hint)}>
+						<span {...stylex.props(s.dot(room.color))} />
 						drag any room to reorder
 					</div>
 				</div>
@@ -121,7 +121,7 @@ export default function MorphingTabsBasic() {
 				})
 			}
 			ariaLabel="Rooms"
-			class={stylex.attrs(s.root).class}
+			class={stylex.props(s.root).class}
 		/>
 	)
 }

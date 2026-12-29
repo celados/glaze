@@ -212,19 +212,13 @@ when they get heavier.
 
 ## Hover, press and focus
 
-The StyleX mechanics (ranking, the gate pattern, the hit-area `::after`) are in
-the stylex-authoring skill, "Hover, press and focus"
-(https://github.com/celados/agents/blob/main/skills/stylex-authoring/SKILL.md
-and its `references/interaction.md`). What Glaze adds:
+The rules Glaze's styles follow, and its lint (`@celados/glaze/lint`) checks:
 
 - **Hover lives behind one query: `(hover: hover) and (pointer: fine)`.** Each
   recipe file declares it as a literal, `const canHover = '@media (hover:
   hover) and (pointer: fine)'`, and motion code uses the same string in
-  `matchMedia`. Glaze exports no StyleX constant for it on purpose: an imported
-  `defineConsts` query compiles to a `var(--hash)` placeholder that ranks +3000
-  instead of `@media`'s +200 and skips the last-media-wins rewrite, so an app's
-  override of a Glaze hover would lose. (`media.reduced` from `tokens.stylex`
-  keeps that high rank deliberately: reduced motion beats every state.)
+  `matchMedia`. Glaze exports no StyleX constant for it on purpose: the lint
+  reads one file at a time and could not tell what an imported key holds.
 - **An ancestor's hover is gated too.** `stylex.when.ancestor(':hover')` (a
   child that reacts to its row or card) matches after a tap on touch exactly as
   `:hover` does, so its value takes the same gate: `[stylex.when.ancestor(':hover')]:
@@ -232,14 +226,13 @@ and its `references/interaction.md`). What Glaze adds:
   media query, nest that query inside the gate, `[canHover]: { default: value,
   [media.mobile]: other }`, not beside it. The `gated-hover` lint rule
   reports an ungated one.
-- **A second breakpoint uses literal queries only.** `media.mobile` (`@media
-  (max-width: 760px)`) is a `defineConsts` constant: it ranks +3000 and skips StyleX's
-  last-media-wins rewrite, so beside a literal `@media` key it cannot be ordered
-  (`media-siblings` reports the mix). For two breakpoints on one property write both as
-  literals in cascade order, the later one winning: `max-width` widest first,
-  `min-width` narrowest first:
+- **Of the `@media` branches that hold, the last one written decides.** So write
+  breakpoints on one property in cascade order, `max-width` widest first, `min-width`
+  narrowest first, and `media.reduced` last:
   `width: { default: 640, '@media (max-width: 760px)': 480, '@media (max-width: 480px)': '100%' }`.
-  `media.mobile` alone, or nested inside the hover gate, is fine.
+  A constant (`media.mobile`, `media.reduced` from `tokens.stylex`) ranks as the query it
+  holds. The hover gate wins over a query written before it wherever the gate has a value:
+  repeat the query inside the gate (`media-siblings` reports it).
 - **Reveals split by need.** A control revealed on hover (card dismiss, row and
   sidebar actions, remove buttons, drag handles, tree chevrons) is always shown
   on touch and held back only where a pointer can hover. Emphasis (fills, stroke
@@ -256,7 +249,7 @@ and its `references/interaction.md`). What Glaze adds:
   `touch.row` (`minHeight: 44` for stacked rows) and `touch.cell` (44px both
   ways for items packed edge to edge in a strip, such as tabs): neighbours with
   no gap cannot share an outside area, so those grow themselves. Compose them first so the control's own styles win:
-  `stylex.attrs(touch.target, s.iconButton)`. Write your own `(pointer: coarse)`
+  `stylex.props(touch.target, s.iconButton)`. Write your own `(pointer: coarse)`
   query only for something else (e.g. 16px field text). Style functions take them as
   extras: `badge().root(touch.target)` on a small link (`button()` already carries it).
   A component's `styles` prop still rejects it at the type level
@@ -266,10 +259,7 @@ and its `references/interaction.md`). What Glaze adds:
   and `focus-outline` for recipe files, `no-module-var-read` (a StyleX module reads no
   imported var outside `stylex.create`/`defineVars` calls: bundlers keep that declaration
   and pull the vars module into runtime JS; use a local function), `no-conflicting-attrs` for components
-  (a `class` or `style` beside a `stylex.attrs()`/`props()` spread, which the
-  upstream `@stylexjs/no-conflicting-props` misses), `no-raw-props-spread` (a JSX spread
-  of a raw `stylex.props()`, whose `className` Solid writes as a plain attribute: spread
-  `toSolid(stylex.props())` or `stylex.attrs()`). With `@celados/harness` 0.2 it is one
+  (a `class` or `style` beside a `stylex.props()` spread). With `@celados/harness` 0.2 it is one
   preset: `harness(..., glaze({ files: ['src/**'] }))` (`import { glaze } from
   '@celados/glaze/lint'`; `exclude` narrows it). Otherwise add it to `jsPlugins` and
   enable the rules for the app's own StyleX with the shareable config, not a hand-written

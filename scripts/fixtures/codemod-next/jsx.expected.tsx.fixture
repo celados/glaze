@@ -11,7 +11,6 @@ import { SegmentedControl, SegmentedControlItem } from '@celados/glaze/segmented
 import { Avatar } from '@celados/glaze/avatar'
 import { Checkbox } from '@celados/glaze/checkbox'
 import { TabsTab, Tabs } from '@celados/glaze/tabs'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogBackdrop } from '@celados/glaze/alert-dialog'
 import * as stylex from '@stylexjs/stylex'
 
@@ -85,7 +84,7 @@ export function Screen(props: { open: boolean; onClose: () => void }) {
 			<Tabs>
 				<TabsTab value="a" label="A" />
 			</Tabs>
-			<div {...toSolid(stylex.props(s.row))} />
+			<div {...stylex.props(s.row)} />
 			<MenuRadioGroup />
 		</>
 	)

@@ -52,7 +52,7 @@ const iconButton = () => button({ variant: 'ghost', iconOnly: true })
 /** An icon button the tooltip names (it has no name of its own). */
 export function TooltipBasic() {
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Tooltip>
 				<TooltipTrigger
 					render={(trigger) => (
@@ -107,7 +107,7 @@ export type Side = 'top' | 'right' | 'bottom' | 'left'
 /** `side` on the content (top by default). */
 export function TooltipSides(props: { side: Side }) {
 	return (
-		<div {...stylex.attrs(styles.cross)}>
+		<div {...stylex.props(styles.cross)}>
 			<Tooltip defaultOpen>
 				<TooltipTrigger
 					render={(trigger) => (
@@ -134,7 +134,7 @@ const tools = [
  */
 export function TooltipGroup() {
 	return (
-		<div role="toolbar" aria-label="Row" {...stylex.attrs(styles.toolbar)}>
+		<div role="toolbar" aria-label="Row" {...stylex.props(styles.toolbar)}>
 			<For each={tools}>
 				{(tool) => (
 					<Tooltip>
@@ -161,7 +161,7 @@ export function TooltipGroup() {
 export function TooltipDisabledButton() {
 	const [presses, setPresses] = createSignal(0)
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Tooltip>
 				<TooltipTrigger
 					render={(trigger) => (
@@ -187,7 +187,7 @@ export function TooltipDisabledButton() {
 export function TooltipAnchor() {
 	const [field, setField] = createSignal<HTMLDivElement>()
 	return (
-		<div ref={setField} {...stylex.attrs(styles.anchor)}>
+		<div ref={setField} {...stylex.props(styles.anchor)}>
 			<Tooltip>
 				<TooltipTrigger
 					render={(trigger) => (
@@ -243,7 +243,7 @@ export function TooltipOnPopoverTrigger() {
 export function TooltipController() {
 	const tip = createTooltipController<string>()
 	return (
-		<div {...stylex.attrs(styles.toolbar)}>
+		<div {...stylex.props(styles.toolbar)}>
 			<For each={tools}>
 				{(tool) => (
 					<TooltipTrigger

@@ -31,7 +31,7 @@ const timezones = [
 
 export default function ComboboxLongList() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Combobox items={timezones}>
 				<ComboboxInput
 					aria-label="Timezone"

@@ -25,7 +25,7 @@ const series = (seed: number, length: number, base: number, trend: number) =>
 
 export default function MetricCardBasic() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<MetricCard
 				label="Revenue"
 				data={series(1, 24, 4200, 40)}

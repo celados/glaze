@@ -16,8 +16,8 @@ const topics = [
 
 export default function ListboxStates() {
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.column)}>
 				<Listbox
 					aria-label="Disabled"
 					disabled
@@ -25,7 +25,7 @@ export default function ListboxStates() {
 					defaultValue="billing"
 				/>
 			</div>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Listbox
 					aria-label="Read-only"
 					readOnly

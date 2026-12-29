@@ -34,7 +34,7 @@ const s = stylex.create({
 })
 
 export function Page(props: { children?: JSX.Element }) {
-	return <div {...stylex.attrs(s.page)}>{props.children}</div>
+	return <div {...stylex.props(s.page)}>{props.children}</div>
 }
 
 export function Pair(props: {
@@ -46,14 +46,14 @@ export function Pair(props: {
 	good: () => JSX.Element
 }) {
 	return (
-		<div {...stylex.attrs(s.pairs)}>
-			<div {...stylex.attrs(s.card)}>
+		<div {...stylex.props(s.pairs)}>
+			<div {...stylex.props(s.card)}>
 				<span {...text({ role: 'caption', tone: 'danger' })}>
 					❌ {props.rule}
 				</span>
 				{props.bad()}
 			</div>
-			<div {...stylex.attrs(s.card)}>
+			<div {...stylex.props(s.card)}>
 				<span {...text({ role: 'caption', tone: 'muted' })}>
 					✅ {props.fix}
 				</span>

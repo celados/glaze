@@ -30,7 +30,7 @@ export function readSettings(): Settings {
 /** The <html> class for a set of settings: the theme bundles and the page base. */
 export function htmlClass(settings: Settings): string {
 	return (
-		stylex.attrs(
+		stylex.props(
 			...themeStyles(settings),
 			page.html,
 			settings.mode === 'system' && page.system,

@@ -1,5 +1,4 @@
 import { avatarStyle } from '@celados/glaze/stylex/avatar'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 import { Avatar, AvatarFallback, AvatarImage } from '@ui-sdk/solid/avatar'
 
@@ -32,7 +31,7 @@ function Composed(props: { name: string; src: string }) {
 
 export function AvatarComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<Composed name="Composed picture" src={photo} />
 			<Composed name="Composed broken" src={broken} />
 			<GlazeAvatar name="Pre-bound picture" src={photo} />

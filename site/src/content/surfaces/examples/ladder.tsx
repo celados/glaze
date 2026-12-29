@@ -39,17 +39,17 @@ const levels = [1, 2, 3, 4, 5, 6, 7, 8] as const
 
 function Ladder(props: { name: string; theme: 'dark' | 'light' }) {
 	return (
-		<div {...stylex.attrs(...themes[props.theme], s.theme)}>
+		<div {...stylex.props(...themes[props.theme], s.theme)}>
 			<span {...text({ tone: 'muted', weight: 'semibold' }, s.label)}>
 				{props.name}
 			</span>
 			<ScrollArea styles={s.panel}>
 				<ScrollAreaViewport role="region" aria-label={`${props.name} ladder`}>
 					<ScrollAreaContent>
-						<div {...stylex.attrs(s.row)}>
+						<div {...stylex.props(s.row)}>
 							<For each={levels}>
 								{(level) => (
-									<div {...stylex.attrs(s.chip)}>
+									<div {...stylex.props(s.chip)}>
 										<div {...surface({ level }, s.swatch)} />
 										<span {...text({ tone: 'muted' }, s.level)}>{level}</span>
 									</div>
@@ -66,7 +66,7 @@ function Ladder(props: { name: string; theme: 'dark' | 'light' }) {
 
 export default function SurfacesLadder() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Ladder name="Dark" theme="dark" />
 			<Ladder name="Light" theme="light" />
 		</div>

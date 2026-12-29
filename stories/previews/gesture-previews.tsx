@@ -53,7 +53,7 @@ export function ShaderBackgroundPreview() {
 	)
 	return (
 		<div
-			{...stylex.attrs(s.shader)}
+			{...stylex.props(s.shader)}
 			onMouseEnter={() => setPaused(true)}
 			onMouseLeave={() => setPaused(false)}
 			onFocusIn={() => setPaused(true)}
@@ -79,11 +79,13 @@ export function ShaderBackgroundPreview() {
 						</TabsPanel>
 					)}
 				</For>
-				<TabsList aria-label="Shader preset" {...stylex.attrs(s.tabList)}>
-					<For each={SHADER_PRESETS}>
-						{(preset) => <TabsTab value={preset.id} label={preset.label} />}
-					</For>
-				</TabsList>
+				<div {...stylex.props(s.tabList)}>
+					<TabsList aria-label="Shader preset">
+						<For each={SHADER_PRESETS}>
+							{(preset) => <TabsTab value={preset.id} label={preset.label} />}
+						</For>
+					</TabsList>
+				</div>
 			</Tabs>
 		</div>
 	)

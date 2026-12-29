@@ -322,30 +322,30 @@ export default function BoardHistory() {
 	}
 
 	return (
-		<div ref={root} {...stylex.attrs(s.root)} onKeyDown={onKeyDown}>
-			<div {...stylex.attrs(s.columns)} aria-hidden="true">
+		<div ref={root} {...stylex.props(s.root)} onKeyDown={onKeyDown}>
+			<div {...stylex.props(s.columns)} aria-hidden="true">
 				<For each={columns}>
 					{(column) => (
 						<div
-							{...stylex.attrs(s.column)}
+							{...stylex.props(s.column)}
 							data-current={column === status() ? '' : undefined}
 						>
-							<span {...stylex.attrs(s.columnName)}>{column}</span>
-							<span {...stylex.attrs(s.card, s.cardQuiet)}>
+							<span {...stylex.props(s.columnName)}>{column}</span>
+							<span {...stylex.props(s.card, s.cardQuiet)}>
 								{otherCards[column]}
 							</span>
 							<Show when={column === status()}>
-								<span {...stylex.attrs(s.card)}>
+								<span {...stylex.props(s.card)}>
 									<span>Offline drafts</span>
-									<span {...stylex.attrs(s.cardMeta)}>
+									<span {...stylex.props(s.cardMeta)}>
 										<span
-											{...stylex.attrs(s.chip, s.chipPriority)}
+											{...stylex.props(s.chip, s.chipPriority)}
 											data-priority={priority()}
 										>
 											{priority()}
 										</span>
 										<Show when={blocked()}>
-											<span {...stylex.attrs(s.chip, s.chipBlocked)}>
+											<span {...stylex.props(s.chip, s.chipBlocked)}>
 												Blocked
 											</span>
 										</Show>
@@ -357,7 +357,7 @@ export default function BoardHistory() {
 				</For>
 			</div>
 
-			<div {...stylex.attrs(s.controls)}>
+			<div {...stylex.props(s.controls)}>
 				<SegmentedControl
 					aria-label="Card status"
 					size="compact"
@@ -381,9 +381,9 @@ export default function BoardHistory() {
 				<Switch label="Blocked" size="compact" onCheckedChange={setBlocked} />
 			</div>
 
-			<div {...stylex.attrs(s.history)}>
-				<div {...stylex.attrs(s.bar)}>
-					<span {...stylex.attrs(s.barTitle)}>History</span>
+			<div {...stylex.props(s.history)}>
+				<div {...stylex.props(s.bar)}>
+					<span {...stylex.props(s.barTitle)}>History</span>
 					<kbd {...kbd()}>{undoKeys()}</kbd>
 					<button
 						type="button"
@@ -413,21 +413,21 @@ export default function BoardHistory() {
 				<ScrollArea styles={s.entriesFrame}>
 					<ScrollAreaViewport styles={s.fill}>
 						<ScrollAreaContent>
-							<ol {...stylex.attrs(s.entries)} aria-label="Changes">
+							<ol {...stylex.props(s.entries)} aria-label="Changes">
 								<Show when={!log().entries.length}>
-									<li {...stylex.attrs(s.hint)}>
+									<li {...stylex.props(s.hint)}>
 										Change the card, then press {undoKeys()}.
 									</li>
 								</Show>
 								<li>
 									<button
 										type="button"
-										{...stylex.attrs(s.entry)}
+										{...stylex.props(s.entry)}
 										data-applied=""
 										aria-current={position() === 0 ? 'step' : undefined}
 										onClick={() => seek(0)}
 									>
-										<span {...stylex.attrs(s.dot)} />
+										<span {...stylex.props(s.dot)} />
 										Opened the card
 									</button>
 								</li>
@@ -436,7 +436,7 @@ export default function BoardHistory() {
 										<li>
 											<button
 												type="button"
-												{...stylex.attrs(s.entry)}
+												{...stylex.props(s.entry)}
 												data-applied={index() < position() ? '' : undefined}
 												data-agent={entry().source === 'agent' ? '' : undefined}
 												aria-current={
@@ -444,7 +444,7 @@ export default function BoardHistory() {
 												}
 												onClick={() => seek(index() + 1)}
 											>
-												<span {...stylex.attrs(s.dot)} />
+												<span {...stylex.props(s.dot)} />
 												{describeEntry(entry())}
 											</button>
 										</li>
@@ -455,17 +455,17 @@ export default function BoardHistory() {
 					</ScrollAreaViewport>
 					<ScrollAreaScrollbar />
 				</ScrollArea>
-				<div {...stylex.attrs(s.suggest)}>
+				<div {...stylex.props(s.suggest)}>
 					<IconSparkles
 						size={14}
 						aria-hidden="true"
-						{...stylex.attrs(s.suggestIcon)}
+						{...stylex.props(s.suggestIcon)}
 					/>
 					<Show
 						when={isStaged()}
 						fallback={
 							<>
-								<span {...stylex.attrs(s.suggestText)}>
+								<span {...stylex.props(s.suggestText)}>
 									Looks shipped. Close it out?
 								</span>
 								<button
@@ -479,7 +479,7 @@ export default function BoardHistory() {
 							</>
 						}
 					>
-						<span {...stylex.attrs(s.suggestText)}>
+						<span {...stylex.props(s.suggestText)}>
 							Agent moved it to Done.
 						</span>
 						<button

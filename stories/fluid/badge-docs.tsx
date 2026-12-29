@@ -23,7 +23,7 @@ const capitalize = (color: string) =>
 
 export function BadgeSolidExample() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<For each={badgeDocsSolid}>
 				{(badge) => <Badge color={hueColor(badge.color)}>{badge.label}</Badge>}
 			</For>
@@ -33,7 +33,7 @@ export function BadgeSolidExample() {
 
 export function BadgeDotExample() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<For each={badgeDocsSolid}>
 				{(badge) => (
 					<Badge variant="dot" color={hueColor(badge.color)}>
@@ -50,16 +50,16 @@ export function BadgeColorsExample() {
 		<div
 			style={`width: ${badgeDocsColorsFrame.width}px`}
 			data-docs-frame
-			{...stylex.attrs(s.colors)}
+			{...stylex.props(s.colors)}
 		>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<For each={badgeDocsColors}>
 					{(color) => (
 						<Badge color={hueColor(color)}>{capitalize(color)}</Badge>
 					)}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<For each={badgeDocsColors}>
 					{(color) => (
 						<Badge variant="dot" color={hueColor(color)}>

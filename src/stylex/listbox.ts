@@ -9,7 +9,6 @@ import { fluidHoverStyles } from '../styles/fluid-hover.stylex'
 import { listboxStyles as l } from '../styles/listbox.stylex'
 import { selectStyles as s } from '../styles/select.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 /** A part's style list: StyleX's `StyleXStyles` rejects nested conditions. */
 const ordered = (...styles: unknown[]) => styles as StyleXStyles[]
@@ -118,6 +117,6 @@ export function listboxStyle(
 	const list = listboxStyleList(options)
 	const parts = {} as Record<ListboxPart, ListboxPartStyle>
 	for (const part of Object.keys(list) as ListboxPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

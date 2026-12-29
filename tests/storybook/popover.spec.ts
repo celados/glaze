@@ -513,7 +513,9 @@ test('Native: attributes reach the hosts, Glaze styles stay, and a preventDefaul
 	await expect(panel).toHaveAttribute('aria-label', 'Native panel')
 	await expect(panel).toHaveAccessibleName('Native panel')
 	await expect(panel).toHaveClass(/native-class/)
-	await expect(panel).toHaveClass(/popoverSurfaceStyles\.frame|x62zf99/)
+	expect(await panel.evaluate((el) => getComputedStyle(el).boxShadow)).not.toBe(
+		'none',
+	)
 	expect(
 		await panel.evaluate((el) =>
 			getComputedStyle(el).getPropertyValue('--native-probe').trim(),
@@ -752,7 +754,7 @@ test('DynamicStyles: a dynamic recipe on styles and contentStyles reaches the el
 			maxWidth: getComputedStyle(el).maxWidth,
 			inset: getComputedStyle(body).paddingLeft,
 			probe: getComputedStyle(el).getPropertyValue('--probe-open').trim(),
-			glaze: /popoverSurfaceStyles\.frame|x62zf99/.test(el.className),
+			glaze: getComputedStyle(el).boxShadow !== 'none',
 		}
 	})
 	expect(look).toEqual({

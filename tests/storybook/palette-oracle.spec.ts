@@ -130,13 +130,35 @@ test('every stock gray, brand and mode resolves to the recorded values', async (
 		return
 	}
 	const baseline = JSON.parse(readFileSync(baselinePath, 'utf8')) as Baseline
-	const diff: string[] = []
+	const moved: { what: string; was: string; now: string }[] = []
 	for (const half of ['neutral', 'brand'] as const)
 		for (const [key, values] of Object.entries(baseline[half]))
-			for (const [name, value] of Object.entries(values)) {
-				const now = observed[half][key]?.[name]
-				if (now !== value) diff.push(`${key} ${name}: ${value} → ${now}`)
+			for (const [name, was] of Object.entries(values)) {
+				const now = observed[half][key]?.[name] ?? 'nothing'
+				if (now !== was) moved.push({ what: `${key} ${name}`, was, now })
 			}
+	// A build may write one color as `lab()` and another as `oklch()`: what counts is the color.
+	const channels = await page.evaluate((colors) => {
+		const probe = document.body.appendChild(document.createElement('i'))
+		const read = (color: string) => {
+			probe.style.color = ''
+			probe.style.color = `color(from ${color} srgb r g b / alpha)`
+			const text = probe.style.color && getComputedStyle(probe).color
+			const [r, g, b, alpha = 1] = (
+				text.match(/-?[\d.]+(?:e-?\d+)?/g) ?? []
+			).map(Number)
+			return [r, g, b, alpha]
+		}
+		return colors.map(({ was, now }) => [read(was), read(now)])
+	}, moved)
+	const diff = moved.flatMap(({ what, was, now }, i) => {
+		const [before, after] = channels[i]!
+		const isSame = before!.every(
+			(channel, n) =>
+				channel !== undefined && Math.abs(channel - (after![n] ?? NaN)) < 0.001,
+		)
+		return isSame ? [] : [`${what}: ${was} → ${now}`]
+	})
 	expect(diff, 'resolved values that moved').toEqual([])
 
 	// Roles added after the baseline (docs/color-regions.md, step 3) keep the

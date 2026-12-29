@@ -48,7 +48,7 @@ export default function DrawerSnapPoints() {
 					</DrawerDescription>
 				</DrawerContent>
 			</Drawer>
-			<p {...stylex.attrs(s.log)}>Snap point: {String(point())}</p>
+			<p {...stylex.props(s.log)}>Snap point: {String(point())}</p>
 		</>
 	)
 }

@@ -124,7 +124,7 @@ import * as slate from '@celados/glaze/tokens/grays/slate.stylex'
 import * as blue from '@celados/glaze/tokens/brands/blue.stylex'
 import { region } from '@celados/glaze/tokens/regions'
 
-<section {...stylex.attrs(...region({ ground: 'solid', brand: blue, gray: slate, mode: 'system' }))}>
+<section {...stylex.props(...region({ ground: 'solid', brand: blue, gray: slate, mode: 'system' }))}>
 ```
 
 ```ts

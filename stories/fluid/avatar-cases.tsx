@@ -26,13 +26,13 @@ export const broken = 'data:image/png;base64,broken'
 /** The three sizes, with a picture and with initials. */
 export function AvatarSizes() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<Avatar size="sm" name="Ada Lovelace" src={photo} />
 				<Avatar size="md" name="Grace Hopper" src={photo} />
 				<Avatar size="lg" name="Alan Turing" src={photo} />
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Avatar size="sm" name="Ada Lovelace" />
 				<Avatar size="md" name="Grace Hopper" />
 				<Avatar size="lg" name="Alan Turing" />
@@ -45,8 +45,8 @@ export function AvatarSizes() {
 export function AvatarFallback() {
 	const [status, setStatus] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div data-testid="avatar-fallbacks" {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div data-testid="avatar-fallbacks" {...stylex.props(s.row)}>
 				<Avatar name="Margaret Hamilton" />
 				<Avatar
 					name="Broken Image"
@@ -64,7 +64,7 @@ export function AvatarFallback() {
 export function AvatarRecovery() {
 	const [src, setSrc] = createSignal(broken)
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Avatar name="Katherine Johnson" src={src()} />
 			<button
 				type="button"
@@ -93,7 +93,7 @@ export function AvatarGroup() {
 /** Each accent's tinted initials tile. */
 export function AvatarToned() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Avatar name="Gray Tile" />
 			<Avatar name="Info Tile" color="info" />
 			<Avatar name="Success Tile" color="success" />
@@ -106,7 +106,7 @@ export function AvatarToned() {
 export function AvatarInteractive() {
 	const [opened, setOpened] = createSignal(0)
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Avatar
 				name="Open profile"
 				src={photo}

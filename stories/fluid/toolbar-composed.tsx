@@ -19,7 +19,7 @@ const s = stylex.create({
 export function ToolbarComposed() {
 	const t = toolbarStyle()
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Toolbar aria-label="Composed" {...t.root()}>
 				<ToolbarButton {...t.button()}>
 					<span {...t.label()}>Cut</span>

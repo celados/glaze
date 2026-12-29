@@ -5,7 +5,7 @@ import '@celados/glaze/chart.css'
 
 export default function PieChartFluid() {
 	return (
-		<div {...stylex.attrs(s.box)}>
+		<div {...stylex.props(s.box)}>
 			<PieChart data={data} innerRadius={56} ariaLabel="Sales by category" />
 		</div>
 	)

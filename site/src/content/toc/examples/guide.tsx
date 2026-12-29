@@ -104,11 +104,11 @@ const s = stylex.create({
 
 export default function Guide() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<ScrollArea styles={s.pane}>
 				<ScrollAreaViewport>
 					<ScrollAreaContent>
-						<article {...stylex.attrs(s.article)}>
+						<article {...stylex.props(s.article)}>
 							<For each={sections}>
 								{(section) => (
 									<>

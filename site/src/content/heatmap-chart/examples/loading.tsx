@@ -8,7 +8,7 @@ import '@celados/glaze/chart.css'
 export default function HeatmapChartLoadingState() {
 	const [ready, setReady] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary', size: 'compact' })}

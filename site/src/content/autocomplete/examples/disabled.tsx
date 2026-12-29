@@ -9,7 +9,7 @@ const s = stylex.create({ column: { width: '100%', maxWidth: 320 } })
 
 export default function AutocompleteDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Autocomplete items={['Badge', 'Button']} defaultValue="Button" disabled>
 				<AutocompleteInput
 					placeholder="Find a component…"

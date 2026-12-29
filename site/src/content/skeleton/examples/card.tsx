@@ -28,10 +28,10 @@ const s = stylex.create({
 
 export default function SkeletonCard() {
 	return (
-		<div aria-busy="true" aria-label="Loading post" {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.row)}>
+		<div aria-busy="true" aria-label="Loading post" {...stylex.props(s.card)}>
+			<div {...stylex.props(s.row)}>
 				<span aria-hidden="true" {...skeleton({ shape: 'circle' }, s.avatar)} />
-				<div {...stylex.attrs(s.lines)}>
+				<div {...stylex.props(s.lines)}>
 					<span aria-hidden="true" {...skeleton({ shape: 'line' }, s.title)} />
 					<span aria-hidden="true" {...skeleton({ shape: 'line' }, s.meta)} />
 				</div>

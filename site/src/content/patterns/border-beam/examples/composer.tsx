@@ -105,11 +105,11 @@ export default function BorderBeamComposer() {
 	const [prompt, setPrompt] = createSignal('')
 	const [working, setWorking] = createSignal(true)
 	return (
-		<div {...stylex.attrs(s.layout)}>
-			<div {...stylex.attrs(s.hero)}>
+		<div {...stylex.props(s.layout)}>
+			<div {...stylex.props(s.hero)}>
 				<BorderBeam active={working()}>
 					<form
-						{...stylex.attrs(s.composer)}
+						{...stylex.props(s.composer)}
 						onSubmit={(event) => {
 							event.preventDefault()
 							setWorking(true)
@@ -121,17 +121,17 @@ export default function BorderBeamComposer() {
 							placeholder="Build anything…"
 							value={prompt()}
 							onInput={(event) => setPrompt(event.currentTarget.value)}
-							{...stylex.attrs(s.textarea)}
+							{...stylex.props(s.textarea)}
 						/>
-						<div {...stylex.attrs(s.toolbar)}>
-							<span {...stylex.attrs(s.hint)}>
+						<div {...stylex.props(s.toolbar)}>
+							<span {...stylex.props(s.hint)}>
 								{working() ? 'Working…' : 'Idle'}
 							</span>
 							<button
 								type="submit"
 								aria-label="Send prompt"
 								disabled={!prompt().trim()}
-								{...stylex.attrs(s.send)}
+								{...stylex.props(s.send)}
 							>
 								<IconArrowUp size={16} />
 							</button>
@@ -139,25 +139,25 @@ export default function BorderBeamComposer() {
 					</form>
 				</BorderBeam>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<BorderBeam variant="compact" active={working()} radius={999}>
 					<button
 						type="button"
 						aria-label={working() ? 'Stop generation' : 'Start generation'}
 						onClick={() => setWorking(!working())}
-						{...stylex.attrs(s.stop)}
+						{...stylex.props(s.stop)}
 					>
 						<IconSquare size={14} fill="currentColor" />
 					</button>
 				</BorderBeam>
-				<div {...stylex.attrs(s.searchWidth)}>
+				<div {...stylex.props(s.searchWidth)}>
 					<BorderBeam variant="line" radius={999}>
-						<label {...stylex.attrs(s.search)}>
+						<label {...stylex.props(s.search)}>
 							<IconSearch size={18} />
 							<input
 								aria-label="Search"
 								placeholder="Search"
-								{...stylex.attrs(s.input)}
+								{...stylex.props(s.input)}
 							/>
 						</label>
 					</BorderBeam>

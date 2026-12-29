@@ -53,15 +53,15 @@ function TeamCrest(props: { team: Team | null }) {
 		return resolved === failed() ? null : resolved
 	}
 	return (
-		<span {...stylex.attrs(s.crest)}>
+		<span {...stylex.props(s.crest)}>
 			<Show
 				when={src()}
 				fallback={
 					<Show
 						when={props.team}
-						fallback={<IconShield {...stylex.attrs(s.icon, s.shield)} />}
+						fallback={<IconShield {...stylex.props(s.icon, s.shield)} />}
 					>
-						<span {...stylex.attrs(s.initials)}>
+						<span {...stylex.props(s.initials)}>
 							{initials(props.team!.name)}
 						</span>
 					</Show>
@@ -73,7 +73,7 @@ function TeamCrest(props: { team: Team | null }) {
 					loading="lazy"
 					draggable="false"
 					onError={() => setFailed(src())}
-					{...stylex.attrs(s.image, Boolean(props.team?.logo) && s.logo)}
+					{...stylex.props(s.image, Boolean(props.team?.logo) && s.logo)}
 				/>
 			</Show>
 		</span>
@@ -85,25 +85,25 @@ function TeamRow(props: {
 	decided: boolean
 }) {
 	return (
-		<div {...stylex.attrs(s.team)}>
+		<div {...stylex.props(s.team)}>
 			<TeamCrest team={props.side.team} />
 			<span
-				{...stylex.attrs(s.name, props.decided && !props.isWinner && s.dim)}
+				{...stylex.props(s.name, props.decided && !props.isWinner && s.dim)}
 			>
 				{props.side.team?.name ?? 'TBD'}
 			</span>
 			<Show when={props.side.score != null}>
 				<span
-					{...stylex.attrs(s.score, props.decided && !props.isWinner && s.dim)}
+					{...stylex.props(s.score, props.decided && !props.isWinner && s.dim)}
 				>
 					{props.side.penalties != null
 						? `${props.side.score} (${props.side.penalties})`
 						: props.side.score}
 				</span>
 			</Show>
-			<span {...stylex.attrs(s.markerSlot)}>
+			<span {...stylex.props(s.markerSlot)}>
 				<Show when={props.isWinner}>
-					<svg viewBox="0 0 6 8" aria-hidden="true" {...stylex.attrs(s.marker)}>
+					<svg viewBox="0 0 6 8" aria-hidden="true" {...stylex.props(s.marker)}>
 						<path d="M6 0 0 4 6 8Z" />
 					</svg>
 				</Show>
@@ -140,16 +140,16 @@ function MatchCard(props: { match: Match }) {
 					: 'FT'
 				: null)
 	return (
-		<div {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.schedule)}>
-				<span {...stylex.attrs(s.date)}>
+		<div {...stylex.props(s.card)}>
+			<div {...stylex.props(s.schedule)}>
+				<span {...stylex.props(s.date)}>
 					{[props.match.date, props.match.time].filter(Boolean).join(', ')}
 				</span>
 				<Show when={badge()}>
-					<span {...stylex.attrs(s.badge)}>{badge()}</span>
+					<span {...stylex.props(s.badge)}>{badge()}</span>
 				</Show>
 			</div>
-			<div {...stylex.attrs(s.teams)}>
+			<div {...stylex.props(s.teams)}>
 				<TeamRow
 					side={props.match.home}
 					decided={decided()}
@@ -197,13 +197,13 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 				<ScrollAreaContent>
 					<section
 						aria-label="Tournament bracket"
-						{...stylex.attrs(s.section, s.widthOf(`${width()}px`))}
+						{...stylex.props(s.section, s.widthOf(`${width()}px`))}
 					>
-						<div aria-live="polite" {...stylex.attrs(s.sr)}>
+						<div aria-live="polite" {...stylex.props(s.sr)}>
 							{status()}
 						</div>
-						<div {...stylex.attrs(s.header)}>
-							<div {...stylex.attrs(s.headerClip)}>
+						<div {...stylex.props(s.header)}>
+							<div {...stylex.props(s.headerClip)}>
 								<For each={props.rounds.map((round) => round.name)}>
 									{(name, index) => (
 										<div
@@ -217,7 +217,7 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 													? undefined
 													: 'true'
 											}
-											{...stylex.attrs(s.title)}
+											{...stylex.props(s.title)}
 										>
 											{name}
 										</div>
@@ -229,10 +229,10 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 									type="button"
 									aria-label="Previous round"
 									onClick={() => setCurrent(page() - 1)}
-									{...stylex.attrs(s.nav, s.prev)}
+									{...stylex.props(s.nav, s.prev)}
 								>
-									<span {...stylex.attrs(s.navCircle)}>
-										<IconChevronLeft {...stylex.attrs(s.icon)} />
+									<span {...stylex.props(s.navCircle)}>
+										<IconChevronLeft {...stylex.props(s.icon)} />
 									</span>
 								</button>
 							</Show>
@@ -241,10 +241,10 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 									type="button"
 									aria-label="Next round"
 									onClick={() => setCurrent(page() + 1)}
-									{...stylex.attrs(s.nav, s.next)}
+									{...stylex.props(s.nav, s.next)}
 								>
-									<span {...stylex.attrs(s.navCircle)}>
-										<IconChevronRight {...stylex.attrs(s.icon)} />
+									<span {...stylex.props(s.navCircle)}>
+										<IconChevronRight {...stylex.props(s.icon)} />
 									</span>
 								</button>
 							</Show>
@@ -253,7 +253,7 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 							data-bracket-motion
 							data-bracket-stage
 							data-height={geometry().containerHeight}
-							{...stylex.attrs(s.stage, s.widthOf(`${width()}px`))}
+							{...stylex.props(s.stage, s.widthOf(`${width()}px`))}
 						>
 							<For
 								each={geometry().connectors.map((connector) => connector.key)}
@@ -273,9 +273,9 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 												connector().visible ? 'false' : 'true'
 											}
 											aria-hidden="true"
-											{...stylex.attrs(s.connector)}
+											{...stylex.props(s.connector)}
 										>
-											<span {...stylex.attrs(s.stem)} />
+											<span {...stylex.props(s.stem)} />
 										</div>
 									)
 								}}
@@ -288,7 +288,7 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 										<ul
 											aria-label={name}
 											aria-hidden={visible() ? undefined : 'true'}
-											{...stylex.attrs(s.list)}
+											{...stylex.props(s.list)}
 										>
 											<For each={round().matches.map((match) => match.id)}>
 												{(id, k) => {
@@ -302,7 +302,7 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 															data-y={geometry().cy[r()][k()] - CARD_H / 2}
 															data-opacity={visible() ? 1 : 0}
 															aria-label={matchLabel(name, match())}
-															{...stylex.attrs(s.match)}
+															{...stylex.props(s.match)}
 														>
 															<MatchCard match={match()} />
 														</li>
@@ -315,10 +315,10 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 							</For>
 						</div>
 						<Show when={props.thirdPlace}>
-							<div {...stylex.attrs(s.third)}>
+							<div {...stylex.props(s.third)}>
 								<ul
 									aria-label={props.thirdPlaceLabel ?? 'Third place play-off'}
-									{...stylex.attrs(s.list)}
+									{...stylex.props(s.list)}
 								>
 									<li
 										aria-label={matchLabel(
@@ -326,7 +326,7 @@ export function KnockoutBracket(props: KnockoutBracketProps) {
 											props.thirdPlace!,
 										)}
 									>
-										<p {...stylex.attrs(s.thirdLabel)}>
+										<p {...stylex.props(s.thirdLabel)}>
 											{props.thirdPlaceLabel ?? 'Third place play-off'}
 										</p>
 										<MatchCard match={props.thirdPlace!} />

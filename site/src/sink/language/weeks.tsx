@@ -98,7 +98,7 @@ export default function Weeks() {
 		}
 	})
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<SegmentedControl
 				aria-label="Place"
 				size="compact"
@@ -118,25 +118,25 @@ export default function Weeks() {
 			<div
 				lang={grid().locale}
 				dir={grid().rtl ? 'rtl' : 'ltr'}
-				{...stylex.attrs(s.cal)}
+				{...stylex.props(s.cal)}
 			>
-				<div {...stylex.attrs(s.top)}>
-					<p {...stylex.attrs(s.month)}>
+				<div {...stylex.props(s.top)}>
+					<p {...stylex.props(s.month)}>
 						{monthNames(grid().locale)[11]}{' '}
 						{new Intl.DateTimeFormat(grid().locale, { year: 'numeric' }).format(
 							new Date(2026, 11, 1),
 						)}
 					</p>
-					<p lang="en" dir="ltr" {...stylex.attrs(s.start)}>
+					<p lang="en" dir="ltr" {...stylex.props(s.start)}>
 						Starts {weekdayNames('en-US', 'long')[grid().first]}
 					</p>
 				</div>
-				<table {...stylex.attrs(s.grid)}>
+				<table {...stylex.props(s.grid)}>
 					<thead>
 						<tr>
 							<For each={grid().names} keyed={false}>
 								{(name) => (
-									<th scope="col" {...stylex.attrs(s.th)}>
+									<th scope="col" {...stylex.props(s.th)}>
 										{name()}
 									</th>
 								)}
@@ -150,7 +150,7 @@ export default function Weeks() {
 									<For each={week()} keyed={false}>
 										{(date) => (
 											<td
-												{...stylex.attrs(
+												{...stylex.props(
 													s.td,
 													date().slice(5, 7) !== '12' && s.outside,
 												)}

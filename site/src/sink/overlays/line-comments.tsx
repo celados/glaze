@@ -181,8 +181,8 @@ export default function LineComments() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.file)}>src/queue/backoff.ts</p>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.file)}>src/queue/backoff.ts</p>
 			<ol {...surface({ level: 2 }, s.code)}>
 				<For each={backoffLines}>
 					{(line) => (
@@ -193,7 +193,7 @@ export default function LineComments() {
 								aria-expanded={openLine() === line.n ? 'true' : 'false'}
 								aria-label={`Line ${line.n}: ${line.code.trim()}. Comment`}
 								data-open={openLine() === line.n ? '' : undefined}
-								{...stylex.attrs(
+								{...stylex.props(
 									s.line,
 									line.kind === 'add' && s.add,
 									line.kind === 'del' && s.del,
@@ -203,13 +203,13 @@ export default function LineComments() {
 									setOpenLine(openLine() === line.n ? null : line.n)
 								}}
 							>
-								<span {...stylex.attrs(s.n)}>{line.n}</span>
-								<code {...stylex.attrs(s.lineCode)}>{line.code}</code>
+								<span {...stylex.props(s.n)}>{line.n}</span>
+								<code {...stylex.props(s.lineCode)}>{line.code}</code>
 								<Show when={notes()[line.n]}>
 									<IconMessageCircle
 										role="img"
 										aria-label="Has a comment"
-										{...stylex.attrs(s.note)}
+										{...stylex.props(s.note)}
 									/>
 								</Show>
 							</button>
@@ -236,7 +236,7 @@ export default function LineComments() {
 						}}
 						{...input({ multiline: true }, s.textarea)}
 					/>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<button
 							type="button"
 							{...button({ variant: 'ghost', size: 'compact' })}

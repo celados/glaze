@@ -11,7 +11,6 @@ import { popoverSurfaceStyles as s } from '../styles/popover-surface.stylex'
 import { popupMotionStyles, popupStyles } from '../styles/popup.stylex'
 import { surfaceBg, surfaceShadow } from '../styles/surface.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 import { surfaceLevel } from './surface'
 
 // `@celados/glaze/stylex/popover`: the Fluid popover panel, one function per
@@ -117,7 +116,7 @@ export function popoverStyle(
 	const bind =
 		(part: PopoverPart): PopoverPartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		content: bind('content'),
 		scroll: bind('scroll'),

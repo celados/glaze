@@ -146,6 +146,10 @@ tester.run('media-siblings', plugin.rules['media-siblings'], {
 		css(
 			`{ a: { padding: { default: 8, [canHover]: 12, '@media (min-width: 768px)': 16 } } }`,
 		),
+		// A constant is its value: it ranks as the query it holds.
+		css(
+			`{ a: { padding: { default: 8, [media.mobile]: 4, '@media (min-width: 768px)': 16 } } }`,
+		),
 	],
 	invalid: [
 		{
@@ -153,16 +157,6 @@ tester.run('media-siblings', plugin.rules['media-siblings'], {
 				`{ a: { padding: { default: 8, '@media (min-width: 768px)': 16, [canHover]: 12 } } }`,
 			),
 			errors: [{ messageId: 'sibling' }],
-		},
-		{
-			code: css(
-				`{ a: { padding: { default: 8, [media.mobile]: 4, '@media (min-width: 768px)': 16 } } }`,
-			),
-			errors: [{ messageId: 'mixed' }],
-		},
-		{
-			code: `${head}import { mobile } from './media.stylex'\nexport const s = stylex.create({ a: { padding: { default: 8, [mobile]: 4, '@media (min-width: 768px)': 16 } } })`,
-			errors: [{ messageId: 'mixed' }],
 		},
 	],
 })
@@ -191,31 +185,31 @@ tester.run('focus-outline', plugin.rules['focus-outline'], {
 
 tester.run('no-conflicting-attrs', plugin.rules['no-conflicting-attrs'], {
 	valid: [
-		`const a = <div {...stylex.attrs(s.a)} />`,
-		`const a = <div {...stylex.attrs(s.a)} class={[stylex.attrs(s.a).class, props.class]} />`,
-		`const sx = () => stylex.attrs(s.a)\nconst a = <div {...sx()} class={classes(sx(), props.class)} />`,
+		`const a = <div {...stylex.props(s.a)} />`,
+		`const a = <div {...stylex.props(s.a)} class={[stylex.props(s.a).class, props.class]} />`,
+		`const sx = () => stylex.props(s.a)\nconst a = <div {...sx()} class={classes(sx(), props.class)} />`,
 		`const sx = stylex.props(s.a)\nconst className = [sx.className, extra].join(' ')\nconst a = <div {...sx} className={className} />`,
 	],
 	invalid: [
 		{
-			code: `const a = <div class={props.class} {...stylex.attrs(s.a)} />`,
+			code: `const a = <div class={props.class} {...stylex.props(s.a)} />`,
 			errors: [{ messageId: 'dropped' }],
 		},
 		{
-			code: `const a = <div {...stylex.attrs(s.a)} class={props.class} />`,
+			code: `const a = <div {...stylex.props(s.a)} class={props.class} />`,
 			errors: [{ messageId: 'replaces' }],
 		},
 		// Review: a bound result, an unrelated `.class`, and a later spread.
 		{
-			code: `const sx = stylex.attrs(s.a)\nconst a = <div {...sx} class={props.class} />`,
+			code: `const sx = stylex.props(s.a)\nconst a = <div {...sx} class={props.class} />`,
 			errors: [{ messageId: 'replaces' }],
 		},
 		{
-			code: `const a = <div {...stylex.attrs(s.a)} class={other.class} />`,
+			code: `const a = <div {...stylex.props(s.a)} class={other.class} />`,
 			errors: [{ messageId: 'replaces' }],
 		},
 		{
-			code: `const a = <div {...stylex.attrs(s.a)} class={stylex.attrs(s.a).class} {...stylex.attrs(s.b)} />`,
+			code: `const a = <div {...stylex.props(s.a)} class={stylex.props(s.a).class} {...stylex.props(s.b)} />`,
 			errors: [{ messageId: 'dropped' }],
 		},
 		{
@@ -292,40 +286,8 @@ tester.run('no-module-var-read', plugin.rules['no-module-var-read'], {
 })
 
 const jsx = (body, imports = `import * as stylex from '@stylexjs/stylex'`) => ({
-	code: `${imports}\nimport { toSolid } from '@celados/glaze/stylex/compose'\nexport const A = () => ${body}`,
+	code: `${imports}\nexport const A = () => ${body}`,
 	filename: 'a.tsx',
-})
-
-tester.run('no-raw-props-spread', plugin.rules['no-raw-props-spread'], {
-	valid: [
-		jsx('<div {...toSolid(stylex.props(s.a))} />'),
-		jsx('<div {...stylex.attrs(s.a)} />'),
-		jsx('<Part {...look.root()} />'),
-		// A call to some other `props` is not StyleX's.
-		jsx('<div {...other.props(s.a)} />'),
-		jsx(
-			'<div {...props(s.a)} />',
-			`import * as stylex from '@stylexjs/stylex'`,
-		),
-	],
-	invalid: [
-		{ ...jsx('<div {...stylex.props(s.a, s.b)} />'), errors: 1 },
-		{
-			...jsx(
-				'<DialogTitle {...sx.props(s.a)} />',
-				`import * as sx from '@stylexjs/stylex'`,
-			),
-			errors: 1,
-		},
-		{
-			...jsx(
-				'<div {...props(s.a)} />',
-				`import { props } from '@stylexjs/stylex'`,
-			),
-			errors: 1,
-		},
-		{ ...jsx('<div {...(stylex.props(s.a) as object)} />'), errors: 1 },
-	],
 })
 
 tester.run('type-pair', repoPlugin.rules['type-pair'], {

@@ -66,7 +66,7 @@ export const Response = previewStory(() => (
 	<div
 		data-agent-prose="response"
 		ref={prose('response')}
-		{...stylex.attrs(s.response)}
+		{...stylex.props(s.response)}
 	>
 		<Markdown />
 	</div>
@@ -77,7 +77,7 @@ export const Bubble = previewStory(() => (
 	<div
 		data-agent-prose="bubble"
 		ref={prose('bubble')}
-		{...stylex.attrs(s.bubble)}
+		{...stylex.props(s.bubble)}
 	>
 		<Markdown />
 	</div>

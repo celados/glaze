@@ -23,7 +23,7 @@ const s = stylex.create({
 export default function MeterChanging() {
 	const [value, setValue] = createSignal(20)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Meter value={value()} color={value() < 25 ? 'danger' : undefined}>
 				<MeterLabel>Battery</MeterLabel>
 				<MeterValue />
@@ -31,7 +31,7 @@ export default function MeterChanging() {
 					<MeterIndicator />
 				</MeterTrack>
 			</Meter>
-			<div {...stylex.attrs(s.buttons)}>
+			<div {...stylex.props(s.buttons)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}

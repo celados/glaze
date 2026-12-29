@@ -73,23 +73,23 @@ function LoadingItem(props: { index: number }) {
 	return (
 		<div
 			aria-hidden="true"
-			{...stylex.attrs(
+			{...stylex.props(
 				s.loading,
 				s.loadingMin(`${144 + (props.index % 3) * 36}px`),
 			)}
 		>
-			<div {...stylex.attrs(s.loadingLine, s.loadingTitle)} />
-			<div {...stylex.attrs(s.loadingLine, s.loadingSecond)} />
-			<div {...stylex.attrs(s.loadingLine, s.loadingThird)} />
+			<div {...stylex.props(s.loadingLine, s.loadingTitle)} />
+			<div {...stylex.props(s.loadingLine, s.loadingSecond)} />
+			<div {...stylex.props(s.loadingLine, s.loadingThird)} />
 		</div>
 	)
 }
 function EmptyState() {
 	return (
-		<div {...stylex.attrs(s.empty)}>
-			<IconInbox aria-hidden="true" {...stylex.attrs(s.emptyIcon)} />
-			<p {...stylex.attrs(s.emptyTitle)}>No items yet</p>
-			<p {...stylex.attrs(s.emptyText)}>
+		<div {...stylex.props(s.empty)}>
+			<IconInbox aria-hidden="true" {...stylex.props(s.emptyIcon)} />
+			<p {...stylex.props(s.emptyTitle)}>No items yet</p>
+			<p {...stylex.props(s.emptyText)}>
 				New items will appear here when they become available.
 			</p>
 		</div>
@@ -244,13 +244,13 @@ export function InfiniteMasonry<T>(props: InfiniteMasonryProps<T>) {
 					<div
 						data-masonry-content
 						hidden={empty()}
-						{...stylex.attrs(
+						{...stylex.props(
 							s.content,
 							props.contentStyles,
 							s.heightOf(`${snapshot().total}px`),
 						)}
 						class={[
-							stylex.attrs(
+							stylex.props(
 								s.content,
 								props.contentStyles,
 								s.heightOf(`${snapshot().total}px`),
@@ -273,7 +273,7 @@ export function InfiniteMasonry<T>(props: InfiniteMasonryProps<T>) {
 										ref={measure}
 										data-index={index()}
 										data-masonry-key={String(key)}
-										{...stylex.attrs(
+										{...stylex.props(
 											s.item,
 											!isTail() && props.itemStyles,
 											s.placed(
@@ -282,7 +282,7 @@ export function InfiniteMasonry<T>(props: InfiniteMasonryProps<T>) {
 											),
 										)}
 										class={[
-											stylex.attrs(
+											stylex.props(
 												s.item,
 												!isTail() && props.itemStyles,
 												s.placed(
@@ -308,24 +308,24 @@ export function InfiniteMasonry<T>(props: InfiniteMasonryProps<T>) {
 														)
 													}
 												>
-													<div {...stylex.attrs(s.error)}>
-														<div {...stylex.attrs(s.errorRow)}>
+													<div {...stylex.props(s.error)}>
+														<div {...stylex.props(s.errorRow)}>
 															<IconCircleAlert
 																aria-hidden="true"
-																{...stylex.attrs(s.errorIcon)}
+																{...stylex.props(s.errorIcon)}
 															/>
-															<p {...stylex.attrs(s.errorTitle)}>
+															<p {...stylex.props(s.errorTitle)}>
 																Couldn't load more
 															</p>
 														</div>
-														<div {...stylex.attrs(s.errorText)}>
+														<div {...stylex.props(s.errorText)}>
 															{props.error}
 														</div>
 														<Show when={props.onRetry}>
 															<button
 																type="button"
 																onClick={() => props.onRetry?.()}
-																{...stylex.attrs(s.retry)}
+																{...stylex.props(s.retry)}
 															>
 																Try again
 															</button>
@@ -358,9 +358,9 @@ export function InfiniteMasonry<T>(props: InfiniteMasonryProps<T>) {
 					<Show
 						when={!props.hasMore && props.items.length > 0 && props.endState}
 					>
-						<div {...stylex.attrs(s.end)}>{props.endState}</div>
+						<div {...stylex.props(s.end)}>{props.endState}</div>
 					</Show>
-					<span aria-live="polite" {...stylex.attrs(s.sr)}>
+					<span aria-live="polite" {...stylex.props(s.sr)}>
 						{props.loading ? 'Loading more items' : null}
 					</span>
 				</ScrollAreaContent>

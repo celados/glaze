@@ -41,13 +41,13 @@ export function TocProbe() {
 			link.setAttribute('data-active', '')
 	})
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<ScrollArea styles={s.pane}>
 				<ScrollAreaViewport data-testid="toc-probe-article">
 					<ScrollAreaContent>
 						<For each={items}>
 							{(item) => (
-								<section {...stylex.attrs(s.section)}>
+								<section {...stylex.props(s.section)}>
 									<h2 id={item.id}>{item.label}</h2>
 									<p>Body of {item.label}.</p>
 								</section>

@@ -149,12 +149,12 @@ interface AddedMessage {
 
 function GeneratedPreview() {
 	return (
-		<svg viewBox="0 0 640 420" aria-hidden="true" {...stylex.attrs(p.s0)}>
+		<svg viewBox="0 0 640 420" aria-hidden="true" {...stylex.props(p.s0)}>
 			<rect
 				width="640"
 				height="420"
 				fill="currentColor"
-				{...stylex.attrs(p.s1)}
+				{...stylex.props(p.s1)}
 			/>
 			<rect
 				x="64"
@@ -163,14 +163,14 @@ function GeneratedPreview() {
 				height="316"
 				rx="28"
 				fill="currentColor"
-				{...stylex.attrs(p.s2)}
+				{...stylex.props(p.s2)}
 			/>
 			<circle
 				cx="320"
 				cy="144"
 				r="38"
 				fill="currentColor"
-				{...stylex.attrs(p.s3)}
+				{...stylex.props(p.s3)}
 			/>
 			<path
 				d="m301 144 13 13 26-29"
@@ -187,7 +187,7 @@ function GeneratedPreview() {
 				height="18"
 				rx="9"
 				fill="currentColor"
-				{...stylex.attrs(p.s4)}
+				{...stylex.props(p.s4)}
 			/>
 			<rect
 				x="238"
@@ -196,7 +196,7 @@ function GeneratedPreview() {
 				height="12"
 				rx="6"
 				fill="currentColor"
-				{...stylex.attrs(p.s5)}
+				{...stylex.props(p.s5)}
 			/>
 			<rect
 				x="248"
@@ -205,7 +205,7 @@ function GeneratedPreview() {
 				height="34"
 				rx="17"
 				fill="currentColor"
-				{...stylex.attrs(p.s6)}
+				{...stylex.props(p.s6)}
 			/>
 		</svg>
 	)
@@ -484,23 +484,22 @@ export function ChatAppExample(props: { expanded?: boolean }) {
 			</Sidebar>
 
 			<SidebarInset styles={p.s19}>
-				<header {...stylex.attrs(p.s20)}>
-					<div {...stylex.attrs(p.s21)}>
+				<header {...stylex.props(p.s20)}>
+					<div {...stylex.props(p.s21)}>
 						<SidebarTrigger />
-						<div {...stylex.attrs(p.s23)}>
-							<p {...stylex.attrs(p.s24)}>Checkout release</p>
-							<p {...stylex.attrs(p.s25)}>Agent workspace · focused patch</p>
+						<div {...stylex.props(p.s23)}>
+							<p {...stylex.props(p.s24)}>Checkout release</p>
+							<p {...stylex.props(p.s25)}>Agent workspace · focused patch</p>
 						</div>
 					</div>
-					<span {...stylex.attrs(p.s26)}>Connected</span>
+					<span {...stylex.props(p.s26)}>Connected</span>
 				</header>
 
 				<MessageScroller
 					busy={busy()}
 					navigation="rail"
-					class={stylex.attrs(p.s27).class}
-					viewportClassName={stylex.attrs(p.s28).class}
-					contentClassName={stylex.attrs(p.s29).class}
+					class={stylex.props(p.s27).class}
+					partStyles={{ viewport: p.s28, content: p.s29 }}
 				>
 					<MessageGroup spacing="default">
 						<Message from="user">
@@ -525,7 +524,7 @@ export function ChatAppExample(props: { expanded?: boolean }) {
 							<MessageAvatar>
 								<IconBot />
 							</MessageAvatar>
-							<MessageContent class={stylex.attrs(p.s30).class}>
+							<MessageContent styles={p.s30}>
 								<MessageHeader>
 									<span>Agent</span>
 									<span>10:24</span>
@@ -615,7 +614,7 @@ export function ChatAppExample(props: { expanded?: boolean }) {
 						>
 							<Message from="assistant" animateIn>
 								<MessageAvatar placeholder />
-								<MessageContent class={stylex.attrs(p.s30).class}>
+								<MessageContent styles={p.s30}>
 									<ToolResult
 										tool="terminal.run"
 										title={
@@ -661,7 +660,7 @@ export function ChatAppExample(props: { expanded?: boolean }) {
 						<Show when={toolStatus() === 'complete'}>
 							<Message from="assistant" animateIn>
 								<MessageAvatar placeholder />
-								<MessageContent class={stylex.attrs(p.s30).class}>
+								<MessageContent styles={p.s30}>
 									<ImageGeneration
 										status="complete"
 										prompt="a clear checkout confirmation screen"
@@ -672,7 +671,7 @@ export function ChatAppExample(props: { expanded?: boolean }) {
 									</ImageGeneration>
 									<MessageBubble
 										variant="ghost"
-										class={stylex.attrs(p.s31).class}
+										class={stylex.props(p.s31).class}
 									>
 										<MessageBubbleContent>
 											<StreamingResponse
@@ -752,8 +751,8 @@ export function ChatAppExample(props: { expanded?: boolean }) {
 					</MessageGroup>
 				</MessageScroller>
 
-				<div {...stylex.attrs(p.s32)}>
-					<div {...stylex.attrs(p.s33)}>
+				<div {...stylex.props(p.s32)}>
+					<div {...stylex.props(p.s33)}>
 						<InputMessage
 							value={input()}
 							onValueChange={setInput}

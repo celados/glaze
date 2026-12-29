@@ -93,7 +93,10 @@ export const tabsStyles = stylex.create({
 	 */
 	listUnderline: {
 		maxWidth: 'none',
-		backgroundImage: `linear-gradient(${colors.border}, ${colors.border})`,
+		backgroundImage: {
+			default: `linear-gradient(${colors.border}, ${colors.border})`,
+			[forced]: 'linear-gradient(CanvasText, CanvasText)',
+		},
 		backgroundRepeat: 'no-repeat',
 		backgroundPosition: {
 			default: 'left bottom',
@@ -103,9 +106,6 @@ export const tabsStyles = stylex.create({
 		backgroundSize: { default: '100% 1px', [vertical]: '1px 100%' },
 		backgroundOrigin: 'content-box',
 		backgroundClip: 'content-box',
-		'@media (forced-colors: active)': {
-			backgroundImage: 'linear-gradient(CanvasText, CanvasText)',
-		},
 	},
 	/** Compact edge fade on an overflowing horizontal tablist. */
 	fadeSize: { [scrollFade.size]: '32px' },

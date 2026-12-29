@@ -18,7 +18,7 @@ export default function RadioForm() {
 	const [submitted, setSubmitted] = createSignal('')
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const data = new FormData(event.currentTarget)
@@ -30,7 +30,7 @@ export default function RadioForm() {
 				<Radio index={1} value="m" label="Medium" />
 				<Radio index={2} value="l" label="Large" />
 			</RadioGroup>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button()}>
 					Order
 				</button>

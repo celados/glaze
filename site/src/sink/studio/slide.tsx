@@ -145,21 +145,21 @@ const s = stylex.create({
 /** Click selects, Shift-click groups, drag moves the group; arrows move focus, Alt + arrows nudge, Space toggles. */
 export default function SlideGroup() {
 	return (
-		<SlideParts.Root {...stylex.attrs(s.slide)}>
+		<SlideParts.Root {...stylex.props(s.slide)}>
 			{(state) => (
 				<>
 					<SlideParts.Board
 						aria-label="Slide layers"
-						{...stylex.attrs(s.board)}
+						{...stylex.props(s.board)}
 					>
-						<SlideParts.Layer value="title" {...stylex.attrs(s.layer, s.title)}>
+						<SlideParts.Layer value="title" {...stylex.props(s.layer, s.title)}>
 							Q4 revenue
 						</SlideParts.Layer>
-						<SlideParts.Layer value="chart" {...stylex.attrs(s.layer, s.chart)}>
+						<SlideParts.Layer value="chart" {...stylex.props(s.layer, s.chart)}>
 							<For each={BARS}>
 								{(height, index) => (
 									<i
-										{...stylex.attrs(
+										{...stylex.props(
 											s.bar,
 											index() === BARS.length - 1 && s.barLast,
 											s.barHeight(`${height}%`),
@@ -170,29 +170,29 @@ export default function SlideGroup() {
 						</SlideParts.Layer>
 						<SlideParts.Layer
 							value="callout"
-							{...stylex.attrs(s.layer, s.callout)}
+							{...stylex.props(s.layer, s.callout)}
 						>
 							+18% vs Q3
 						</SlideParts.Layer>
 						<SlideParts.Layer
 							value="stripe"
-							{...stylex.attrs(s.layer, s.stripe)}
+							{...stylex.props(s.layer, s.stripe)}
 						>
 							<IconLock size={14} aria-hidden="true" />
 						</SlideParts.Layer>
-						<SlideParts.Bounds {...stylex.attrs(s.bounds)}>
+						<SlideParts.Bounds {...stylex.props(s.bounds)}>
 							<For each={CORNERS}>
-								{(corner) => <i {...stylex.attrs(s.corner, s[corner])} />}
+								{(corner) => <i {...stylex.props(s.corner, s[corner])} />}
 							</For>
 						</SlideParts.Bounds>
 					</SlideParts.Board>
-					<p {...stylex.attrs(s.foot)}>
+					<p {...stylex.props(s.foot)}>
 						<span>
 							{state.selected.length
 								? `${state.selected.length} selected`
 								: 'Shift-click to group'}
 						</span>
-						<SlideParts.Readout {...stylex.attrs(s.xy)} />
+						<SlideParts.Readout {...stylex.props(s.xy)} />
 					</p>
 				</>
 			)}

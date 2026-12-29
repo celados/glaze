@@ -40,7 +40,7 @@ export function Avatar(props: {
 	return (
 		<span
 			aria-hidden="true"
-			{...stylex.attrs(
+			{...stylex.props(
 				s.avatar,
 				props.size === 'sm' && s.sm,
 				props.size === 'lg' && s.lg,

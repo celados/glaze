@@ -128,7 +128,7 @@ export function Cover(props: { hue: number; size: number; title?: string }) {
 	return (
 		<span
 			aria-hidden="true"
-			{...stylex.attrs(
+			{...stylex.props(
 				c.cover(
 					// The record's own hue is content, not a theme color.
 					`radial-gradient(circle at 78% 22%, oklch(1 0 0 / 0.28), transparent 42%), linear-gradient(145deg, oklch(0.76 0.11 ${props.hue}), oklch(0.47 0.12 ${props.hue + 38}))`,
@@ -138,7 +138,7 @@ export function Cover(props: { hue: number; size: number; title?: string }) {
 			)}
 		>
 			<Show when={props.title}>
-				<span {...stylex.attrs(c.type(`${props.size * 0.15}px`))}>
+				<span {...stylex.props(c.type(`${props.size * 0.15}px`))}>
 					{props.title}
 				</span>
 			</Show>

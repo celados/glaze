@@ -79,7 +79,7 @@ const s = stylex.create({
 			':hover': { default: null, [canHover]: colors.foreground },
 		},
 		transition: 'background-color 150ms, color 150ms, transform 150ms',
-		':active': { transform: 'scale(.95)' },
+		transform: { default: null, ':active': 'scale(.95)' },
 	},
 	selected: { backgroundColor: colors.background, color: colors.foreground },
 	resetQueue: {
@@ -96,7 +96,7 @@ const s = stylex.create({
 			':hover': { default: null, [canHover]: colors.foreground },
 		},
 		transition: 'color 150ms',
-		':active': { transform: 'scale(.95)' },
+		transform: { default: null, ':active': 'scale(.95)' },
 	},
 })
 
@@ -175,18 +175,18 @@ function FileUploadPreview() {
 		timers.clear()
 	})
 	return (
-		<div {...stylex.attrs(s.uploadStage)}>
-			<div {...stylex.attrs(s.card, s.uploadCard)}>
-				<div {...stylex.attrs(s.header)}>
+		<div {...stylex.props(s.uploadStage)}>
+			<div {...stylex.props(s.card, s.uploadCard)}>
+				<div {...stylex.props(s.header)}>
 					<div>
-						<p {...stylex.attrs(s.title)}>Upload package</p>
-						<p {...stylex.attrs(s.subtitle)}>
+						<p {...stylex.props(s.title)}>Upload package</p>
+						<p {...stylex.props(s.subtitle)}>
 							{items().filter((item) => item.status === 'success').length} of{' '}
 							{items().length} files ready
 						</p>
 					</div>
-					<div {...stylex.attrs(s.controls)}>
-						<div {...stylex.attrs(s.variants)}>
+					<div {...stylex.props(s.controls)}>
+						<div {...stylex.props(s.variants)}>
 							<For
 								each={
 									[
@@ -200,7 +200,7 @@ function FileUploadPreview() {
 										type="button"
 										onClick={() => setVariant(entry.id)}
 										data-selected={entry.id === variant()}
-										{...stylex.attrs(
+										{...stylex.props(
 											s.variant,
 											entry.id === variant() && s.selected,
 										)}
@@ -218,9 +218,9 @@ function FileUploadPreview() {
 								setItems(initialUploads)
 								start('release-video')
 							}}
-							{...stylex.attrs(s.resetQueue)}
+							{...stylex.props(s.resetQueue)}
 						>
-							<IconRotateCcw {...stylex.attrs(s.smallIcon)} />
+							<IconRotateCcw {...stylex.props(s.smallIcon)} />
 						</button>
 					</div>
 				</div>

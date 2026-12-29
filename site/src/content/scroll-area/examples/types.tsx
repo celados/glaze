@@ -39,17 +39,17 @@ const rows = Array.from({ length: 20 }, (_, i) => `Row ${i + 1}`)
 
 export default function ScrollAreaTypes() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={types}>
 				{(type) => (
-					<div {...stylex.attrs(s.stack)}>
-						<code {...stylex.attrs(s.label)}>type="{type}"</code>
+					<div {...stylex.props(s.stack)}>
+						<code {...stylex.props(s.label)}>type="{type}"</code>
 						<ScrollArea type={type} styles={s.box}>
 							<ScrollAreaViewport role="region" aria-label={`Rows, ${type}`}>
 								<ScrollAreaContent>
-									<ul {...stylex.attrs(s.rows)}>
+									<ul {...stylex.props(s.rows)}>
 										<For each={rows}>
-											{(row) => <li {...stylex.attrs(s.row)}>{row}</li>}
+											{(row) => <li {...stylex.props(s.row)}>{row}</li>}
 										</For>
 									</ul>
 								</ScrollAreaContent>

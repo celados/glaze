@@ -41,7 +41,7 @@ export function AnimatedBadge(props: AnimatedBadgeProps) {
 		}),
 		attachAnimatedBadge,
 	)
-	const iconAttrs = () => stylex.attrs(size() === 'sm' ? s.iconSm : s.iconMd)
+	const iconAttrs = () => stylex.props(size() === 'sm' ? s.iconSm : s.iconMd)
 	const icon = () => {
 		switch (status()) {
 			case 'neutral':
@@ -61,22 +61,22 @@ export function AnimatedBadge(props: AnimatedBadgeProps) {
 	return (
 		<span
 			ref={ref}
-			{...stylex.attrs(s.root, s[status()], s[size()])}
-			class={[stylex.attrs(s.root, s[status()], s[size()]).class, props.class]}
+			{...stylex.props(s.root, s[status()], s[size()])}
+			class={[stylex.props(s.root, s[status()], s[size()]).class, props.class]}
 			aria-live={props['aria-live']}
 		>
 			<Show when={props.showIcon !== false}>
-				<span {...stylex.attrs(s.part)}>
-					<span data-badge-icon aria-hidden="true" {...stylex.attrs(s.icon)}>
-						<span data-badge-spin {...stylex.attrs(s.icon)}>
+				<span {...stylex.props(s.part)}>
+					<span data-badge-icon aria-hidden="true" {...stylex.props(s.icon)}>
+						<span data-badge-spin {...stylex.props(s.icon)}>
 							{props.icon ?? icon()}
 						</span>
 					</span>
 				</span>
 			</Show>
 			<Show when={props.children != null}>
-				<span {...stylex.attrs(s.part)}>
-					<span data-badge-label {...stylex.attrs(s.label)}>
+				<span {...stylex.props(s.part)}>
+					<span data-badge-label {...stylex.props(s.label)}>
 						{props.children}
 					</span>
 				</span>

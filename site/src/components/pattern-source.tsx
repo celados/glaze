@@ -35,10 +35,10 @@ function FileCode(props: { file: PatternFile }) {
 	return (
 		<Errored
 			fallback={(error) => (
-				<p {...stylex.attrs(s.pending)}>{String(error())}</p>
+				<p {...stylex.props(s.pending)}>{String(error())}</p>
 			)}
 		>
-			<Loading fallback={<p {...stylex.attrs(s.pending)}>Loading…</p>}>
+			<Loading fallback={<p {...stylex.props(s.pending)}>Loading…</p>}>
 				<CodeBlock
 					code={code$().source}
 					html={code$().html}
@@ -56,7 +56,7 @@ function FileCode(props: { file: PatternFile }) {
  */
 export function PatternSourceView(props: { source: PatternSource }) {
 	return (
-		<div {...stylex.attrs(s.files)}>
+		<div {...stylex.props(s.files)}>
 			<Markdown text={copyInstructions(props.source)} />
 			<Accordion multiple>
 				<For each={props.source.files}>

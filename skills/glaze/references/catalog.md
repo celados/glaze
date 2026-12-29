@@ -261,7 +261,7 @@ Already chosen a component and need its types, context, presets or low-level hel
 
 - `motion`: Solid ref adapter for a framework-neutral DOM attachment. → `src/components/motion.tsx` (exports only) · `stories/system/motion.stories.tsx`
 - `icons`: The `Icon<Name>` glyphs Glaze's components draw; use them for app chrome next to Glaze. → `src/components/icons.tsx` `IconProps`
-- `stylex/compose`: Compose helpers: `withStyleX`, `chain`, `toSolid`, `isSlot`, to layer style functions on UI SDK parts. → `src/stylex/compose.ts` `StyleXProps` (+2 more)
+- `stylex/compose`: Compose helpers: `withStyleX`, `chain`, `isSlot`, to layer style functions on UI SDK parts. → `src/stylex/compose.ts` `StyleProps` (+1 more)
 - `tokens/regions`: `region()`: a section on the page, on its brand's tint or solid color, with proven inks; popups and Cards return to the page. → `src/styles/regions.ts` (exports only) · `stories/foundations/regions.stories.tsx`
 
 ## Primitives (behavior, no look)

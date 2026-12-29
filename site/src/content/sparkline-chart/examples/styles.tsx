@@ -6,9 +6,9 @@ import '@celados/glaze/chart.css'
 
 export default function SparklineStyles() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
-			<div {...stylex.attrs(s.cell)}>
-				<span {...stylex.attrs(s.caption)}>step · solid fill</span>
+		<div {...stylex.props(s.grid)}>
+			<div {...stylex.props(s.cell)}>
+				<span {...stylex.props(s.caption)}>step · solid fill</span>
 				<SparklineChart
 					kind="area"
 					curve="step"
@@ -19,8 +19,8 @@ export default function SparklineStyles() {
 					ariaLabel="Step curve"
 				/>
 			</div>
-			<div {...stylex.attrs(s.cell)}>
-				<span {...stylex.attrs(s.caption)}>linear · gradient crosshair</span>
+			<div {...stylex.props(s.cell)}>
+				<span {...stylex.props(s.caption)}>linear · gradient crosshair</span>
 				<SparklineChart
 					kind="line"
 					curve="linear"
@@ -30,8 +30,8 @@ export default function SparklineStyles() {
 					ariaLabel="Linear curve"
 				/>
 			</div>
-			<div {...stylex.attrs(s.cell)}>
-				<span {...stylex.attrs(s.caption)}>gap · snappy spring</span>
+			<div {...stylex.props(s.cell)}>
+				<span {...stylex.props(s.caption)}>gap · snappy spring</span>
 				<SparklineChart
 					kind="area"
 					data={withGap}
@@ -40,8 +40,8 @@ export default function SparklineStyles() {
 					ariaLabel="Revenue with missing days"
 				/>
 			</div>
-			<div {...stylex.attrs(s.cell)}>
-				<span {...stylex.attrs(s.caption)}>no hover motion</span>
+			<div {...stylex.props(s.cell)}>
+				<span {...stylex.props(s.caption)}>no hover motion</span>
 				<SparklineChart
 					kind="line"
 					hoverTransition={false}

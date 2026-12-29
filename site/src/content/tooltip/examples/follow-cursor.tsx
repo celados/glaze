@@ -35,13 +35,13 @@ export default function TooltipFollowCursor() {
 	const [alongX, setAlongX] = createSignal<Point | null>(null)
 	const [alongY, setAlongY] = createSignal<Point | null>(null)
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Tooltip>
 				<TooltipTrigger
 					render={(props) => (
 						<div
 							{...props}
-							{...stylex.attrs(s.track, s.wide)}
+							{...stylex.props(s.track, s.wide)}
 							onPointerMove={(event) => {
 								const box = event.currentTarget.getBoundingClientRect()
 								setAlongX({ x: event.clientX, y: box.top })
@@ -60,13 +60,13 @@ export default function TooltipFollowCursor() {
 					render={(props) => (
 						<div
 							{...props}
-							{...stylex.attrs(s.track, s.tall)}
+							{...stylex.props(s.track, s.tall)}
 							onPointerMove={(event) => {
 								const box = event.currentTarget.getBoundingClientRect()
 								setAlongY({ x: box.right, y: event.clientY })
 							}}
 						>
-							<span {...stylex.attrs(s.turned)}>Move along me</span>
+							<span {...stylex.props(s.turned)}>Move along me</span>
 						</div>
 					)}
 				/>

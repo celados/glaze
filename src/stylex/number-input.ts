@@ -9,7 +9,6 @@ import type { ControlVariant } from './control-frame'
 import { fluidHoverStyles } from '../styles/fluid-hover.stylex'
 import { numberInputStyles as s } from '../styles/number-input.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 import { controlFrameStyleList } from './control-frame'
 
 // `@celados/glaze/stylex/number-input`: the Number Input look, one function
@@ -125,6 +124,6 @@ export function numberInputStyle(
 	const list = numberInputStyleList(options)
 	const parts = {} as Record<NumberInputPart, NumberInputPartStyle>
 	for (const part of Object.keys(list) as NumberInputPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

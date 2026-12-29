@@ -24,12 +24,12 @@ const customers = [
 
 export default function MarqueeBasic() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Marquee aria-label="Customers">
 				<For each={customers}>
-					{(name) => <span {...stylex.attrs(s.item)}>{name}</span>}
+					{(name) => <span {...stylex.props(s.item)}>{name}</span>}
 				</For>
-				<a href="#customers" {...stylex.attrs(s.link)}>
+				<a href="#customers" {...stylex.props(s.link)}>
 					All customers
 				</a>
 			</Marquee>

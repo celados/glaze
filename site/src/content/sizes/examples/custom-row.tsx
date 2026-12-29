@@ -28,7 +28,7 @@ const s = stylex.create({
 
 function Toolbar(props: { chip: stylex.StyleXStyles; label: string }) {
 	return (
-		<div {...stylex.attrs(s.toolbar)}>
+		<div {...stylex.props(s.toolbar)}>
 			<Select
 				items={['All issues', 'Assigned to me']}
 				defaultValue="All issues"
@@ -36,7 +36,7 @@ function Toolbar(props: { chip: stylex.StyleXStyles; label: string }) {
 				<SelectTrigger aria-label="View" />
 				<SelectContent />
 			</Select>
-			<div {...stylex.attrs(s.chip, props.chip)}>
+			<div {...stylex.props(s.chip, props.chip)}>
 				<span {...text()}>{props.label}</span>
 			</div>
 		</div>
@@ -45,7 +45,7 @@ function Toolbar(props: { chip: stylex.StyleXStyles; label: string }) {
 
 export default function SizesCustomRow() {
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<Toolbar chip={s.off} label="height: 40" />
 			<Toolbar chip={s.on} label="size.control" />
 		</div>

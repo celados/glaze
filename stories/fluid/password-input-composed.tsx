@@ -31,7 +31,7 @@ const s = stylex.create({
 export function PasswordInputComposed() {
 	const p = passwordInputStyle()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<PasswordInput
 				defaultValue="composed"
 				render={(attrs) => <ControlFrame {...attrs} />}

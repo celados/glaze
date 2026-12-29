@@ -40,7 +40,7 @@ import { demoStyles as s } from './gesture-demo.stylex'
 export function CylinderCarouselPreview() {
 	const [variant, setVariant] = createSignal<'concave' | 'convex'>('concave')
 	return (
-		<div {...stylex.attrs(s.cylinder)}>
+		<div {...stylex.props(s.cylinder)}>
 			<SegmentedControl<'concave' | 'convex'>
 				aria-label="Curve"
 				value={variant()}
@@ -49,11 +49,11 @@ export function CylinderCarouselPreview() {
 				<SegmentedControlItem value="concave" label="Concave" />
 				<SegmentedControlItem value="convex" label="Convex" />
 			</SegmentedControl>
-			<div {...stylex.attrs(s.cylinderFrame)}>
+			<div {...stylex.props(s.cylinderFrame)}>
 				<CylinderCarousel variant={variant()} itemSize={230} height={310}>
 					<For each={CYLINDER_SLIDES}>
 						{(slide) => (
-							<div {...stylex.attrs(s.ball)}>
+							<div {...stylex.props(s.ball)}>
 								<ShaderBackground
 									{...({
 										variant: slide.variant,
@@ -65,15 +65,15 @@ export function CylinderCarouselPreview() {
 					</For>
 				</CylinderCarousel>
 			</div>
-			<p {...stylex.attrs(s.hint)}>Drag, scroll or use arrow keys to roll</p>
+			<p {...stylex.props(s.hint)}>Drag, scroll or use arrow keys to roll</p>
 		</div>
 	)
 }
 function Sections(props: { count: number }) {
 	return (
-		<div {...stylex.attrs(s.sections)}>
+		<div {...stylex.props(s.sections)}>
 			<For each={Array.from({ length: props.count }, (_, i) => i + 1)}>
-				{(n) => <div {...stylex.attrs(s.section)}>Section {n}</div>}
+				{(n) => <div {...stylex.props(s.section)}>Section {n}</div>}
 			</For>
 		</div>
 	)
@@ -101,9 +101,9 @@ export function SmoothScrollPreview() {
 export function ScrollProgressPreview() {
 	const progress = motionValue(0)
 	return (
-		<div {...stylex.attrs(s.scrollFrame, s.hideOverflow)}>
+		<div {...stylex.props(s.scrollFrame, s.hideOverflow)}>
 			<ScrollProgress progress={progress} fixed={false} height={3} />
-			<div {...stylex.attrs(s.circleProgress)}>
+			<div {...stylex.props(s.circleProgress)}>
 				<ScrollProgress variant="circle" progress={progress} size={36} />
 			</div>
 			<ScrollArea styles={s.innerScroll}>
@@ -137,8 +137,8 @@ export function ParallaxPreview() {
 				}}
 			>
 				<ScrollAreaContent>
-					<div {...stylex.attrs(s.scrollSpace)}>Scroll down ↓</div>
-					<div {...stylex.attrs(s.scene)}>
+					<div {...stylex.props(s.scrollSpace)}>Scroll down ↓</div>
+					<div {...stylex.props(s.scene)}>
 						<Parallax
 							container={() => container}
 							speed={-0.6}
@@ -147,7 +147,7 @@ export function ParallaxPreview() {
 							<img
 								src="https://picsum.photos/seed/beui-parallax/800/600"
 								alt=""
-								{...stylex.attrs(s.image)}
+								{...stylex.props(s.image)}
 							/>
 						</Parallax>
 						<Parallax
@@ -155,7 +155,7 @@ export function ParallaxPreview() {
 							speed={0.5}
 							styles={s.sceneLabel}
 						>
-							<span {...stylex.attrs(s.label)}>Parallax</span>
+							<span {...stylex.props(s.label)}>Parallax</span>
 						</Parallax>
 						<Parallax
 							container={() => container}
@@ -165,11 +165,11 @@ export function ParallaxPreview() {
 							<img
 								src="https://picsum.photos/seed/beui-avatar/120/120"
 								alt=""
-								{...stylex.attrs(s.avatar)}
+								{...stylex.props(s.avatar)}
 							/>
 						</Parallax>
 					</div>
-					<div {...stylex.attrs(s.scrollSpace)}>↑ Scroll up</div>
+					<div {...stylex.props(s.scrollSpace)}>↑ Scroll up</div>
 				</ScrollAreaContent>
 			</ScrollAreaViewport>
 			<ScrollAreaScrollbar orientation="vertical" />
@@ -185,7 +185,7 @@ export function ScrollToPreview() {
 	]
 	return (
 		<SmoothScroll root={false} styles={[s.scrollBox, s.h80]}>
-			<nav {...stylex.attrs(s.scrollNav)}>
+			<nav {...stylex.props(s.scrollNav)}>
 				<For each={sections}>
 					{(section) => (
 						<ScrollTo to={`#${section.id}`} offset={-48} styles={s.scrollLink}>
@@ -196,7 +196,7 @@ export function ScrollToPreview() {
 			</nav>
 			<For each={sections}>
 				{(section) => (
-					<section id={section.id} {...stylex.attrs(s.scrollSection)}>
+					<section id={section.id} {...stylex.props(s.scrollSection)}>
 						{section.label}
 					</section>
 				)}
@@ -220,8 +220,8 @@ export function ScrollRevealPreview() {
 				}}
 			>
 				<ScrollAreaContent>
-					<div {...stylex.attrs(s.revealList)}>
-						<div {...stylex.attrs(s.centerText)}>Scroll ↓</div>
+					<div {...stylex.props(s.revealList)}>
+						<div {...stylex.props(s.centerText)}>Scroll ↓</div>
 						<For each={labels}>
 							{(label, index) => (
 								<ScrollReveal
@@ -234,7 +234,7 @@ export function ScrollRevealPreview() {
 								</ScrollReveal>
 							)}
 						</For>
-						<div {...stylex.attrs(s.centerText)}>End</div>
+						<div {...stylex.props(s.centerText)}>End</div>
 					</div>
 				</ScrollAreaContent>
 			</ScrollAreaViewport>

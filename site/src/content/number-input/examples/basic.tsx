@@ -11,7 +11,7 @@ const s = stylex.create({ column: { width: '100%', maxWidth: 176 } })
 
 export default function NumberInputBasic() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<NumberInput defaultValue={3} min={1}>
 				<NumberInputGroup>
 					<NumberInputControl aria-label="Seats" />

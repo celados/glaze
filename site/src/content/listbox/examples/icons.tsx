@@ -6,7 +6,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 
 export default function ListboxIcons() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Listbox aria-label="Notify" defaultValue="bell">
 				<ListboxItem value="bell" label="Alerts" icon={IconBell} />
 				<ListboxItem value="calendar" label="Events" icon={IconCalendar} />

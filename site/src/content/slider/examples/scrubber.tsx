@@ -7,7 +7,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 export default function SliderScrubber() {
 	const [value, setValue] = createSignal(50)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Slider
 				size="default"
 				variant="scrubber"

@@ -41,18 +41,18 @@ export function OrbPreview() {
 	const [paused, setPaused] = createSignal(false)
 	const [size, setSize] = createSignal<20 | 64>(64)
 	return (
-		<div {...stylex.attrs(s.stack)}>
-			<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.stack)}>
+			<div {...stylex.props(s.grid)}>
 				<For each={states}>
 					{(state) => (
-						<div {...stylex.attrs(s.orb)}>
+						<div {...stylex.props(s.orb)}>
 							<ThinkingOrb state={state} size={size()} paused={paused()} />
 							<span>{state}</span>
 						</div>
 					)}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					onClick={() => setPaused(!paused())}
@@ -77,16 +77,16 @@ export function ImagePreview() {
 	const [mounted, setMounted] = createSignal(true)
 	const controls = previewFlag('controls')
 	return (
-		<div data-testid="image-reveal-preview" {...stylex.attrs(s.stack)}>
-			<div {...stylex.attrs(s.row)}>
+		<div data-testid="image-reveal-preview" {...stylex.props(s.stack)}>
+			<div {...stylex.props(s.row)}>
 				<ThinkingOrb
 					state={src() ? 'shaping' : 'composing'}
 					size={20}
 					decorative
 				/>
-				<span {...stylex.attrs(s.title)}>Generation Preview</span>
+				<span {...stylex.props(s.title)}>Generation Preview</span>
 			</div>
-			<div {...stylex.attrs(s.image)}>
+			<div {...stylex.props(s.image)}>
 				<BorderBeam active={!src()}>
 					<Show when={mounted()}>
 						<ImageReveal
@@ -97,7 +97,7 @@ export function ImagePreview() {
 					</Show>
 				</BorderBeam>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Select
 					items={PRESETS}
 					value={preset()}
@@ -115,7 +115,7 @@ export function ImagePreview() {
 				</button>
 			</div>
 			<Show when={controls}>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						onClick={() => setSrc('/missing-image.png')}
@@ -142,7 +142,7 @@ export function ImagePreview() {
 					</button>
 				</div>
 			</Show>
-			<span {...stylex.attrs(s.note)}>
+			<span {...stylex.props(s.note)}>
 				Three image treatments, one calm surface. Reveal when the result is
 				ready.
 			</span>

@@ -109,7 +109,7 @@ export default function BrandColor() {
 	const tint = () => formatColor(mixColor(brand(), white, 0.86), 'hex')
 	const tintInk = () => formatColor(mixColor(brand(), black, 0.3), 'hex')
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<ColorPicker
 				aria-label="Brand color"
 				alpha={false}
@@ -120,21 +120,21 @@ export default function BrandColor() {
 				onValueChange={setValue}
 				styles={s.picker}
 			/>
-			<div {...stylex.attrs(s.site)} aria-hidden="true">
-				<div {...stylex.attrs(s.bar)}>
-					<span {...stylex.attrs(s.logo, s.fade, s.fill(value(), ink()))} />
-					<span {...stylex.attrs(s.name)}>Fieldnote</span>
-					<span {...stylex.attrs(s.link)}>Pricing</span>
+			<div {...stylex.props(s.site)} aria-hidden="true">
+				<div {...stylex.props(s.bar)}>
+					<span {...stylex.props(s.logo, s.fade, s.fill(value(), ink()))} />
+					<span {...stylex.props(s.name)}>Fieldnote</span>
+					<span {...stylex.props(s.link)}>Pricing</span>
 				</div>
-				<span {...stylex.attrs(s.badge, s.fade, s.fill(tint(), tintInk()))}>
+				<span {...stylex.props(s.badge, s.fade, s.fill(tint(), tintInk()))}>
 					New · Shared notebooks
 				</span>
-				<p {...stylex.attrs(s.head)}>Notes your whole team can find.</p>
-				<div {...stylex.attrs(s.actions)}>
-					<span {...stylex.attrs(s.action, s.fade, s.fill(value(), ink()))}>
+				<p {...stylex.props(s.head)}>Notes your whole team can find.</p>
+				<div {...stylex.props(s.actions)}>
+					<span {...stylex.props(s.action, s.fade, s.fill(value(), ink()))}>
 						Start free
 					</span>
-					<span {...stylex.attrs(s.action, s.more)}>Book a demo</span>
+					<span {...stylex.props(s.action, s.more)}>Book a demo</span>
 				</div>
 			</div>
 		</div>

@@ -93,7 +93,7 @@ export function CommandBasic() {
 	const [ran, setRan] = createSignal('')
 	return (
 		<DemoColumn width={420}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Command items={commands} onAction={(value) => setRan(value)}>
 					<CommandInput
 						aria-label="Search commands"
@@ -121,7 +121,7 @@ export function CommandComposed() {
 	]
 	return (
 		<DemoColumn width={420}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Command
 					onAction={(value) =>
 						new Promise<void>((resolve) =>
@@ -296,7 +296,7 @@ export function CommandControlled() {
 	const [ran, setRan] = createSignal('')
 	return (
 		<DemoColumn width={420}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Command
 					items={commands}
 					controller={command}
@@ -310,7 +310,7 @@ export function CommandControlled() {
 					<CommandEmpty>No results found.</CommandEmpty>
 					<CommandList />
 				</Command>
-				<div {...stylex.attrs(styles.stage)}>
+				<div {...stylex.props(styles.stage)}>
 					<button
 						type="button"
 						onClick={() => setQuery('bil')}
@@ -411,7 +411,7 @@ export function CommandTabsAndFooter() {
 		tab() === 'all' ? palette : palette.filter((row) => row.group === tab())
 	return (
 		<DemoColumn width={520}>
-			<div {...stylex.attrs(styles.column)}>
+			<div {...stylex.props(styles.column)}>
 				<Command
 					items={byGroup(rows())}
 					autoHighlight

@@ -10,7 +10,6 @@ import {
 	autocompleteStyles as a,
 } from '../styles/autocomplete.stylex'
 import { comboboxStyleList } from './combobox'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/autocomplete`: the Fluid Functionalism autocomplete
 // look, one function per part, on UI SDK's Autocomplete
@@ -190,6 +189,6 @@ export function autocompleteStyle(
 	const list = autocompleteStyleList(options)
 	const bound = {} as Record<AutocompletePart, AutocompletePartStyle>
 	for (const part of parts)
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

@@ -106,31 +106,31 @@ export default function SplitPanes() {
 	return (
 		<Resizable styles={s.split}>
 			<ResizablePanel defaultSize={34} minSize={24} styles={s.panel}>
-				<span {...stylex.attrs(s.label)}>Layers</span>
-				<ul {...stylex.attrs(s.layers)}>
-					<li {...stylex.attrs(s.layer, s.current)}>
+				<span {...stylex.props(s.label)}>Layers</span>
+				<ul {...stylex.props(s.layers)}>
+					<li {...stylex.props(s.layer, s.current)}>
 						<IconMaximize2
 							size={14}
 							aria-hidden="true"
-							{...stylex.attrs(s.layerIcon)}
+							{...stylex.props(s.layerIcon)}
 						/>
-						<span {...stylex.attrs(s.layerName)}>Page</span>
+						<span {...stylex.props(s.layerName)}>Page</span>
 					</li>
-					<li {...stylex.attrs(s.layer)}>
+					<li {...stylex.props(s.layer)}>
 						<IconPencilLine
 							size={14}
 							aria-hidden="true"
-							{...stylex.attrs(s.layerIcon)}
+							{...stylex.props(s.layerIcon)}
 						/>
-						<span {...stylex.attrs(s.layerName)}>Title</span>
+						<span {...stylex.props(s.layerName)}>Title</span>
 					</li>
-					<li {...stylex.attrs(s.layer)}>
+					<li {...stylex.props(s.layer)}>
 						<IconImage
 							size={14}
 							aria-hidden="true"
-							{...stylex.attrs(s.layerIcon)}
+							{...stylex.props(s.layerIcon)}
 						/>
-						<span {...stylex.attrs(s.layerName)}>Cover</span>
+						<span {...stylex.props(s.layerName)}>Cover</span>
 					</li>
 				</ul>
 			</ResizablePanel>
@@ -140,19 +140,19 @@ export default function SplitPanes() {
 				minSize={20}
 				styles={[s.panel, s.canvas]}
 			>
-				<span {...stylex.attrs(s.board)} />
+				<span {...stylex.props(s.board)} />
 			</ResizablePanel>
 			<ResizableHandle aria-label="Resize inspector" />
 			<ResizablePanel defaultSize={36} minSize={26} styles={s.panel}>
-				<span {...stylex.attrs(s.label)}>Inspector</span>
-				<dl {...stylex.attrs(s.props)}>
-					<div {...stylex.attrs(s.prop)}>
-						<dt {...stylex.attrs(s.dt)}>W</dt>
-						<dd {...stylex.attrs(s.dd)}>1440</dd>
+				<span {...stylex.props(s.label)}>Inspector</span>
+				<dl {...stylex.props(s.props)}>
+					<div {...stylex.props(s.prop)}>
+						<dt {...stylex.props(s.dt)}>W</dt>
+						<dd {...stylex.props(s.dd)}>1440</dd>
 					</div>
-					<div {...stylex.attrs(s.prop)}>
-						<dt {...stylex.attrs(s.dt)}>H</dt>
-						<dd {...stylex.attrs(s.dd)}>900</dd>
+					<div {...stylex.props(s.prop)}>
+						<dt {...stylex.props(s.dt)}>H</dt>
+						<dd {...stylex.props(s.dd)}>900</dd>
 					</div>
 				</dl>
 			</ResizablePanel>

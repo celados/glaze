@@ -50,7 +50,7 @@ const s = stylex.create({
 
 export default function NumberInputFormat() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<For each={fields}>
 				{(field) => (
 					<NumberInput

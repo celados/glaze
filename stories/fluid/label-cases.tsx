@@ -19,7 +19,7 @@ const s = stylex.create({
 /** A native input, named and focused through `for`. */
 export function LabelInput() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Label for="label-email">Email</Label>
 			<input id="label-email" type="email" {...input()} />
 		</div>
@@ -29,7 +29,7 @@ export function LabelInput() {
 /** A radio group: the label names the group and focuses its checked radio. */
 export function LabelRadioGroup(props: { disabled?: boolean }) {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Label for="label-speed">Shipping speed</Label>
 			<RadioGroup
 				id="label-speed"
@@ -47,7 +47,7 @@ export function LabelRadioGroup(props: { disabled?: boolean }) {
 /** A slider: the label names its thumb, and a press focuses it. */
 export function LabelSlider() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Label for="label-volume">Volume</Label>
 			<Slider id="label-volume" defaultValue={40} styles={s.wide} />
 		</div>
@@ -57,7 +57,7 @@ export function LabelSlider() {
 /** A switch beside its label: a press on the label toggles it. */
 export function LabelSwitch() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Switch id="label-updates" />
 			<Label for="label-updates">Email me product updates</Label>
 		</div>
@@ -77,7 +77,7 @@ export function LabelWrapping() {
 /** `muted`: a Field's label ink, above its control. */
 export function LabelMuted() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Label for="label-project" muted>
 				Project name
 			</Label>
@@ -89,7 +89,7 @@ export function LabelMuted() {
 /** Native attributes, `class`, `style` and `styles` on the `<label>`. */
 export function LabelNativeProps() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Label
 				for="label-native"
 				id="native-label"

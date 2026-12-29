@@ -21,7 +21,7 @@ const s = stylex.create({
 // draws it at 1.5, then 2 while hovered: hover each one.
 export default function IconsButtons() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Button leadingIcon={IconPlus} label="New issue" />
 			<Button
 				variant="secondary"

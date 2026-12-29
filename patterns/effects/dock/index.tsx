@@ -17,7 +17,7 @@ export function Dock(props: DockProps) {
 		<DockContext value={{ size: () => props.size ?? 44 }}>
 			<div
 				ref={motion(attachDock)}
-				class={[stylex.attrs(s.root).class, props.class]}
+				class={[stylex.props(s.root).class, props.class]}
 			>
 				{props.children}
 			</div>
@@ -35,7 +35,7 @@ export function DockItem(props: DockItemProps) {
 	const context = useContext(DockContext)
 	const content = () => (
 		<>
-			{props.active && <span data-dock-pill {...stylex.attrs(s.pill)} />}
+			{props.active && <span data-dock-pill {...stylex.props(s.pill)} />}
 			{props.children}
 		</>
 	)
@@ -45,9 +45,9 @@ export function DockItem(props: DockItemProps) {
 			when={props.onClick}
 			fallback={
 				<div
-					{...stylex.attrs(s.item, s.size(context?.size() ?? 44))}
+					{...stylex.props(s.item, s.size(context?.size() ?? 44))}
 					class={[
-						stylex.attrs(s.item, s.size(context?.size() ?? 44)).class,
+						stylex.props(s.item, s.size(context?.size() ?? 44)).class,
 						props.class,
 					]}
 				>
@@ -66,9 +66,9 @@ export function DockItem(props: DockItemProps) {
 							: 'false'
 				}
 				onClick={() => props.onClick?.()}
-				{...stylex.attrs(s.item, s.button, s.size(context?.size() ?? 44))}
+				{...stylex.props(s.item, s.button, s.size(context?.size() ?? 44))}
 				class={[
-					stylex.attrs(s.item, s.button, s.size(context?.size() ?? 44)).class,
+					stylex.props(s.item, s.button, s.size(context?.size() ?? 44)).class,
 					props.class,
 				]}
 			>
@@ -81,7 +81,7 @@ export function DockSeparator(props: { class?: string }) {
 	return (
 		<span
 			aria-hidden="true"
-			class={[stylex.attrs(s.separator).class, props.class]}
+			class={[stylex.props(s.separator).class, props.class]}
 		/>
 	)
 }

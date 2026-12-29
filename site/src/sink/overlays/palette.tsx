@@ -242,7 +242,7 @@ function Row(props: RowProps) {
 				)}
 			</CommandItemText>
 			<Show when={props.hint}>
-				<span {...stylex.attrs(s.hint)}>{props.hint}</span>
+				<span {...stylex.props(s.hint)}>{props.hint}</span>
 			</Show>
 			<Show when={props.shortcut}>
 				<CommandShortcut {...look.shortcut()} />
@@ -312,7 +312,7 @@ export default function Palette() {
 			<div {...look.field()}>
 				<IconSearch aria-hidden="true" {...look.glass()} />
 				<Show when={page()}>
-					{(on) => <span {...stylex.attrs(s.crumb)}>{pageTitles[on()]}</span>}
+					{(on) => <span {...stylex.props(s.crumb)}>{pageTitles[on()]}</span>}
 				</Show>
 				<CommandInput
 					aria-label="Search commands"
@@ -368,30 +368,30 @@ export default function Palette() {
 					<Row value="back" label="Go back" icon={IconArrowLeft} mirror />
 				</Show>
 			</CommandList>
-			<footer {...stylex.attrs(s.foot)}>
-				<output {...stylex.attrs(s.result)}>
+			<footer {...stylex.props(s.foot)}>
+				<output {...stylex.props(s.result)}>
 					<Show when={result()} keyed>
 						{(text) => (
 							<span
 								data-busy={text.endsWith('…') ? '' : undefined}
-								{...stylex.attrs(s.done)}
+								{...stylex.props(s.done)}
 							>
 								<IconCheck
 									aria-hidden="true"
 									size={13}
-									{...stylex.attrs(s.check)}
+									{...stylex.props(s.check)}
 								/>
 								{text}
 							</span>
 						)}
 					</Show>
 				</output>
-				<span {...stylex.attrs(s.keys)}>
-					<span {...stylex.attrs(s.key)}>
+				<span {...stylex.props(s.keys)}>
+					<span {...stylex.props(s.key)}>
 						<kbd {...kbd()}>↵</kbd> Run
 					</span>
 					<Show when={page()}>
-						<span {...stylex.attrs(s.key)}>
+						<span {...stylex.props(s.key)}>
 							<kbd {...kbd()}>⌫</kbd> Back
 						</span>
 					</Show>

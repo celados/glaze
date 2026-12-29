@@ -50,8 +50,8 @@ export default function InputMessageQueue() {
 		setStatus('idle')
 	}
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.transcript)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.transcript)}>
 				<For each={chat()}>
 					{(turn) => (
 						<ChatMessage from={turn.from} files={turn.files} entrance={false}>
@@ -79,7 +79,7 @@ export default function InputMessageQueue() {
 					setStatus('streaming')
 				}}
 			/>
-			<div {...stylex.attrs(s.actions)}>
+			<div {...stylex.props(s.actions)}>
 				<button
 					type="button"
 					disabled={status() === 'idle'}

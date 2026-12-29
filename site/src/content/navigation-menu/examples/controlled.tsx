@@ -25,7 +25,7 @@ export default function NavigationMenuControlled() {
 	const menu = createNavigationMenuController()
 	const [open, setOpen] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}

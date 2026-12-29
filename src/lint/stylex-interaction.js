@@ -1,13 +1,11 @@
 // Interaction rules for StyleX recipes, as an ESLint/Oxlint JS plugin with no
 // imports so any consumer can load it (`jsPlugins: ['@celados/glaze/lint']`).
-// The rules and why they hold are in the stylex-authoring skill, "Hover, press
-// and focus": https://github.com/celados/agents/blob/main/skills/stylex-authoring/SKILL.md
+// The rules and why they hold are in the Glaze skill's references/system.md,
+// "Hover, press and focus".
 //
 // The hover gate must be a literal key (or a same-file `const` holding the
-// literal): an imported `defineConsts` query compiles to a `var(--hash)`
-// placeholder ranked +3000 instead of `@media`'s +200 and skips the
-// last-media-wins rewrite, so it outranks consumer overrides and overlaps its
-// siblings.
+// literal): a rule sees one file, so it cannot tell what an imported constant
+// holds.
 
 export const canHover = '@media (hover: hover) and (pointer: fine)'
 
@@ -246,13 +244,11 @@ const mediaSiblings = {
 		type: 'problem',
 		docs: {
 			description:
-				'Sibling media keys of one property do not cancel each other.',
+				'A hover gate does not silence a media query written before it.',
 		},
 		messages: {
 			sibling:
-				'StyleX rewrites `{{ query }}` to exclude the hover gate written after it, so it stops applying on hover devices: repeat it inside the gated branch.',
-			mixed:
-				'An imported media constant compiles to a var(--hash) placeholder ranked +3000, not @media +200, and skips the last-media-wins rewrite: do not mix it with literal @media keys on one property.',
+				'The last @media that holds decides, so the hover gate wins over `{{ query }}` written before it wherever the gate has a value: repeat it inside the gated branch.',
 		},
 	},
 	create(context) {
@@ -267,9 +263,6 @@ const mediaSiblings = {
 					keyOf(entry, strings),
 				])
 				const literal = entries.filter(([, info]) => isMedia(info))
-				const imported = entries.find(([, info]) => info.imported)
-				if (imported && literal.length > 0)
-					context.report({ node: imported[0].key, messageId: 'mixed' })
 				const gateAt = literal.findIndex(([, info]) => isGate(info))
 				if (gateAt < 0) return
 				const inside = new Set(
@@ -277,8 +270,8 @@ const mediaSiblings = {
 						(entry) => keyOf(entry, strings).text,
 					),
 				)
-				// Only a query written before the gate is rewritten to exclude it; one
-				// written after it is a deliberate override of the gate.
+				// Only a query written before the gate loses to it; one written after
+				// it is a deliberate override of the gate.
 				for (const [entry, info] of literal.slice(0, gateAt))
 					if (!inside.has(info.text))
 						context.report({
@@ -382,7 +375,7 @@ const hostKeys = new Set(['class', 'className', 'style'])
 const squash = (text) => text.replace(/\s+/g, '')
 
 // `@stylexjs/no-conflicting-props` only sees a direct `stylex.props()` spread
-// and `className`; Solid spreads `stylex.attrs()` (often inside mergeProps)
+// and `className`; Solid spreads `stylex.props()` (often inside mergeProps)
 // and takes `class`. Whichever comes last wins, so a class written before the
 // last StyleX spread is silently dropped, and one after it must read back that
 // spread's own compiled class (`[sx.class, extra]`).
@@ -404,8 +397,8 @@ const noConflictingAttrs = {
 	},
 	create(context) {
 		const source = context.sourceCode ?? context.getSourceCode()
-		// Names bound to a compiled result: `const sx = stylex.attrs(...)` or an
-		// accessor `const attrs = () => stylex.attrs(...)`.
+		// Names bound to a compiled result: `const sx = stylex.props(...)` or an
+		// accessor `const attrs = () => stylex.props(...)`.
 		const bound = new Set()
 		// Every `const name = init` of the file, so a class held in a variable
 		// (`const className = [sx.className, extra].join(' ')`) is read through.
@@ -424,7 +417,7 @@ const noConflictingAttrs = {
 		const readBack = (node) => {
 			if (node.type === 'Identifier' || node.type === 'CallExpression')
 				return [squash(source.getText(node))]
-			// mergeProps(…, stylex.attrs(…)) and the like: any compiled read-back.
+			// mergeProps(…, stylex.props(…)) and the like: any compiled read-back.
 			return null
 		}
 		return {
@@ -749,61 +742,6 @@ const noModuleVarRead = {
 	},
 }
 
-// `stylex.props()` returns React's `{ className, style }`. Spread on a Solid
-// element (or a Glaze part), `className` is written as a plain attribute, so
-// the class never applies and the type checker accepts it. Solid takes
-// `stylex.attrs()` or `toSolid(stylex.props())` (`@celados/glaze/stylex/compose`).
-const noRawPropsSpread = {
-	meta: {
-		type: 'problem',
-		docs: {
-			description:
-				'No JSX spread of a raw `stylex.props()`: Solid needs `class`, not `className`.',
-		},
-		messages: {
-			raw: 'A raw `stylex.props()` spread writes `className` as a plain attribute in Solid and the class never applies: spread `toSolid(stylex.props(...))` (`@celados/glaze/stylex/compose`) or `stylex.attrs(...)`.',
-		},
-	},
-	create(context) {
-		// The local names of `@stylexjs/stylex` (a namespace) and of its `props`.
-		const namespaces = new Set()
-		const props = new Set()
-		return {
-			ImportDeclaration(node) {
-				if (node.source.value !== '@stylexjs/stylex') return
-				for (const specifier of node.specifiers) {
-					if (specifier.type !== 'ImportSpecifier')
-						namespaces.add(specifier.local.name)
-					else if (
-						(specifier.imported.name ?? specifier.imported.value) === 'props'
-					)
-						props.add(specifier.local.name)
-				}
-			},
-			JSXSpreadAttribute(node) {
-				let call = node.argument
-				while (
-					call?.type === 'ParenthesizedExpression' ||
-					call?.type === 'TSAsExpression' ||
-					call?.type === 'TSNonNullExpression'
-				)
-					call = call.expression
-				if (call?.type !== 'CallExpression') return
-				const callee = call.callee
-				const raw =
-					(callee.type === 'MemberExpression' &&
-						!callee.computed &&
-						callee.object.type === 'Identifier' &&
-						(namespaces.has(callee.object.name) ||
-							(!namespaces.size && callee.object.name === 'stylex')) &&
-						callee.property.name === 'props') ||
-					(callee.type === 'Identifier' && props.has(callee.name))
-				if (raw) context.report({ node, messageId: 'raw' })
-			},
-		}
-	},
-}
-
 // A rule added here also joins `GlazeStylexRule` in stylex-interaction.d.ts.
 const rules = {
 	'gated-hover': gatedHover,
@@ -812,7 +750,6 @@ const rules = {
 	'focus-outline': focusOutline,
 	'no-conflicting-attrs': noConflictingAttrs,
 	'no-module-var-read': noModuleVarRead,
-	'no-raw-props-spread': noRawPropsSpread,
 }
 
 /**

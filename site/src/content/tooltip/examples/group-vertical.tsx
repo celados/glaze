@@ -26,7 +26,7 @@ export default function TooltipGroupVertical() {
 			role="toolbar"
 			aria-label="Tools"
 			aria-orientation="vertical"
-			{...stylex.attrs(s.toolbar)}
+			{...stylex.props(s.toolbar)}
 		>
 			<For each={tools}>
 				{(tool) => (

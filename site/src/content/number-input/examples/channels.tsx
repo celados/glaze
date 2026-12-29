@@ -28,13 +28,13 @@ const s = stylex.create({
 
 export default function NumberInputChannels() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={channels}>
 				{(channel) => (
 					<NumberInput defaultValue={channel.defaultValue} min={channel.min}>
 						<NumberInputGroup>
 							<NumberInputScrubArea pixelsPerStep={1}>
-								<span aria-hidden="true" {...stylex.attrs(s.handle)}>
+								<span aria-hidden="true" {...stylex.props(s.handle)}>
 									{channel.handle}
 								</span>
 							</NumberInputScrubArea>

@@ -52,7 +52,7 @@ export function ActionSwapPreview(props: { animation: ActionSwapAnimation }) {
 		},
 	]
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			{!cascade() && (
 				<>
 					<ActionSwapButton

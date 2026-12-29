@@ -177,9 +177,9 @@ export function MessageScroller(props: MessageScrollerProps) {
 						aria-live="polite"
 						aria-relevant="additions text"
 						aria-busy={props.busy ? 'true' : 'false'}
-						{...stylex.attrs(props.partStyles?.content)}
+						{...stylex.props(props.partStyles?.content)}
 						class={[
-							stylex.attrs(props.partStyles?.content).class,
+							stylex.props(props.partStyles?.content).class,
 							props.contentClassName,
 						]}
 						{...props.contentProps}
@@ -197,8 +197,8 @@ export function MessageScroller(props: MessageScrollerProps) {
 		<div
 			data-slot="message-scroller"
 			{...rest}
-			{...stylex.attrs(s.root, props.partStyles?.root)}
-			class={[stylex.attrs(s.root, props.partStyles?.root).class, props.class]}
+			{...stylex.props(s.root, props.partStyles?.root)}
+			class={[stylex.props(s.root, props.partStyles?.root).class, props.class]}
 		>
 			<Show when={rail()} fallback={viewport()}>
 				<PreviewRail
@@ -230,7 +230,7 @@ export function MessageScroller(props: MessageScrollerProps) {
 				</PreviewRail>
 			</Show>
 			<Show when={props.jumpToLatest}>
-				<div {...stylex.attrs(s.jumpRow)}>
+				<div {...stylex.props(s.jumpRow)}>
 					<button
 						type="button"
 						aria-label={props.jumpLabel ?? 'Scroll to latest'}
@@ -241,7 +241,7 @@ export function MessageScroller(props: MessageScrollerProps) {
 							size: 'compact',
 							iconOnly: true,
 						})}
-						{...stylex.attrs(s.jump, atEnd() && s.jumpHidden)}
+						{...stylex.props(s.jump, atEnd() && s.jumpHidden)}
 					>
 						<IconArrowDown {...buttonStyle().icon()} />
 					</button>

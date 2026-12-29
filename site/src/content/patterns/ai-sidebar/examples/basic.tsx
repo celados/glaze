@@ -68,7 +68,7 @@ export default function AISidebarBasic() {
 		'Drag a row, or Alt+Shift+Arrow to move it',
 	)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ScrollArea styles={s.frame}>
 				<ScrollAreaViewport>
 					<ScrollAreaContent>
@@ -90,7 +90,7 @@ export default function AISidebarBasic() {
 				</ScrollAreaViewport>
 				<ScrollAreaScrollbar />
 			</ScrollArea>
-			<p {...stylex.attrs(s.status)}>{last()}</p>
+			<p {...stylex.props(s.status)}>{last()}</p>
 		</div>
 	)
 }

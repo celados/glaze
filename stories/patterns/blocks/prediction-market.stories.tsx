@@ -29,7 +29,7 @@ function PredictionMarketPreview() {
 		amount: '115',
 	})
 	return (
-		<div {...stylex.attrs(p.centered)}>
+		<div {...stylex.props(p.centered)}>
 			<PredictionMarket
 				outcomes={outcomes}
 				value={order()}

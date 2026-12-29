@@ -42,7 +42,7 @@ const albums = [
 export default function CylinderCarouselBasic() {
 	const [index, setIndex] = createSignal(0)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<CylinderCarousel
 				aria-label="Albums"
 				itemSize={120}
@@ -52,11 +52,11 @@ export default function CylinderCarouselBasic() {
 			>
 				<For each={albums}>
 					{(album) => (
-						<div {...stylex.attrs(s.card(album.hue))}>{album.title}</div>
+						<div {...stylex.props(s.card(album.hue))}>{album.title}</div>
 					)}
 				</For>
 			</CylinderCarousel>
-			<span {...stylex.attrs(s.caption)}>
+			<span {...stylex.props(s.caption)}>
 				{albums[index() % albums.length]!.title} · drag, or use the arrow keys
 			</span>
 		</div>

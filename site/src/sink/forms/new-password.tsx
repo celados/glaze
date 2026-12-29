@@ -101,9 +101,9 @@ export default function NewPassword() {
 	}
 	return (
 		<Field name="new-password" styles={s.root}>
-			<div {...stylex.attrs(ui.head)}>
+			<div {...stylex.props(ui.head)}>
 				<FieldLabel>New password</FieldLabel>
-				<span {...stylex.attrs(s.word)} data-score={score()}>
+				<span {...stylex.props(s.word)} data-score={score()}>
 					{strengthWords[score()]}
 				</span>
 			</div>
@@ -115,34 +115,34 @@ export default function NewPassword() {
 				<PasswordInputControl />
 				<PasswordInputToggle aria-label="Show password" />
 			</PasswordInput>
-			<div {...stylex.attrs(s.meter)} aria-hidden="true">
+			<div {...stylex.props(s.meter)} aria-hidden="true">
 				<For each={bars}>
 					{(bar) => (
 						<i
-							{...stylex.attrs(s.bar)}
+							{...stylex.props(s.bar)}
 							data-on={score() >= bar ? '' : undefined}
 						/>
 					)}
 				</For>
 			</div>
-			<ul {...stylex.attrs(s.rules)} aria-label="Password rules">
+			<ul {...stylex.props(s.rules)} aria-label="Password rules">
 				<For each={passwordRules}>
 					{(rule) => (
 						<li
-							{...stylex.attrs(s.rule)}
+							{...stylex.props(s.rule)}
 							data-met={rule.test(password()) ? '' : undefined}
 						>
 							<Show
 								when={rule.test(password())}
-								fallback={<span {...stylex.attrs(s.dot)} aria-hidden="true" />}
+								fallback={<span {...stylex.props(s.dot)} aria-hidden="true" />}
 							>
 								<IconCheck
 									size={16}
 									aria-hidden="true"
-									{...stylex.attrs(s.tick)}
+									{...stylex.props(s.tick)}
 								/>
 							</Show>
-							<span {...stylex.attrs(s.sr)}>
+							<span {...stylex.props(s.sr)}>
 								{rule.test(password()) ? 'Done: ' : 'To do: '}
 							</span>
 							{rule.label}

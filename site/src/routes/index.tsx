@@ -42,22 +42,22 @@ export default function Home() {
 	return (
 		<div class="reveal-landing-subtle">
 			<Title>Glaze</Title>
-			<header {...stylex.attrs(pageHeader.column, s.hero)}>
+			<header {...stylex.props(pageHeader.column, s.hero)}>
 				<PageHeading href="/">
 					<PageTitle>Glaze</PageTitle>
 				</PageHeading>
-				<p {...stylex.attrs(pageHeader.description, s.lede)}>
+				<p {...stylex.props(pageHeader.description, s.lede)}>
 					Refined Solid components on{' '}
 					<a
 						href="https://www.fluidfunctionalism.com"
 						rel="external"
-						{...stylex.attrs(s.link)}
+						{...stylex.props(s.link)}
 					>
 						Fluid Functionalism
 					</a>
 					's design and UI SDK.
 				</p>
-				<div {...stylex.attrs(s.actions)}>
+				<div {...stylex.props(s.actions)}>
 					<CopyPromptButton size="compact" />
 					<a
 						href="/docs"
@@ -68,7 +68,7 @@ export default function Home() {
 					</a>
 					{/* Storybook is a desktop workbench: phones skip it. The wrapper
 					    hides it; the button keeps its own display. */}
-					<span {...stylex.attrs(s.wide)}>
+					<span {...stylex.props(s.wide)}>
 						<a
 							href="/storybook/"
 							rel="external"
@@ -79,7 +79,7 @@ export default function Home() {
 					</span>
 				</div>
 			</header>
-			<div {...stylex.attrs(s.bento)}>
+			<div {...stylex.props(s.bento)}>
 				<BentoGrid />
 			</div>
 		</div>

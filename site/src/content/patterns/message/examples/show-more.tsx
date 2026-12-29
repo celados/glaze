@@ -14,7 +14,7 @@ const s = stylex.create({ root: { width: '100%', maxWidth: 520 } })
 
 export default function MessageShowMore() {
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<Message from="assistant">
 				<DefaultMessageAvatar from="assistant" />
 				<MessageContent>

@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function ButtonShortcut() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Button label="Add" shortcut="mod+enter" />
 			<Button variant="secondary" label="Search" shortcut="mod+k" />
 			<Button variant="tertiary" label="Save" shortcut="ctrl+s" />

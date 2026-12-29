@@ -7,7 +7,6 @@ import type { StyleArg, StyleProps } from './compose'
 
 import { menubarStyles as s } from '../styles/menubar.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/menubar`: the Fluid menubar, one function per part,
 // on UI SDK's Menubar (`@celados/glaze/primitives/menubar`) and the Menus inside
@@ -77,7 +76,7 @@ export function menubarStyle(
 ): Record<MenubarPart, MenubarPartStyle> {
 	const list = menubarStyleList(options)
 	return {
-		root: (...styles) => toSolid(stylex.props(...list.root, ...styles)),
-		trigger: (...styles) => toSolid(stylex.props(...list.trigger, ...styles)),
+		root: (...styles) => stylex.props(...list.root, ...styles),
+		trigger: (...styles) => stylex.props(...list.trigger, ...styles),
 	}
 }

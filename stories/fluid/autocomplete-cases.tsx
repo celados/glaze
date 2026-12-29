@@ -37,7 +37,7 @@ export const fruits = [
 export function AutocompleteBasic(props: { inlineComplete?: boolean }) {
 	const [text, setText] = createSignal('')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Autocomplete
 					items={fruits}
@@ -57,7 +57,7 @@ export function AutocompleteBasic(props: { inlineComplete?: boolean }) {
 export function AutocompleteSearch() {
 	const [submitted, setSubmitted] = createSignal('')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Autocomplete
 					items={[
@@ -88,7 +88,7 @@ export function AutocompleteSearch() {
 export function AutocompleteControlled() {
 	const [value, setValue] = createSignal('Cherry')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Autocomplete
 					items={fruits}
@@ -130,7 +130,7 @@ export function AutocompleteLoading() {
 	const [loading, setLoading] = createSignal(true)
 	const status = () => (loading() ? 'loading' : 'idle')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Switch
 				label="Loading"
 				checked={loading()}
@@ -139,7 +139,7 @@ export function AutocompleteLoading() {
 				}}
 			/>
 			<DemoColumn>
-				<div {...stylex.attrs(styles.column)}>
+				<div {...stylex.props(styles.column)}>
 					<Autocomplete items={fruits} status={status()}>
 						<AutocompleteInput
 							aria-label="City"

@@ -6,7 +6,7 @@ const s = stylex.create({ row: { display: 'flex', gap: 12 } })
 
 export default function TooltipDelay() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Tooltip delay={0}>
 				<TooltipTrigger
 					render={(props) => (

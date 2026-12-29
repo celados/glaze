@@ -66,7 +66,7 @@ export default function Formatting() {
 	const [align, setAlign] = createSignal<Align[]>(['left'])
 	const tool = toggleStyle({ iconOnly: true })
 	return (
-		<div {...stylex.attrs(s.format)}>
+		<div {...stylex.props(s.format)}>
 			<Toolbar aria-label="Formatting" surface>
 				<ToggleGroup
 					multiple
@@ -117,7 +117,7 @@ export default function Formatting() {
 				</ToggleGroup>
 			</Toolbar>
 			<p
-				{...stylex.attrs(s.sample)}
+				{...stylex.props(s.sample)}
 				data-bold={marks().includes('bold') ? '' : undefined}
 				data-italic={marks().includes('italic') ? '' : undefined}
 				data-underline={marks().includes('underline') ? '' : undefined}

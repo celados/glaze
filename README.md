@@ -47,8 +47,8 @@ Four layers, each usable without the one above it
 attachment while the element is mounted, and `@celados/glaze/springs` the spring tiers as data.
 State motion (open, close, checked, hover, press) is CSS inside the style functions, on UI SDK's
 `data-starting-style` / `data-ending-style` and state attributes; JavaScript never owns presence.
-`@celados/glaze/stylex/compose` holds the helpers the components are built from (`toSolid`,
-`withStyleX`, `chain`).
+`@celados/glaze/stylex/compose` holds the helpers the components are built from
+(`withStyleX`, `chain`).
 
 The rest of the package:
 
@@ -57,7 +57,7 @@ The rest of the package:
 | `@celados/glaze/tokens.stylex` | Compiler-resolvable foundation tokens and constants                             |
 | `@celados/glaze/tokens/*`      | Stock themes, one module per group ([theming](docs/theming.md))                 |
 | `@celados/glaze/tokens`        | Tokens and themes for ordinary TypeScript imports, `colorStyles`, `motionTheme` |
-| `@celados/glaze/vite`          | Node-loadable `layers`, `viteOptions(rootDir, options?)`                        |
+| `@celados/glaze/vite`          | `layers`, the reset-first layer order for the StyleX plugin                     |
 | `@celados/glaze/lint`          | ESLint/Oxlint plugin `glaze-stylex`: StyleX authoring and composition rules     |
 | `@celados/glaze/touch`         | `touch.target` / `.row` / `.cell`: 44px coarse targets                          |
 | `@celados/glaze/reset.css`     | Document reset; loads no font or other asset                                    |
@@ -125,7 +125,7 @@ overrides:
   '@solidjs/signals': 2.0.6
   '@solidjs/compiler': 2.0.5
   '@solidjs/babel-plugin': 2.0.5
-  '@stylexjs/stylex': npm:@celados/stylex@0.19.1-celados.1
+  '@stylexjs/stylex': npm:@celados/stylex@1.0.0-alpha.2
 ```
 
 **UI SDK.** Glaze requires the app to install official `@ui-sdk/core` and `@ui-sdk/solid`
@@ -135,30 +135,28 @@ pnpm with `--strict-peer-dependencies` reports `ERR_PNPM_PEER_DEP_ISSUES` for bo
 Glaze upgrades the two pins together in a release through the
 [upstream-sync runbook](docs/ui-sdk-migration/upgrade.md).
 
-**StyleX** is Celados' build of it, under its own name:
-`@celados/stylex` is upstream 0.19.1 with the
-`stylex.attrs()` custom-property fix ([facebook/stylex#1711](https://github.com/facebook/stylex/pull/1711)),
-and `@celados/stylex-unplugin` adds minification of the StyleX CSS in production builds. The app
+**StyleX** is Celados' own compiler for the StyleX language, one package: the runtime, the Vite
+plugin (`@stylexjs/stylex/vite`) and the stylesheet (`@stylexjs/stylex/sheet.css`). The app
 overrides `@stylexjs/stylex` to the same alias (above) so every package shares one runtime, and
-declares it as its own direct dependency.
+declares it as its own direct dependency. `stylex.props()` returns `{ class, style }`, which a
+Solid element takes as is.
 
 ```sh
 pnpm add --save-exact @celados/glaze solid-js@2.0.6 @solidjs/web@2.0.6
 pnpm add --save-exact @ui-sdk/core@0.1.0-beta.26 @ui-sdk/solid@0.1.0-beta.26
 pnpm add -D --save-exact @solidjs/vite-plugin@3.0.1
-pnpm add @stylexjs/stylex@npm:@celados/stylex@0.19.1-celados.1
-pnpm add -D @stylexjs/unplugin@npm:@celados/stylex-unplugin@0.19.1-celados.1
+pnpm add @stylexjs/stylex@npm:@celados/stylex@1.0.0-alpha.2
 ```
 
 ```ts
 // vite.config.ts
-import { viteOptions } from '@celados/glaze/vite'
+import { layers } from '@celados/glaze/vite'
 import solid from '@solidjs/vite-plugin'
-import stylex from '@stylexjs/unplugin'
+import { stylex } from '@stylexjs/stylex/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-	plugins: [stylex.vite(viteOptions(import.meta.dirname)), solid()],
+	plugins: [stylex({ layers }), solid()],
 	resolve: { dedupe: ['solid-js', '@solidjs/web'] },
 	// Keep UI SDK out of dev pre-bundling: a deep import (`@ui-sdk/core/pagination`,
 	// re-exported by Glaze) bundled apart from `@ui-sdk/solid` gets its own copy of
@@ -174,6 +172,7 @@ import * as stylex from '@stylexjs/stylex'
 
 // The root entry
 import '@celados/glaze/reset.css'
+import '@stylexjs/stylex/sheet.css' // every StyleX rule of the app
 import '@fontsource-variable/inter/opsz.css' // the app loads the font, see Fonts
 
 ;<body {...stylex.props(...themes.system)}>
@@ -181,17 +180,10 @@ import '@fontsource-variable/inter/opsz.css' // the app loads the font, see Font
 </body>
 ```
 
-`viteOptions` takes the app's absolute root directory and supplies the reset-first layer order,
-CommonJS module resolution, Lightning CSS's `Features.LightDark` exclusion (themes select
-`color-scheme` through tokens, so `light-dark()` stays native; keep the exclusion when extending
-`lightningcssOptions`) and `propertyValidationMode: 'throw'` (an invalid StyleX property or value
-fails the build). `layers` is exported for other StyleX integrations. When the built CSS is
-mounted only inside shadow roots (an extension's overlay), pass
-`viteOptions(root, { shadowRoot: true })`: token defaults then also land on `:host`; other
-Lightning CSS pipelines can use the exported `shadowHostVisitor`.
-
-Import tokens with the `.stylex` suffix in StyleX files: the compiler checks the suffix before
-the export map.
+`layers` keeps the reset below every StyleX rule, whichever file loads first. The build stops on
+a style it cannot compile and on an entry that shows StyleX styles without importing the sheet.
+When the built CSS is mounted only inside shadow roots (an extension's overlay), pass
+`stylex({ layers, shadowRoot: true })`: token defaults then also land on `:host`.
 
 **Popups in client-rendered shells.** UI SDK mounts popup content in place by default. When
 the shell can attach its view after Solid has rendered it, pass a connected element in the
@@ -201,23 +193,9 @@ only once after bind. A view that connects later can show an open list in docume
 without positioning or dismissal. The packed consumer exercises the connected host with a
 staged view. [UI SDK reproduction](docs/ui-sdk-migration/upstream/popup-late-connection.issue.md)
 
-**SSR and tests.** Keep Glaze source in Vite's transform pipeline with
-`ssr: { noExternal: [/@celados\//] }`; Vitest needs
-`test: { server: { deps: { inline: [/@celados\//] } } }`. In dev the unplugin injects its CSS
-only through `transformIndexHtml`, which an SSR shell (Solid start mode's `Document`) never
-passes, so link it from the shell when `import.meta.env.DEV` (prepend the Vite base for subpath
-hosting):
-
-```tsx
-{
-	import.meta.env.DEV && (
-		<>
-			<link rel="stylesheet" href="/virtual:stylex.css" />
-			<script type="module" src="/@id/virtual:stylex:runtime" />
-		</>
-	)
-}
-```
+**SSR and tests.** Import the sheet from the document component; the server's HTML then has it in
+dev and in the build. The plugin keeps Glaze's source in Vite's transform pipeline; Vitest needs
+`test: { server: { deps: { inline: [/@celados\//] } } }`.
 
 ### Lint
 
@@ -248,10 +226,6 @@ export default [glaze.configs.recommended]
 ```
 
 The rules pick their targets by code shape, not path; narrow them with `overrides`.
-`no-raw-props-spread` is the one every Solid app wants first: a JSX spread of a raw
-`stylex.props(...)` writes `className` as a plain attribute, so the class never applies and the
-type checker stays green; spread `toSolid(stylex.props(...))` (`@celados/glaze/stylex/compose`)
-or `stylex.attrs(...)`.
 
 ### Solid start mode on Cloudflare Workers
 
@@ -261,15 +235,11 @@ owning the `ssr` environment. `bun run verify:start-consumer` builds
 or mis-layered CSS, an unstyled server-rendered class or a hydration error. Beyond the setup
 above:
 
-- Put `cloudflare({ viteEnvironment: { name: 'ssr' } })` before `stylex.vite(viteOptions(root))`
-  and `solid({ start, ssr: true })`. App layers that StyleX must win over go in
-  `useCSSLayers.before` after Glaze's `layers.before`.
+- Put `cloudflare({ viteEnvironment: { name: 'ssr' } })` before `stylex(...)` and
+  `solid({ start, ssr: true })`. App layers that StyleX must win over go after Glaze's:
+  `stylex({ layers: { before: [...layers.before, 'prose'] } })`.
 - Import stylesheets as side effects, never as `?url` links: start mode links each chunk's CSS
   from the client manifest.
-- Pin StyleX's sheet with `cssInjectionTarget` in **both** builds (the client entry chunk,
-  `virtual_solid-ssr-entry-client`, and the SSR handler, `virtual_solid-ssr-handler-impl`);
-  unpinned, it lands in a route's CSS.
-  [`tooling/stylex-entry-css.ts`](verification/start/tooling/stylex-entry-css.ts) pins both.
 - Apply the theme to `<body>` in the Document, so portaled overlays inherit it.
 
 ### Reveal
@@ -331,7 +301,7 @@ import { sizes } from '@celados/glaze/tokens/sizes.stylex'
 import { themes } from '@celados/glaze/tokens/themes.stylex'
 import * as stylex from '@stylexjs/stylex'
 
-const root = stylex.attrs(...themes.system, ...violet.system, ...sizes.compact)
+const root = stylex.props(...themes.system, ...violet.system, ...sizes.compact)
 ```
 
 The groups (colors, brand, status, shape, size, scaling, space and type, font, motion), the

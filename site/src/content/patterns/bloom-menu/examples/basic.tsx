@@ -19,9 +19,9 @@ const c = stylex.create({
 export default function BloomMenuBasic() {
 	const [picked, setPicked] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(c.preview)}>
+		<div {...stylex.props(c.preview)}>
 			<BloomMenu onSelect={setPicked} />
-			<p {...stylex.attrs(c.picked)}>Created: {picked()}</p>
+			<p {...stylex.props(c.picked)}>Created: {picked()}</p>
 		</div>
 	)
 }

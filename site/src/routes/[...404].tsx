@@ -18,10 +18,10 @@ export default function NotFound() {
 	// The server render answers 404; the client call is a no-op.
 	httpStatus(404)
 	return (
-		<section {...stylex.attrs(s.page)}>
+		<section {...stylex.props(s.page)}>
 			<Title>Not found · Glaze</Title>
-			<h1 {...stylex.attrs(s.title)}>Page not found</h1>
-			<p {...stylex.attrs(s.text)}>
+			<h1 {...stylex.props(s.title)}>Page not found</h1>
+			<p {...stylex.props(s.text)}>
 				<a href="/docs" link>
 					Back to the docs
 				</a>

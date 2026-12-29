@@ -117,7 +117,7 @@ function FileUploadRow(props: {
 	const attrs = (
 		part: 'item' | 'leading' | 'content' | 'name' | 'meta' | 'action',
 	) => {
-		const base = stylex.attrs(s[part])
+		const base = stylex.props(s[part])
 		return { ...base, class: [base.class, props.classNames?.[part]] }
 	}
 	return (
@@ -128,14 +128,14 @@ function FileUploadRow(props: {
 			data-progress={progress()}
 			{...attrs('item')}
 		>
-			<div {...stylex.attrs(s.itemRow)}>
+			<div {...stylex.props(s.itemRow)}>
 				<Show
 					when={props.item.file}
 					fallback={
 						<div {...attrs('leading')}>
 							{(() => {
 								const Icon = leading()
-								return <Icon {...stylex.attrs(s.glyph20)} />
+								return <Icon {...stylex.props(s.glyph20)} />
 							})()}
 						</div>
 					}
@@ -143,8 +143,8 @@ function FileUploadRow(props: {
 					{(file) => <FileThumbnail file={file()} size={44} />}
 				</Show>
 				<div {...attrs('content')}>
-					<div {...stylex.attrs(s.itemHeader)}>
-						<div {...stylex.attrs(s.itemText)}>
+					<div {...stylex.props(s.itemHeader)}>
+						<div {...stylex.props(s.itemText)}>
 							<p {...attrs('name')}>{props.item.name}</p>
 							<p {...attrs('meta')}>
 								{uploadFileKind(props.item)} ·{' '}
@@ -154,28 +154,28 @@ function FileUploadRow(props: {
 									: null}
 							</p>
 						</div>
-						<div {...stylex.attrs(s.actions)}>
-							<span {...stylex.attrs(s.status)}>
+						<div {...stylex.props(s.actions)}>
+							<span {...stylex.props(s.status)}>
 								<For
 									each={['queued', 'uploading', 'success', 'error'] as const}
 								>
 									{(state) => (
 										<span
 											data-upload-status-layer={state}
-											{...stylex.attrs(s.statusLayer, s[state])}
+											{...stylex.props(s.statusLayer, s[state])}
 										>
 											{state === 'success' ? (
-												<IconCircleCheck {...stylex.attrs(s.glyph16)} />
+												<IconCircleCheck {...stylex.props(s.glyph16)} />
 											) : state === 'error' ? (
-												<IconCircleAlert {...stylex.attrs(s.glyph16)} />
+												<IconCircleAlert {...stylex.props(s.glyph16)} />
 											) : state === 'uploading' ? (
-												<span data-upload-spinner {...stylex.attrs(s.spinner)}>
-													<IconLoaderCircle {...stylex.attrs(s.glyph16)} />
+												<span data-upload-spinner {...stylex.props(s.spinner)}>
+													<IconLoaderCircle {...stylex.props(s.glyph16)} />
 												</span>
 											) : (
-												<IconFile {...stylex.attrs(s.glyph16)} />
+												<IconFile {...stylex.props(s.glyph16)} />
 											)}
-											<span {...stylex.attrs(s.srOnly)}>
+											<span {...stylex.props(s.srOnly)}>
 												{
 													{
 														queued: 'Queued',
@@ -196,7 +196,7 @@ function FileUploadRow(props: {
 									aria-label={`Retry ${props.item.name}`}
 									{...attrs('action')}
 								>
-									<IconRotateCcw {...stylex.attrs(s.glyph14)} />
+									<IconRotateCcw {...stylex.props(s.glyph14)} />
 								</button>
 							</Show>
 							<button
@@ -205,7 +205,7 @@ function FileUploadRow(props: {
 								aria-label={`Remove ${props.item.name}`}
 								{...attrs('action')}
 							>
-								<IconX {...stylex.attrs(s.glyph14)} />
+								<IconX {...stylex.props(s.glyph14)} />
 							</button>
 						</div>
 					</div>
@@ -323,8 +323,8 @@ export function UploadQueue(props: UploadQueueProps) {
 			<ul
 				ref={list}
 				aria-label="Upload queue"
-				{...stylex.attrs(s.queue)}
-				class={[stylex.attrs(s.queue).class, props.classNames?.queue]}
+				{...stylex.props(s.queue)}
+				class={[stylex.props(s.queue).class, props.classNames?.queue]}
 			>
 				<For each={ids()}>
 					{(id) => {
@@ -360,23 +360,23 @@ function DropContent(props: {
 		<>
 			<span
 				aria-hidden="true"
-				{...stylex.attrs(
+				{...stylex.props(
 					s.uploadIcon,
 					props.centered ? s.centeredIcon : s.rowIcon,
 				)}
 			>
 				<IconCloudUpload
-					{...stylex.attrs(props.centered ? s.glyph28 : s.glyph24)}
+					{...stylex.props(props.centered ? s.glyph28 : s.glyph24)}
 				/>
 			</span>
 			<span
-				{...stylex.attrs(
+				{...stylex.props(
 					s.dropContent,
 					props.centered ? s.centeredContent : s.rowContent,
 				)}
 			>
 				<span
-					{...stylex.attrs(
+					{...stylex.props(
 						s.dropTitle,
 						props.centered ? s.centeredTitle : s.rowTitle,
 					)}
@@ -386,7 +386,7 @@ function DropContent(props: {
 						: (props.title ?? 'Drop files here')}
 				</span>
 				<span
-					{...stylex.attrs(
+					{...stylex.props(
 						s.dropDescription,
 						props.centered ? s.centeredDescription : s.rowDescription,
 					)}
@@ -397,7 +397,7 @@ function DropContent(props: {
 				</span>
 			</span>
 			<FileInputTrigger
-				{...stylex.attrs(
+				{...stylex.props(
 					s.browse,
 					props.centered ? s.centeredBrowse : s.rowBrowse,
 				)}

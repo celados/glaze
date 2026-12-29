@@ -34,7 +34,7 @@ const presets: DatePickerPresetItem[] = [
 export default function DatePickerRange() {
 	const [range, setRange] = createSignal<DatePickerValue>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<DatePicker
 				today={TODAY}
 				mode="range"

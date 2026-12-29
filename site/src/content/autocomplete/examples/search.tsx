@@ -40,7 +40,7 @@ const fruits = [
 export default function AutocompleteSearch() {
 	const [searched, setSearched] = createSignal('')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Autocomplete
 				items={[
 					{ type: 'group', label: 'Recent', items: ['Peach', 'Pear'] },
@@ -59,7 +59,7 @@ export default function AutocompleteSearch() {
 				<AutocompleteContent />
 			</Autocomplete>
 			<Show when={searched()}>
-				<p {...stylex.attrs(s.note)}>Searched for “{searched()}”</p>
+				<p {...stylex.props(s.note)}>Searched for “{searched()}”</p>
 			</Show>
 		</div>
 	)

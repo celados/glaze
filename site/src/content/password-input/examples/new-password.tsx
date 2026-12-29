@@ -10,7 +10,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 
 export default function PasswordInputNew() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>New password</FieldLabel>
 				<PasswordInput

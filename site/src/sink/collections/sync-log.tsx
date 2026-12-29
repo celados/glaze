@@ -158,18 +158,18 @@ export default function SyncLog() {
 	)
 
 	return (
-		<div ref={view.ref} {...stylex.attrs(s.log)}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(s.live)}>
+		<div ref={view.ref} {...stylex.props(s.log)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(s.live)}>
 					<span
 						data-live={view.inView() ? '' : undefined}
-						{...stylex.attrs(s.dot)}
+						{...stylex.props(s.dot)}
 					/>
 					Copying to pocket player
 				</span>
-				<span {...stylex.attrs(text.mono)}>{count()} files</span>
+				<span {...stylex.props(text.mono)}>{count()} files</span>
 			</div>
-			<div {...stylex.attrs(s.wrap)}>
+			<div {...stylex.props(s.wrap)}>
 				<ScrollArea styles={s.scroller}>
 					<ScrollAreaViewport
 						ref={(el: HTMLDivElement) => {
@@ -184,10 +184,10 @@ export default function SyncLog() {
 								{(line) => (
 									<div
 										data-skipped={line().skipped ? '' : undefined}
-										{...stylex.attrs(s.line)}
+										{...stylex.props(s.line)}
 									>
-										<span {...stylex.attrs(s.time)}>{line().time}</span>
-										<span {...stylex.attrs(text.ellipsis)}>{line().name}</span>
+										<span {...stylex.props(s.time)}>{line().time}</span>
+										<span {...stylex.props(text.ellipsis)}>{line().name}</span>
 										<span>{line().size}</span>
 									</div>
 								)}

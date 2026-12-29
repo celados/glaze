@@ -33,7 +33,7 @@ function Slides() {
 				<For each={photos}>
 					{(photo) => (
 						<CarouselItem>
-							<div {...stylex.attrs(s.tile)}>{photo}</div>
+							<div {...stylex.props(s.tile)}>{photo}</div>
 						</CarouselItem>
 					)}
 				</For>

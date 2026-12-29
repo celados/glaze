@@ -51,7 +51,7 @@ export function attachMorphPanel(
 			ghost
 				.querySelectorAll('[id]')
 				.forEach((node) => node.removeAttribute('id'))
-			ghost.className = stylex.attrs(modalStyles.ghost).class ?? ''
+			ghost.className = stylex.props(modalStyles.ghost).class ?? ''
 			Object.assign(ghost.style, {
 				transform: 'none',
 				opacity: '1',

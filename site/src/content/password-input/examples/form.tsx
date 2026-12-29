@@ -20,7 +20,7 @@ const s = stylex.create({
 export default function PasswordInputForm() {
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => event.preventDefault()}
 		>
 			<Field>

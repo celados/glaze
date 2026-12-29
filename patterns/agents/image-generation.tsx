@@ -62,7 +62,7 @@ export function ImageGeneration(props: ImageGenerationProps) {
 		},
 	)
 	const media = motion<HTMLDivElement>((element) => {
-		const classes = (stylex.attrs(s.mediaChild).class ?? '')
+		const classes = (stylex.props(s.mediaChild).class ?? '')
 			.split(' ')
 			.filter(Boolean)
 		const children = new Set<Element>()
@@ -92,10 +92,10 @@ export function ImageGeneration(props: ImageGenerationProps) {
 		<div
 			data-status={status()}
 			aria-busy={active() ? 'true' : 'false'}
-			class={[stylex.attrs(s.root).class, props.class]}
+			class={[stylex.props(s.root).class, props.class]}
 		>
 			<div
-				{...stylex.attrs(
+				{...stylex.props(
 					s.root,
 					(props.size ?? 'compact') === 'compact' && s.compact,
 				)}
@@ -106,7 +106,7 @@ export function ImageGeneration(props: ImageGenerationProps) {
 						props.label ??
 						(props.prompt ? `${statusText()}: ${props.prompt}` : statusText())
 					}
-					{...stylex.attrs(
+					{...stylex.props(
 						s.frame,
 						s.ratio(String(props.aspectRatio ?? '1 / 1')),
 					)}
@@ -115,7 +115,7 @@ export function ImageGeneration(props: ImageGenerationProps) {
 						ref={media}
 						aria-hidden={content.toArray().length ? undefined : 'true'}
 						class={[
-							stylex.attrs(
+							stylex.props(
 								s.media,
 								status() === 'queued' && s.queued,
 								status() === 'generating' && s.generating,
@@ -130,27 +130,27 @@ export function ImageGeneration(props: ImageGenerationProps) {
 					</div>
 					<div
 						aria-hidden="true"
-						{...stylex.attrs(
+						{...stylex.props(
 							s.overlay,
 							status() === 'refining' && s.overlayRefining,
 							!active() && s.overlayHidden,
 						)}
 					>
-						<canvas ref={canvas} {...stylex.attrs(s.canvas)} />
+						<canvas ref={canvas} {...stylex.props(s.canvas)} />
 					</div>
 					<Show when={props.resolution ?? '1024 × 1024'}>
-						<span {...stylex.attrs(s.resolution)}>
+						<span {...stylex.props(s.resolution)}>
 							{props.resolution ?? '1024 × 1024'}
 						</span>
 					</Show>
 				</div>
 				<Show when={(props.showStatus ?? true) || props.prompt}>
-					<div {...stylex.attrs(s.caption)}>
+					<div {...stylex.props(s.caption)}>
 						<Show when={props.showStatus ?? true}>
 							<div
 								aria-live="polite"
 								class={[
-									stylex.attrs(s.status, status() === 'error' && s.statusError)
+									stylex.props(s.status, status() === 'error' && s.statusError)
 										.class,
 									props.statusClass,
 								]}
@@ -168,11 +168,11 @@ export function ImageGeneration(props: ImageGenerationProps) {
 										</Show>
 									}
 								>
-									<span aria-hidden="true" {...stylex.attrs(s.mark)}>
-										<span {...stylex.attrs(s.dot)} />
-										<span {...stylex.attrs(s.dot, s.dim)} />
-										<span {...stylex.attrs(s.dot, s.dim)} />
-										<span {...stylex.attrs(s.dot)} />
+									<span aria-hidden="true" {...stylex.props(s.mark)}>
+										<span {...stylex.props(s.dot)} />
+										<span {...stylex.props(s.dot, s.dim)} />
+										<span {...stylex.props(s.dot, s.dim)} />
+										<span {...stylex.props(s.dot)} />
 									</span>
 								</Show>
 								<ActionSwapRollText value={statusText()}>
@@ -181,7 +181,7 @@ export function ImageGeneration(props: ImageGenerationProps) {
 							</div>
 						</Show>
 						<Show when={props.prompt}>
-							<p {...stylex.attrs(s.prompt)}>“{props.prompt}”</p>
+							<p {...stylex.props(s.prompt)}>“{props.prompt}”</p>
 						</Show>
 					</div>
 				</Show>
@@ -189,7 +189,7 @@ export function ImageGeneration(props: ImageGenerationProps) {
 					<Button
 						ref={retry}
 						onClick={() => props.onRetry?.()}
-						{...stylex.attrs(s.retry)}
+						{...stylex.props(s.retry)}
 					>
 						<IconRotateCcw aria-hidden="true" size={16} />
 						Try again

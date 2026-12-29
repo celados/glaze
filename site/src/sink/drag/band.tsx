@@ -293,10 +293,10 @@ export default function BandDemo() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<div
 				ref={viewport}
-				{...stylex.attrs(s.view)}
+				{...stylex.props(s.view)}
 				role="group"
 				aria-roledescription="carousel"
 				aria-label="Sicily itinerary"
@@ -305,34 +305,34 @@ export default function BandDemo() {
 				onPointerDown={down}
 				onKeyDown={keydown}
 			>
-				<div ref={track} {...stylex.attrs(s.track)}>
+				<div ref={track} {...stylex.props(s.track)}>
 					<For each={DAYS}>
 						{(day, index) => (
 							<article
-								{...stylex.attrs(s.card)}
+								{...stylex.props(s.card)}
 								style={{ width: `${card()}px` }}
 								aria-roledescription="slide"
 								aria-label={`${index() + 1} of ${DAYS.length}`}
 								aria-hidden={index() !== page() ? 'true' : 'false'}
 							>
 								<span
-									{...stylex.attrs(s.art, art[day.art])}
+									{...stylex.props(s.art, art[day.art])}
 									aria-hidden="true"
 								/>
-								<span {...stylex.attrs(s.day)}>{day.day}</span>
-								<span {...stylex.attrs(s.title)}>{day.title}</span>
-								<span {...stylex.attrs(s.detail)}>{day.detail}</span>
+								<span {...stylex.props(s.day)}>{day.day}</span>
+								<span {...stylex.props(s.title)}>{day.title}</span>
+								<span {...stylex.props(s.detail)}>{day.detail}</span>
 							</article>
 						)}
 					</For>
 				</div>
 			</div>
-			<div {...stylex.attrs(s.foot)}>
-				<span {...stylex.attrs(s.dots)} aria-hidden="true">
+			<div {...stylex.props(s.foot)}>
+				<span {...stylex.props(s.dots)} aria-hidden="true">
 					<For each={DAYS}>
 						{(_day, index) => (
 							<span
-								{...stylex.attrs(s.dot)}
+								{...stylex.props(s.dot)}
 								data-on={index() === page() ? '' : undefined}
 							/>
 						)}

@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function OTPInputStates() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field invalid>
 				<FieldLabel>Code</FieldLabel>
 				<OTPInput defaultValue="123456" groups={[3, 3]} />

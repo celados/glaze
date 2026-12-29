@@ -30,12 +30,12 @@ const s = stylex.create({
 
 export default function LoaderExample() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={loaderVariants}>
 				{(variant) => (
-					<div {...stylex.attrs(s.cell)}>
+					<div {...stylex.props(s.cell)}>
 						<Loader variant={variant} size={36} />
-						<span {...stylex.attrs(s.label)}>{variant}</span>
+						<span {...stylex.props(s.label)}>{variant}</span>
 					</div>
 				)}
 			</For>

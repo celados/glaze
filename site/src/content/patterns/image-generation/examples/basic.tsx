@@ -24,7 +24,7 @@ export default function ImageGenerationBasic() {
 		},
 	)
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<ImageGeneration
 				label="A quiet mountain landscape at sunset"
 				prompt="a quiet mountain landscape at sunset"

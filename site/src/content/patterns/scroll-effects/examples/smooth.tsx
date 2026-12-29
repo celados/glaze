@@ -34,12 +34,12 @@ const chapters = ['Intro', 'Setup', 'Usage', 'Notes']
 
 export default function SmoothScrollExample() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			{/* root={false}: Lenis drives this box, not the page. */}
 			<SmoothScroll root={false} styles={s.scroller}>
 				<ScrollProgress fixed={false} height={3} />
-				<div {...stylex.attrs(s.content)}>
-					<div {...stylex.attrs(s.nav)}>
+				<div {...stylex.props(s.content)}>
+					<div {...stylex.props(s.nav)}>
 						<For each={chapters}>
 							{(chapter) => (
 								<ScrollTo
@@ -56,7 +56,7 @@ export default function SmoothScrollExample() {
 						{(chapter) => (
 							<section
 								id={`chapter-${chapter.toLowerCase()}`}
-								{...stylex.attrs(s.section)}
+								{...stylex.props(s.section)}
 							>
 								{chapter}
 							</section>

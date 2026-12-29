@@ -47,10 +47,10 @@ export default function PullToRefreshBasic() {
 		if (!disposed) setRows((list) => [`Update ${list.length - 6}`, ...list])
 	}
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<PullToRefresh ariaLabel="Updates" styles={s.feed} onRefresh={refresh}>
 				<For each={rows()}>
-					{(row) => <div {...stylex.attrs(s.row)}>{row}</div>}
+					{(row) => <div {...stylex.props(s.row)}>{row}</div>}
 				</For>
 			</PullToRefresh>
 		</div>

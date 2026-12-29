@@ -210,12 +210,11 @@ export function ChatPreview(props: ChatPreviewProps) {
 	}
 
 	return (
-		<div {...stylex.attrs(s.chatShell)} data-testid="agents-chat-preview">
+		<div {...stylex.props(s.chatShell)} data-testid="agents-chat-preview">
 			<MessageScroller
 				busy={loading()}
-				class={stylex.attrs(s.chatScroller).class}
-				viewportClassName={stylex.attrs(s.chatViewport).class}
-				contentClassName={stylex.attrs(s.chatContent).class}
+				class={stylex.props(s.chatScroller).class}
+				partStyles={{ viewport: s.chatViewport, content: s.chatContent }}
 			>
 				<MessageGroup spacing="default">
 					<For each={messages()} keyed={(message) => message.id}>
@@ -268,7 +267,7 @@ export function ChatPreview(props: ChatPreviewProps) {
 					</Show>
 				</MessageGroup>
 			</MessageScroller>
-			<div {...stylex.attrs(s.chatInputBar)}>
+			<div {...stylex.props(s.chatInputBar)}>
 				<InputMessage
 					minRows={1}
 					// Allow a short multiline message before the composer needs its own scrollbar.
@@ -302,7 +301,7 @@ export function MessageBubbleAvatarsPreview() {
 	return (
 		<div
 			data-testid="agents-message-bubble-avatars-preview"
-			{...stylex.attrs(preview.column)}
+			{...stylex.props(preview.column)}
 		>
 			<MessageGroup spacing="default">
 				<Message from="user">
@@ -350,7 +349,7 @@ export function MessageBubbleAvatarsPreview() {
 					</Message>
 				</Show>
 			</MessageGroup>
-			<div {...stylex.attrs(preview.replayRow)}>
+			<div {...stylex.props(preview.replayRow)}>
 				<ReplayButton
 					inline
 					onClick={() => {
@@ -368,7 +367,7 @@ export function MessageBubbleCollapsiblePreview() {
 	return (
 		<div
 			data-testid="agents-message-bubble-collapsible-preview"
-			{...stylex.attrs(preview.top)}
+			{...stylex.props(preview.top)}
 		>
 			<Message from="assistant">
 				<DefaultMessageAvatar from="assistant" />

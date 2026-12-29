@@ -120,11 +120,11 @@ export default function NoteHistory() {
 	const undo = useShortcutHint('mod+z')
 	const redo = useShortcutHint('mod+shift+z')
 	return (
-		<NotesParts.Root {...stylex.attrs(s.notes)}>
+		<NotesParts.Root {...stylex.props(s.notes)}>
 			{(state) => (
 				<>
-					<header {...stylex.attrs(s.head)}>
-						<span {...stylex.attrs(s.title)}>Before Saturday</span>
+					<header {...stylex.props(s.head)}>
+						<span {...stylex.props(s.title)}>Before Saturday</span>
 						<Keys shortcut="mod+z" />
 					</header>
 					<NotesParts.Input
@@ -132,9 +132,9 @@ export default function NoteHistory() {
 						aria-keyshortcuts={`${undo.ariaKeyshortcuts()} ${redo.ariaKeyshortcuts()}`}
 						rows={3}
 						spellcheck={false}
-						{...stylex.attrs(s.input)}
+						{...stylex.props(s.input)}
 					/>
-					<footer {...stylex.attrs(s.foot)}>
+					<footer {...stylex.props(s.foot)}>
 						<NotesParts.Undo
 							{...button({
 								variant: 'secondary',
@@ -144,7 +144,7 @@ export default function NoteHistory() {
 							aria-label={`Undo, ${state.back} ${state.back === 1 ? 'step' : 'steps'}`}
 						>
 							<IconUndo2 aria-hidden="true" {...buttonStyle().icon()} />
-							<span {...stylex.attrs(s.count)}>{state.back}</span>
+							<span {...stylex.props(s.count)}>{state.back}</span>
 						</NotesParts.Undo>
 						<NotesParts.Redo
 							{...button({
@@ -158,9 +158,9 @@ export default function NoteHistory() {
 								aria-hidden="true"
 								{...buttonStyle().icon(s.mirrored)}
 							/>
-							<span {...stylex.attrs(s.count)}>{state.ahead}</span>
+							<span {...stylex.props(s.count)}>{state.ahead}</span>
 						</NotesParts.Redo>
-						<span {...stylex.attrs(s.trail)} aria-hidden="true">
+						<span {...stylex.props(s.trail)} aria-hidden="true">
 							<Repeat count={state.back + 1 + state.ahead}>
 								{(index) => (
 									<i
@@ -171,7 +171,7 @@ export default function NoteHistory() {
 													? 'now'
 													: 'ahead'
 										}
-										{...stylex.attrs(
+										{...stylex.props(
 											s.step,
 											index === state.back && s.now,
 											index > state.back && s.ahead,

@@ -184,41 +184,41 @@ export default function EmptyTrash() {
 		;(next ? again : confirm)?.focus()
 	}
 	return (
-		<div {...stylex.attrs(s.trash)} data-emptied={emptied() || undefined}>
-			<div {...stylex.attrs(s.card)}>
-				<div {...stylex.attrs(s.head)}>
-					<span {...stylex.attrs(s.icon)}>
+		<div {...stylex.props(s.trash)} data-emptied={emptied() || undefined}>
+			<div {...stylex.props(s.card)}>
+				<div {...stylex.props(s.head)}>
+					<span {...stylex.props(s.icon)}>
 						<IconTrash size={16} aria-hidden="true" />
 					</span>
-					<span {...stylex.attrs(s.text)}>
-						<span {...stylex.attrs(s.name)}>Trash</span>
-						<span {...stylex.attrs(s.meta)}>
+					<span {...stylex.props(s.text)}>
+						<span {...stylex.props(s.name)}>Trash</span>
+						<span {...stylex.props(s.meta)}>
 							{emptied() ? 'Nothing in here' : '38 items · 1.2 GB'}
 						</span>
 					</span>
 				</div>
 				<div
-					{...stylex.attrs(s.files)}
+					{...stylex.props(s.files)}
 					aria-hidden={emptied() ? 'true' : undefined}
 				>
-					<ul {...stylex.attrs(s.list)}>
-						<li {...stylex.attrs(s.file)}>
+					<ul {...stylex.props(s.list)}>
+						<li {...stylex.props(s.file)}>
 							<IconFileText
 								size={16}
 								aria-hidden="true"
-								{...stylex.attrs(s.fileIcon)}
+								{...stylex.props(s.fileIcon)}
 							/>
 							<span>invoice-0923.pdf</span>
-							<span {...stylex.attrs(s.size)}>2.1 MB</span>
+							<span {...stylex.props(s.size)}>2.1 MB</span>
 						</li>
-						<li {...stylex.attrs(s.file, s.lastFile)}>
+						<li {...stylex.props(s.file, s.lastFile)}>
 							<IconFileImage
 								size={16}
 								aria-hidden="true"
-								{...stylex.attrs(s.fileIcon)}
+								{...stylex.props(s.fileIcon)}
 							/>
 							<span>IMG_4471.heic</span>
-							<span {...stylex.attrs(s.size)}>3.8 MB</span>
+							<span {...stylex.props(s.size)}>3.8 MB</span>
 						</li>
 					</ul>
 				</div>
@@ -230,20 +230,20 @@ export default function EmptyTrash() {
 						ref={(el: HTMLButtonElement) => (confirm = el)}
 						timeout={TRASH_TIMEOUT}
 						onConfirm={() => swap(true)}
-						{...stylex.attrs(s.confirm)}
+						{...stylex.props(s.confirm)}
 					>
 						{(state) => (
 							<>
-								<span {...stylex.attrs(s.fill)} aria-hidden="true" />
-								<span {...stylex.attrs(s.labels)}>
+								<span {...stylex.props(s.fill)} aria-hidden="true" />
+								<span {...stylex.props(s.labels)}>
 									<span
-										{...stylex.attrs(s.label)}
+										{...stylex.props(s.label)}
 										aria-hidden={state.armed ? 'true' : undefined}
 									>
 										Empty trash
 									</span>
 									<span
-										{...stylex.attrs(s.label, s.second)}
+										{...stylex.props(s.label, s.second)}
 										aria-hidden={state.armed ? undefined : 'true'}
 									>
 										Press again to empty

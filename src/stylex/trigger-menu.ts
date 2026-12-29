@@ -9,7 +9,6 @@ import { onPage } from '../styles/ground.stylex'
 import { anchoredMotionStyles, popupStyles } from '../styles/popup.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { triggerMenuStyles as s } from '../styles/trigger-menu.stylex'
-import { toSolid } from './compose'
 import { menuStyleList } from './menu'
 
 // `@celados/glaze/stylex/trigger-menu`: the Fluid trigger menu, one function
@@ -138,6 +137,6 @@ export function triggerMenuStyle(
 	const list = triggerMenuStyleList(options)
 	const parts = {} as Record<TriggerMenuPart, TriggerMenuPartStyle>
 	for (const part of Object.keys(list) as TriggerMenuPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

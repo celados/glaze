@@ -45,7 +45,7 @@ export function MenubarBasic() {
 	const [picked, setPicked] = createSignal('none')
 	const chose = (value: string) => setPicked(value)
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Menubar aria-label="Application">
 				<Menu onAction={chose}>
 					<MenuTrigger>File</MenuTrigger>
@@ -115,7 +115,7 @@ export function MenubarBasic() {
 export function MenubarVertical() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menubar aria-label="Mailboxes" orientation="vertical">
 				<For each={['Inbox', 'Drafts', 'Archive']}>
 					{(label) => (
@@ -137,7 +137,7 @@ export function MenubarVertical() {
 /** A disabled trigger stays focusable; a disabled bar keeps its tab stop. */
 export function MenubarDisabled() {
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Menubar aria-label="Document">
 				<Menu>
 					<MenuTrigger>File</MenuTrigger>
@@ -194,7 +194,7 @@ const fileData: MenuData = [
 export function MenubarFromData() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Menubar aria-label="Application">
 				<Menu items={fileData} onAction={(value) => setPicked(value)}>
 					<MenuTrigger>File</MenuTrigger>
@@ -238,7 +238,7 @@ export function MenubarLong() {
 export function MenubarController() {
 	const menubar = createMenubarController()
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<button
 				type="button"
 				onClick={() => menubar.focus()}
@@ -296,7 +296,7 @@ export function MenubarRtl() {
 export function MenubarNativeProps() {
 	const [keys, setKeys] = createSignal(0)
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<Menubar
 				aria-label="Native"
 				id="native-menubar"

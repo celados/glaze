@@ -97,16 +97,16 @@ export function MetricCard(props: MetricCardProps) {
 	})
 
 	return (
-		<div {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.header)}>
+		<div {...stylex.props(s.card)}>
+			<div {...stylex.props(s.header)}>
 				<span>{props.label}</span>
-				<span {...stylex.attrs(s.period)}>{activeDatum()?.label ?? ''}</span>
+				<span {...stylex.props(s.period)}>{activeDatum()?.label ?? ''}</span>
 			</div>
-			<div {...stylex.attrs(s.valueRow)}>
-				<span {...stylex.attrs(s.value)}>{formattedValue()}</span>
+			<div {...stylex.props(s.valueRow)}>
+				<span {...stylex.props(s.value)}>{formattedValue()}</span>
 				<Show when={changePercent() !== null}>
 					<span
-						{...stylex.attrs(
+						{...stylex.props(
 							s.delta,
 							(changePercent() ?? 0) >= 0 ? s.deltaPositive : s.deltaNegative,
 						)}

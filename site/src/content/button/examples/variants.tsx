@@ -26,13 +26,13 @@ const s = stylex.create({
 
 export default function ButtonVariants() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.frame)}>
+			<div {...stylex.props(s.row)}>
 				<For each={variants}>
 					{(item) => <Button variant={item.variant} label={item.label} />}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<For each={variants}>
 					{(item) => (
 						<Button variant={item.variant} label={item.label} styles={s.full} />

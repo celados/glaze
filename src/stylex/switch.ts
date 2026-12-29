@@ -10,7 +10,6 @@ import { colorStyles } from '../styles/color'
 import { switchMarker, switchStyles as s } from '../styles/switch.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { touch } from '../styles/touch'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/switch`: the Fluid Functionalism Switch look, one
 // function per part. The raw styles are src/styles/switch.stylex.ts.
@@ -105,7 +104,7 @@ export function switchStyle(
 	const bind =
 		(part: SwitchPart): SwitchPartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		row: bind('row'),
 		track: bind('track'),

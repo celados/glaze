@@ -119,12 +119,12 @@ const s = stylex.create({
 /** Swipe a row left to reveal Archive and Delete, or all the way to delete it; focused, the arrows open it. */
 export default function SwipeRows() {
 	return (
-		<SwipeParts.Root {...stylex.attrs(s.inbox)}>
+		<SwipeParts.Root {...stylex.props(s.inbox)}>
 			{(state) => (
 				<Show
 					when={state.rows.length}
 					fallback={
-						<div {...stylex.attrs(s.empty)}>
+						<div {...stylex.props(s.empty)}>
 							<span>All caught up</span>
 							<SwipeParts.Restore {...button({ variant: 'secondary' })}>
 								Restore
@@ -136,33 +136,33 @@ export default function SwipeRows() {
 						{(key, index) => (
 							<SwipeParts.Row
 								value={key}
-								{...stylex.attrs(s.row, index() > 0 && s.next)}
+								{...stylex.props(s.row, index() > 0 && s.next)}
 							>
-								<SwipeParts.Actions value={key} {...stylex.attrs(s.actions)}>
+								<SwipeParts.Actions value={key} {...stylex.props(s.actions)}>
 									<SwipeParts.Archive
 										value={key}
-										{...stylex.attrs(s.action, s.archive)}
+										{...stylex.props(s.action, s.archive)}
 									>
 										<IconArchive size={16} aria-hidden="true" />
 										Archive
 									</SwipeParts.Archive>
 									<SwipeParts.Remove
 										value={key}
-										{...stylex.attrs(s.action, s.remove)}
+										{...stylex.props(s.action, s.remove)}
 									>
 										<IconTrash size={16} aria-hidden="true" />
 										Delete
 									</SwipeParts.Remove>
 								</SwipeParts.Actions>
-								<SwipeParts.Content value={key} {...stylex.attrs(s.content)}>
-									<span {...stylex.attrs(s.text)}>
-										<span {...stylex.attrs(s.title)}>{INBOX[key]!.title}</span>
-										<span {...stylex.attrs(s.meta)}>{INBOX[key]!.meta}</span>
+								<SwipeParts.Content value={key} {...stylex.props(s.content)}>
+									<span {...stylex.props(s.text)}>
+										<span {...stylex.props(s.title)}>{INBOX[key]!.title}</span>
+										<span {...stylex.props(s.meta)}>{INBOX[key]!.meta}</span>
 									</span>
 									<IconChevronLeft
 										size={16}
 										aria-hidden="true"
-										{...stylex.attrs(s.cue)}
+										{...stylex.props(s.cue)}
 									/>
 								</SwipeParts.Content>
 							</SwipeParts.Row>

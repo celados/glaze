@@ -14,7 +14,7 @@ const topics = [
 
 export default function ListboxField() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field name="topic">
 				<FieldLabel>Topic</FieldLabel>
 				<Listbox items={topics} defaultValue="reactions" />

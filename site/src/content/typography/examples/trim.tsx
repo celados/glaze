@@ -47,9 +47,9 @@ const s = stylex.create({
 
 export default function TypographyTrim() {
 	return (
-		<div {...stylex.attrs(s.pair)}>
-			<div {...stylex.attrs(s.specimen)}>
-				<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.pair)}>
+			<div {...stylex.props(s.specimen)}>
+				<div {...stylex.props(s.frame)}>
 					<span {...text({}, s.chip)}>
 						<span>Draft saved</span>
 					</span>
@@ -59,10 +59,10 @@ export default function TypographyTrim() {
 					above the capitals
 				</span>
 			</div>
-			<div {...stylex.attrs(s.specimen)}>
-				<div {...stylex.attrs(s.frame)}>
+			<div {...stylex.props(s.specimen)}>
+				<div {...stylex.props(s.frame)}>
 					<span {...text({}, s.chip)}>
-						<span {...stylex.attrs(s.trimmed)}>Draft saved</span>
+						<span {...stylex.props(s.trimmed)}>Draft saved</span>
 					</span>
 				</div>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.caption)}>

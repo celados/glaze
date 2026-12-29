@@ -13,11 +13,11 @@ const compact = new Intl.NumberFormat('en', {
 export default function SparklineSynced() {
 	const [hoverIndex, setHoverIndex] = createSignal<number | null>(null)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<For each={rows}>
 				{(row) => (
-					<div {...stylex.attrs(s.row)}>
-						<span {...stylex.attrs(s.label)}>{row.label}</span>
+					<div {...stylex.props(s.row)}>
+						<span {...stylex.props(s.label)}>{row.label}</span>
 						<SparklineChart
 							kind="line"
 							data={row.data}
@@ -27,7 +27,7 @@ export default function SparklineSynced() {
 							onHoverChange={setHoverIndex}
 							ariaLabel={row.label}
 						/>
-						<span {...stylex.attrs(s.value)}>
+						<span {...stylex.props(s.value)}>
 							{compact.format(
 								row.data[hoverIndex() ?? row.data.length - 1]?.value ?? 0,
 							)}

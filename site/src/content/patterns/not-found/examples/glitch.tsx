@@ -6,7 +6,7 @@ const s = stylex.create({ full: { width: '100%' } })
 
 export default function NotFoundGlitchExample() {
 	return (
-		<div {...stylex.attrs(s.full)}>
+		<div {...stylex.props(s.full)}>
 			<NotFoundGlitch />
 		</div>
 	)

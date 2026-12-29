@@ -36,7 +36,7 @@ export function ToolApprovalPreview() {
 		setOpen(true)
 	}
 	return (
-		<div {...stylex.attrs(s.approvalPreview)}>
+		<div {...stylex.props(s.approvalPreview)}>
 			<ToolApproval
 				tool="terminal.run"
 				title={

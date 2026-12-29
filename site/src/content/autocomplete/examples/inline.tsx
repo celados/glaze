@@ -38,8 +38,8 @@ const components = [
 
 export default function AutocompleteInline() {
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.cell)}>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.cell)}>
 				<Autocomplete items={components} defaultValue="Dro" inlineComplete>
 					<AutocompleteInput
 						placeholder="With completion"
@@ -48,7 +48,7 @@ export default function AutocompleteInline() {
 					<AutocompleteContent emptyText="No component matches." />
 				</Autocomplete>
 			</div>
-			<div {...stylex.attrs(s.cell)}>
+			<div {...stylex.props(s.cell)}>
 				<Autocomplete items={components} defaultValue="Car">
 					<AutocompleteInput placeholder="List only" aria-label="List only" />
 					<AutocompleteContent emptyText="No component matches." />

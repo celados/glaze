@@ -19,14 +19,14 @@ const s = stylex.create({
 
 export default function ExpandableControlBasic() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ExpandableButton
-				icon={<IconBell {...stylex.attrs(s.icon)} />}
+				icon={<IconBell {...stylex.props(s.icon)} />}
 				label="Notifications"
 			/>
 			<ExpandableChip
 				label="Solid"
-				actionIcon={<IconX {...stylex.attrs(s.actionIcon)} />}
+				actionIcon={<IconX {...stylex.props(s.actionIcon)} />}
 				actionLabel="Remove Solid"
 			/>
 		</div>

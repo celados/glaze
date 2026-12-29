@@ -22,7 +22,7 @@ const s = stylex.create({
 export default function TokenInputField() {
 	const input = createTokenInputController()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field name="prompt">
 				<FieldLabel>Prompt</FieldLabel>
 				<TokenInput
@@ -32,7 +32,7 @@ export default function TokenInputField() {
 					<TokenInputEditor placeholder="Describe the change…" />
 				</TokenInput>
 			</Field>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}

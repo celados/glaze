@@ -105,7 +105,7 @@ export function PreviewRail(props: PreviewRailProps) {
 		},
 	)
 	const rootAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.root,
 			horizontal() ? s.horizontal : s.vertical,
 			props.styles,
@@ -139,14 +139,14 @@ export function PreviewRail(props: PreviewRailProps) {
 					if (!arrivedInContact && event.pointerType !== 'touch')
 						setHovered(null)
 				}}
-				{...stylex.attrs(
+				{...stylex.props(
 					s.rail,
 					horizontal() ? s.railHorizontal : s.railVertical,
 					props.partStyles?.rail,
 					horizontal() ? s.columns(template()) : s.rows(template()),
 				)}
 				class={[
-					stylex.attrs(
+					stylex.props(
 						s.rail,
 						horizontal() ? s.railHorizontal : s.railVertical,
 						props.partStyles?.rail,
@@ -174,7 +174,7 @@ export function PreviewRail(props: PreviewRailProps) {
 											: 0.25,
 							tick = motion<HTMLSpanElement>(attachPreviewTick),
 							attrs = () =>
-								stylex.attrs(
+								stylex.props(
 									s.item,
 									horizontal() ? s.itemHorizontal : s.itemVertical,
 									props.partStyles?.item,
@@ -247,7 +247,7 @@ export function PreviewRail(props: PreviewRailProps) {
 									aria-hidden="true"
 									data-scale={scale()}
 									data-orientation={orientation()}
-									{...stylex.attrs(
+									{...stylex.props(
 										s.tick,
 										horizontal() ? s.tickHorizontal : s.tickVertical,
 										highlightedItem() && s.highlighted,
@@ -288,7 +288,7 @@ export function PreviewRail(props: PreviewRailProps) {
 			<Show when={props.showPreview ?? true}>
 				<div
 					aria-hidden="true"
-					{...stylex.attrs(
+					{...stylex.props(
 						s.previewContainer,
 						horizontal()
 							? s.containerHorizontal
@@ -300,7 +300,7 @@ export function PreviewRail(props: PreviewRailProps) {
 						horizontal() ? s.columns(template()) : s.rows(template()),
 					)}
 					class={[
-						stylex.attrs(
+						stylex.props(
 							s.previewContainer,
 							horizontal()
 								? s.containerHorizontal
@@ -318,7 +318,7 @@ export function PreviewRail(props: PreviewRailProps) {
 						{(item) => (
 							<div
 								data-preview-slot={item().id}
-								{...stylex.attrs(
+								{...stylex.props(
 									s.slot,
 									horizontal() && s.slotHorizontal,
 									horizontal()
@@ -332,14 +332,14 @@ export function PreviewRail(props: PreviewRailProps) {
 						{(item) => (
 							<div
 								data-preview-surface
-								{...stylex.attrs(
+								{...stylex.props(
 									s.previewShell,
 									horizontal() ? s.previewHorizontal : s.previewVertical,
 									before() && !horizontal() && s.previewBefore,
 									props.partStyles?.preview,
 								)}
 								class={[
-									stylex.attrs(
+									stylex.props(
 										s.previewShell,
 										horizontal() ? s.previewHorizontal : s.previewVertical,
 										before() && !horizontal() && s.previewBefore,
@@ -348,24 +348,24 @@ export function PreviewRail(props: PreviewRailProps) {
 									props.previewClassName,
 								]}
 							>
-								<div data-preview-content {...stylex.attrs(s.previewContent)}>
+								<div data-preview-content {...stylex.props(s.previewContent)}>
 									{props.renderPreview ? (
 										props.renderPreview(item())
 									) : (
 										<div
 											data-slot="preview-rail-card"
-											{...stylex.attrs(s.card, props.partStyles?.card)}
+											{...stylex.props(s.card, props.partStyles?.card)}
 										>
 											<p
 												data-slot="preview-rail-title"
-												{...stylex.attrs(s.title, props.partStyles?.title)}
+												{...stylex.props(s.title, props.partStyles?.title)}
 											>
 												{item().label}
 											</p>
 											<Show when={item().description}>
 												<div
 													data-slot="preview-rail-description"
-													{...stylex.attrs(
+													{...stylex.props(
 														s.description,
 														props.partStyles?.description,
 													)}
@@ -382,7 +382,7 @@ export function PreviewRail(props: PreviewRailProps) {
 				</div>
 			</Show>
 			<Show when={childContent()}>
-				<div {...stylex.attrs(s.children)}>{childContent()}</div>
+				<div {...stylex.props(s.children)}>{childContent()}</div>
 			</Show>
 		</div>
 	)

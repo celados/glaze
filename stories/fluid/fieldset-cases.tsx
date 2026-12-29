@@ -46,7 +46,7 @@ export function FieldsetDefault() {
 						<FieldLabel>Street address</FieldLabel>
 						<FieldControl autocomplete="street-address" />
 					</Field>
-					<div {...stylex.attrs(s.grid)}>
+					<div {...stylex.props(s.grid)}>
 						<Field name="city">
 							<FieldLabel>City</FieldLabel>
 							<FieldControl autocomplete="address-level2" />
@@ -72,7 +72,7 @@ export function FieldsetDisabled() {
 	return (
 		<DemoColumn width={360}>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(

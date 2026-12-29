@@ -8,7 +8,7 @@ const s = stylex.create({ column: { width: 288, maxWidth: '100%' } })
 export default function TimeInputBasic() {
 	const [time, setTime] = createSignal<string | null>('09:30')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Meeting time</FieldLabel>
 				<TimeInput value={time()} onValueChange={setTime} />

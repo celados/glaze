@@ -9,7 +9,6 @@ import type { StyleArg, StyleProps } from './compose'
 import { colorStyles } from '../styles/color'
 import { sliderMarker, sliderStyles as s } from '../styles/slider.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/slider`: the Fluid Functionalism Slider look in FF's
 // two designs, one function per part. The raw styles are
@@ -306,6 +305,6 @@ export function sliderStyle(
 	const list = sliderStyleList(options)
 	const bound = {} as Record<SliderPart, SliderPartStyle>
 	for (const part of Object.keys(list) as SliderPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

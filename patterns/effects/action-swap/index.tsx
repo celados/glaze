@@ -83,7 +83,7 @@ function CascadeText(props: ActionSwapTextProps) {
 			controller = undefined
 		}
 	})
-	return <span ref={attach} class={[stylex.attrs(s.text).class, props.class]} />
+	return <span ref={attach} class={[stylex.props(s.text).class, props.class]} />
 }
 function CoreText(props: ActionSwapTextProps) {
 	const attach = motion<HTMLElement>((root) => attachActionSwap(root))
@@ -92,14 +92,14 @@ function CoreText(props: ActionSwapTextProps) {
 			ref={attach}
 			data-action-key={props.value}
 			data-action-animation={props.animation ?? 'blur'}
-			class={[stylex.attrs(s.text).class, props.class]}
+			class={[stylex.props(s.text).class, props.class]}
 		>
 			<span
 				data-action-measure
 				aria-hidden="true"
-				{...stylex.attrs(s.measure)}
+				{...stylex.props(s.measure)}
 			/>
-			<span data-action-current {...stylex.attrs(s.textLayer)}>
+			<span data-action-current {...stylex.props(s.textLayer)}>
 				{props.children}
 			</span>
 		</span>
@@ -126,12 +126,12 @@ export function ActionSwapIcon(props: ActionSwapIconProps) {
 			ref={attach}
 			data-action-key={props.value}
 			data-action-animation={props.animation ?? 'blur'}
-			class={[stylex.attrs(s.icon).class, props.class]}
+			class={[stylex.props(s.icon).class, props.class]}
 		>
 			<span
 				data-action-current
 				aria-hidden="true"
-				{...stylex.attrs(s.iconLayer)}
+				{...stylex.props(s.iconLayer)}
 			>
 				{props.children}
 			</span>
@@ -177,7 +177,7 @@ export function ActionSwapButton(props: ActionSwapButtonProps) {
 		'ref',
 	)
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			b.root,
 			variants[props.variant ?? 'secondary'],
 			sizes[props.size ?? 'md'],
@@ -227,7 +227,7 @@ export function ActionSwapButton(props: ActionSwapButtonProps) {
 					<ActionSwapIcon
 						value={active()!.id}
 						animation={props.animation}
-						class={stylex.attrs(s.iconSize).class}
+						class={stylex.props(s.iconSize).class}
 					>
 						{active()?.icon?.()}
 					</ActionSwapIcon>

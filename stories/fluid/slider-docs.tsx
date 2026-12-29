@@ -105,7 +105,7 @@ export function SliderValueDisplay() {
 	const [right, setRight] = createSignal(sliderDocsValueDisplay.right)
 	const [tooltip, setTooltip] = createSignal(sliderDocsValueDisplay.tooltip)
 	return (
-		<div style={{ width: w }} {...stylex.attrs(s.stack)}>
+		<div style={{ width: w }} {...stylex.props(s.stack)}>
 			<Slider
 				value={left()}
 				onValueChange={setLeft}

@@ -41,8 +41,8 @@ function CitationsDemo() {
 		},
 	)
 	return (
-		<div {...stylex.attrs(s.citationsDemo)}>
-			<p {...stylex.attrs(s.citationsIntro)}>
+		<div {...stylex.props(s.citationsDemo)}>
+			<p {...stylex.props(s.citationsIntro)}>
 				Use layout-aware motion for newly appended results{' '}
 				<Citation citationId="motion" index={1} idPrefix="preview-source" /> and
 				preserve accessible disclosure behavior{' '}
@@ -60,14 +60,14 @@ function CitationsDemo() {
 export function CitationsPreview() {
 	const [run, setRun] = createSignal(1)
 	return (
-		<div {...stylex.attrs(s.citationsPreview)}>
+		<div {...stylex.props(s.citationsPreview)}>
 			<Show when={run()} keyed>
 				{(_run) => <CitationsDemo />}
 			</Show>
 			<button
 				type="button"
 				onClick={() => setRun(run() + 1)}
-				{...stylex.attrs(s.agentReplay)}
+				{...stylex.props(s.agentReplay)}
 			>
 				Replay
 			</button>

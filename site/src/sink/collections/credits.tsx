@@ -78,28 +78,28 @@ const s = stylex.create({
 export default function Credits() {
 	return (
 		<Collapsible defaultOpen styles={s.card}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(text.stack)}>
-					<span {...stylex.attrs(text.title)}>Paper Lanterns</span>
-					<span {...stylex.attrs(text.sub)}>Mira Okafor · 11 songs</span>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(text.stack)}>
+					<span {...stylex.props(text.title)}>Paper Lanterns</span>
+					<span {...stylex.props(text.sub)}>Mira Okafor · 11 songs</span>
 				</span>
 				<CollapsibleTrigger label="Credits" />
 			</div>
 			<CollapsiblePanel>
-				<ul {...stylex.attrs(s.list)}>
+				<ul {...stylex.props(s.list)}>
 					<For each={credits}>
 						{(person) => (
-							<li {...stylex.attrs(s.person)}>
+							<li {...stylex.props(s.person)}>
 								<Avatar
 									name={person.name}
 									src={person.image}
 									initials={initialsOf(person.name)}
 									styles={s.avatar}
 								/>
-								<span {...stylex.attrs(text.ellipsis, s.name)}>
+								<span {...stylex.props(text.ellipsis, s.name)}>
 									{person.name}
 								</span>
-								<span {...stylex.attrs(text.sub, s.role)}>{person.role}</span>
+								<span {...stylex.props(text.sub, s.role)}>{person.role}</span>
 							</li>
 						)}
 					</For>

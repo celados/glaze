@@ -213,14 +213,14 @@ export default function DialogSidebar() {
 					onValueChange={setSection}
 					styles={s.shell}
 				>
-					<div {...stylex.attrs(s.sidebar)}>
-						<DialogTitle {...stylex.attrs(s.sidebarTitle)}>
+					<div {...stylex.props(s.sidebar)}>
+						<DialogTitle {...stylex.props(s.sidebarTitle)}>
 							Settings
 						</DialogTitle>
-						<DialogDescription {...stylex.attrs(s.srOnly)}>
+						<DialogDescription {...stylex.props(s.srOnly)}>
 							Workspace and account settings.
 						</DialogDescription>
-						<span id="settings-group" {...stylex.attrs(s.groupLabel)}>
+						<span id="settings-group" {...stylex.props(s.groupLabel)}>
 							Workspace
 						</span>
 						<TabsList aria-labelledby="settings-group">
@@ -235,13 +235,13 @@ export default function DialogSidebar() {
 							</For>
 						</TabsList>
 					</div>
-					<div {...stylex.attrs(s.main)}>
-						<div {...stylex.attrs(s.head)}>
-							<div {...stylex.attrs(s.narrow)}>
+					<div {...stylex.props(s.main)}>
+						<div {...stylex.props(s.head)}>
+							<div {...stylex.props(s.narrow)}>
 								{/* The dialog's one DialogTitle lives in the sidebar (a
 								    referenced title names the dialog even while hidden);
 								    this is the visible heading on narrow screens. */}
-								<h2 {...stylex.attrs(s.heading)}>Settings</h2>
+								<h2 {...stylex.props(s.heading)}>Settings</h2>
 								<Select
 									items={sections.map((item) => ({
 										value: item.id,
@@ -264,25 +264,25 @@ export default function DialogSidebar() {
 									</SelectContent>
 								</Select>
 							</div>
-							<h3 {...stylex.attrs(s.heading, s.wide)}>{current().label}</h3>
-							<p {...stylex.attrs(s.lead, s.wide)}>{current().description}</p>
+							<h3 {...stylex.props(s.heading, s.wide)}>{current().label}</h3>
+							<p {...stylex.props(s.lead, s.wide)}>{current().description}</p>
 						</div>
 						<ScrollArea styles={s.scroll}>
 							<ScrollAreaViewport styles={s.viewport}>
 								<ScrollAreaContent>
-									<TabsPanel value="general" {...stylex.attrs(s.panel)}>
+									<TabsPanel value="general" {...stylex.props(s.panel)}>
 										<GeneralPanel />
 									</TabsPanel>
-									<TabsPanel value="notifications" {...stylex.attrs(s.panel)}>
+									<TabsPanel value="notifications" {...stylex.props(s.panel)}>
 										<NotificationsPanel />
 									</TabsPanel>
-									<TabsPanel value="appearance" {...stylex.attrs(s.panel)}>
+									<TabsPanel value="appearance" {...stylex.props(s.panel)}>
 										<AppearancePanel />
 									</TabsPanel>
-									<TabsPanel value="security" {...stylex.attrs(s.panel)}>
+									<TabsPanel value="security" {...stylex.props(s.panel)}>
 										<SecurityPanel />
 									</TabsPanel>
-									<TabsPanel value="members" {...stylex.attrs(s.panel)}>
+									<TabsPanel value="members" {...stylex.props(s.panel)}>
 										<MembersPanel />
 									</TabsPanel>
 								</ScrollAreaContent>
@@ -305,12 +305,12 @@ function SettingRow(props: {
 	children: JSX.Element
 }) {
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.rowText)}>
-				<span {...stylex.attrs(s.rowLabel)}>{props.label}</span>
-				<span {...stylex.attrs(s.rowHint)}>{props.description}</span>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.rowText)}>
+				<span {...stylex.props(s.rowLabel)}>{props.label}</span>
+				<span {...stylex.props(s.rowHint)}>{props.description}</span>
 			</div>
-			<div {...stylex.attrs(s.control)}>{props.children}</div>
+			<div {...stylex.props(s.control)}>{props.children}</div>
 		</div>
 	)
 }
@@ -362,7 +362,7 @@ function GeneralPanel() {
 				<FieldLabel>Workspace name</FieldLabel>
 				<FieldControl defaultValue="Acme Inc" placeholder="Acme Inc" />
 			</Field>
-			<div {...stylex.attrs(s.rows)}>
+			<div {...stylex.props(s.rows)}>
 				<SettingRow
 					label="Language"
 					description="Used for the interface and emails."
@@ -401,7 +401,7 @@ function GeneralPanel() {
 
 function NotificationsPanel() {
 	return (
-		<div {...stylex.attrs(s.rows)}>
+		<div {...stylex.props(s.rows)}>
 			<SettingRow
 				label="Daily digest"
 				description="One email each morning with what changed."
@@ -423,7 +423,7 @@ function NotificationsPanel() {
 
 function AppearancePanel() {
 	return (
-		<div {...stylex.attrs(s.rows)}>
+		<div {...stylex.props(s.rows)}>
 			<SettingRow
 				label="Theme"
 				description="Follows the system unless you pick one."
@@ -457,7 +457,7 @@ function AppearancePanel() {
 
 function SecurityPanel() {
 	return (
-		<div {...stylex.attrs(s.rows)}>
+		<div {...stylex.props(s.rows)}>
 			<SettingRow
 				label="Two-factor authentication"
 				description="A code from your authenticator app at sign-in."
@@ -499,7 +499,7 @@ const roles = [
 
 function MembersPanel() {
 	return (
-		<div {...stylex.attrs(s.rows)}>
+		<div {...stylex.props(s.rows)}>
 			<For each={members}>
 				{(member) => (
 					<SettingRow label={member.name} description={member.email}>
@@ -512,7 +512,7 @@ function MembersPanel() {
 					</SettingRow>
 				)}
 			</For>
-			<div {...stylex.attrs(s.invite)}>
+			<div {...stylex.props(s.invite)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary', size: 'compact' })}

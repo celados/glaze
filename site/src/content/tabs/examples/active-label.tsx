@@ -28,7 +28,7 @@ const tabs = [
 
 export default function TabsActiveLabel() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs activeLabel defaultValue="Teamspaces">
 				<TabsList aria-label="Library">
 					<For each={tabs}>
@@ -40,7 +40,7 @@ export default function TabsActiveLabel() {
 				<For each={tabs}>
 					{(tab) => (
 						<TabsPanel value={tab.label}>
-							<p {...stylex.attrs(s.panel)}>{tab.label} content goes here.</p>
+							<p {...stylex.props(s.panel)}>{tab.label} content goes here.</p>
 						</TabsPanel>
 					)}
 				</For>

@@ -9,7 +9,7 @@ const s = stylex.create({
 
 export default function KnockoutWheelBasic() {
 	return (
-		<div {...stylex.attrs(s.full)}>
+		<div {...stylex.props(s.full)}>
 			<KnockoutWheel rounds={ROUNDS} />
 		</div>
 	)

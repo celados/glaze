@@ -35,7 +35,7 @@ const s = stylex.create({
 // tests/button.spec.ts.
 export function ButtonProbe() {
 	return (
-		<div data-testid="button-probe" {...stylex.attrs(s.row)}>
+		<div data-testid="button-probe" {...stylex.props(s.row)}>
 			<button type="button" {...button({ trailingIcon: true })}>
 				Continue
 				<IconArrowRight {...buttonStyle().icon()} />
@@ -67,21 +67,21 @@ export function ButtonMetallicPreview() {
 	return (
 		<div
 			data-testid="button-metallic-preview"
-			{...stylex.attrs(m.metallicPreview)}
+			{...stylex.props(m.metallicPreview)}
 		>
 			<MetallicButton>
 				Continue
-				<IconArrowUpRight aria-hidden="true" {...stylex.attrs(m.iconGlyph)} />
+				<IconArrowUpRight aria-hidden="true" {...stylex.props(m.iconGlyph)} />
 			</MetallicButton>
 			<MetallicButton size="sm">
 				<IconSparkles
 					aria-hidden="true"
-					{...stylex.attrs(m.metallicSmallIcon)}
+					{...stylex.props(m.metallicSmallIcon)}
 				/>
 				Generate
 			</MetallicButton>
 			<MetallicButton size="icon" aria-label="Magic tools">
-				<IconSparkles aria-hidden="true" {...stylex.attrs(m.iconGlyph)} />
+				<IconSparkles aria-hidden="true" {...stylex.props(m.iconGlyph)} />
 			</MetallicButton>
 		</div>
 	)
@@ -91,7 +91,7 @@ export function ButtonMagneticPreview() {
 	return (
 		<div
 			data-testid="button-magnetic-preview"
-			{...stylex.attrs(m.magneticPreview)}
+			{...stylex.props(m.magneticPreview)}
 		>
 			<MagneticButton strength={0.35} trailingIcon>
 				Hover me

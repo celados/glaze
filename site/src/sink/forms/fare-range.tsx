@@ -113,7 +113,7 @@ export default function FareRange() {
 		)
 	return (
 		<Slider
-			{...stylex.attrs(s.root)}
+			{...stylex.props(s.root)}
 			aria-label="Fare per person"
 			value={range()}
 			onValueChange={(value) => {
@@ -130,36 +130,36 @@ export default function FareRange() {
 			}}
 			locale="en-US"
 		>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(s.label)}>Fare per person</span>
-				<SliderValue {...stylex.attrs(s.value)} />
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(s.label)}>Fare per person</span>
+				<SliderValue {...stylex.props(s.value)} />
 			</div>
-			<div {...stylex.attrs(s.hist)} aria-hidden="true">
+			<div {...stylex.props(s.hist)} aria-hidden="true">
 				<For each={fareBuckets}>
 					{(count, index) => (
 						<i
-							{...stylex.attrs(s.bar, s.height(`${(count / peak) * 100}%`))}
+							{...stylex.props(s.bar, s.height(`${(count / peak) * 100}%`))}
 							data-in={inRange(index()) ? '' : undefined}
 						/>
 					)}
 				</For>
 			</div>
-			<SliderControl {...stylex.attrs(s.control)}>
-				<SliderTrack {...stylex.attrs(s.track)}>
-					<SliderIndicator {...stylex.attrs(s.fill)} />
+			<SliderControl {...stylex.props(s.control)}>
+				<SliderTrack {...stylex.props(s.track)}>
+					<SliderIndicator {...stylex.props(s.fill)} />
 					<SliderThumb
 						index={0}
 						aria-label="Lowest fare"
-						{...stylex.attrs(s.thumb)}
+						{...stylex.props(s.thumb)}
 					/>
 					<SliderThumb
 						index={1}
 						aria-label="Highest fare"
-						{...stylex.attrs(s.thumb)}
+						{...stylex.props(s.thumb)}
 					/>
 				</SliderTrack>
 			</SliderControl>
-			<p {...stylex.attrs(s.count)} aria-live="polite">
+			<p {...stylex.props(s.count)} aria-live="polite">
 				{shown()} of {total} flights in range
 			</p>
 		</Slider>

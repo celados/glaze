@@ -6,7 +6,7 @@ const s = stylex.create({ full: { width: '100%' } })
 
 export default function NotFoundStackedExample() {
 	return (
-		<div {...stylex.attrs(s.full)}>
+		<div {...stylex.props(s.full)}>
 			<NotFoundStacked />
 		</div>
 	)

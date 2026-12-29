@@ -12,13 +12,13 @@ const s = stylex.create({
 
 export default function StatusGlyphInline() {
 	return (
-		<p {...stylex.attrs(s.row)}>
+		<p {...stylex.props(s.row)}>
 			<StatusGlyph
 				status="success"
-				strokeClass={stylex.attrs(s.mark).class}
-				{...stylex.attrs(s.glyph)}
+				strokeClass={stylex.props(s.mark).class}
+				{...stylex.props(s.glyph)}
 			/>
-			<span {...stylex.attrs(s.text)}>All checks passed</span>
+			<span {...stylex.props(s.text)}>All checks passed</span>
 		</p>
 	)
 }

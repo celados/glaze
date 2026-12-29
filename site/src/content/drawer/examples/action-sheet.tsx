@@ -42,12 +42,12 @@ export default function DrawerActionSheet() {
 			>
 				Photo options
 			</button>
-			<p {...stylex.attrs(s.log)}>{chose()}</p>
+			<p {...stylex.props(s.log)}>{chose()}</p>
 			<Drawer controller={sheet}>
 				<DrawerBackdrop />
 				<DrawerContent>
 					<DrawerTitle>Beach.jpg</DrawerTitle>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<For each={actions}>
 							{(action) => (
 								<DrawerClose

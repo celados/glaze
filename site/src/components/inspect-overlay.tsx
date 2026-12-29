@@ -540,12 +540,12 @@ export function InspectOverlay(props: {
 
 	return (
 		<>
-			<div data-inspect-ui="" {...stylex.attrs(s.layer, s.rulers)}>
-				<div {...stylex.attrs(s.slideDown)}>
+			<div data-inspect-ui="" {...stylex.props(s.layer, s.rulers)}>
+				<div {...stylex.props(s.slideDown)}>
 					<svg
 						width={size().w}
 						height={RULER_TOP}
-						{...stylex.attrs(s.svg, s.pos(0, capTop(), size().w, RULER_TOP))}
+						{...stylex.props(s.svg, s.pos(0, capTop(), size().w, RULER_TOP))}
 					>
 						<Show when={target()}>
 							{(t) => {
@@ -591,11 +591,11 @@ export function InspectOverlay(props: {
 						</For>
 					</svg>
 				</div>
-				<div {...stylex.attrs(s.slideRight)}>
+				<div {...stylex.props(s.slideRight)}>
 					<svg
 						width={RULER_LEFT}
 						height={size().h}
-						{...stylex.attrs(s.svg, s.pos(capLeft(), 0, RULER_LEFT, size().h))}
+						{...stylex.props(s.svg, s.pos(capLeft(), 0, RULER_LEFT, size().h))}
 					>
 						<Show when={target()}>
 							{(t) => {
@@ -644,11 +644,11 @@ export function InspectOverlay(props: {
 					</svg>
 				</div>
 			</div>
-			<div data-inspect-ui="" {...stylex.attrs(s.layer, s.cross)}>
+			<div data-inspect-ui="" {...stylex.props(s.layer, s.cross)}>
 				<Show when={capture()}>
 					{(c) => (
 						<div
-							{...stylex.attrs(
+							{...stylex.props(
 								s.capture,
 								s.pos(c().left, c().top, c().width, c().height),
 							)}
@@ -661,7 +661,7 @@ export function InspectOverlay(props: {
 					{(t) => (
 						<>
 							<div
-								{...stylex.attrs(
+								{...stylex.props(
 									s.box,
 									s.fill,
 									s.pos(
@@ -675,49 +675,49 @@ export function InspectOverlay(props: {
 							<For each={t().padStrips} keyed={false}>
 								{(p) => (
 									<div
-										{...stylex.attrs(
+										{...stylex.props(
 											s.strip,
 											s.pos(p().left, p().top, p().width, p().height),
 										)}
 									>
-										<span {...stylex.attrs(s.stripLabel)}>{p().label}</span>
+										<span {...stylex.props(s.stripLabel)}>{p().label}</span>
 									</div>
 								)}
 							</For>
 							<For each={t().gapStrips} keyed={false}>
 								{(g) => (
 									<div
-										{...stylex.attrs(
+										{...stylex.props(
 											s.strip,
 											s.gapStrip,
 											s.pos(g().left, g().top, g().width, g().height),
 										)}
 									>
-										<span {...stylex.attrs(s.stripLabel)}>{g().label}</span>
+										<span {...stylex.props(s.stripLabel)}>{g().label}</span>
 									</div>
 								)}
 							</For>
 							<For each={[t().left, t().left + t().width]} keyed={false}>
 								{(x) => (
-									<div {...stylex.attrs(s.guide, s.pos(x(), 0, 1, size().h))} />
+									<div {...stylex.props(s.guide, s.pos(x(), 0, 1, size().h))} />
 								)}
 							</For>
 							<For each={[t().top, t().top + t().height]} keyed={false}>
 								{(y) => (
-									<div {...stylex.attrs(s.guide, s.pos(0, y(), size().w, 1))} />
+									<div {...stylex.props(s.guide, s.pos(0, y(), size().w, 1))} />
 								)}
 							</For>
 						</>
 					)}
 				</Show>
 			</div>
-			<div data-inspect-ui="" {...stylex.attrs(s.readoutLayer)}>
+			<div data-inspect-ui="" {...stylex.props(s.readoutLayer)}>
 				<Show when={target()}>
 					{(t) => {
 						const look = () => tip.content(s.readout, readoutAt(t()))
 						return (
 							<div role="status" class={look().class} style={look().style}>
-								<div {...stylex.attrs(s.strong)}>{t().anchor}</div>
+								<div {...stylex.props(s.strong)}>{t().anchor}</div>
 								<div>{t().meta}</div>
 								<div>
 									padding {t().padding} · margin {t().margin}

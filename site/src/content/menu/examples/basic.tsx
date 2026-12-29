@@ -22,7 +22,7 @@ const items = [
 export default function MenuBasic() {
 	const [selected, setSelected] = createSignal<string | null>('Teamspaces')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Listbox
 				aria-label="Library"
 				deselectable

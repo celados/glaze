@@ -68,7 +68,7 @@ export function ThinkingIndicatorBasicExample() {
 /** Glaze: both density steps pinned side by side. */
 export function ThinkingIndicatorSizesExample() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<ThinkingIndicator size="default" />
 			<ThinkingIndicator size="compact" />
 		</div>
@@ -78,16 +78,16 @@ export function ThinkingIndicatorSizesExample() {
 /** Glaze: a page that is still fetching, with its own words and pace. */
 export function ThinkingIndicatorPageLoadingExample() {
 	return (
-		<section aria-label="Revenue" {...stylex.attrs(s.panel)}>
-			<h3 {...stylex.attrs(s.heading)}>Revenue</h3>
+		<section aria-label="Revenue" {...stylex.props(s.panel)}>
+			<h3 {...stylex.props(s.heading)}>Revenue</h3>
 			<ThinkingIndicator
 				words={['Loading the dashboard', 'Fetching metrics', 'Almost there']}
 				interval={2400}
 				styles={s.flush}
 			/>
-			<div {...stylex.attrs(s.line)} style={{ width: '90%' }} />
-			<div {...stylex.attrs(s.line)} style={{ width: '70%' }} />
-			<div {...stylex.attrs(s.line)} style={{ width: '80%' }} />
+			<div {...stylex.props(s.line)} style={{ width: '90%' }} />
+			<div {...stylex.props(s.line)} style={{ width: '70%' }} />
+			<div {...stylex.props(s.line)} style={{ width: '80%' }} />
 		</section>
 	)
 }
@@ -95,7 +95,7 @@ export function ThinkingIndicatorPageLoadingExample() {
 /** Glaze: one fixed word, text only, announced as written. */
 export function ThinkingIndicatorStaticLabelExample() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ThinkingIndicator words={['Saving changes']} />
 			<ThinkingIndicator
 				words={['Reviewing your direction']}

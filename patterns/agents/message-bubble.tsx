@@ -79,7 +79,7 @@ export function MessageBubble(props: MessageBubbleProps) {
 	}
 	const rest = omit(props, 'variant', 'align', 'animateIn', 'children', 'class')
 	const attrs = () =>
-		stylex.attrs(s.bubbleColumn, isEnd() && s.bubbleColumnUser)
+		stylex.props(s.bubbleColumn, isEnd() && s.bubbleColumnUser)
 	return (
 		<MessageBubbleContext value={context}>
 			<div
@@ -128,7 +128,7 @@ export function MessageBubbleContent(props: MessageBubbleContentProps) {
 	)
 	const rest = omit(props, 'children', 'class', 'ref')
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.bubbleContent,
 			isEnd() && s.bubbleContentUser,
 			contentVariantStyle(),
@@ -147,14 +147,14 @@ export function MessageBubbleContent(props: MessageBubbleContentProps) {
 				<span
 					aria-hidden="true"
 					ref={surface}
-					{...stylex.attrs(
+					{...stylex.props(
 						s.bubbleSurface,
 						isEnd() ? s.bubbleSurfaceEnd : s.bubbleSurfaceStart,
 						surfaceVariantStyle(),
 					)}
 				/>
 			</Show>
-			<div {...stylex.attrs(s.bubbleInner)}>{props.children}</div>
+			<div {...stylex.props(s.bubbleInner)}>{props.children}</div>
 		</div>
 	)
 }
@@ -163,7 +163,7 @@ export function MessageBubbleGroup(props: MessageBubbleGroupProps) {
 	const rest = omit(props, 'spacing', 'children', 'class')
 	const compact = createMemo(() => (props.spacing ?? 'compact') === 'compact')
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.bubbleGroup,
 			compact() ? s.bubbleGroupCompact : s.bubbleGroupDefault,
 		)
@@ -212,14 +212,14 @@ export function MessageBubbleCollapsible(props: MessageBubbleCollapsibleProps) {
 		'children',
 		'class',
 	)
-	const attrs = () => stylex.attrs(s.collapsible)
+	const attrs = () => stylex.props(s.collapsible)
 	const content = () =>
-		stylex.attrs(
+		stylex.props(
 			s.collapsibleContent,
 			closed() ? collapsedStyle() : false,
 			closed() && s.collapsibleMask,
 		)
-	const trigger = () => stylex.attrs(s.collapsibleTrigger)
+	const trigger = () => stylex.props(s.collapsibleTrigger)
 	return (
 		<div
 			data-open={currentOpen() ? '' : undefined}
@@ -248,14 +248,14 @@ export function MessageBubbleCollapsible(props: MessageBubbleCollapsibleProps) {
 				</span>
 				<span
 					aria-hidden="true"
-					{...stylex.attrs(
+					{...stylex.props(
 						s.collapsibleIcon,
 						currentOpen() && s.collapsibleIconOpen,
 					)}
 				>
 					<IconChevronDown
 						aria-hidden="true"
-						{...stylex.attrs(s.collapsibleGlyph)}
+						{...stylex.props(s.collapsibleGlyph)}
 					/>
 				</span>
 			</Button>

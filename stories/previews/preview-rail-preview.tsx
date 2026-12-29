@@ -92,7 +92,7 @@ export const previewRailItems = [
 
 export function PreviewRailPreview() {
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<PreviewRail
 				items={previewRailItems}
 				defaultActiveId="docs"

@@ -106,7 +106,7 @@ function inlineCode(text: string) {
 	return text
 		.split('`')
 		.map((part, i) =>
-			i % 2 === 1 ? <code {...stylex.attrs(s.code)}>{part}</code> : part,
+			i % 2 === 1 ? <code {...stylex.props(s.code)}>{part}</code> : part,
 		)
 }
 
@@ -120,10 +120,10 @@ const NO_INSTALL = /^(start|about|patterns?|pattern-.*)$/
  */
 function PageInstall(props: { entry: PageEntry; page: DocPageData }) {
 	return (
-		<div {...stylex.attrs(s.install)}>
-			<div {...stylex.attrs(s.installText)}>
-				<h2 {...stylex.attrs(s.heading)}>Installation</h2>
-				<p {...stylex.attrs(s.installNote)}>
+		<div {...stylex.props(s.install)}>
+			<div {...stylex.props(s.installText)}>
+				<h2 {...stylex.props(s.heading)}>Installation</h2>
+				<p {...stylex.props(s.installNote)}>
 					One prompt for your coding agent: install command, usage, props.
 				</p>
 			</div>
@@ -151,8 +151,8 @@ export function DocPage(props: {
 }) {
 	const entry = () => pageEntry(props.slug)
 	return (
-		<article {...stylex.attrs(pageHeader.column)}>
-			<div {...stylex.attrs(s.page)}>
+		<article {...stylex.props(pageHeader.column)}>
+			<div {...stylex.props(s.page)}>
 				<Title>{`${entry().title} · Glaze`}</Title>
 				{/* The page as Markdown, for agents (also served here on Accept: text/markdown). */}
 				<Link
@@ -160,21 +160,21 @@ export function DocPage(props: {
 					type="text/markdown"
 					href={`${entry().href}.md`}
 				/>
-				<header {...stylex.attrs(s.header)}>
+				<header {...stylex.props(s.header)}>
 					<PageHeading href={entry().href}>
 						<PageTitle>{entry().title}</PageTitle>
 					</PageHeading>
-					<p {...stylex.attrs(pageHeader.description)}>
+					<p {...stylex.props(pageHeader.description)}>
 						{inlineCode(entry().description)}
 					</p>
 					<Show when={entry().ff || entry().sdk || entry().upstream}>
-						<p {...stylex.attrs(s.sources)}>
+						<p {...stylex.props(s.sources)}>
 							<Show when={entry().ff}>
 								{(ff) => (
 									<a
 										href={ffHref(ff())}
 										rel="external"
-										{...stylex.attrs(s.source)}
+										{...stylex.props(s.source)}
 									>
 										Design: Fluid Functionalism ↗
 									</a>
@@ -185,7 +185,7 @@ export function DocPage(props: {
 									<a
 										href={sdkHref(sdk())}
 										rel="external"
-										{...stylex.attrs(s.source)}
+										{...stylex.props(s.source)}
 									>
 										Behavior: UI SDK ↗
 									</a>
@@ -196,7 +196,7 @@ export function DocPage(props: {
 									<a
 										href={upstream().href}
 										rel="external"
-										{...stylex.attrs(s.source)}
+										{...stylex.props(s.source)}
 									>
 										Derived from {upstream().name} ↗
 									</a>
@@ -213,8 +213,8 @@ export function DocPage(props: {
 				</Show>
 				<For each={props.page.sections}>
 					{(section) => (
-						<section id={sectionId(section.title)} {...stylex.attrs(s.section)}>
-							<h2 {...stylex.attrs(s.heading, s.sectionTitle)}>
+						<section id={sectionId(section.title)} {...stylex.props(s.section)}>
+							<h2 {...stylex.props(s.heading, s.sectionTitle)}>
 								{section.title}
 							</h2>
 							<Show when={section.text}>
@@ -231,8 +231,8 @@ export function DocPage(props: {
 				</For>
 				<Show when={props.page.design}>
 					{(design) => (
-						<section id="design-details" {...stylex.attrs(s.section)}>
-							<h2 {...stylex.attrs(s.heading, s.sectionTitle)}>
+						<section id="design-details" {...stylex.props(s.section)}>
+							<h2 {...stylex.props(s.heading, s.sectionTitle)}>
 								Design details
 							</h2>
 							<Prose text={design()} />
@@ -241,16 +241,16 @@ export function DocPage(props: {
 				</Show>
 				<Show when={props.page.source}>
 					{(source) => (
-						<section id="source" {...stylex.attrs(s.section)}>
-							<h2 {...stylex.attrs(s.heading, s.sectionTitle)}>Source</h2>
+						<section id="source" {...stylex.props(s.section)}>
+							<h2 {...stylex.props(s.heading, s.sectionTitle)}>Source</h2>
 							<PatternSourceView source={source()} />
 						</section>
 					)}
 				</Show>
 				<Show when={props.page.api}>
 					{(api) => (
-						<section id="api-reference" {...stylex.attrs(s.section)}>
-							<h2 {...stylex.attrs(s.heading, s.sectionTitle)}>
+						<section id="api-reference" {...stylex.props(s.section)}>
+							<h2 {...stylex.props(s.heading, s.sectionTitle)}>
 								API reference
 							</h2>
 							<ApiTable parts={api()} />

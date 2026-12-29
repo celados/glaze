@@ -62,8 +62,8 @@ const trace: WaterfallData = [
 export default function WaterfallNested() {
 	const spans = createWaterfallController()
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}

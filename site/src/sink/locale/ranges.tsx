@@ -209,13 +209,13 @@ export default function Ranges() {
 	})
 
 	return (
-		<div {...stylex.attrs(s.ranges)}>
+		<div {...stylex.props(s.ranges)}>
 			<LocaleSwitch
 				locales={rangeLocales}
 				value={locale()}
 				onChange={setLocale}
 			/>
-			<div role="group" aria-label="Out of office" {...stylex.attrs(s.chips)}>
+			<div role="group" aria-label="Out of office" {...stylex.props(s.chips)}>
 				<For each={presets}>
 					{(entry) => (
 						<Toggle
@@ -227,8 +227,8 @@ export default function Ranges() {
 					)}
 				</For>
 			</div>
-			<div aria-live="polite" {...stylex.attrs(s.out)}>
-				<p dir={rtl() ? 'rtl' : undefined} {...stylex.attrs(s.dates)}>
+			<div aria-live="polite" {...stylex.props(s.out)}>
+				<p dir={rtl() ? 'rtl' : undefined} {...stylex.props(s.dates)}>
 					{span()
 						? formatDateRange(span()!.start, span()!.end, locale(), {
 								weekday: 'short',
@@ -237,7 +237,7 @@ export default function Ranges() {
 							})
 						: ' '}
 				</p>
-				<p {...stylex.attrs(s.meta)}>
+				<p {...stylex.props(s.meta)}>
 					{span()
 						? [
 								`${daysBetween(span()!.start, span()!.end) + 1} days`,
@@ -254,10 +254,10 @@ export default function Ranges() {
 			<div
 				dir={rtl() ? 'rtl' : 'ltr'}
 				aria-hidden="true"
-				{...stylex.attrs(s.month)}
+				{...stylex.props(s.month)}
 			>
 				<For each={weekdayNames(locale(), 'narrow', first())}>
-					{(name) => <span {...stylex.attrs(s.weekday)}>{name}</span>}
+					{(name) => <span {...stylex.props(s.weekday)}>{name}</span>}
 				</For>
 				<For each={days()} keyed={(cell) => cell.day}>
 					{(cell) => (
@@ -268,7 +268,7 @@ export default function Ranges() {
 							data-today={cell().today ? '' : undefined}
 							data-cap-start={cell().capStart ? '' : undefined}
 							data-cap-end={cell().capEnd ? '' : undefined}
-							{...stylex.attrs(s.day, s.cap)}
+							{...stylex.props(s.day, s.cap)}
 						>
 							{formatDate(cell().day, locale(), { day: 'numeric' })}
 						</span>

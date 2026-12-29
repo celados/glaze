@@ -44,7 +44,7 @@ export default function TodoListBasic() {
 		return () => clearTimeout(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<TodoList items={itemsAt(step())} title="Implementation plan" />
 		</div>
 	)

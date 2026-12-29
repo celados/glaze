@@ -50,7 +50,7 @@ export default function AutocompleteAsync() {
 		minLength: 1,
 	})
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Autocomplete
 				items={results.items}
 				defaultValue="dia"

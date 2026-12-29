@@ -81,7 +81,7 @@ function TeamMark(props: {
 				cx={props.node.x}
 				cy={props.node.y}
 				r={props.node.r}
-				{...stylex.attrs(s.card)}
+				{...stylex.props(s.card)}
 			/>
 			<g data-wheel-ink data-dimmed={props.dimmed ? 'true' : 'false'}>
 				<Show
@@ -95,7 +95,7 @@ function TeamMark(props: {
 									y={props.node.y - props.node.r * 0.7}
 									width={props.node.r * 1.4}
 									height={props.node.r * 1.4}
-									{...stylex.attrs(s.shield)}
+									{...stylex.props(s.shield)}
 								/>
 							}
 						>
@@ -105,7 +105,7 @@ function TeamMark(props: {
 								text-anchor="middle"
 								dominant-baseline="central"
 								font-size={String(Math.max(props.node.r * 0.8, INITIALS_MIN))}
-								{...stylex.attrs(s.initials)}
+								{...stylex.props(s.initials)}
 							>
 								{initials(props.node.team!.name)}
 							</text>
@@ -133,7 +133,7 @@ function TeamMark(props: {
 				r={props.node.r}
 				fill="none"
 				stroke-width={props.lit ? 2 : 1}
-				{...stylex.attrs(props.lit ? s.lit : s.stroke)}
+				{...stylex.props(props.lit ? s.lit : s.stroke)}
 			/>
 		</>
 	)
@@ -154,7 +154,7 @@ function Anchor(props: {
 		hover = createHoverGesture()
 	return (
 		<div
-			{...stylex.attrs(
+			{...stylex.props(
 				s.hitWrapper,
 				s.box(
 					pct(props.node.x - props.node.r),
@@ -195,7 +195,7 @@ function Anchor(props: {
 						props.onToggle(props.node.id)
 						if (gesture.state) event.currentTarget.blur()
 					}}
-					{...stylex.attrs(s.hit)}
+					{...stylex.props(s.hit)}
 				/>
 				<TooltipContent side="top" styles={s.tooltip}>
 					{props.caption}
@@ -301,12 +301,12 @@ export function KnockoutWheel(props: KnockoutWheelProps) {
 		<ScrollArea data-knockout-wheel styles={s.root} class={props.class}>
 			<ScrollAreaViewport styles={s.viewport}>
 				<ScrollAreaContent>
-					<div ref={ref} {...stylex.attrs(s.stage)}>
+					<div ref={ref} {...stylex.props(s.stage)}>
 						<svg
 							viewBox={`0 0 ${SIZE} ${SIZE}`}
 							role="img"
 							aria-label={`Tournament wheel${layout().champion ? `, won by ${layout().champion!.name}` : ''}`}
-							{...stylex.attrs(s.svg)}
+							{...stylex.props(s.svg)}
 						>
 							<defs>
 								<radialGradient id={`${uid}-glow`}>
@@ -346,7 +346,7 @@ export function KnockoutWheel(props: KnockoutWheelProps) {
 												data-depth={link().depth}
 												d={link().d}
 												fill="none"
-												{...stylex.attrs(s.link)}
+												{...stylex.props(s.link)}
 											/>
 										)
 									}}
@@ -368,7 +368,7 @@ export function KnockoutWheel(props: KnockoutWheelProps) {
 												<g
 													transform={`translate(${CENTER - TROPHY_SIZE / 2}, ${CENTER - HUB_R - TROPHY_GAP - TROPHY_SIZE})`}
 												>
-													<path d={TROPHY_PATH} {...stylex.attrs(s.trophy)} />
+													<path d={TROPHY_PATH} {...stylex.props(s.trophy)} />
 												</g>
 											</Show>
 											<TeamMark
@@ -405,7 +405,7 @@ export function KnockoutWheel(props: KnockoutWheelProps) {
 							<p
 								ref={captionRef}
 								data-wheel-caption
-								{...stylex.attrs(
+								{...stylex.props(
 									s.tapped,
 									tapped()!.y > CENTER ? s.above : s.below,
 									s.anchor(
@@ -421,7 +421,7 @@ export function KnockoutWheel(props: KnockoutWheelProps) {
 							</p>
 						</Show>
 					</div>
-					<div {...stylex.attrs(s.sr)}>
+					<div {...stylex.props(s.sr)}>
 						<For each={visible().slice().reverse()}>
 							{(round) => (
 								<ul aria-label={round.name}>

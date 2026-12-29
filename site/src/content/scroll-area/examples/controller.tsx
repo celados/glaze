@@ -33,8 +33,8 @@ export default function ScrollAreaControlled() {
 	const scroller = createScrollAreaController()
 	const [atEnd, setAtEnd] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -58,9 +58,9 @@ export default function ScrollAreaControlled() {
 					onScroll={() => setAtEnd(scroller.isAtEnd())}
 				>
 					<ScrollAreaContent>
-						<ul {...stylex.attrs(s.rows)}>
+						<ul {...stylex.props(s.rows)}>
 							<For each={rows}>
-								{(row) => <li {...stylex.attrs(s.item)}>{row}</li>}
+								{(row) => <li {...stylex.props(s.item)}>{row}</li>}
 							</For>
 						</ul>
 					</ScrollAreaContent>

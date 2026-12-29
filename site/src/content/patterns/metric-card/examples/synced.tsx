@@ -27,7 +27,7 @@ export default function MetricCardSynced() {
 	// One hovered day for all three cards.
 	const [day, setDay] = createSignal<number | null>(null)
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<MetricCard
 				label="Revenue"
 				data={series(1, 4200, 40)}

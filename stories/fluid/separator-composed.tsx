@@ -15,7 +15,7 @@ const s = stylex.create({
 export function SeparatorComposed() {
 	const look = separatorStyle()
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<span>Composed</span>
 			<Separator data-testid="composed" {...look.root()} />
 			<span>Pre-bound</span>

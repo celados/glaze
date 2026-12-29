@@ -19,7 +19,7 @@ export default function ActionSwapBlur() {
 	const [theme, setTheme] = createSignal('light')
 	const [cta, setCta] = createSignal('idle')
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<ActionSwapBlurButton
 				items={[
 					{ id: 'idle', label: 'Copy' },

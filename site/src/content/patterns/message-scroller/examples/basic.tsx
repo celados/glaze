@@ -63,16 +63,16 @@ export default function MessageScrollerBasic() {
 			),
 		)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<MessageScroller
-				{...stylex.attrs(s.scroller)}
+				{...stylex.props(s.scroller)}
 				jumpToLatest
-				contentClassName={stylex.attrs(s.transcript).class}
+				partStyles={{ content: s.transcript }}
 			>
 				<For each={turns()} keyed={(turn) => turn.id}>
 					{(turn) => (
 						<div
-							{...stylex.attrs(
+							{...stylex.props(
 								s.message,
 								turn().from === 'user' ? s.user : s.assistant,
 							)}
@@ -82,7 +82,7 @@ export default function MessageScrollerBasic() {
 					)}
 				</For>
 			</MessageScroller>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					onClick={send}

@@ -111,7 +111,7 @@ const s = stylex.create({
 export default function Board() {
 	let root: HTMLElement | undefined
 	return (
-		<BoardParts.Root ref={(el) => (root = el)} {...stylex.attrs(s.board)}>
+		<BoardParts.Root ref={(el) => (root = el)} {...stylex.props(s.board)}>
 			{(state) => {
 				createFlip(
 					() => root,
@@ -120,26 +120,26 @@ export default function Board() {
 				return (
 					<For each={Object.keys(COLUMNS)}>
 						{(list) => (
-							<section {...stylex.attrs(s.col)}>
-								<header {...stylex.attrs(s.head)}>
+							<section {...stylex.props(s.col)}>
+								<header {...stylex.props(s.head)}>
 									<span>{COLUMNS[list]}</span>
-									<span {...stylex.attrs(s.count)}>
+									<span {...stylex.props(s.count)}>
 										{state.lists[list]?.length ?? 0}
 									</span>
 								</header>
-								<BoardParts.Column value={list} {...stylex.attrs(s.list)}>
+								<BoardParts.Column value={list} {...stylex.props(s.list)}>
 									<For each={state.lists[list] ?? []}>
 										{(key) => (
-											<BoardParts.Card value={key} {...stylex.attrs(s.card)}>
+											<BoardParts.Card value={key} {...stylex.props(s.card)}>
 												<IconGripVertical
 													size={14}
 													aria-hidden="true"
-													{...stylex.attrs(s.grip)}
+													{...stylex.props(s.grip)}
 												/>
-												<span {...stylex.attrs(s.title)}>
+												<span {...stylex.props(s.title)}>
 													{CARDS[key]!.title}
 												</span>
-												<span {...stylex.attrs(s.tag)}>{CARDS[key]!.tag}</span>
+												<span {...stylex.props(s.tag)}>{CARDS[key]!.tag}</span>
 											</BoardParts.Card>
 										)}
 									</For>

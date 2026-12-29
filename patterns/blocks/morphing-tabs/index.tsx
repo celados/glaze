@@ -155,7 +155,7 @@ export function MorphingTabs(props: MorphingTabsProps) {
 				}}
 				data-slot="morphing-tabs"
 				class={[
-					stylex.attrs(s.root).class,
+					stylex.props(s.root).class,
 					props.class,
 					props.classNames?.root,
 				]}
@@ -164,11 +164,11 @@ export function MorphingTabs(props: MorphingTabsProps) {
 					data-morph-rail
 					role="tablist"
 					aria-label={props.ariaLabel ?? 'Tabs'}
-					class={[stylex.attrs(s.rail).class, props.classNames?.rail]}
+					class={[stylex.props(s.rail).class, props.classNames?.rail]}
 				>
 					<svg
 						aria-hidden="true"
-						class={[stylex.attrs(s.surface).class, props.classNames?.activeTab]}
+						class={[stylex.props(s.surface).class, props.classNames?.activeTab]}
 					>
 						<path data-morph-path />
 					</svg>
@@ -176,13 +176,13 @@ export function MorphingTabs(props: MorphingTabsProps) {
 						{(item) => (
 							<div
 								data-morph-tab={item().id}
-								class={stylex.attrs(s.tab, item().disabled && s.disabled).class}
+								class={stylex.props(s.tab, item().disabled && s.disabled).class}
 							>
 								<span
 									data-morph-inactive
 									hidden={active() === item().id}
 									aria-hidden="true"
-									{...stylex.attrs(s.inactiveBackdrop)}
+									{...stylex.props(s.inactiveBackdrop)}
 								/>
 								<button
 									type="button"
@@ -196,7 +196,7 @@ export function MorphingTabs(props: MorphingTabsProps) {
 									onClick={() => select(item().id)}
 									onKeyDown={(event) => keyboard(event, item().id)}
 									class={[
-										stylex.attrs(
+										stylex.props(
 											s.button,
 											active() === item().id ? s.active : null,
 										).class,
@@ -206,7 +206,7 @@ export function MorphingTabs(props: MorphingTabsProps) {
 									<Show when={item().icon}>
 										<span
 											class={[
-												stylex.attrs(s.icon).class,
+												stylex.props(s.icon).class,
 												props.classNames?.icon,
 											]}
 										>
@@ -215,7 +215,7 @@ export function MorphingTabs(props: MorphingTabsProps) {
 									</Show>
 									<span
 										class={[
-											stylex.attrs(s.label).class,
+											stylex.props(s.label).class,
 											props.classNames?.label,
 										]}
 									>
@@ -233,7 +233,7 @@ export function MorphingTabs(props: MorphingTabsProps) {
 											props.onClose?.(item().id)
 										}}
 										class={[
-											stylex.attrs(
+											stylex.props(
 												s.close,
 												active() === item().id ? s.activeClose : null,
 											).class,
@@ -249,7 +249,7 @@ export function MorphingTabs(props: MorphingTabsProps) {
 				</div>
 				<div
 					data-morph-content
-					class={[stylex.attrs(s.content).class, props.classNames?.content]}
+					class={[stylex.props(s.content).class, props.classNames?.content]}
 				>
 					<For each={items()} keyed={(item) => item.id}>
 						{(item) => (
@@ -261,7 +261,7 @@ export function MorphingTabs(props: MorphingTabsProps) {
 								tabindex={0}
 								hidden={active() !== item().id}
 								class={
-									stylex.attrs(
+									stylex.props(
 										s.panel,
 										active() !== item().id ? s.hidden : null,
 									).class

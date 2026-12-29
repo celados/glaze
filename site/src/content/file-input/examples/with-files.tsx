@@ -8,7 +8,7 @@ const sample = (name: string, bytes: number, type: string) =>
 
 export default function FileInputWithFiles() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FileInput
 				multiple
 				defaultValue={[

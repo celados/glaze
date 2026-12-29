@@ -49,7 +49,7 @@ export default function DialogWidths() {
 					<DialogContent width={item.width}>
 						<DialogTitle>{item.label} dialog</DialogTitle>
 						<DialogDescription>{item.text}</DialogDescription>
-						<div {...stylex.attrs(s.footer)}>
+						<div {...stylex.props(s.footer)}>
 							<DialogClose
 								render={(props) => (
 									<button {...props} {...button({ variant: 'ghost' })}>

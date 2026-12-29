@@ -132,9 +132,9 @@ export default function ChatAppBasic() {
 				</SidebarContent>
 			</Sidebar>
 			<SidebarInset styles={s.inset}>
-				<header {...stylex.attrs(s.header)}>
+				<header {...stylex.props(s.header)}>
 					<SidebarTrigger />
-					<p {...stylex.attrs(s.title)}>Release notes</p>
+					<p {...stylex.props(s.title)}>Release notes</p>
 				</header>
 				<MessageScroller
 					busy={streaming()}
@@ -179,7 +179,7 @@ export default function ChatAppBasic() {
 						</For>
 					</MessageGroup>
 				</MessageScroller>
-				<div {...stylex.attrs(s.composer)}>
+				<div {...stylex.props(s.composer)}>
 					<InputMessage
 						placeholder="Ask the agent…"
 						minRows={1}

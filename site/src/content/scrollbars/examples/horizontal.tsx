@@ -48,7 +48,7 @@ export default function ScrollbarsHorizontal() {
 			<ScrollAreaViewport role="region" aria-label="Months" fade="horizontal">
 				{/* With a horizontal scrollbar the content grows as wide as it needs. */}
 				<ScrollAreaContent>
-					<div {...stylex.attrs(s.months)}>
+					<div {...stylex.props(s.months)}>
 						<For each={months}>
 							{(month) => <span {...text({}, s.month)}>{month}</span>}
 						</For>

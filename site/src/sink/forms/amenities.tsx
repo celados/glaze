@@ -46,7 +46,7 @@ export default function Amenities() {
 			),
 		)
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<Field>
 				<FieldLabel>Hotel amenities</FieldLabel>
 				<Select
@@ -60,8 +60,8 @@ export default function Amenities() {
 					<SelectContent />
 				</Select>
 			</Field>
-			<p {...stylex.attrs(s.count)}>
-				<strong {...stylex.attrs(s.strong)}>{count()}</strong> stays in Kyoto
+			<p {...stylex.props(s.count)}>
+				<strong {...stylex.props(s.strong)}>{count()}</strong> stays in Kyoto
 				match
 			</p>
 		</div>

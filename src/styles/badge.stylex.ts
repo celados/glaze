@@ -9,9 +9,7 @@ import { brand, colors, font, shape, size } from './tokens.stylex'
 // on the caption role (12/16, compact 11/14).
 //
 // Per-instance values go through a defineVars variable (brand.primary) set by
-// the instance, never a dynamic style with a camelCase property:
-// stylex.attrs() kebab-cases that style's inline variable, so the emitted rule
-// never reads it.
+// the instance, so every part of the badge reads the same color.
 export const badgeStyles = stylex.create({
 	root: {
 		boxSizing: 'border-box',

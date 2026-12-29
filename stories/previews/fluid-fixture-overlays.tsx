@@ -33,7 +33,7 @@ const tallLines = Array.from(
 function PopoverCase(props: { mode: string }) {
 	return (
 		<div
-			{...stylex.attrs(
+			{...stylex.props(
 				o.popoverStage,
 				props.mode === 'top' && o.popoverStageTop,
 			)}
@@ -67,7 +67,7 @@ function PopoverCase(props: { mode: string }) {
 					<Show when={props.mode === 'tall'}>
 						<For each={tallLines}>{(line) => <p data-tall-line>{line}</p>}</For>
 					</Show>
-					<div {...stylex.attrs(o.popoverActions)}>
+					<div {...stylex.props(o.popoverActions)}>
 						<PopoverClose
 							render={(close) => (
 								<button
@@ -93,16 +93,16 @@ function PopoverCase(props: { mode: string }) {
 
 function SpinnerCase() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(o.spinners)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(o.spinners)}>
 				<Spinner />
 				<Spinner size={24} />
 				<Spinner size={16} label="Saving" />
-				<span {...stylex.attrs(o.muted)}>
+				<span {...stylex.props(o.muted)}>
 					<Spinner size={20} label={false} />
 				</span>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="button" aria-busy="true" disabled={true} {...button()}>
 					Save
 				</button>

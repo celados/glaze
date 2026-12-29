@@ -1,6 +1,5 @@
 import { IconChevronRight } from '@celados/glaze/icons'
 import { collapsibleStyle } from '@celados/glaze/stylex/collapsible'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 import {
 	Collapsible,
@@ -44,9 +43,7 @@ function ComposedCollapsible(props: { name: string }) {
 			</CollapsibleTrigger>
 			<CollapsiblePanel {...c.panel()}>
 				<div {...c.body()}>
-					<p {...toSolid(stylex.props(s.text))}>
-						{props.name}: three steps ran.
-					</p>
+					<p {...stylex.props(s.text)}>{props.name}: three steps ran.</p>
 				</div>
 			</CollapsiblePanel>
 		</Collapsible>
@@ -58,7 +55,7 @@ function PreBoundCollapsible(props: { name: string }) {
 		<GlazeCollapsible>
 			<GlazeCollapsibleTrigger label={`${props.name} details`} />
 			<GlazeCollapsiblePanel>
-				<p {...toSolid(stylex.props(s.text))}>{props.name}: three steps ran.</p>
+				<p {...stylex.props(s.text)}>{props.name}: three steps ran.</p>
 			</GlazeCollapsiblePanel>
 		</GlazeCollapsible>
 	)
@@ -66,7 +63,7 @@ function PreBoundCollapsible(props: { name: string }) {
 
 export function CollapsibleComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<ComposedCollapsible name="Composed" />
 			<PreBoundCollapsible name="Pre-bound" />
 		</div>

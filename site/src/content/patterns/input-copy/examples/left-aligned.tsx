@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function LeftAligned() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<InputCopy
 				align="left"
 				value="npx shadcn@latest add https://www.fluidfunctionalism.com/r/input-copy.json"

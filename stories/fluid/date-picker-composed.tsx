@@ -54,7 +54,7 @@ export function DatePickerComposed() {
 	const sa = scrollAreaStyle()
 	const [box, setBox] = createSignal<HTMLElement>()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<DatePicker
 				locale="en-US"
 				today="2026-10-16"

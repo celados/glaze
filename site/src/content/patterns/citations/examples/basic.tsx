@@ -40,8 +40,8 @@ const sources: CitationItem[] = [
 
 export default function CitationsBasic() {
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.answer)}>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.answer)}>
 				Keep the list’s state in one signal and derive the rest{' '}
 				<Citation citationId="solid" index={1} idPrefix="answer-source" />, give
 				the disclosure a real button with <code>aria-expanded</code>{' '}

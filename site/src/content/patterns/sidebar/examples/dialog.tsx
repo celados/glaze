@@ -147,16 +147,16 @@ function SettingRow(props: {
 	children: JSX.Element
 }) {
 	return (
-		<div {...stylex.attrs(dialog.settingRow)}>
-			<div {...stylex.attrs(dialog.settingText)}>
-				<span {...stylex.attrs(dialog.settingLabel)}>{props.label}</span>
+		<div {...stylex.props(dialog.settingRow)}>
+			<div {...stylex.props(dialog.settingText)}>
+				<span {...stylex.props(dialog.settingLabel)}>{props.label}</span>
 				<Show when={props.description}>
-					<span {...stylex.attrs(dialog.settingDescription)}>
+					<span {...stylex.props(dialog.settingDescription)}>
 						{props.description}
 					</span>
 				</Show>
 			</div>
-			<div {...stylex.attrs(dialog.settingControl)}>{props.children}</div>
+			<div {...stylex.props(dialog.settingControl)}>{props.children}</div>
 		</div>
 	)
 }
@@ -231,7 +231,7 @@ function SectionPanel(props: { id: string }) {
 							/>
 						</Field>
 					</FieldGroup>
-					<div {...stylex.attrs(dialog.list)}>
+					<div {...stylex.props(dialog.list)}>
 						<SettingRow
 							label="Language"
 							description="Used for the interface and emails."
@@ -258,7 +258,7 @@ function SectionPanel(props: { id: string }) {
 				</>
 			}
 		>
-			<div {...stylex.attrs(dialog.list)}>
+			<div {...stylex.props(dialog.list)}>
 				<Show when={props.id === 'notifications'}>
 					<SwitchRow
 						label="Daily digest"
@@ -349,7 +349,7 @@ function SectionPanel(props: { id: string }) {
 							</SettingRow>
 						)}
 					</For>
-					<div {...stylex.attrs(dialog.inviteRow)}>
+					<div {...stylex.props(dialog.inviteRow)}>
 						<Button variant="secondary" size="compact" label="Invite people" />
 					</div>
 				</Show>
@@ -385,10 +385,10 @@ function SettingsDialog(props: {
 				>
 					<Sidebar collapsible="none" styles={dialog.nav}>
 						<SidebarHeader styles={dialog.navHeader}>
-							<DialogTitle {...stylex.attrs(dialog.title)}>
+							<DialogTitle {...stylex.props(dialog.title)}>
 								Settings
 							</DialogTitle>
-							<DialogDescription {...stylex.attrs(dialog.srOnly)}>
+							<DialogDescription {...stylex.props(dialog.srOnly)}>
 								Workspace and account settings.
 							</DialogDescription>
 						</SidebarHeader>
@@ -414,11 +414,11 @@ function SettingsDialog(props: {
 							</SidebarGroup>
 						</SidebarContent>
 					</Sidebar>
-					<div {...stylex.attrs(dialog.main)}>
+					<div {...stylex.props(dialog.main)}>
 						{/* Panel header: clear of the dialog's close button. */}
-						<div {...stylex.attrs(dialog.panelHead)}>
-							<div {...stylex.attrs(dialog.mobileOnly)}>
-								<h2 {...stylex.attrs(dialog.mobileTitle)}>Settings</h2>
+						<div {...stylex.props(dialog.panelHead)}>
+							<div {...stylex.props(dialog.mobileOnly)}>
+								<h2 {...stylex.props(dialog.mobileTitle)}>Settings</h2>
 								<Select
 									placeholder="Section"
 									items={sidebarSettings.sections.map((item) => ({
@@ -442,17 +442,17 @@ function SettingsDialog(props: {
 									</SelectContent>
 								</Select>
 							</div>
-							<h3 {...stylex.attrs(dialog.heading, dialog.wideOnly)}>
+							<h3 {...stylex.props(dialog.heading, dialog.wideOnly)}>
 								{current().label}
 							</h3>
-							<p {...stylex.attrs(dialog.subheading, dialog.wideOnly)}>
+							<p {...stylex.props(dialog.subheading, dialog.wideOnly)}>
 								{current().description}
 							</p>
 						</div>
 						<ScrollArea styles={dialog.scroll}>
 							<ScrollAreaViewport>
 								<ScrollAreaContent styles={dialog.scrollContent}>
-									<div {...stylex.attrs(dialog.panel)}>
+									<div {...stylex.props(dialog.panel)}>
 										<SectionPanel id={current().id} />
 									</div>
 								</ScrollAreaContent>

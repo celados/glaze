@@ -8,7 +8,6 @@ import type { StyleArg } from './compose'
 import { dragSourceMarker } from '../styles/dnd-vars.stylex'
 import { dndStyles as s } from '../styles/dnd.stylex'
 import { buttonStyleList, type ButtonStyle } from './button'
-import { toSolid } from './compose'
 
 // The drag-and-drop visuals: ordered StyleX styles and their style functions.
 // Glaze only draws. Which element is
@@ -220,7 +219,7 @@ export const dndStyleList = {
 export const dropIndicator = (
 	options: DropIndicatorOptions,
 	...styles: StyleArg[]
-) => toSolid(stylex.props(dropIndicatorStyleList(options, styles)))
+) => stylex.props(dropIndicatorStyleList(options, styles))
 
 /**
  * The outline drawn around an item for a `combine` drop (make it a child), for
@@ -230,7 +229,7 @@ export const dropIndicator = (
 export const dropOutline = (
 	options?: DropOutlineOptions,
 	...styles: StyleArg[]
-) => toSolid(stylex.props(dropOutlineStyleList(options, styles)))
+) => stylex.props(dropOutlineStyleList(options, styles))
 
 /**
  * An area that accepts drops (a column, a tree level). Your own styles go in
@@ -241,7 +240,7 @@ export const dropOutline = (
 export const dropTarget = (
 	options?: DropTargetOptions,
 	...styles: StyleArg[]
-) => toSolid(stylex.props(dropTargetStyleList(options, styles)))
+) => stylex.props(dropTargetStyleList(options, styles))
 
 /**
  * A draggable item, in place: the grab cursor and, while dragging, 40% opacity.
@@ -252,7 +251,7 @@ export const dropTarget = (
 export const dragSource = (
 	options?: DragSourceOptions,
 	...styles: StyleArg[]
-) => toSolid(stylex.props(dragSourceStyleList(options, styles)))
+) => stylex.props(dragSourceStyleList(options, styles))
 
 /**
  * The custom drag preview, rendered into the container that the library's
@@ -261,7 +260,7 @@ export const dragSource = (
 export const dragPreview = (
 	options?: DragPreviewOptions,
 	...styles: StyleArg[]
-) => toSolid(stylex.props(dragPreviewStyleList(options, styles)))
+) => stylex.props(dragPreviewStyleList(options, styles))
 
 /**
  * The drag handle: a compact ghost `button()` square with the grab cursor. Put
@@ -272,4 +271,4 @@ export const dragPreview = (
 export const dragHandle = (
 	options?: DragHandleOptions,
 	...styles: ButtonStyle[]
-) => toSolid(stylex.props(dragHandleStyleList(options, styles)))
+) => stylex.props(dragHandleStyleList(options, styles))

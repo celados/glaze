@@ -9,7 +9,7 @@ export default function CandlestickChartLegend() {
 	const [hovered, setHovered] = createSignal<number | null>(null)
 	const rising = data.filter((d) => d.close >= d.open).length
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<CandlestickChart
 				data={data}
 				candlestick={{ fadedOpacity: 0.25 }}

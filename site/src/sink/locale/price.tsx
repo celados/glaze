@@ -129,17 +129,17 @@ export default function Price() {
 		)
 	}
 	return (
-		<div {...stylex.attrs(s.price)}>
+		<div {...stylex.props(s.price)}>
 			<LocaleSwitch
 				locales={prices.map((entry) => entry.locale)}
 				value={locale()}
 				onChange={setLocale}
 			/>
-			<div {...stylex.attrs(s.card)}>
-				<p {...stylex.attrs(s.room)}>Ocean suite</p>
+			<div {...stylex.props(s.card)}>
+				<p {...stylex.props(s.room)}>Ocean suite</p>
 				<p
 					aria-label={formatNumber(price().night, locale(), format())}
-					{...stylex.attrs(s.amount)}
+					{...stylex.props(s.amount)}
 				>
 					<For each={parts()}>
 						{(part) => (
@@ -147,17 +147,17 @@ export default function Price() {
 								aria-hidden="true"
 								data-part={part.type}
 								data-small={part.small ? '' : undefined}
-								{...stylex.attrs(s.part)}
+								{...stylex.props(s.part)}
 							>
 								{part.value}
 							</span>
 						)}
 					</For>
-					<span {...stylex.attrs(s.per)}>/ night</span>
+					<span {...stylex.props(s.per)}>/ night</span>
 				</p>
-				<p {...stylex.attrs(s.range)}>
+				<p {...stylex.props(s.range)}>
 					Other rooms{' '}
-					<strong {...stylex.attrs(s.strong)}>
+					<strong {...stylex.props(s.strong)}>
 						{formatNumberRange(price().low, price().high, locale(), {
 							...format(),
 							maximumFractionDigits: 0,

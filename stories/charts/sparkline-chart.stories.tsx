@@ -105,9 +105,9 @@ export const Overview: Story = {
 					/>
 				}
 			>
-				<div {...stylex.attrs(s.grid3)}>
-					<div {...stylex.attrs(s.column)}>
-						<span {...stylex.attrs(s.caption)}>Area (Revenue)</span>
+				<div {...stylex.props(s.grid3)}>
+					<div {...stylex.props(s.column)}>
+						<span {...stylex.props(s.caption)}>Area (Revenue)</span>
 						<SparklineChart
 							ariaLabel="Revenue"
 							kind="area"
@@ -117,8 +117,8 @@ export const Overview: Story = {
 							yDomain={[2800, 6200]}
 						/>
 					</div>
-					<div {...stylex.attrs(s.column)}>
-						<span {...stylex.attrs(s.caption)}>Line + End Dot (Visitors)</span>
+					<div {...stylex.props(s.column)}>
+						<span {...stylex.props(s.caption)}>Line + End Dot (Visitors)</span>
 						<SparklineChart
 							ariaLabel="Visitors"
 							kind="line"
@@ -129,8 +129,8 @@ export const Overview: Story = {
 							yDomain={[1200, 2900]}
 						/>
 					</div>
-					<div {...stylex.attrs(s.column)}>
-						<span {...stylex.attrs(s.caption)}>Bar (Orders)</span>
+					<div {...stylex.props(s.column)}>
+						<span {...stylex.props(s.caption)}>Bar (Orders)</span>
 						<SparklineChart
 							ariaLabel="Orders"
 							kind="bar"
@@ -162,11 +162,11 @@ export const CrosshairStyles: Story = {
 				title="Crosshair Variants"
 				subtitle="Hover or focus each sparkline to compare vertical guide styles."
 			>
-				<div {...stylex.attrs(s.grid2)}>
+				<div {...stylex.props(s.grid2)}>
 					<For each={styles}>
 						{(item) => (
-							<div {...stylex.attrs(s.column)}>
-								<span {...stylex.attrs(s.caption)}>{item.label}</span>
+							<div {...stylex.props(s.column)}>
+								<span {...stylex.props(s.caption)}>{item.label}</span>
 								<SparklineChart
 									ariaLabel={item.label}
 									kind="line"
@@ -189,9 +189,9 @@ export const HoverFeel: Story = {
 			title="Hover Motion Feel"
 			subtitle="Default spring (300 / 30), snappy spring (600 / 45), and instant jumps."
 		>
-			<div {...stylex.attrs(s.grid3)}>
-				<div {...stylex.attrs(s.column)}>
-					<span {...stylex.attrs(s.caption)}>Spring (default)</span>
+			<div {...stylex.props(s.grid3)}>
+				<div {...stylex.props(s.column)}>
+					<span {...stylex.props(s.caption)}>Spring (default)</span>
 					<SparklineChart
 						ariaLabel="Spring default"
 						kind="line"
@@ -199,8 +199,8 @@ export const HoverFeel: Story = {
 						height={48}
 					/>
 				</div>
-				<div {...stylex.attrs(s.column)}>
-					<span {...stylex.attrs(s.caption)}>Snappy (600 / 45)</span>
+				<div {...stylex.props(s.column)}>
+					<span {...stylex.props(s.caption)}>Snappy (600 / 45)</span>
 					<SparklineChart
 						ariaLabel="Snappy spring"
 						kind="line"
@@ -209,8 +209,8 @@ export const HoverFeel: Story = {
 						springConfig={{ stiffness: 600, damping: 45 }}
 					/>
 				</div>
-				<div {...stylex.attrs(s.column)}>
-					<span {...stylex.attrs(s.caption)}>No spring</span>
+				<div {...stylex.props(s.column)}>
+					<span {...stylex.props(s.caption)}>No spring</span>
 					<SparklineChart
 						ariaLabel="No spring"
 						kind="line"
@@ -242,11 +242,11 @@ export const SyncedGroup: Story = {
 				subtitle="Controlled hoverIndex keeps multiple series aligned while scrubbing."
 				narrow
 			>
-				<div {...stylex.attrs(s.stack)}>
+				<div {...stylex.props(s.stack)}>
 					<For each={rows}>
 						{(row) => (
-							<div {...stylex.attrs(s.syncedRow)}>
-								<span {...stylex.attrs(s.caption)}>{row.label}</span>
+							<div {...stylex.props(s.syncedRow)}>
+								<span {...stylex.props(s.caption)}>{row.label}</span>
 								<SparklineChart
 									ariaLabel={row.label}
 									kind="line"
@@ -256,7 +256,7 @@ export const SyncedGroup: Story = {
 									hoverIndex={hoverIndex()}
 									onHoverChange={setHoverIndex}
 								/>
-								<span {...stylex.attrs(s.numRight)}>
+								<span {...stylex.props(s.numRight)}>
 									{compact.format(
 										row.data[hoverIndex() ?? row.data.length - 1]?.value ?? 0,
 									)}
@@ -283,11 +283,11 @@ export const CurvesAndFill: Story = {
 				title="Curves & Fill Modes"
 				subtitle="d3-shape curve interpolation and solid vs. gradient area fills."
 			>
-				<div {...stylex.attrs(s.grid2)}>
+				<div {...stylex.props(s.grid2)}>
 					<For each={curves}>
 						{(curve, index) => (
-							<div {...stylex.attrs(s.column)}>
-								<span {...stylex.attrs(s.caption)}>
+							<div {...stylex.props(s.column)}>
+								<span {...stylex.props(s.caption)}>
 									{`${curve} · ${index() % 2 === 0 ? 'gradient' : 'solid'}`}
 								</span>
 								<SparklineChart
@@ -345,7 +345,7 @@ export const Overlay: Story = {
 			subtitle="Custom hovered point readout composed through SparklineShell's reactive overlay."
 			narrow
 		>
-			<div {...stylex.attrs(s.overlayWrap)}>
+			<div {...stylex.props(s.overlayWrap)}>
 				<SparklineShell
 					ariaLabel="Revenue with overlay"
 					kind="area"
@@ -429,7 +429,7 @@ export const ControlledState: Story = {
 					</>
 				}
 			>
-				<div {...stylex.attrs(s.stack)}>
+				<div {...stylex.props(s.stack)}>
 					<SparklineChart
 						ariaLabel="Controlled store sparkline"
 						kind="line"
@@ -443,8 +443,8 @@ export const ControlledState: Story = {
 						springConfig={store.springConfig}
 						animate={false}
 					/>
-					<div {...stylex.attrs(s.column)}>
-						<span {...stylex.attrs(s.caption)}>String-returning overlay</span>
+					<div {...stylex.props(s.column)}>
+						<span {...stylex.props(s.caption)}>String-returning overlay</span>
 						<SparklineShell
 							ariaLabel="String overlay sparkline"
 							kind="line"

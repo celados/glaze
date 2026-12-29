@@ -236,17 +236,17 @@ export default function WeekSpans() {
 		if (scroller) scroller.scrollTop = HOUR_PX - 12
 	})
 	return (
-		<WeekParts.Root {...stylex.attrs(s.week)}>
+		<WeekParts.Root {...stylex.props(s.week)}>
 			{(state) => (
 				<>
-					<header {...stylex.attrs(s.head)}>
-						<span {...stylex.attrs(s.range)}>
+					<header {...stylex.props(s.head)}>
+						<span {...stylex.props(s.range)}>
 							November{' '}
-							<span {...stylex.attrs(s.rangeDays)}>
+							<span {...stylex.props(s.rangeDays)}>
 								2 – {WEEK[state.days - 1].date}
 							</span>
 						</span>
-						<span {...stylex.attrs(s.hint)}>
+						<span {...stylex.props(s.hint)}>
 							{state.hover
 								? `${dayLong(state.hover.track)} ${clock(state.hover.at)}`
 								: 'Drag on a day to add'}
@@ -256,7 +256,7 @@ export default function WeekSpans() {
 						<ScrollAreaViewport ref={scroller} styles={s.scrollViewport}>
 							<ScrollAreaContent>
 								<div
-									{...stylex.attrs(
+									{...stylex.props(
 										s.days,
 										state.days === 3 ? s.cols3 : s.cols5,
 									)}
@@ -265,23 +265,23 @@ export default function WeekSpans() {
 									<span />
 									<For each={WEEK.slice(0, state.days)}>
 										{(day) => (
-											<span {...stylex.attrs(s.day)}>
-												{day.name} <b {...stylex.attrs(s.date)}>{day.date}</b>
+											<span {...stylex.props(s.day)}>
+												{day.name} <b {...stylex.props(s.date)}>{day.date}</b>
 											</span>
 										)}
 									</For>
 								</div>
 								<div
-									{...stylex.attrs(
+									{...stylex.props(
 										s.body,
 										state.days === 3 ? s.cols3 : s.cols5,
 									)}
 								>
-									<div {...stylex.attrs(s.hours)} aria-hidden="true">
+									<div {...stylex.props(s.hours)} aria-hidden="true">
 										<For each={HOURS}>
 											{(hour) => (
 												<span
-													{...stylex.attrs(s.hour)}
+													{...stylex.props(s.hour)}
 													style={{
 														top: `${(hour * 60 - W_START) * (HOUR_PX / 60)}px`,
 													}}
@@ -293,13 +293,13 @@ export default function WeekSpans() {
 									</div>
 									<For each={WEEK.slice(0, state.days)}>
 										{(day) => (
-											<WeekParts.Day value={day.key} {...stylex.attrs(s.track)}>
+											<WeekParts.Day value={day.key} {...stylex.props(s.track)}>
 												<Show
 													when={state.hover?.track === day.key && state.hover}
 												>
 													{(hover) => (
 														<span
-															{...stylex.attrs(s.ghost)}
+															{...stylex.props(s.ghost)}
 															aria-hidden="true"
 															style={{
 																top: `${((hover().at - W_START) / (W_END - W_START)) * 100}%`,
@@ -319,24 +319,24 @@ export default function WeekSpans() {
 													{(plan) => (
 														<WeekParts.Plan
 															value={plan().id}
-															{...stylex.attrs(
+															{...stylex.props(
 																s.plan,
 																s[hues[plan().hue] ?? 'brand'],
 															)}
 														>
 															<span
 																data-span-edge="start"
-																{...stylex.attrs(s.edge, s.edgeStart)}
+																{...stylex.props(s.edge, s.edgeStart)}
 															/>
-															<span {...stylex.attrs(s.planTitle)}>
+															<span {...stylex.props(s.planTitle)}>
 																{plan().title}
 															</span>
-															<span {...stylex.attrs(s.planTime)}>
+															<span {...stylex.props(s.planTime)}>
 																{clock(plan().start)}–{clock(plan().end)}
 															</span>
 															<span
 																data-span-edge="end"
-																{...stylex.attrs(s.edge, s.edgeEnd)}
+																{...stylex.props(s.edge, s.edgeEnd)}
 															/>
 														</WeekParts.Plan>
 													)}

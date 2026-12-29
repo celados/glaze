@@ -30,17 +30,17 @@ const regions = [
 
 export default function SizesRegion() {
 	return (
-		<div {...stylex.attrs(s.regions)}>
+		<div {...stylex.props(s.regions)}>
 			<For each={regions}>
 				{(region) => (
 					// One bundle on the region: everything inside follows, the
 					// Select's list included.
-					<div {...stylex.attrs(...region.bundle, s.region)}>
+					<div {...stylex.props(...region.bundle, s.region)}>
 						<span {...text({ role: 'caption', tone: 'muted' })}>
 							{region.label}
 						</span>
 						<span {...text({ role: 'title' })}>Issues</span>
-						<div {...stylex.attrs(s.row)}>
+						<div {...stylex.props(s.row)}>
 							<Select items={['Open', 'Closed', 'All']} defaultValue="Open">
 								<SelectTrigger aria-label="Status" />
 								<SelectContent />

@@ -15,7 +15,7 @@ const s = stylex.create({
 // No outline, no side padding, the surrounding text color: for tables.
 export default function BadgeGhost() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Badge variant="ghost" color="success">
 				Success
 			</Badge>

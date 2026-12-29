@@ -46,10 +46,10 @@ export const Fixture = fluidStory('fluid-badge', 'default')
  */
 export const Toned = reviewStory(
 	() => (
-		<div data-testid="toned-badges" {...stylex.attrs(layout.column)}>
+		<div data-testid="toned-badges" {...stylex.props(layout.column)}>
 			<For each={['solid', 'dot'] as const}>
 				{(variant) => (
-					<div data-row={variant} {...stylex.attrs(layout.row)}>
+					<div data-row={variant} {...stylex.props(layout.row)}>
 						<Badge variant={variant} color="danger" data-key="danger">
 							Danger
 						</Badge>
@@ -84,7 +84,7 @@ export const Toned = reviewStory(
  */
 export const Accent = reviewStory(
 	() => (
-		<div data-testid="accent-badges" {...stylex.attrs(layout.row)}>
+		<div data-testid="accent-badges" {...stylex.props(layout.row)}>
 			<For each={['solid', 'dot', 'ghost'] as const}>
 				{(variant) => (
 					<Badge variant={variant} color="accent" data-key={variant}>
@@ -104,7 +104,7 @@ export const Accent = reviewStory(
  */
 export const Ghost = reviewStory(
 	() => (
-		<div data-testid="ghost-badges" {...stylex.attrs(layout.row, layout.muted)}>
+		<div data-testid="ghost-badges" {...stylex.props(layout.row, layout.muted)}>
 			<Badge variant="ghost" color="success" data-key="success">
 				Active
 			</Badge>
@@ -122,7 +122,7 @@ export const Ghost = reviewStory(
 /** A badge squeezed into a narrow box ends its label in an ellipsis. */
 export const Truncated = reviewStory(
 	() => (
-		<div data-testid="truncated-badges" {...stylex.attrs(layout.column)}>
+		<div data-testid="truncated-badges" {...stylex.props(layout.column)}>
 			<For each={['solid', 'dot', 'ghost'] as const}>
 				{(variant) => (
 					<div data-row={variant} style={{ width: '96px' }}>
@@ -144,13 +144,13 @@ export const Truncated = reviewStory(
  */
 export const Wrapped = reviewStory(
 	() => (
-		<div data-testid="wrapped-badges" {...stylex.attrs(layout.column)}>
+		<div data-testid="wrapped-badges" {...stylex.props(layout.column)}>
 			<div data-case="sentence" style={{ width: '280px' }}>
 				<Badge wrap color="success" data-key="sentence">
 					All 20 city benchmarks passed within 1.2% of the optimal baseline
 				</Badge>
 			</div>
-			<div {...stylex.attrs(layout.row)}>
+			<div {...stylex.props(layout.row)}>
 				<For each={['solid', 'dot', 'ghost'] as const}>
 					{(variant) => (
 						<div data-case={variant} style={{ width: '92px' }}>
@@ -161,7 +161,7 @@ export const Wrapped = reviewStory(
 					)}
 				</For>
 			</div>
-			<div data-case="single-line" {...stylex.attrs(layout.row)}>
+			<div data-case="single-line" {...stylex.props(layout.row)}>
 				<Badge color="success" data-key="single-plain">
 					Active
 				</Badge>

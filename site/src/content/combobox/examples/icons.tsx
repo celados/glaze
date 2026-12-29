@@ -27,7 +27,7 @@ const views = [
 
 export default function ComboboxIcons() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Combobox items={views}>
 				<ComboboxInput
 					aria-label="View"

@@ -47,7 +47,7 @@ export default function DialogControlled() {
 				<DialogContent>
 					<DialogTitle>Rename file</DialogTitle>
 					<input aria-label="New name" value="Q3 report" {...input()} />
-					<div {...stylex.attrs(s.footer)}>
+					<div {...stylex.props(s.footer)}>
 						<DialogClose
 							render={(props) => (
 								<button {...props} {...button({ variant: 'ghost' })}>
@@ -66,7 +66,7 @@ export default function DialogControlled() {
 					</div>
 				</DialogContent>
 			</Dialog>
-			<p {...stylex.attrs(s.log)}>{last()}</p>
+			<p {...stylex.props(s.log)}>{last()}</p>
 		</>
 	)
 }

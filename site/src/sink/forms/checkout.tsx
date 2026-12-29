@@ -86,21 +86,21 @@ export default function Checkout() {
 	onSettled(() => () => clearTimeout(reset))
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => event.preventDefault()}
 		>
-			<header {...stylex.attrs(s.head)}>
+			<header {...stylex.props(s.head)}>
 				<div>
-					<p {...stylex.attrs(s.route)}>
+					<p {...stylex.props(s.route)}>
 						Lisbon <IconArrowRight size={14} aria-hidden="true" /> Tokyo
 					</p>
-					<p {...stylex.attrs(s.meta)}>2 travelers · Oct 9 – 23</p>
+					<p {...stylex.props(s.meta)}>2 travelers · Oct 9 – 23</p>
 				</div>
-				<p {...stylex.attrs(s.total)}>$1,284.60</p>
+				<p {...stylex.props(s.total)}>$1,284.60</p>
 			</header>
 
 			<Field name="cardholder">
-				<div {...stylex.attrs(ui.head)}>
+				<div {...stylex.props(ui.head)}>
 					<FieldLabel>Name on card</FieldLabel>
 					<FieldError match="valueMissing" styles={ui.error}>
 						Required
@@ -114,7 +114,7 @@ export default function Checkout() {
 			</Field>
 
 			<Field name="card">
-				<div {...stylex.attrs(ui.head)}>
+				<div {...stylex.props(ui.head)}>
 					<FieldLabel>Card number</FieldLabel>
 					<FieldError match="valueMissing" styles={ui.error}>
 						Required
@@ -145,9 +145,9 @@ export default function Checkout() {
 				/>
 			</Field>
 
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Field name="expiry">
-					<div {...stylex.attrs(ui.head)}>
+					<div {...stylex.props(ui.head)}>
 						<FieldLabel>Expires</FieldLabel>
 						<FieldError styles={ui.error}>Invalid</FieldError>
 					</div>
@@ -161,7 +161,7 @@ export default function Checkout() {
 					/>
 				</Field>
 				<Field name="cvc">
-					<div {...stylex.attrs(ui.head)}>
+					<div {...stylex.props(ui.head)}>
 						<FieldLabel>CVC</FieldLabel>
 						<FieldError styles={ui.error}>Invalid</FieldError>
 					</div>
@@ -176,7 +176,7 @@ export default function Checkout() {
 					/>
 				</Field>
 				<Field name="country">
-					<div {...stylex.attrs(ui.head)}>
+					<div {...stylex.props(ui.head)}>
 						<FieldLabel>Billing country</FieldLabel>
 						<FieldError match="valueMissing" styles={ui.error}>
 							Required

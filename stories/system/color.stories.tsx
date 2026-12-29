@@ -82,7 +82,7 @@ function RaisedList(props: { hover: typeof s.badHover | typeof s.goodHover }) {
 		<div {...surface({ level: 3, scope: true }, s.panel)}>
 			<For each={rows}>
 				{(row) => (
-					<div {...stylex.attrs(s.item, props.hover)}>
+					<div {...stylex.props(s.item, props.hover)}>
 						<span {...text()}>{row}</span>
 					</div>
 				)}
@@ -98,14 +98,14 @@ export const Rules: StoryObj = {
 				rule="hard-coded hex accent"
 				fix="button() on the brand roles"
 				bad={() => (
-					<div {...stylex.attrs(s.row)}>
-						<button type="button" {...stylex.attrs(s.badButton)}>
+					<div {...stylex.props(s.row)}>
+						<button type="button" {...stylex.props(s.badButton)}>
 							Publish
 						</button>
 					</div>
 				)}
 				good={() => (
-					<div {...stylex.attrs(s.row)}>
+					<div {...stylex.props(s.row)}>
 						<button type="button" {...button()}>
 							Publish
 						</button>
@@ -119,13 +119,13 @@ export const Rules: StoryObj = {
 				rule="red for something that is not an error"
 				fix="Badge color, danger only for errors"
 				bad={() => (
-					<div {...stylex.attrs(s.row)}>
-						<span {...stylex.attrs(s.badBadge)}>Hot</span>
-						<span {...stylex.attrs(s.badBadge)}>Payment failed</span>
+					<div {...stylex.props(s.row)}>
+						<span {...stylex.props(s.badBadge)}>Hot</span>
+						<span {...stylex.props(s.badBadge)}>Payment failed</span>
 					</div>
 				)}
 				good={() => (
-					<div {...stylex.attrs(s.row)}>
+					<div {...stylex.props(s.row)}>
 						<Badge color="info">Hot</Badge>
 						<Badge color="danger">Payment failed</Badge>
 					</div>

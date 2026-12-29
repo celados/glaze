@@ -84,10 +84,10 @@ export default function Backlog() {
 		episodes.slice((page() - 1) * EPISODES_PER_PAGE, page() * EPISODES_PER_PAGE)
 	const pageIds = () => onPage().map((episode) => episode.id)
 	return (
-		<div {...stylex.attrs(s.backlog)}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(text.label)}>The Margin Notes</span>
-				<span {...stylex.attrs(text.mono)} aria-live="polite">
+		<div {...stylex.props(s.backlog)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(text.label)}>The Margin Notes</span>
+				<span {...stylex.props(text.mono)} aria-live="polite">
 					{picked().length} selected
 				</span>
 			</div>
@@ -111,11 +111,11 @@ export default function Backlog() {
 							label={episode.title}
 							{...look.item(s.row)}
 						>
-							<span {...stylex.attrs(text.mono, s.number)}>
+							<span {...stylex.props(text.mono, s.number)}>
 								{episode.number}
 							</span>
 							<span {...look.itemText(text.ellipsis)}>{episode.title}</span>
-							<span {...stylex.attrs(text.mono)}>{episode.length}m</span>
+							<span {...stylex.props(text.mono)}>{episode.length}m</span>
 							<ListboxItemIndicator keepMounted {...look.itemIndicator()}>
 								<svg
 									viewBox="0 0 24 24"

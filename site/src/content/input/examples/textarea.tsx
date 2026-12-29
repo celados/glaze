@@ -13,7 +13,7 @@ const s = stylex.create({
 
 export default function InputTextarea() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<textarea
 				placeholder="Type your message here."
 				aria-label="Message"

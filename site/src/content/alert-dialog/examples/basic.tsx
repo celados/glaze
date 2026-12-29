@@ -30,7 +30,7 @@ export default function AlertDialogBasic() {
 				<AlertDialogDescription>
 					This deletes the project, its files and its history for everyone.
 				</AlertDialogDescription>
-				<div {...stylex.attrs(s.footer)}>
+				<div {...stylex.props(s.footer)}>
 					<AlertDialogClose
 						render={(props) => (
 							<button {...props} {...button({ variant: 'ghost' })}>

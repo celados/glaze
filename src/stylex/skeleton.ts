@@ -5,7 +5,6 @@ import * as stylex from '@stylexjs/stylex'
 import type { StyleArg } from './compose'
 
 import { skeletonStyles as s } from '../styles/skeleton.stylex'
-import { toSolid } from './compose'
 
 // `skeleton()`: the loading placeholder's style function.
 
@@ -60,5 +59,5 @@ export const skeleton = (
 ) => ({
 	'data-slot': 'skeleton' as const,
 	'data-still': options.still ? ('' as const) : undefined,
-	...toSolid(stylex.props(skeletonStyleList(options, styles))),
+	...stylex.props(skeletonStyleList(options, styles)),
 })

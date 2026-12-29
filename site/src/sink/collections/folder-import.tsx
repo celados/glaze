@@ -89,11 +89,11 @@ export default function FolderImport() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(text.stack)}>
-					<span {...stylex.attrs(text.title)}>Field Recordings 2025</span>
-					<span {...stylex.attrs(text.sub)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(text.stack)}>
+					<span {...stylex.props(text.title)}>Field Recordings 2025</span>
+					<span {...stylex.props(text.sub)}>
 						{complete()
 							? 'Imported to Library'
 							: running()
@@ -105,16 +105,16 @@ export default function FolderImport() {
 					{complete() ? 'Again' : running() ? 'Pause' : 'Resume'}
 				</button>
 			</div>
-			<ul {...stylex.attrs(s.list)}>
+			<ul {...stylex.props(s.list)}>
 				<For each={importFiles}>
 					{(file) => {
 						const value = () => (complete() ? 100 : values()[file.id])
 						return (
 							<li>
 								<Progress value={value()} aria-label={file.name}>
-									<span {...stylex.attrs(s.line)}>
-										<span {...stylex.attrs(text.ellipsis)}>{file.name}</span>
-										<span {...stylex.attrs(text.mono)}>
+									<span {...stylex.props(s.line)}>
+										<span {...stylex.props(text.ellipsis)}>{file.name}</span>
+										<span {...stylex.props(text.mono)}>
 											{value() === null
 												? 'Counting files'
 												: value() === 100

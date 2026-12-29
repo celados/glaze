@@ -36,25 +36,25 @@ function StepRow(props: { item: AgentActivityStep }) {
 	const status = () => props.item.status ?? 'complete'
 	const pending = createMemo(() => status() === 'pending')
 	return (
-		<div {...stylex.attrs(s.row)} data-step-status={status()}>
-			<span aria-hidden="true" {...stylex.attrs(s.icon, s.stepIcon)}>
+		<div {...stylex.props(s.row)} data-step-status={status()}>
+			<span aria-hidden="true" {...stylex.props(s.icon, s.stepIcon)}>
 				<Switch fallback={<IconCircle size={12} stroke-width={1.5} />}>
 					<Match when={status() === 'complete'}>
 						<IconCheck size={16} stroke-width={1.8} />
 					</Match>
 					<Match when={status() === 'active'}>
-						<span {...stylex.attrs(s.active)}>
-							<span {...stylex.attrs(s.activeHalo)} />
-							<span {...stylex.attrs(s.activeDot)} />
+						<span {...stylex.props(s.active)}>
+							<span {...stylex.props(s.activeHalo)} />
+							<span {...stylex.props(s.activeDot)} />
 						</span>
 					</Match>
 				</Switch>
 			</span>
-			<span {...stylex.attrs(s.label, pending() && s.pending)}>
+			<span {...stylex.props(s.label, pending() && s.pending)}>
 				{props.item.label}
 			</span>
 			<Show when={props.item.meta}>
-				<span {...stylex.attrs(s.meta)}>{props.item.meta}</span>
+				<span {...stylex.props(s.meta)}>{props.item.meta}</span>
 			</Show>
 		</div>
 	)
@@ -62,14 +62,14 @@ function StepRow(props: { item: AgentActivityStep }) {
 function SearchResultContent(props: { result: AgentSearchResult }) {
 	return (
 		<>
-			<span aria-hidden="true" {...stylex.attrs(s.resultIcon)}>
+			<span aria-hidden="true" {...stylex.props(s.resultIcon)}>
 				{props.result.icon ?? <IconEarth size={12} stroke-width={2} />}
 			</span>
-			<span {...stylex.attrs(s.truncate, s.resultTitle)}>
+			<span {...stylex.props(s.truncate, s.resultTitle)}>
 				{props.result.title}
 			</span>
 			<Show when={props.result.domain}>
-				<span {...stylex.attrs(s.truncate, s.pending)}>
+				<span {...stylex.props(s.truncate, s.pending)}>
 					{props.result.domain}
 				</span>
 			</Show>
@@ -81,12 +81,12 @@ function SearchResultRow(props: { result: AgentSearchResult }) {
 		<Show
 			when={props.result.url}
 			fallback={
-				<div {...stylex.attrs(s.result)}>
+				<div {...stylex.props(s.result)}>
 					<SearchResultContent result={props.result} />
 				</div>
 			}
 		>
-			<a href={props.result.url} {...stylex.attrs(s.result, s.resultLink)}>
+			<a href={props.result.url} {...stylex.props(s.result, s.resultLink)}>
 				<SearchResultContent result={props.result} />
 			</a>
 		</Show>
@@ -98,12 +98,12 @@ function SearchRow(props: { item: AgentActivitySearch }) {
 		() => (props.item.results?.length ?? 0) === 0 && !props.item.moreCount,
 	)
 	return (
-		<div {...stylex.attrs(s.group)}>
-			<div {...stylex.attrs(s.row, s.search)}>
+		<div {...stylex.props(s.group)}>
+			<div {...stylex.props(s.row, s.search)}>
 				<IconSearch aria-hidden="true" size={16} stroke-width={1.7} />
-				<span {...stylex.attrs(s.truncate)}>{props.item.query}</span>
+				<span {...stylex.props(s.truncate)}>{props.item.query}</span>
 			</div>
-			<div ref={attach} {...stylex.attrs(s.results, empty() && s.emptyResults)}>
+			<div ref={attach} {...stylex.props(s.results, empty() && s.emptyResults)}>
 				<For each={props.item.results ?? []} keyed={(result) => result.id}>
 					{(result) => (
 						<div data-activity-row={result().id}>
@@ -112,7 +112,7 @@ function SearchRow(props: { item: AgentActivitySearch }) {
 					)}
 				</For>
 				<Show when={props.item.moreCount}>
-					<div data-activity-row="__more" {...stylex.attrs(s.more)}>
+					<div data-activity-row="__more" {...stylex.props(s.more)}>
 						+{props.item.moreCount} more
 					</div>
 				</Show>
@@ -145,26 +145,26 @@ function ActionIcon(props: { action: string; trace?: boolean }) {
 }
 function ToolRow(props: { item: AgentActivityTool }) {
 	return (
-		<div {...stylex.attrs(s.row, s.tool)}>
-			<span aria-hidden="true" {...stylex.attrs(s.icon)}>
+		<div {...stylex.props(s.row, s.tool)}>
+			<span aria-hidden="true" {...stylex.props(s.icon)}>
 				<ActionIcon action={props.item.action} />
 			</span>
-			<span {...stylex.attrs(s.action)}>
+			<span {...stylex.props(s.action)}>
 				{props.item.action.charAt(0).toUpperCase() + props.item.action.slice(1)}
 			</span>
-			<span {...stylex.attrs(s.target)}>{props.item.target}</span>
+			<span {...stylex.props(s.target)}>{props.item.target}</span>
 			<Show
 				when={
 					typeof props.item.additions === 'number' ||
 					typeof props.item.deletions === 'number'
 				}
 			>
-				<span {...stylex.attrs(s.changes)}>
+				<span {...stylex.props(s.changes)}>
 					<Show when={typeof props.item.additions === 'number'}>
-						<span {...stylex.attrs(s.added)}>+{props.item.additions}</span>
+						<span {...stylex.props(s.added)}>+{props.item.additions}</span>
 					</Show>
 					<Show when={typeof props.item.deletions === 'number'}>
-						<span {...stylex.attrs(s.removed)}>−{props.item.deletions}</span>
+						<span {...stylex.props(s.removed)}>−{props.item.deletions}</span>
 					</Show>
 				</span>
 			</Show>
@@ -173,13 +173,13 @@ function ToolRow(props: { item: AgentActivityTool }) {
 }
 function TraceRow(props: { item: AgentActivityTrace }) {
 	return (
-		<div {...stylex.attrs(s.trace)}>
-			<span aria-hidden="true" {...stylex.attrs(s.icon)}>
+		<div {...stylex.props(s.trace)}>
+			<span aria-hidden="true" {...stylex.props(s.icon)}>
 				{props.item.icon ?? <ActionIcon action={props.item.kind} trace />}
 			</span>
-			<span {...stylex.attrs(s.action)}>{props.item.label}</span>
+			<span {...stylex.props(s.action)}>{props.item.label}</span>
 			<Show when={props.item.detail} fallback={<span />}>
-				<span {...stylex.attrs(s.target)}>{props.item.detail}</span>
+				<span {...stylex.props(s.target)}>{props.item.detail}</span>
 			</Show>
 		</div>
 	)
@@ -195,7 +195,7 @@ export function ActivityRow(props: { item: AgentActivityItem }): JSX.Element {
 				<StepRow item={props.item as AgentActivityStep} />
 			</Match>
 			<Match when={props.item.type === 'text'}>
-				<div {...stylex.attrs(s.text)}>
+				<div {...stylex.props(s.text)}>
 					{(props.item as AgentActivityText).content}
 				</div>
 			</Match>

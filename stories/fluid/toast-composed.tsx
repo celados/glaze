@@ -1,5 +1,4 @@
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { toastStyle } from '@celados/glaze/stylex/toast'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -35,7 +34,7 @@ export function ToastComposed() {
 	})
 	const t = toastStyle()
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}

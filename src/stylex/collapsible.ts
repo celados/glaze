@@ -10,7 +10,6 @@ import {
 	collapsibleStyles as s,
 } from '../styles/collapsible.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/collapsible`: Fluid Functionalism's disclosure look
 // (ThinkingSteps' trigger row and panel), one function per part. The raw
@@ -108,6 +107,6 @@ export function collapsibleStyle(
 	const list = collapsibleStyleList(options)
 	const bound = {} as Record<CollapsiblePart, CollapsiblePartStyle>
 	for (const part of Object.keys(list) as CollapsiblePart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

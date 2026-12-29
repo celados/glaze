@@ -53,7 +53,7 @@ export function ColorPickerDefault() {
 	const [reason, setReason] = createSignal('none')
 	const [commit, setCommit] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ColorPicker
 				aria-label="Brand color"
 				value={value()}
@@ -77,8 +77,8 @@ export function ColorPickerFormats() {
 	const [value, setValue] = createSignal('#6B97FF')
 	const [format, setFormat] = createSignal<ColorFormat>('hex')
 	return (
-		<div {...stylex.attrs(s.row)}>
-			<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.row)}>
+			<div {...stylex.props(s.column)}>
 				<ColorPicker
 					aria-label="Formatted color"
 					format={format()}
@@ -107,7 +107,7 @@ export function ColorPickerFormats() {
 /** Without alpha, and with one format (no menu: the eyedropper moves down). */
 export function ColorPickerCompact() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<ColorPicker
 				aria-label="Opaque color"
 				alpha={false}
@@ -131,7 +131,7 @@ export function ColorPickerCompact() {
 export function ColorPickerSwatches() {
 	const [value, setValue] = createSignal('#22c55e')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ColorPicker
 				aria-label="Label color"
 				swatches={presets}
@@ -146,7 +146,7 @@ export function ColorPickerSwatches() {
 /** Other spaces: HSL, and OKLCH, whose square UI SDK paints on a canvas. */
 export function ColorPickerSpaces() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<ColorPicker
 				aria-label="HSL color"
 				space="hsl"
@@ -166,7 +166,7 @@ export function ColorPickerSpaces() {
 /** Disabled (dimmed, out of reach) and read-only (focusable, unchanged). */
 export function ColorPickerDisabled() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<ColorPicker
 				aria-label="Disabled color"
 				inputLabel="Disabled hex"
@@ -197,7 +197,7 @@ export function ColorPickerForm() {
 	return (
 		<DemoColumn width={320}>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(
@@ -215,7 +215,7 @@ export function ColorPickerForm() {
 						swatches={presets}
 					/>
 				</Field>
-				<div {...stylex.attrs(s.swatchRow)}>
+				<div {...stylex.props(s.swatchRow)}>
 					<button type="submit" {...button({ variant: 'primary' })}>
 						Save
 					</button>
@@ -236,7 +236,7 @@ export function ColorPickerController() {
 	const picker = createColorPickerController()
 	const [value, setValue] = createSignal('#0ea5e9')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<div>
 				<button
 					type="button"
@@ -261,7 +261,7 @@ export function ColorPickerController() {
 export function ColorPickerPopoverField() {
 	const [value, setValue] = createSignal('#6B97FF')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<ColorPickerPopover
 				aria-label="Fill"
 				triggerLabel="Fill"
@@ -282,7 +282,7 @@ export function ColorPickerPopoverField() {
 export function ColorPickerRemovable() {
 	const [value, setValue] = createSignal<string | null>('#6B97FF')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Show
 				when={value()}
 				fallback={
@@ -332,8 +332,8 @@ export function ColorPickerSwatchRow() {
 	const [value, setValue] = createSignal('#7c3aed')
 	const custom = () => !presets.includes(value())
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div role="group" aria-label="Background" {...stylex.attrs(s.swatchRow)}>
+		<div {...stylex.props(s.column)}>
+			<div role="group" aria-label="Background" {...stylex.props(s.swatchRow)}>
 				<For each={presets.slice(0, 6)}>
 					{(preset) => (
 						<button
@@ -377,7 +377,7 @@ export function ColorPickerPopoverSheet() {
 /** Disabled triggers: the field and the swatch, neither opens. */
 export function ColorPickerPopoverDisabled() {
 	return (
-		<div {...stylex.attrs(s.swatchRow)}>
+		<div {...stylex.props(s.swatchRow)}>
 			<ColorPickerPopover
 				aria-label="Disabled fill"
 				triggerLabel="Fill"

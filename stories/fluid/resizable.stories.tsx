@@ -83,7 +83,7 @@ export const Vertical = reviewStory(
 function DisabledSplit() {
 	const [locked, setLocked] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Checkbox
 				label="Lock layout"
 				checked={locked()}

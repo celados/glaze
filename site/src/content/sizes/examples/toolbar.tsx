@@ -22,7 +22,7 @@ const s = stylex.create({
 
 export default function SizesToolbar() {
 	return (
-		<div {...stylex.attrs(s.toolbar)}>
+		<div {...stylex.props(s.toolbar)}>
 			<input
 				aria-label="Search"
 				placeholder="Search issues"

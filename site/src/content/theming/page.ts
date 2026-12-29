@@ -44,7 +44,7 @@ import { sizes } from '@celados/glaze/tokens/sizes.stylex'
 import { themes } from '@celados/glaze/tokens/themes.stylex'
 import * as stylex from '@stylexjs/stylex'
 
-<html {...stylex.attrs(...themes.system, ...violet.system, ...sizes.compact)}>
+<html {...stylex.props(...themes.system, ...violet.system, ...sizes.compact)}>
 \`\`\`
 
 The same bundles on a subtree retheme only that subtree: a compact toolbar, a

@@ -54,7 +54,7 @@ export function CylinderCarousel(props: CylinderCarouselProps) {
 			aria-label={props['aria-label']}
 			tabindex={0}
 			data-cylinder-carousel
-			class={[stylex.props(s.stage, props.styles).className, props.class]
+			class={[stylex.props(s.stage, props.styles).class, props.class]
 				.filter(Boolean)
 				.join(' ')}
 			style={stylex.props(s.stage, props.styles).style}
@@ -62,7 +62,7 @@ export function CylinderCarousel(props: CylinderCarouselProps) {
 		>
 			<For each={items.toArray()}>
 				{(item) => (
-					<div data-cylinder-ball {...stylex.attrs(s.ball)}>
+					<div data-cylinder-ball {...stylex.props(s.ball)}>
 						{item}
 					</div>
 				)}

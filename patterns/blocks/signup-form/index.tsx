@@ -182,7 +182,7 @@ export function SignUpForm(props: SignUpFormProps) {
 	}
 	const attach = motion(attachSignUp)
 	const attrs = (part: keyof SignUpFormClassNames) => {
-		const base = stylex.attrs(s[part])
+		const base = stylex.props(s[part])
 		return {
 			...base,
 			class: [
@@ -247,7 +247,7 @@ export function SignUpForm(props: SignUpFormProps) {
 					/>
 					<FieldError match={!!error('email')}>{error('email')}</FieldError>
 				</Field>
-				<div {...stylex.attrs(s.password)}>
+				<div {...stylex.props(s.password)}>
 					<SignUpPassword
 						label="Password"
 						placeholder="At least 8 characters"
@@ -268,14 +268,14 @@ export function SignUpForm(props: SignUpFormProps) {
 						}
 						{...attrs('strength')}
 					>
-						<div {...stylex.attrs(s.barRow)} aria-hidden="true">
+						<div {...stylex.props(s.barRow)} aria-hidden="true">
 							<For each={[0, 1, 2, 3]}>
 								{(index) => (
-									<span {...stylex.attrs(s.track)}>
+									<span {...stylex.props(s.track)}>
 										<span
 											data-strength-bar
 											data-filled={index < strength() ? 'true' : 'false'}
-											{...stylex.attrs(
+											{...stylex.props(
 												s.fill,
 												strength() < 2
 													? s.weak
@@ -290,7 +290,7 @@ export function SignUpForm(props: SignUpFormProps) {
 								)}
 							</For>
 						</div>
-						<p aria-live="polite" {...stylex.attrs(s.strengthLabel)}>
+						<p aria-live="polite" {...stylex.props(s.strengthLabel)}>
 							Password strength:{' '}
 							{['Too short', 'Weak', 'Fair', 'Good', 'Strong'][strength()]}
 						</p>
@@ -326,7 +326,7 @@ export function SignUpForm(props: SignUpFormProps) {
 					data-form-presence="terms"
 					data-message={error('terms') ?? ''}
 					data-present={error('terms') ? 'true' : 'false'}
-					{...stylex.attrs(s.termsError)}
+					{...stylex.props(s.termsError)}
 				/>
 			</div>
 			<p
@@ -337,7 +337,7 @@ export function SignUpForm(props: SignUpFormProps) {
 				data-present={
 					status() === 'error' && props.errorMessage ? 'true' : 'false'
 				}
-				{...stylex.attrs(s.formError)}
+				{...stylex.props(s.formError)}
 			/>
 			<StatefulButton
 				type="submit"

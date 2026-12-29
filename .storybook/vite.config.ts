@@ -1,14 +1,14 @@
 import solid from '@solidjs/vite-plugin'
-import stylex from '@stylexjs/unplugin'
+import { stylex } from '@stylexjs/stylex/vite'
 import { realpathSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { defineConfig, type Plugin } from 'vite-plus'
 
-import { viteOptions } from '../src/vite.js'
+import { layers } from '../src/vite.js'
 import { verifyGraph } from '../tooling/verify-graph'
 
 // Storybook's Vite config: stories are client-rendered Solid (no start mode,
-// no SSR). StyleX gets the package's `viteOptions`, as a consumer app does.
+// no SSR). StyleX gets the package's `layers`, as a consumer app does.
 const root = fileURLToPath(new URL('..', import.meta.url))
 const SOLID = ['solid-js', '@solidjs/web']
 // UI SDK ships ESM with a `solid` condition. Pre-bundling one entry (the test
@@ -38,44 +38,9 @@ const identity = (): Plugin => ({
 	},
 })
 
-// Pin StyleX's built stylesheet to Storybook's preview entry (`iframe-*.css`),
-// never a lazy story chunk's CSS (e.g. `verification/charts/oracle/frame.css`),
-// which would otherwise receive StyleX's entire CSS bundle when it sorts first
-// and leave every non-oracle story unstyled in the static build.
-const stylexTarget = (() => {
-	let asked = false
-	let hit = false
-	return {
-		target(fileName: string) {
-			asked = true
-			const match = /(?:^|\/)iframe(?:-[^/]+)?\.css$/.test(fileName)
-			hit ||= match
-			return match
-		},
-		plugin: (): Plugin => ({
-			name: 'glaze-sb-stylex-target',
-			apply: 'build',
-			buildStart() {
-				asked = false
-				hit = false
-			},
-			writeBundle() {
-				if (asked && !hit)
-					this.error(
-						'StyleX cssInjectionTarget matched no iframe-*.css asset in the Storybook build; StyleX CSS would fall back to the first lazy CSS chunk.',
-					)
-			},
-		}),
-	}
-})()
-
 export default defineConfig({
 	plugins: [
-		stylex.vite({
-			...viteOptions(root),
-			cssInjectionTarget: stylexTarget.target,
-		}),
-		stylexTarget.plugin(),
+		stylex({ layers }),
 		solid({ extensions: ['.jsx', '.tsx'] }),
 		// A production build must carry one Solid runtime and no React.
 		verifyGraph(),

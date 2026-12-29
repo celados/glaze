@@ -24,8 +24,8 @@ const artwork =
 export default function ImageRevealBasic() {
 	const [src, setSrc] = createSignal<string | undefined>()
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.frame)}>
 				<ImageReveal
 					src={src()}
 					preset="organic"

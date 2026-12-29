@@ -27,7 +27,7 @@ const quotas = [
 
 export default function MeterColors() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<For each={quotas}>
 				{(quota) => (
 					<Meter value={quota.value} color={quota.color}>

@@ -1,6 +1,6 @@
 import { motion } from '@celados/glaze/motion'
 import { attachFluidHover } from '@celados/glaze/motion/fluid-hover'
-import { toSolid, type StyleProps } from '@celados/glaze/stylex/compose'
+import { type StyleProps } from '@celados/glaze/stylex/compose'
 import { dynamic } from '@solidjs/web'
 import * as stylex from '@stylexjs/stylex'
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@ui-sdk/solid/menu'
@@ -118,7 +118,7 @@ export function BreadcrumbDefault() {
 /** `size: 'compact'` beside the default: 24px crumbs against 28px. */
 export function BreadcrumbCompact() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Trail label="Default trail" crumbs={trail} />
 			<Trail label="Compact trail" crumbs={trail} compact />
 		</div>
@@ -133,7 +133,7 @@ export function BreadcrumbPlain() {
 /** Long names: links stop at 12rem; the current page cuts where the row ends. */
 export function BreadcrumbTruncation() {
 	return (
-		<div {...stylex.attrs(s.narrow)}>
+		<div {...stylex.props(s.narrow)}>
 			<Trail
 				label="Long trail"
 				crumbs={[
@@ -178,7 +178,7 @@ export function BreadcrumbMenus() {
 			<MenuContent {...po.content()}>
 				<For each={props.items}>
 					{(item) => (
-						<MenuItem value={item} {...toSolid(stylex.props(s.menuItem))}>
+						<MenuItem value={item} {...stylex.props(s.menuItem)}>
 							{item}
 						</MenuItem>
 					)}

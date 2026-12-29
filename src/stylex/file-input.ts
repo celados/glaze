@@ -8,7 +8,6 @@ import type { StyleArg, StyleProps } from './compose'
 import { fileInputStyles as s } from '../styles/file-input.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/file-input`: the File Input look, one function per
 // part, over UI SDK's file input parts (`@celados/glaze/primitives/
@@ -104,6 +103,6 @@ export function fileInputStyle(
 	const list = fileInputStyleList(options)
 	const parts = {} as Record<FileInputPart, FileInputPartStyle>
 	for (const part of Object.keys(list) as FileInputPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

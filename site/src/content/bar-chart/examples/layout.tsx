@@ -13,7 +13,7 @@ type Layout = 'stacked' | 'horizontal'
 export default function BarChartLayout() {
 	const [layout, setLayout] = createSignal<Layout>('stacked')
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<SegmentedControl
 				aria-label="Layout"
 				value={layout()}

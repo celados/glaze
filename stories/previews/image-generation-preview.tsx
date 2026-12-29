@@ -17,7 +17,7 @@ function GeneratedArtwork() {
 		<svg
 			viewBox="0 0 800 600"
 			aria-hidden="true"
-			{...stylex.attrs(imageStyles.mediaChild)}
+			{...stylex.props(imageStyles.mediaChild)}
 			preserveAspectRatio="xMidYMid slice"
 		>
 			<defs>
@@ -84,7 +84,7 @@ function GenerationDemo(props: { replay: () => void; fail?: boolean }) {
 		},
 	)
 	return (
-		<div {...stylex.attrs(imageStyles.root)}>
+		<div {...stylex.props(imageStyles.root)}>
 			<ImageGeneration
 				label="A quiet mountain landscape at sunset"
 				prompt="a quiet mountain landscape at sunset"
@@ -102,7 +102,7 @@ function GenerationDemo(props: { replay: () => void; fail?: boolean }) {
 export function ImageGenerationPreview(props: { fail?: boolean }) {
 	const [run, setRun] = createSignal(1)
 	return (
-		<div {...stylex.attrs(s.mediaPreview)}>
+		<div {...stylex.props(s.mediaPreview)}>
 			<Show when={run()} keyed>
 				{(_run) => (
 					<GenerationDemo fail={props.fail} replay={() => setRun(run() + 1)} />

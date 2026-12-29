@@ -24,7 +24,7 @@ const stack: TreeItemData[] = [
 export default function TreeCheckable() {
 	const [checked, setChecked] = createSignal<string[]>(['react'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tree
 				aria-label="Stack"
 				items={stack}
@@ -34,7 +34,7 @@ export default function TreeCheckable() {
 				onCheckedChange={setChecked}
 				defaultExpanded={['frontend']}
 			/>
-			<p {...stylex.attrs(s.readout)}>
+			<p {...stylex.props(s.readout)}>
 				Checked: {checked().join(', ') || 'none'}
 			</p>
 		</div>

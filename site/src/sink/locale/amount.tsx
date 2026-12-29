@@ -117,7 +117,7 @@ export default function Amount() {
 	return (
 		<div
 			data-rejected={rejected() === null ? undefined : ''}
-			{...stylex.attrs(s.amount)}
+			{...stylex.props(s.amount)}
 		>
 			<LocaleSwitch
 				locales={amountLocales}
@@ -133,7 +133,7 @@ export default function Amount() {
 			/>
 			<Field name="amount">
 				<FieldLabel>Transfer amount</FieldLabel>
-				<div {...stylex.attrs(s.box)}>
+				<div {...stylex.props(s.box)}>
 					<FieldControl
 						value={draft()}
 						inputmode="decimal"
@@ -165,13 +165,13 @@ export default function Amount() {
 					/>
 				</div>
 			</Field>
-			<p {...stylex.attrs(s.seps)}>
+			<p {...stylex.props(s.seps)}>
 				<Show
 					when={rejected()}
 					fallback={
 						<>
-							Groups <kbd {...stylex.attrs(s.kbd)}>{seps().group}</kbd>
-							Decimal <kbd {...stylex.attrs(s.kbd)}>{seps().decimal}</kbd>
+							Groups <kbd {...stylex.props(s.kbd)}>{seps().group}</kbd>
+							Decimal <kbd {...stylex.props(s.kbd)}>{seps().decimal}</kbd>
 						</>
 					}
 				>
@@ -182,9 +182,9 @@ export default function Amount() {
 					)}
 				</Show>
 			</p>
-			<p id={out} aria-live="polite" {...stylex.attrs(s.out)}>
-				<code {...stylex.attrs(s.code)}>{value() ?? '—'}</code>
-				<span {...stylex.attrs(text.plain)}>
+			<p id={out} aria-live="polite" {...stylex.props(s.out)}>
+				<code {...stylex.props(s.code)}>{value() ?? '—'}</code>
+				<span {...stylex.props(text.plain)}>
 					{value() === null
 						? 'Keep typing'
 						: formatNumber(value() as number, locale(), {

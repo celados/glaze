@@ -84,7 +84,7 @@ function AlertGroup(props: {
 }) {
 	const [value, setValue] = createSignal(props.initial)
 	return (
-		<div {...stylex.attrs(s.group)}>
+		<div {...stylex.props(s.group)}>
 			<CheckboxGroup
 				aria-label={props.title}
 				size="compact"
@@ -93,7 +93,7 @@ function AlertGroup(props: {
 				allValues={props.items.map((item) => item.value)}
 			>
 				<CheckboxItem index={0} parent label={props.title} />
-				<div {...stylex.attrs(s.children)}>
+				<div {...stylex.props(s.children)}>
 					<For each={props.items}>
 						{(item, index) => (
 							<CheckboxItem
@@ -105,7 +105,7 @@ function AlertGroup(props: {
 					</For>
 				</div>
 			</CheckboxGroup>
-			<span {...stylex.attrs(s.count)}>
+			<span {...stylex.props(s.count)}>
 				{value().length} of {props.items.length}
 			</span>
 		</div>
@@ -116,10 +116,10 @@ export default function Alerts() {
 	const [quiet, setQuiet] = createSignal(true)
 	const [saved, setSaved] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<div>
-				<p {...stylex.attrs(s.title)}>Notifications</p>
-				<p {...stylex.attrs(s.sub)}>Sent to your phone and inbox</p>
+				<p {...stylex.props(s.title)}>Notifications</p>
+				<p {...stylex.props(s.sub)}>Sent to your phone and inbox</p>
 			</div>
 			<AlertGroup
 				title="Trip updates"
@@ -139,10 +139,10 @@ export default function Alerts() {
 					{ value: 'stays', label: 'Hotels on your list' },
 				]}
 			/>
-			<label {...stylex.attrs(s.quiet)}>
-				<span {...stylex.attrs(s.quietText)}>
-					<span {...stylex.attrs(s.quietTitle)}>Quiet hours</span>
-					<span {...stylex.attrs(s.quietNote)}>Hold alerts 10 pm – 7 am</span>
+			<label {...stylex.props(s.quiet)}>
+				<span {...stylex.props(s.quietText)}>
+					<span {...stylex.props(s.quietTitle)}>Quiet hours</span>
+					<span {...stylex.props(s.quietNote)}>Hold alerts 10 pm – 7 am</span>
 				</span>
 				<Switch
 					size="compact"

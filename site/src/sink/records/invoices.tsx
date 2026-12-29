@@ -176,10 +176,10 @@ export default function Invoices() {
 	const first = () => (page() - 1) * PER_PAGE + 1
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(s.title)}>Invoices</span>
-				<span {...stylex.attrs(s.count)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(s.title)}>Invoices</span>
+				<span {...stylex.props(s.count)}>
 					{first()}–{Math.min(first() + PER_PAGE - 1, INVOICES)} of{' '}
 					{INVOICES.toLocaleString('en-US')}
 				</span>
@@ -187,30 +187,30 @@ export default function Invoices() {
 			<For each={[page()]}>
 				{(current) => (
 					<ul
-						{...stylex.attrs(s.list)}
+						{...stylex.props(s.list)}
 						aria-label={`Invoices, page ${current}`}
 					>
 						<For each={invoicesOn(current)}>
 							{(invoice, index) => (
 								<li
-									{...stylex.attrs(
+									{...stylex.props(
 										s.row,
 										index() > 0 && s.ruled,
 										s.delay(index() * 20),
 									)}
 								>
-									<span {...stylex.attrs(s.who)}>
-										<span {...stylex.attrs(s.customer)}>
+									<span {...stylex.props(s.who)}>
+										<span {...stylex.props(s.customer)}>
 											{invoice.customer}
 										</span>
-										<span {...stylex.attrs(s.number)}>{invoice.number}</span>
+										<span {...stylex.props(s.number)}>{invoice.number}</span>
 									</span>
-									<span {...stylex.attrs(s.right)}>
-										<span {...stylex.attrs(s.amount)}>
+									<span {...stylex.props(s.right)}>
+										<span {...stylex.props(s.amount)}>
 											{currency.format(invoice.amount)}
 										</span>
 										<span
-											{...stylex.attrs(
+											{...stylex.props(
 												s.status,
 												invoice.status === 'Due' && s.due,
 												invoice.status === 'Overdue' && s.overdue,
@@ -225,7 +225,7 @@ export default function Invoices() {
 					</ul>
 				)}
 			</For>
-			<p {...stylex.attrs(s.page)} aria-hidden="true">
+			<p {...stylex.props(s.page)} aria-hidden="true">
 				Page {page()} of {PAGE_COUNT}
 			</p>
 			<Pagination

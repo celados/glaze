@@ -90,7 +90,7 @@ const layers = {
 	highlight: group.groupHighlight(s.highlight),
 	selected: group.groupSelected(s.selected),
 	ring: group.groupRing(),
-	hint: { class: stylex.attrs(s.hint).class },
+	hint: { class: stylex.props(s.hint).class },
 }
 // The Continue button carries custom content (its shortcut hint drops out
 // under 640px), so it composes UI SDK's Button with the Button look; Back and
@@ -106,12 +106,12 @@ const continueCaps = buttonStyleList(continueOptions).shortcutCap
 // Desktop-only arrows (a physical arrow key steps back / skips); the slot
 // vanishes under 640px together with its gap.
 const ArrowLeftKey: IconComponent = (iconProps) => (
-	<span {...stylex.attrs(s.keySlot)}>
+	<span {...stylex.props(s.keySlot)}>
 		<IconArrowLeft {...iconProps} />
 	</span>
 )
 const ArrowRightKey: IconComponent = (iconProps) => (
-	<span {...stylex.attrs(s.keySlot)}>
+	<span {...stylex.props(s.keySlot)}>
 		<IconArrowRight {...iconProps} />
 	</span>
 )
@@ -327,7 +327,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 
 	// --- markup -------------------------------------------------------------
 	const cardAttrs = () =>
-		stylex.attrs(props.size && sizes[props.size], s.card, props.styles)
+		stylex.props(props.size && sizes[props.size], s.card, props.styles)
 	const card = motion((element: HTMLElement) => {
 		root = element
 		const keyed = () => {
@@ -464,7 +464,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 										<OptionTitle title={option.title} selected={picked()} />
 										<Show when={option.description}>
 											{' '}
-											<span {...stylex.attrs(s.description)}>
+											<span {...stylex.props(s.description)}>
 												{option.description}
 											</span>
 										</Show>
@@ -473,7 +473,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 							>
 								<OptionTitle title={option.title} selected={picked()} />
 								<Show when={option.description}>
-									<span {...stylex.attrs(s.descriptionStacked)}>
+									<span {...stylex.props(s.descriptionStacked)}>
 										{option.description}
 									</span>
 								</Show>
@@ -535,7 +535,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 						chip={otherIndex() + 1}
 						field
 					>
-						<span {...stylex.attrs(s.gridFull)}>
+						<span {...stylex.props(s.gridFull)}>
 							<Textarea
 								ref={motion((element: HTMLTextAreaElement) => {
 									field = element
@@ -556,7 +556,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 								submitShortcut={isMulti() ? undefined : 'enter'}
 								onSubmit={isMulti() ? undefined : () => submitOther()}
 								onClick={(event) => event.stopPropagation()}
-								{...stylex.attrs(s.field, s.fieldCell)}
+								{...stylex.props(s.field, s.fieldCell)}
 							/>
 						</span>
 					</RowContent>
@@ -575,7 +575,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 						// group's own arrow selection would move the flow on.
 						onValueChange={(_, details) => details.cancel()}
 						aria-labelledby={titleId()}
-						{...stylex.attrs(s.rows)}
+						{...stylex.props(s.rows)}
 					>
 						{optionRows('radio')}
 						{otherRow()}
@@ -597,7 +597,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 							toggle(optionId)
 					}}
 					aria-labelledby={titleId()}
-					{...stylex.attrs(s.rows)}
+					{...stylex.props(s.rows)}
 				>
 					{optionRows('checkbox')}
 					{otherRow()}
@@ -609,7 +609,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 	const renderFreeText = () => (
 		<div
 			onClick={() => field?.focus()}
-			{...stylex.attrs(
+			{...stylex.props(
 				s.box,
 				view.multiline ? s.boxMultiline : s.boxSingle,
 				view.filled ? s.boxFilled : s.boxEmpty,
@@ -636,19 +636,19 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 				// Enter submits.
 				submitShortcut={view.multiline ? 'mod+enter' : 'enter'}
 				onSubmit={() => submitOther()}
-				{...stylex.attrs(s.field)}
+				{...stylex.props(s.field)}
 			/>
 		</div>
 	)
 
 	const empty = () =>
-		stylex.attrs(props.size && sizes[props.size], s.card, s.empty, props.styles)
+		stylex.props(props.size && sizes[props.size], s.card, s.empty, props.styles)
 	return (
 		<Show
 			when={question()}
 			fallback={
 				<div {...rest} {...empty()} class={[empty().class, props.class]}>
-					<p {...stylex.attrs(s.emptyText)}>No questions.</p>
+					<p {...stylex.props(s.emptyText)}>No questions.</p>
 				</div>
 			}
 		>
@@ -659,7 +659,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 				{...cardAttrs()}
 				class={[cardAttrs().class, props.class]}
 			>
-				<div {...stylex.attrs(s.header)}>
+				<div {...stylex.props(s.header)}>
 					<span>
 						Question {safeIndex() + 1} of {total()}
 					</span>
@@ -669,19 +669,19 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 				    `invalid` drives its aria-invalid. */}
 				<Field
 					invalid={freeTextError() !== null}
-					{...stylex.attrs(s.fieldScope)}
+					{...stylex.props(s.fieldScope)}
 				>
-					<div ref={region} {...stylex.attrs(s.region)}>
+					<div ref={region} {...stylex.props(s.region)}>
 						<div
-							{...stylex.attrs(
+							{...stylex.props(
 								s.content,
 								view.footer ? s.contentFooter : s.contentBare,
 							)}
 						>
 							<For each={[qId()]}>
 								{() => (
-									<div {...stylex.attrs(s.stack)}>
-										<h3 id={titleId()} {...stylex.attrs(s.title)}>
+									<div {...stylex.props(s.stack)}>
+										<h3 id={titleId()} {...stylex.props(s.title)}>
 											{question()?.title}
 										</h3>
 										<Switch>
@@ -694,13 +694,13 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 						</div>
 					</div>
 					<Show when={showFooter()}>
-						<div {...stylex.attrs(s.footer)}>
-							<div {...stylex.attrs(s.footerRow)}>
+						<div {...stylex.props(s.footer)}>
+							<div {...stylex.props(s.footerRow)}>
 								<div
 									ref={motion((element: HTMLElement) =>
 										attachPop(element, footerPop),
 									)}
-									{...stylex.attrs(s.cluster, s.clusterStart)}
+									{...stylex.props(s.cluster, s.clusterStart)}
 								>
 									<Show when={showBack()}>
 										<div data-fluid-chip="back">
@@ -720,7 +720,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 												match
 												role="alert"
 												ref={motion(attachAskNotice)}
-												{...stylex.attrs(s.error)}
+												{...stylex.props(s.error)}
 											>
 												{message()}
 											</FieldError>
@@ -731,7 +731,7 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 									ref={motion((element: HTMLElement) =>
 										attachPop(element, footerPop),
 									)}
-									{...stylex.attrs(s.cluster)}
+									{...stylex.props(s.cluster)}
 								>
 									<Show when={showSkip()}>
 										<div data-fluid-chip="skip">
@@ -758,14 +758,14 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 												}
 												{...continueButton.root(s.trailingKeyPad)}
 											>
-												<span {...stylex.attrs(s.continueLabel)}>
+												<span {...stylex.props(s.continueLabel)}>
 													<span {...continueButton.label()}>
 														{question()?.nextLabel ??
 															(safeIndex() >= total() - 1
 																? 'Finish'
 																: 'Continue')}
 													</span>
-													<span {...stylex.attrs(s.keySlot)}>
+													<span {...stylex.props(s.keySlot)}>
 														<KeyCaps
 															keys="mod+enter"
 															aria-hidden="true"
@@ -790,12 +790,12 @@ function OptionTitle(props: { title: string; selected: boolean }) {
 	// An invisible semibold copy reserves the width, so the weight change on
 	// selection never reflows the line.
 	return (
-		<span {...stylex.attrs(s.grid)}>
-			<span aria-hidden="true" {...stylex.attrs(s.stackCell, s.ghost)}>
+		<span {...stylex.props(s.grid)}>
+			<span aria-hidden="true" {...stylex.props(s.stackCell, s.ghost)}>
 				{props.title}
 			</span>
 			<span
-				{...stylex.attrs(
+				{...stylex.props(
 					s.stackCell,
 					s.optionTitle,
 					props.selected && s.optionTitleOn,
@@ -816,7 +816,7 @@ type RowLayout = {
 
 /** The row element's look: an option's Radio / Checkbox, or the Other row. */
 const rowAttrs = (layout: RowLayout) =>
-	stylex.attrs(
+	stylex.props(
 		s.row,
 		layout.stacked ? s.rowStacked : s.rowInline,
 		layout.topAlign ? s.rowTop : s.rowCenter,
@@ -855,12 +855,12 @@ function RowContent(props: RowContentProps) {
 					event.stopPropagation()
 					props.onArrowClick()
 				}}
-				{...stylex.attrs(s.arrow, props.onArrowClick && s.arrowClickable)}
+				{...stylex.props(s.arrow, props.onArrowClick && s.arrowClickable)}
 			>
 				<IconArrowRight
 					size={14}
 					strokeWidth={2}
-					{...stylex.attrs(props.field ? s.arrowIconField : s.arrowIcon)}
+					{...stylex.props(props.field ? s.arrowIconField : s.arrowIcon)}
 				/>
 			</span>
 		</Show>
@@ -870,14 +870,14 @@ function RowContent(props: RowContentProps) {
 	const chipSlot = () => (
 		<span
 			ref={pop()}
-			{...stylex.attrs(
+			{...stylex.props(
 				s.slot,
 				props.topAlign && (props.stacked ? s.slotUpStacked : s.slotUpInline),
 			)}
 		>
 			<span
 				aria-hidden="true"
-				{...stylex.attrs(
+				{...stylex.props(
 					s.chip,
 					props.isMulti && s.chipBox,
 					props.isMulti
@@ -898,7 +898,7 @@ function RowContent(props: RowContentProps) {
 		<Show when={left() && !props.isMulti}>
 			<span
 				ref={pop()}
-				{...stylex.attrs(
+				{...stylex.props(
 					s.slot,
 					s.slotArrow,
 					props.topAlign && (props.stacked ? s.slotUpStacked : s.slotUpInline),
@@ -912,7 +912,7 @@ function RowContent(props: RowContentProps) {
 		<>
 			<Show when={left()}>{chipSlot()}</Show>
 			<span
-				{...stylex.attrs(s.body, props.stacked ? s.bodyStacked : s.bodyInline)}
+				{...stylex.props(s.body, props.stacked ? s.bodyStacked : s.bodyInline)}
 			>
 				{props.children}
 			</span>

@@ -44,11 +44,11 @@ export default function Handbook() {
 	const h3 = text({ role: 'subtitle', weight: 'semibold' }, s.h3)
 	const p = text({ role: 'body', tone: 'muted' }, s.paragraph)
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<ScrollArea styles={s.pane}>
 				<ScrollAreaViewport>
 					<ScrollAreaContent>
-						<article ref={setArticle} {...stylex.attrs(s.article)}>
+						<article ref={setArticle} {...stylex.props(s.article)}>
 							<h2 id="handbook-install" {...h2}>
 								Install
 							</h2>

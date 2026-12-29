@@ -26,22 +26,22 @@ export default function MorphingModalBasic() {
 							when={current === 'options'}
 							fallback={
 								<>
-									<h2 {...stylex.attrs(s.heading)}>Remove this wallet?</h2>
-									<p {...stylex.attrs(s.description)}>
+									<h2 {...stylex.props(s.heading)}>Remove this wallet?</h2>
+									<p {...stylex.props(s.description)}>
 										You can add it again later with its recovery phrase.
 									</p>
-									<div {...stylex.attrs(s.actions)}>
+									<div {...stylex.props(s.actions)}>
 										<button
 											type="button"
 											onClick={() => setView('options')}
-											{...stylex.attrs(s.action)}
+											{...stylex.props(s.action)}
 										>
 											Cancel
 										</button>
 										<button
 											type="button"
 											onClick={() => setOpen(false)}
-											{...stylex.attrs(s.action, s.destructive)}
+											{...stylex.props(s.action, s.destructive)}
 										>
 											Remove
 										</button>
@@ -49,20 +49,20 @@ export default function MorphingModalBasic() {
 								</>
 							}
 						>
-							<div {...stylex.attrs(s.header)}>
-								<span {...stylex.attrs(s.title)}>Options</span>
+							<div {...stylex.props(s.header)}>
+								<span {...stylex.props(s.title)}>Options</span>
 							</div>
-							<div {...stylex.attrs(s.rows)}>
-								<button type="button" {...stylex.attrs(s.row)}>
-									<IconLock aria-hidden="true" {...stylex.attrs(s.icon)} />
+							<div {...stylex.props(s.rows)}>
+								<button type="button" {...stylex.props(s.row)}>
+									<IconLock aria-hidden="true" {...stylex.props(s.icon)} />
 									View Private Key
 								</button>
 								<button
 									type="button"
 									onClick={() => setView('remove')}
-									{...stylex.attrs(s.row, s.destructive)}
+									{...stylex.props(s.row, s.destructive)}
 								>
-									<IconTrash aria-hidden="true" {...stylex.attrs(s.icon)} />
+									<IconTrash aria-hidden="true" {...stylex.props(s.icon)} />
 									Remove Wallet
 								</button>
 							</div>

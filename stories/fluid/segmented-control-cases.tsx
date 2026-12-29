@@ -24,7 +24,7 @@ const s = stylex.create({
 export function SegmentedControlDefault() {
 	const [value, setValue] = createSignal<string | null>('week')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<SegmentedControl
 				aria-label="Range"
 				value={value()}
@@ -52,7 +52,7 @@ export function SegmentedControlIcons() {
 /** A disabled item the arrows skip, and a disabled control. */
 export function SegmentedControlDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<SegmentedControl aria-label="Plan" defaultValue="free">
 				<SegmentedControlItem value="free" label="Free" />
 				<SegmentedControlItem value="team" label="Team" disabled />
@@ -85,7 +85,7 @@ export function SegmentedControlForm() {
 	const [submitted, setSubmitted] = createSignal('none')
 	return (
 		<form
-			{...stylex.attrs(s.column)}
+			{...stylex.props(s.column)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const entries = [...new FormData(event.currentTarget)].map(
@@ -98,7 +98,7 @@ export function SegmentedControlForm() {
 				<SegmentedControlItem value="metric" label="Metric" />
 				<SegmentedControlItem value="imperial" label="Imperial" />
 			</SegmentedControl>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button({ variant: 'primary' })}>
 					Save units
 				</button>
@@ -118,7 +118,7 @@ export function SegmentedControlController() {
 	const view = createSegmentedControlController()
 	const [value, setValue] = createSignal<string | null>('list')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -147,7 +147,7 @@ export function SegmentedControlController() {
  */
 export function SegmentedControlNarrow() {
 	return (
-		<div data-testid="segmented-narrow" {...stylex.attrs(s.column)}>
+		<div data-testid="segmented-narrow" {...stylex.props(s.column)}>
 			<div data-case="wrap-compact" style={{ width: '320px' }}>
 				<SegmentedControl
 					aria-label="Scenario"

@@ -17,35 +17,35 @@ const p = stylex.create({
 
 function NotFoundStackedPreview() {
 	return (
-		<div {...stylex.attrs(p.full)}>
+		<div {...stylex.props(p.full)}>
 			<NotFoundStacked />
 		</div>
 	)
 }
 function NotFoundMagneticPreview() {
 	return (
-		<div {...stylex.attrs(p.full)}>
+		<div {...stylex.props(p.full)}>
 			<NotFoundMagnetic />
 		</div>
 	)
 }
 function NotFoundSpotlightPreview() {
 	return (
-		<div {...stylex.attrs(p.full)}>
+		<div {...stylex.props(p.full)}>
 			<NotFoundSpotlight />
 		</div>
 	)
 }
 function NotFoundGlitchPreview() {
 	return (
-		<div {...stylex.attrs(p.full)}>
+		<div {...stylex.props(p.full)}>
 			<NotFoundGlitch />
 		</div>
 	)
 }
 function NotFoundTerminalPreview() {
 	return (
-		<div {...stylex.attrs(p.full)}>
+		<div {...stylex.props(p.full)}>
 			<NotFoundTerminal />
 		</div>
 	)

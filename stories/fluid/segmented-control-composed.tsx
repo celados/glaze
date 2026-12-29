@@ -1,4 +1,3 @@
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { segmentedControlStyle } from '@celados/glaze/stylex/segmented-control'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -33,7 +32,7 @@ const items = [
 export function SegmentedControlComposed() {
 	const sc = segmentedControlStyle()
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<SegmentedControl aria-label="Composed" {...sc.root()}>
 				<SegmentedControlIndicator {...sc.indicator()} />
 				<For each={items}>

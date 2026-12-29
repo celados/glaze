@@ -140,13 +140,13 @@ export function RailNav(props: { query?: string; empty?: JSX.Element }) {
 			>
 				<For each={groups()}>
 					{(group) => (
-						<div {...stylex.attrs(s.group, !group.top && s.labelled)}>
+						<div {...stylex.props(s.group, !group.top && s.labelled)}>
 							<Show when={!group.top}>
-								<div {...stylex.attrs(s.label)}>
+								<div {...stylex.props(s.label)}>
 									{group.title}
-									<span {...stylex.attrs(s.count)}>{group.count}</span>
+									<span {...stylex.props(s.count)}>{group.count}</span>
 								</div>
-								<div aria-hidden="true" {...stylex.attrs(s.hairline)} />
+								<div aria-hidden="true" {...stylex.props(s.hairline)} />
 							</Show>
 							<For each={group.rows}>
 								{(row) => (

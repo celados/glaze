@@ -12,7 +12,7 @@ export default function RatingForm() {
 	const [submitted, setSubmitted] = createSignal('')
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const data = new FormData(event.currentTarget)
@@ -20,7 +20,7 @@ export default function RatingForm() {
 			}}
 		>
 			<Rating aria-label="Overall" name="overall" required />
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button()}>
 					Send review
 				</button>

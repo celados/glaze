@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function CheckboxLabeled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Checkbox label="Remember me" />
 			<Checkbox label="Send a copy" defaultChecked />
 			<Checkbox label="Select all" defaultChecked="indeterminate" />

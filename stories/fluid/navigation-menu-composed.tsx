@@ -1,7 +1,6 @@
 import { IconChevronDown } from '@celados/glaze/icons'
 import { motion } from '@celados/glaze/motion'
 import { attachFluidHover } from '@celados/glaze/motion/fluid-hover'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import {
 	navigationMenuStyle,
 	navigationMenuStyleList,
@@ -116,7 +115,7 @@ function PreBound() {
 
 export function NavigationMenuComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<Composed />
 			<PreBound />
 		</div>

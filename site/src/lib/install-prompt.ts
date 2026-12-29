@@ -1,3 +1,5 @@
+import { dependencies, version } from '@celados/glaze/package.json'
+
 import type { Settings } from '../../gateway/src/settings'
 import type { PageEntry } from '../content/pages'
 import type { DocPageData } from '../content/types'
@@ -55,7 +57,7 @@ function themeCode(settings: Settings): string {
 		...imports,
 		`import * as stylex from '@stylexjs/stylex'`,
 		'',
-		`const theme = stylex.attrs(${spread.join(', ')})`,
+		`const theme = stylex.props(${spread.join(', ')})`,
 		'// <body {...theme}>: on the document root, so portaled popups inherit it',
 	].join('\n')
 }
@@ -91,27 +93,27 @@ function settingsSentence(settings: Settings): string {
  * README's downstream contract, and the theme set in the panel on the root.
  */
 function setupSteps(settings: Settings): string {
-	return `1. Registry: @celados packages come from https://npm.celados.com. Add it for the @celados scope (bunfig.toml [install.scopes] or .npmrc) with my token before installing.
+	return `1. Registry: @celados packages come from https://npm.celados.com. Add it for the @celados scope (bunfig.toml [install.scopes] or .npmrc) before installing; it needs no account.
 
-2. Install Glaze, its peers and Celados' StyleX build (the same runtime everywhere):
-bun add @celados/glaze solid-js @solidjs/web @ui-sdk/core @ui-sdk/solid @fontsource-variable/inter
-bun add @stylexjs/stylex@npm:@celados/stylex
-bun add -d @solidjs/vite-plugin @stylexjs/unplugin@npm:@celados/stylex-unplugin
+2. Install Glaze, its peers and Celados' StyleX compiler (one version everywhere):
+bun add @celados/glaze@${version} solid-js @solidjs/web @ui-sdk/core @ui-sdk/solid @fontsource-variable/inter
+bun add @stylexjs/stylex@${dependencies['@stylexjs/stylex']}
+bun add -d @solidjs/vite-plugin
 Pin @stylexjs/stylex to the same alias in package.json "overrides", and keep solid-js, @solidjs/web and @solidjs/signals at one version.
 
 3. vite.config.ts:
-import { viteOptions } from '@celados/glaze/vite'
+import { layers } from '@celados/glaze/vite'
 import solid from '@solidjs/vite-plugin'
-import stylex from '@stylexjs/unplugin'
+import { stylex } from '@stylexjs/stylex/vite'
 import { defineConfig } from 'vite'
 
 export default defineConfig({
-  plugins: [stylex.vite(viteOptions(import.meta.dirname)), solid()],
+  plugins: [stylex({ layers }), solid()],
   resolve: { dedupe: ['solid-js', '@solidjs/web'] },
-  ssr: { noExternal: [/@celados\\//] },
+  optimizeDeps: { exclude: ['@ui-sdk/core', '@ui-sdk/solid'] },
 })
 
-4. In the root entry, import '@celados/glaze/reset.css' and '@fontsource-variable/inter/opsz.css' once, and apply this theme on the document root:
+4. In the root entry, import '@celados/glaze/reset.css', '@stylexjs/stylex/sheet.css' and '@fontsource-variable/inter/opsz.css' once, and apply this theme on the document root:
 ${themeCode(settings)}`
 }
 

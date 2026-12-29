@@ -39,7 +39,7 @@ function Trail(props: { label: string; size?: 'compact' }) {
 
 export default function BreadcrumbCompact() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Trail label="Default trail" />
 			<Trail label="Compact trail" size="compact" />
 		</div>

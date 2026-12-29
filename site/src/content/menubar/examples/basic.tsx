@@ -34,7 +34,7 @@ const recent = ['Q3 roadmap', 'Launch checklist', 'Offsite notes']
 export default function MenubarBasic() {
 	const [picked, setPicked] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Menubar aria-label="Application">
 				<Menu onAction={setPicked}>
 					<MenuTrigger>File</MenuTrigger>
@@ -90,7 +90,7 @@ export default function MenubarBasic() {
 					</MenuContent>
 				</Menu>
 			</Menubar>
-			<p {...stylex.attrs(s.readout)}>Picked: {picked()}</p>
+			<p {...stylex.props(s.readout)}>Picked: {picked()}</p>
 		</div>
 	)
 }

@@ -14,7 +14,7 @@ const s = stylex.create({
 
 export default function TimeInputClock() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>12-hour clock</FieldLabel>
 				<TimeInput hourCycle={12} defaultValue="18:45" />

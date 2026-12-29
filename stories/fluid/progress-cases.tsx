@@ -34,7 +34,7 @@ type Value = number | null
 export function Bar(props: { value: Value; label: string } & ProgressProps) {
 	return (
 		<Progress {...omit(props, 'label')}>
-			<div {...stylex.attrs(layout.row, layout.between)}>
+			<div {...stylex.props(layout.row, layout.between)}>
 				<ProgressLabel>{props.label}</ProgressLabel>
 				<ProgressValue />
 			</div>
@@ -74,7 +74,7 @@ export function Ring(props: {
 }
 
 export function ProgressColumn(props: { children: JSX.Element }) {
-	return <div {...stylex.attrs(layout.column)}>{props.children}</div>
+	return <div {...stylex.props(layout.column)}>{props.children}</div>
 }
 
 export function ProgressValues(props: { ring?: boolean }) {
@@ -100,7 +100,7 @@ export function ProgressStepper() {
 		<ProgressColumn>
 			<Bar value={value()} label="Syncing" data-testid="syncing-bar" />
 			<Ring value={value()} label="Syncing" data-testid="syncing-ring" />
-			<div {...stylex.attrs(layout.buttons)}>
+			<div {...stylex.props(layout.buttons)}>
 				<button
 					type="button"
 					onClick={() => setValue((v) => Math.max(0, v - 20))}
@@ -164,7 +164,7 @@ export function ProgressResolve() {
 	const [value, setValue] = createSignal<Value>(null)
 	return (
 		<ProgressColumn>
-			<div {...stylex.attrs(layout.buttons)}>
+			<div {...stylex.props(layout.buttons)}>
 				<button
 					type="button"
 					onClick={() => setValue(60)}
@@ -188,7 +188,7 @@ export function ProgressResolve() {
 					<ProgressIndicator />
 				</ProgressTrack>
 			</Progress>
-			<div {...stylex.attrs(layout.buttons)}>
+			<div {...stylex.props(layout.buttons)}>
 				<button
 					type="button"
 					onClick={() => setValue(null)}

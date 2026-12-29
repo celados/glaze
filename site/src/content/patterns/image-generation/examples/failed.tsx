@@ -18,7 +18,7 @@ export default function ImageGenerationFailed() {
 		return () => clearTimeout(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<ImageGeneration
 				prompt="a lighthouse in a storm, oil painting"
 				status={status()}

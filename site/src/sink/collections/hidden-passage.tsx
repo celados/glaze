@@ -92,11 +92,11 @@ export default function HiddenPassage() {
 	})
 
 	return (
-		<div {...stylex.attrs(s.passage)}>
-			<span {...stylex.attrs(text.label)}>
+		<div {...stylex.props(s.passage)}>
+			<span {...stylex.props(text.label)}>
 				Chapter 7 · The Lamplighter’s Ledger
 			</span>
-			<p {...stylex.attrs(s.text)}>
+			<p {...stylex.props(s.text)}>
 				Every evening Maren climbed the ninety steps and lit the lamp by hand.
 			</p>
 			<div
@@ -105,14 +105,14 @@ export default function HiddenPassage() {
 				}}
 				hidden="until-found"
 				data-found={found() ? '' : undefined}
-				{...stylex.attrs(s.hidden)}
+				{...stylex.props(s.hidden)}
 			>
-				<p {...stylex.attrs(s.text)}>
+				<p {...stylex.props(s.text)}>
 					Under the logbook she found a brass key, cold as river stone, and a
 					second ledger in her mother’s hand.
 				</p>
 			</div>
-			<div {...stylex.attrs(s.foot)}>
+			<div {...stylex.props(s.foot)}>
 				<button
 					type="button"
 					aria-expanded={shown() ? 'true' : 'false'}
@@ -124,7 +124,7 @@ export default function HiddenPassage() {
 				>
 					{shown() ? 'Hide passage' : 'Show passage'}
 				</button>
-				<span {...stylex.attrs(text.sub, s.note)}>
+				<span {...stylex.props(text.sub, s.note)}>
 					{found()
 						? 'Opened by find in page.'
 						: supported()

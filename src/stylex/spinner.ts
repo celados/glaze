@@ -7,7 +7,6 @@ import type { StyleArg, StyleProps } from './compose'
 
 import { spinnerStyles as s } from '../styles/spinner.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/spinner`: the Fluid Functionalism loading glyph (the
 // Button's loading state on its own), one function per part. The raw styles
@@ -71,7 +70,7 @@ export function spinnerStyle(
 	const bind =
 		(part: SpinnerPart): SpinnerPartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		root: bind('root'),
 		glyph: bind('glyph'),

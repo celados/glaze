@@ -30,7 +30,7 @@ const s = stylex.create({
 export function CalendarComposed() {
 	const c = calendarStyle()
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Calendar
 				locale="en-US"
 				today="2026-10-16"

@@ -10,7 +10,7 @@ const s = stylex.create({
 
 export default function SegmentedControlDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<SegmentedControl aria-label="Plan" defaultValue="free">
 				<SegmentedControlItem value="free" label="Free" />
 				<SegmentedControlItem value="team" label="Team" disabled />

@@ -110,7 +110,7 @@ function AppTokensHero(props: Args) {
 		(scheme() === 'light dark' &&
 			matchMedia('(prefers-color-scheme: dark)').matches)
 	const root = () =>
-		stylex.attrs(
+		stylex.props(
 			...(props.neutrals === 'app'
 				? [...grayRoles.system, celadosGray]
 				: themes.system),
@@ -125,15 +125,15 @@ function AppTokensHero(props: Args) {
 			class={`${root().class} ${dark() ? 'dark' : ''}`}
 			style={{ 'color-scheme': scheme() }}
 		>
-			<span data-highlight="" {...stylex.attrs(s.eyebrow)}>
+			<span data-highlight="" {...stylex.props(s.eyebrow)}>
 				Celados Studio
 			</span>
-			<h1 {...stylex.attrs(s.hero)}>Software that ships itself</h1>
-			<p {...stylex.attrs(s.lead)}>
+			<h1 {...stylex.props(s.hero)}>Software that ships itself</h1>
+			<p {...stylex.props(s.lead)}>
 				Product tokens on top of Glaze: one palette, one type ladder, both
 				modes.
 			</p>
-			<div {...stylex.attrs(s.actions)}>
+			<div {...stylex.props(s.actions)}>
 				<button type="button" data-cta="" {...button({}, s.cta)}>
 					Get started
 				</button>
@@ -146,10 +146,10 @@ function AppTokensHero(props: Args) {
 					{dark() ? 'Light mode' : 'Dark mode'}
 				</button>
 			</div>
-			<div {...stylex.attrs(s.panel)}>
+			<div {...stylex.props(s.panel)}>
 				<Switch label="Email me release notes" defaultChecked />
 				<Checkbox label="I agree to the terms" defaultChecked />
-				<div data-probe="" {...stylex.attrs(s.probe)}>
+				<div data-probe="" {...stylex.props(s.probe)}>
 					Glaze surface, muted text and border
 				</div>
 				<Banner status="warning">

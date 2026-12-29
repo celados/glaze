@@ -10,7 +10,7 @@ import { buttonMarker } from '../styles/button-vars.stylex'
 import { buttonStyles as s } from '../styles/button.stylex'
 import { colorStyles } from '../styles/color'
 import { shapeThemes, sizeThemes } from '../styles/theme-names'
-import { bindStyleList, toSolid } from './compose'
+import { bindStyleList } from './compose'
 
 // `@celados/glaze/stylex/button`: the Fluid Functionalism Button look as part
 // functions (`buttonStyle`), ordered StyleX lists (`buttonStyleList`), and root
@@ -31,6 +31,7 @@ import { bindStyleList, toSolid } from './compose'
 // - `::before` draws the 1px press-collapse surface; `::after` draws the 44px
 //   coarse-pointer hit area at rest and FF's CSS loading spinner while
 //   `aria-busy="true"` (unless `busyContent` is set).
+//   Its text and element children fade out (the children through `reset.css`).
 // - `leadingIcon` / `trailingIcon` tighten the matching side's padding by 4px
 //   on boxed (non-`link`, non-`iconOnly`) buttons.
 
@@ -169,9 +170,10 @@ export function buttonStyleList(
 			options.wrap ? s.labelWrap : null,
 		] as StyleXStyles[],
 		icon: [s.icon] as StyleXStyles[],
-		shortcutCap: (solidCapVariants.has(variant)
-			? [s.shortcutCapSolid]
-			: []) as StyleXStyles[],
+		shortcutCap: [
+			s.shortcutCap,
+			solidCapVariants.has(variant) ? s.shortcutCapSolid : null,
+		] as StyleXStyles[],
 	}
 }
 
@@ -191,11 +193,12 @@ export const buttonStyle = (options?: ButtonStyleOptions) =>
  * `style` for a native `<button>`, an `<a>`, a router link, or a UI SDK trigger
  * (`MenuTrigger`, `PopoverTrigger`, `DialogTrigger`). Because the root is a
  * centered `inline-flex` row with `size.buttonGap`, bare glyph + label children
- * align automatically. For the full structured button (leading/trailing icons,
+ * align automatically. While the button is `aria-busy`, `@celados/glaze/reset.css`
+ * hides the elements you put in it, so the spinner stands alone. For the full structured button (leading/trailing icons,
  * shortcut keycaps, loading state, async `onClick`), prefer `<Button>` from
  * `@celados/glaze/button`.
  */
 export const button = (
 	options?: ButtonStyleOptions,
 	...styles: ButtonStyle[]
-) => toSolid(stylex.props(...buttonStyleList(options).root, ...styles))
+) => stylex.props(...buttonStyleList(options).root, ...styles)

@@ -28,7 +28,7 @@ export default function FeedbackWidgetBasic() {
 			),
 		)
 	return (
-		<div {...stylex.attrs(c.frame)}>
+		<div {...stylex.props(c.frame)}>
 			<FeedbackWidget onSubmit={send} />
 		</div>
 	)

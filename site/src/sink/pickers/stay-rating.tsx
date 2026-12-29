@@ -42,12 +42,12 @@ export default function StayRating() {
 	const id = createUniqueId()
 	const [overall, setOverall] = createSignal<number | null>(4.5)
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.row)}>
 				<Label for={`${id}-overall`} styles={s.main}>
 					Overall
 				</Label>
-				<span {...stylex.attrs(s.word)}>
+				<span {...stylex.props(s.word)}>
 					{overall()
 						? ratingWords[Math.max(1, Math.floor(overall()!))]
 						: 'Not rated'}
@@ -59,10 +59,10 @@ export default function StayRating() {
 				value={overall()}
 				onValueChange={setOverall}
 			/>
-			<div {...stylex.attrs(s.aspects)}>
+			<div {...stylex.props(s.aspects)}>
 				<For each={aspects}>
 					{(aspect) => (
-						<div {...stylex.attrs(s.row)}>
+						<div {...stylex.props(s.row)}>
 							<Label for={`${id}-${aspect}`} muted>
 								{aspect}
 							</Label>

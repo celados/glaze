@@ -73,15 +73,15 @@ function FeedbackWidgetPreview() {
 		if (++attempts === 1) throw new Error('Preview submission failed')
 	}
 	return (
-		<div {...stylex.attrs(s.feedback)}>
-			<div {...stylex.attrs(s.header)}>
-				<div {...stylex.attrs(s.headerBar)} />
+		<div {...stylex.props(s.feedback)}>
+			<div {...stylex.props(s.header)}>
+				<div {...stylex.props(s.headerBar)} />
 			</div>
-			<div {...stylex.attrs(s.body)}>
-				<div {...stylex.attrs(s.bar, s.threeQuarters)} />
-				<div {...stylex.attrs(s.bar, s.half)} />
-				<div {...stylex.attrs(s.block)} />
-				<div {...stylex.attrs(s.bar, s.twoThirds)} />
+			<div {...stylex.props(s.body)}>
+				<div {...stylex.props(s.bar, s.threeQuarters)} />
+				<div {...stylex.props(s.bar, s.half)} />
+				<div {...stylex.props(s.block)} />
+				<div {...stylex.props(s.bar, s.twoThirds)} />
 			</div>
 			<FeedbackWidget onSubmit={submitFeedback} />
 		</div>

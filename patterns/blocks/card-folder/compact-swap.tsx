@@ -14,8 +14,8 @@ export function CompactSwap(props: {
 		attachCompactSwap(element, props.kind),
 	)
 	return (
-		<span ref={attach} data-swap-key={props.value} {...stylex.attrs(s.root)}>
-			<span data-compact-swap-current {...stylex.attrs(s.content)}>
+		<span ref={attach} data-swap-key={props.value} {...stylex.props(s.root)}>
+			<span data-compact-swap-current {...stylex.props(s.content)}>
 				{props.children}
 			</span>
 		</span>

@@ -13,7 +13,7 @@ const s = stylex.create({
 
 export default function InputSizes() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<input aria-label="Default" placeholder="Default" {...input()} />
 			<input
 				aria-label="Compact"

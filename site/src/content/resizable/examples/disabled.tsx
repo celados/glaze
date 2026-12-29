@@ -30,7 +30,7 @@ const s = stylex.create({
 export default function ResizableDisabled() {
 	const [locked, setLocked] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Checkbox
 				label="Lock layout"
 				checked={locked()}

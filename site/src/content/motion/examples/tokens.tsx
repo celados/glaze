@@ -181,15 +181,15 @@ function Tier(props: (typeof tiers)[number]) {
 		}, props.settle[0])
 	}
 	return (
-		<div {...stylex.attrs(s.tier)}>
-			<div {...stylex.attrs(s.head)}>
+		<div {...stylex.props(s.tier)}>
+			<div {...stylex.props(s.head)}>
 				<span {...text({ weight: 'semibold' })}>{props.name}</span>
 				<span {...text({ role: 'caption', tone: 'muted' })}>
-					→ <code {...stylex.attrs(s.code)}>fluidSpring.{props.name}</code>{' '}
+					→ <code {...stylex.props(s.code)}>fluidSpring.{props.name}</code>{' '}
 					{props.enterMeta}
 				</span>
 				<span {...text({ role: 'caption', tone: 'muted' })}>
-					← <code {...stylex.attrs(s.code)}>fluidSpring.{props.name}.exit</code>{' '}
+					← <code {...stylex.props(s.code)}>fluidSpring.{props.name}.exit</code>{' '}
 					{props.exitMeta}
 				</span>
 			</div>
@@ -197,18 +197,18 @@ function Tier(props: (typeof tiers)[number]) {
 				type="button"
 				aria-label={`Play ${props.name} enter then exit`}
 				onClick={fire}
-				{...stylex.attrs(s.track, props.width)}
+				{...stylex.props(s.track, props.width)}
 			>
 				<span
-					{...stylex.attrs(
+					{...stylex.props(
 						s.runner,
 						atEnd() ? [s.end, props.enter] : props.exit,
 					)}
 				>
-					<span {...stylex.attrs(s.ball)} />
+					<span {...stylex.props(s.ball)} />
 				</span>
 			</button>
-			<div {...stylex.attrs(s.chips)}>
+			<div {...stylex.props(s.chips)}>
 				<For each={props.components}>
 					{(component) =>
 						component.slug ? (
@@ -227,7 +227,7 @@ function Tier(props: (typeof tiers)[number]) {
 
 export default function MotionTokens() {
 	return (
-		<div {...stylex.attrs(s.list)}>
+		<div {...stylex.props(s.list)}>
 			<For each={tiers}>{(tier) => <Tier {...tier} />}</For>
 		</div>
 	)

@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function KbdKey() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<kbd {...kbd()}>Esc</kbd>
 			<kbd {...kbdGlyph()}>↵</kbd>
 			<kbd {...kbd()}>Tab</kbd>

@@ -195,10 +195,10 @@ export default function ActivityFeed() {
 	})
 
 	return (
-		<div ref={root} {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.prefs)}>
-				<div {...stylex.attrs(s.pref)}>
-					<span {...stylex.attrs(s.prefName)} id={digestLabel}>
+		<div ref={root} {...stylex.props(s.root)}>
+			<div {...stylex.props(s.prefs)}>
+				<div {...stylex.props(s.pref)}>
+					<span {...stylex.props(s.prefName)} id={digestLabel}>
 						Email digest
 					</span>
 					<Switch
@@ -208,8 +208,8 @@ export default function ActivityFeed() {
 						styles={s.flash}
 					/>
 				</div>
-				<div {...stylex.attrs(s.pref)}>
-					<span {...stylex.attrs(s.prefName)}>Send</span>
+				<div {...stylex.props(s.pref)}>
+					<span {...stylex.props(s.prefName)}>Send</span>
 					<SegmentedControl
 						aria-label="Send"
 						size="compact"
@@ -231,28 +231,28 @@ export default function ActivityFeed() {
 					styles={s.flash}
 				/>
 			</div>
-			<div {...stylex.attrs(s.feed)}>
-				<span {...stylex.attrs(s.feedTitle)}>
-					<span {...stylex.attrs(s.live)} aria-hidden="true" />
+			<div {...stylex.props(s.feed)}>
+				<span {...stylex.props(s.feedTitle)}>
+					<span {...stylex.props(s.live)} aria-hidden="true" />
 					Changes
 				</span>
 				<Show
 					when={changes().length}
-					fallback={<p {...stylex.attrs(s.empty)}>Change a setting.</p>}
+					fallback={<p {...stylex.props(s.empty)}>Change a setting.</p>}
 				>
-					<ol {...stylex.attrs(s.list)}>
+					<ol {...stylex.props(s.list)}>
 						<For each={changes()} keyed={(change) => change.at}>
 							{(change) => (
-								<li {...stylex.attrs(s.item)}>
-									<span {...stylex.attrs(s.label)}>{change().label}</span>
-									<span {...stylex.attrs(s.values)}>
+								<li {...stylex.props(s.item)}>
+									<span {...stylex.props(s.label)}>{change().label}</span>
+									<span {...stylex.props(s.values)}>
 										<s>{shownValue(change(), change().previous)}</s>
 										<span aria-label="to">→</span>
-										<strong {...stylex.attrs(s.to)}>
+										<strong {...stylex.props(s.to)}>
 											{shownValue(change(), change().value)}
 										</strong>
 									</span>
-									<span {...stylex.attrs(s.source)}>
+									<span {...stylex.props(s.source)}>
 										{change().source} · {change().reason}
 									</span>
 								</li>

@@ -10,7 +10,7 @@ const s = stylex.create({ column: { width: 320, maxWidth: '100%' } })
 
 export default function InputField() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field>
 				<FieldLabel>Username</FieldLabel>
 				<FieldControl placeholder="ada" />

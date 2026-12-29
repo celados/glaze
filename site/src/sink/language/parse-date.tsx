@@ -44,7 +44,7 @@ export default function ParseDate() {
 	const iso = () => parseDate(text(), locale(), { referenceDate: '2026-11-02' })
 	const pattern = () => datePattern(locale())
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<SegmentedControl
 				aria-label="Locale"
 				size="compact"
@@ -70,20 +70,20 @@ export default function ParseDate() {
 				id={out}
 				aria-live="polite"
 				data-invalid={iso() ? undefined : ''}
-				{...stylex.attrs(s.out)}
+				{...stylex.props(s.out)}
 			>
 				<Show
 					when={iso()}
 					fallback={
-						<span {...stylex.attrs(s.read)}>
+						<span {...stylex.props(s.read)}>
 							Not a date in {pattern().placeholder}
 						</span>
 					}
 				>
 					{(date) => (
 						<>
-							<code {...stylex.attrs(s.iso)}>{date()}</code>
-							<span {...stylex.attrs(s.read)}>
+							<code {...stylex.props(s.iso)}>{date()}</code>
+							<span {...stylex.props(s.read)}>
 								{formatDate(date(), locale(), {
 									weekday: 'short',
 									day: 'numeric',

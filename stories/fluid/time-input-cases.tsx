@@ -25,7 +25,7 @@ export function TimeInputDefault() {
 	const [value, setValue] = createSignal<string | null>('09:30')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Meeting time</FieldLabel>
 					<TimeInput
@@ -44,7 +44,7 @@ export function TimeInputDefault() {
 export function TimeInputClock() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>12-hour clock</FieldLabel>
 					<TimeInput locale="en-US" hourCycle={12} defaultValue="18:45" />
@@ -89,7 +89,7 @@ export function TimeInputInvalid() {
 export function TimeInputDisabled() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Disabled</FieldLabel>
 					<TimeInput locale="en-US" disabled defaultValue="09:30" />
@@ -109,7 +109,7 @@ export function TimeInputForm() {
 	return (
 		<DemoColumn>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(
@@ -126,7 +126,7 @@ export function TimeInputForm() {
 						defaultValue="07:15"
 					/>
 				</Field>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button type="submit" {...button({ variant: 'primary' })}>
 						Set
 					</button>
@@ -148,8 +148,8 @@ export function TimeInputController() {
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.column)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						{...button({ variant: 'secondary' })}

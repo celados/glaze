@@ -210,23 +210,23 @@ export default function DropOnDate() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.dates)}>
-			<div {...stylex.attrs(s.side)}>
-				<span {...stylex.attrs(s.label)}>Unscheduled</span>
+		<div {...stylex.props(s.dates)}>
+			<div {...stylex.props(s.side)}>
+				<span {...stylex.props(s.label)}>Unscheduled</span>
 				<button
 					type="button"
-					{...stylex.attrs(s.chip)}
+					{...stylex.props(s.chip)}
 					onPointerDown={down}
 					aria-label="Studio walkthrough, drag onto a date"
 				>
 					<IconGripVertical
 						size={14}
 						aria-hidden="true"
-						{...stylex.attrs(s.grip)}
+						{...stylex.props(s.grip)}
 					/>
 					<span>
 						Studio walkthrough
-						<small {...stylex.attrs(s.small)}>1 h · Room 2</small>
+						<small {...stylex.props(s.small)}>1 h · Room 2</small>
 					</span>
 				</button>
 			</div>
@@ -235,7 +235,7 @@ export default function DropOnDate() {
 					<ScrollAreaContent>
 						<div
 							ref={(el) => (list = el)}
-							{...stylex.attrs(s.days)}
+							{...stylex.props(s.days)}
 							role="list"
 							aria-label="November"
 						>
@@ -244,18 +244,18 @@ export default function DropOnDate() {
 									<div
 										role="listitem"
 										data-day={item.id}
-										{...stylex.attrs(s.day, index() > 0 && s.next)}
+										{...stylex.props(s.day, index() > 0 && s.next)}
 									>
 										<button
 											type="button"
-											{...stylex.attrs(s.hit)}
+											{...stylex.props(s.hit)}
 											onClick={() => setDay(item.id)}
 											aria-label={`Schedule on ${item.label}`}
 										>
 											{item.label}
 										</button>
 										<Show when={day() === item.id}>
-											<span {...stylex.attrs(s.event)}>Walkthrough</span>
+											<span {...stylex.props(s.event)}>Walkthrough</span>
 										</Show>
 									</div>
 								)}

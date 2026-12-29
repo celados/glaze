@@ -78,7 +78,7 @@ export function SwipeableList(props: SwipeableListProps) {
 		props.onValueChange?.(next)
 	}
 	const ids = createMemo(() => props.items.map((item) => item.id)),
-		attrs = () => stylex.attrs(s.root)
+		attrs = () => stylex.props(s.root)
 	return (
 		<div
 			{...attrs()}
@@ -124,7 +124,7 @@ function SwipeActionButton(props: {
 		tone = () => props.action.tone ?? 'neutral',
 		neutralHover = () => hover() && tone() === 'neutral',
 		attrs = () =>
-			stylex.attrs(
+			stylex.props(
 				s.action,
 				s.actionWidth(props.actionWidth),
 				props.action.disabled && s.disabledAction,
@@ -152,7 +152,7 @@ function SwipeActionButton(props: {
 			class={[attrs().class, props.class]}
 		>
 			<span
-				{...stylex.attrs(
+				{...stylex.props(
 					s.actionIcon,
 					s[tone()],
 					hover() && s.actionHover,
@@ -162,7 +162,7 @@ function SwipeActionButton(props: {
 			>
 				<SwipeSlot render={props.action.icon} />
 			</span>
-			<span {...stylex.attrs(s.srOnly)}>
+			<span {...stylex.props(s.srOnly)}>
 				<Show
 					when={
 						typeof props.action.label === 'function'
@@ -277,11 +277,11 @@ function SwipeableRow(props: {
 		if (props.closeOnAction) reveal(null)
 	}
 	const attrs = (part: keyof SwipeableListClassNames) => {
-		const base = stylex.attrs(s[part])
+		const base = stylex.props(s[part])
 		return { ...base, class: [base.class, props.classNames?.[part]] }
 	}
 	const itemAttrs = () =>
-		stylex.attrs(s.item, props.item.disabled && s.disabledItem)
+		stylex.props(s.item, props.item.disabled && s.disabledItem)
 	return (
 		<div
 			ref={attach}
@@ -302,7 +302,7 @@ function SwipeableRow(props: {
 				<div
 					inert={side() !== 'left'}
 					aria-hidden={side() === 'left' ? 'false' : 'true'}
-					{...stylex.attrs(s.leftRail)}
+					{...stylex.props(s.leftRail)}
 				>
 					<SwipeActions
 						actions={left()}
@@ -316,7 +316,7 @@ function SwipeableRow(props: {
 				<div
 					inert={side() !== 'right'}
 					aria-hidden={side() === 'right' ? 'false' : 'true'}
-					{...stylex.attrs(s.rightRail)}
+					{...stylex.props(s.rightRail)}
 				>
 					<SwipeActions
 						actions={right()}
@@ -342,7 +342,7 @@ function SwipeableRow(props: {
 				<Show
 					when={props.renderItem || props.item.content}
 					fallback={
-						<div {...stylex.attrs(s.defaultContent)}>
+						<div {...stylex.props(s.defaultContent)}>
 							<Show when={props.item.leading}>
 								<div {...attrs('leading')}>{props.item.leading}</div>
 							</Show>

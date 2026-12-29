@@ -56,7 +56,7 @@ test('versions compare by semver precedence', () => {
 	const ordered = [
 		'0.33.3',
 		'1.0.0-alpha',
-		'1.0.0-alpha.1',
+		'1.0.0-alpha.2',
 		'1.0.0-alpha.beta',
 		'1.0.0-beta',
 		'1.0.0-beta.2',

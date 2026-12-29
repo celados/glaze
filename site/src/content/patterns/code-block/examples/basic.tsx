@@ -15,7 +15,7 @@ export function Answer(props: { code: string }) {
 
 export default function CodeBlockBasic() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<CodeBlock code={source} filename="answer.tsx" lineNumbers />
 			<CodeBlock
 				code={Array.from({ length: 40 }, (_, i) => `step ${i + 1}: ok`).join(

@@ -19,7 +19,7 @@ const s = stylex.create({
 
 export default function BannerActionsExample() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Banner status="info">
 				<BannerTitle>Enjoying Glaze?</BannerTitle>
 				<BannerActions>

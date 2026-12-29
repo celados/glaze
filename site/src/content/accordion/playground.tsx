@@ -56,8 +56,8 @@ const items = [
 function AccordionPlayground(props: { values: PlaygroundValues }) {
 	const multiple = () => props.values.expand === 'any'
 	return (
-		<div {...stylex.attrs(s.stage)}>
-			<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.stage)}>
+			<div {...stylex.props(s.column)}>
 				{/* Remounted when the mode flips: an uncontrolled root keeps its first value. */}
 				<Show when={String(props.values.expand)} keyed>
 					{(_mode) => (

@@ -248,7 +248,7 @@ function FakeCursor(props: { x: number; y: number }) {
 	return (
 		<span
 			aria-hidden="true"
-			{...stylex.attrs(rail.cursor)}
+			{...stylex.props(rail.cursor)}
 			style={`transform:translate(${props.x}px,${props.y}px)`}
 		>
 			<svg width="18" height="18" viewBox="0 0 24 24">
@@ -256,7 +256,7 @@ function FakeCursor(props: { x: number; y: number }) {
 					d="m4 4 7.07 17 2.51-7.39L21 11.07z"
 					stroke-width="1.5"
 					stroke-linejoin="round"
-					{...stylex.attrs(rail.cursorShape)}
+					{...stylex.props(rail.cursorShape)}
 				/>
 			</svg>
 		</span>
@@ -331,12 +331,12 @@ export default function IconRailVsPeek(props: { paused?: boolean }) {
 	return (
 		<div
 			ref={(element: HTMLDivElement) => setContainer(element)}
-			{...stylex.attrs(rail.row)}
+			{...stylex.props(rail.row)}
 		>
-			<div {...stylex.attrs(rail.column)}>
-				<div {...stylex.attrs(rail.panel)}>
-					<div {...stylex.attrs(rail.strip)}>
-						<span aria-hidden="true" {...stylex.attrs(rail.stripTile)}>
+			<div {...stylex.props(rail.column)}>
+				<div {...stylex.props(rail.panel)}>
+					<div {...stylex.props(rail.strip)}>
+						<span aria-hidden="true" {...stylex.props(rail.stripTile)}>
 							A
 						</span>
 						<For each={sidebarRailGroups}>
@@ -345,14 +345,14 @@ export default function IconRailVsPeek(props: { paused?: boolean }) {
 									{/* The section label has no icon to shrink to: all that is
 									    left of it is this line. */}
 									<Show when={g() > 0}>
-										<span aria-hidden="true" {...stylex.attrs(rail.divider)} />
+										<span aria-hidden="true" {...stylex.props(rail.divider)} />
 									</Show>
 									<For each={group.items}>
 										{(item, i) => {
 											const Glyph = icons[item.icon]
 											return (
 												<span
-													{...stylex.attrs(
+													{...stylex.props(
 														rail.glyph,
 														hoverIndex() === g() * 3 + i()
 															? rail.glyphHover
@@ -375,7 +375,7 @@ export default function IconRailVsPeek(props: { paused?: boolean }) {
 					>
 						{(target) => (
 							<span
-								{...stylex.attrs(rail.tooltip, rail.tipIn)}
+								{...stylex.props(rail.tooltip, rail.tipIn)}
 								style={`left:52px;top:${railIconCenterY(target.index) - 10}px;animation-delay:${reduced() ? 0 : 500}ms`}
 							>
 								{railItems[target.index]!.label}
@@ -391,18 +391,18 @@ export default function IconRailVsPeek(props: { paused?: boolean }) {
 						/>
 					</Show>
 				</div>
-				<span {...stylex.attrs(rail.caption)}>
+				<span {...stylex.props(rail.caption)}>
 					<span aria-hidden="true">❌</span> {sidebarRailCaptions.rail}
 				</span>
 			</div>
 
-			<div {...stylex.attrs(rail.column)}>
-				<div {...stylex.attrs(rail.panel)}>
+			<div {...stylex.props(rail.column)}>
+				<div {...stylex.props(rail.panel)}>
 					{/* All the chrome a collapsed sidebar leaves behind: the trigger,
 					    inset 14px into the corner. */}
-					<div {...stylex.attrs(rail.triggerBox)}>
+					<div {...stylex.props(rail.triggerBox)}>
 						<span
-							{...stylex.attrs(
+							{...stylex.props(
 								rail.trigger,
 								effective() === 'hover-0' ? rail.glyphHover : rail.glyphIdle,
 							)}
@@ -413,42 +413,42 @@ export default function IconRailVsPeek(props: { paused?: boolean }) {
 					{/* The peek card wears the real overlay treatment: one surface above
 					    the substrate, overlay shadow, no border. */}
 					<div
-						{...stylex.attrs(
+						{...stylex.props(
 							rail.card,
 							...surfaceStyleList({ level: floatingLevel, shadow: 3 }),
 							engaged() ? rail.cardIn : rail.cardOut,
 						)}
 					>
-						<div {...stylex.attrs(rail.cardHead)}>
-							<span {...stylex.attrs(rail.cardTile)}>A</span>
-							<span {...stylex.attrs(rail.cardName)}>{sidebarAiWorkspace}</span>
+						<div {...stylex.props(rail.cardHead)}>
+							<span {...stylex.props(rail.cardTile)}>A</span>
+							<span {...stylex.props(rail.cardName)}>{sidebarAiWorkspace}</span>
 						</div>
 						{/* The same six items, with the structure the rail dropped. */}
 						<For each={sidebarRailGroups}>
 							{(group, g) => (
 								<>
-									<span {...stylex.attrs(rail.cardLabel)}>{group.label}</span>
+									<span {...stylex.props(rail.cardLabel)}>{group.label}</span>
 									<For each={group.items}>
 										{(item, i) => {
 											const Glyph = icons[item.icon]
 											const active = () => g() === 0 && i() === 0
 											return (
 												<div
-													{...stylex.attrs(
+													{...stylex.props(
 														rail.cardRow,
 														active() && rail.cardRowActive,
 													)}
 												>
-													<span {...stylex.attrs(rail.cardIcon)}>
+													<span {...stylex.props(rail.cardIcon)}>
 														<Glyph size={14} strokeWidth={1.5} />
 													</span>
-													<span {...stylex.attrs(rail.cardText)}>
+													<span {...stylex.props(rail.cardText)}>
 														{item.label}
 													</span>
 													{/* The active row keeps its menu action visible: one
 													    more thing the rail has no room for. */}
 													<Show when={active()}>
-														<span {...stylex.attrs(rail.cardMore)}>
+														<span {...stylex.props(rail.cardMore)}>
 															<IconMoreVertical size={14} strokeWidth={1.5} />
 														</span>
 													</Show>
@@ -467,7 +467,7 @@ export default function IconRailVsPeek(props: { paused?: boolean }) {
 						/>
 					</Show>
 				</div>
-				<span {...stylex.attrs(rail.caption)}>
+				<span {...stylex.props(rail.caption)}>
 					<span aria-hidden="true">✅</span> {sidebarRailCaptions.peek}
 				</span>
 			</div>
@@ -492,7 +492,7 @@ const controls = stylex.create({
 export function IconRailVsPeekDemo() {
 	const [paused, setPaused] = createSignal(false)
 	return (
-		<div {...stylex.attrs(controls.stage)}>
+		<div {...stylex.props(controls.stage)}>
 			<Button
 				variant="ghost"
 				leadingIcon={paused() ? IconPlay : IconPause}

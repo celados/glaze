@@ -139,14 +139,14 @@ const brandDefaultPalette = stylex.createTheme(brandPalette, {
  * (one for every mode): the palette with `pageRoles` beside it, so applied
  * anywhere, under another brand or region too, the brand roles there map onto
  * it. Every other brand is a Radix accent scale plus `brandRoles`
- * (brands/<id>.stylex.ts). `stylex.attrs(...themes.light, ...brandDefault)`.
+ * (brands/<id>.stylex.ts). `stylex.props(...themes.light, ...brandDefault)`.
  */
 export const brandDefault = [brandDefaultPalette, ...pageRoles]
 
 /**
- * Region-level mode bundles. Spread into stylex.attrs/props on the document
+ * Region-level mode bundles. Spread into stylex.props on the document
  * root (portals render under <body>) or on any subtree:
- * `stylex.attrs(...themes.dark, ...violet.dark, ...sizes.compact)` with `import *
+ * `stylex.props(...themes.dark, ...violet.dark, ...sizes.compact)` with `import *
  * as violet from '@celados/glaze/tokens/brands/violet.stylex'`. A mode swaps
  * colors, surfaces and the structurally different shadow ladder together; the
  * light bundle restates the defaults so a nested region can switch back.

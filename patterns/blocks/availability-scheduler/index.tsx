@@ -94,7 +94,7 @@ function IconButton(props: {
 						type="button"
 						aria-label={props.label}
 						onClick={() => props.onClick()}
-						{...stylex.attrs(s.iconButton)}
+						{...stylex.props(s.iconButton)}
 					>
 						{props.children}
 					</button>
@@ -138,24 +138,24 @@ function CopyMenu(props: {
 									ref={[trigger.ref, press]}
 									type="button"
 									aria-label={`Copy ${props.fromLabel} hours to other days`}
-									{...stylex.attrs(s.iconButton)}
+									{...stylex.props(s.iconButton)}
 								>
 									<span
 										ref={icon}
 										data-copied={String(copied())}
-										{...stylex.attrs(s.iconSlot)}
+										{...stylex.props(s.iconSlot)}
 									>
 										<span
 											data-copy-state="false"
-											{...stylex.attrs(s.iconLayer)}
+											{...stylex.props(s.iconLayer)}
 										>
-											<IconCopy {...stylex.attrs(s.glyph)} />
+											<IconCopy {...stylex.props(s.glyph)} />
 										</span>
 										<span
 											data-copy-state="true"
-											{...stylex.attrs(s.iconLayer, s.done)}
+											{...stylex.props(s.iconLayer, s.done)}
 										>
-											<IconCheck {...stylex.attrs(s.glyph)} />
+											<IconCheck {...stylex.props(s.glyph)} />
 										</span>
 									</span>
 								</button>
@@ -173,7 +173,7 @@ function CopyMenu(props: {
 				styles={s.copyPanel}
 				contentStyles={s.copyBody}
 			>
-				<p {...stylex.attrs(s.copyTitle)}>Copy times to</p>
+				<p {...stylex.props(s.copyTitle)}>Copy times to</p>
 				<CheckboxGroup<DayKey>
 					value={[...picked()]}
 					onValueChange={(next) => setPicked(new Set(next))}
@@ -186,11 +186,11 @@ function CopyMenu(props: {
 						)}
 					</For>
 				</CheckboxGroup>
-				<div {...stylex.attrs(s.copyFooter)}>
+				<div {...stylex.props(s.copyFooter)}>
 					<button
 						type="button"
 						onClick={() => apply(others().map((day) => day.key))}
-						{...stylex.attrs(s.every)}
+						{...stylex.props(s.every)}
 					>
 						Every day
 					</button>
@@ -198,7 +198,7 @@ function CopyMenu(props: {
 						type="button"
 						disabled={picked().size === 0}
 						onClick={() => apply([...picked()])}
-						{...stylex.attrs(s.apply)}
+						{...stylex.props(s.apply)}
 					>
 						Apply
 					</button>
@@ -275,7 +275,7 @@ function SchedulerDay(props: {
 				tip="Add time"
 				onClick={add}
 			>
-				<IconPlus {...stylex.attrs(s.glyph)} />
+				<IconPlus {...stylex.props(s.glyph)} />
 			</IconButton>
 			<CopyMenu fromLabel={props.label} onApply={props.onCopy} />
 		</>
@@ -285,23 +285,23 @@ function SchedulerDay(props: {
 			data-scheduler-day={props.day}
 			role="group"
 			aria-label={props.label}
-			{...stylex.attrs(s.row)}
+			{...stylex.props(s.row)}
 		>
-			<div {...stylex.attrs(s.heading)}>
-				<div {...stylex.attrs(s.day)}>
+			<div {...stylex.props(s.heading)}>
+				<div {...stylex.props(s.day)}>
 					<Switch
 						checked={props.state.enabled}
 						onCheckedChange={enable}
 						aria-label={`Toggle ${props.label} availability`}
 						styles={s.toggle}
 					/>
-					<span {...stylex.attrs(s.label)}>{props.label}</span>
+					<span {...stylex.props(s.label)}>{props.label}</span>
 				</div>
-				<div {...stylex.attrs(s.mobileActions)}>
+				<div {...stylex.props(s.mobileActions)}>
 					<Actions />
 				</div>
 			</div>
-			<div ref={list} {...stylex.attrs(s.ranges)}>
+			<div ref={list} {...stylex.props(s.ranges)}>
 				<For each={ids()}>
 					{(id) => {
 						const initial = untrack(() =>
@@ -310,8 +310,8 @@ function SchedulerDay(props: {
 							range = () =>
 								props.state.ranges.find((range) => range.id === id) ?? initial
 						return (
-							<div data-scheduler-range={id} {...stylex.attrs(s.range)}>
-								<div {...stylex.attrs(s.field)}>
+							<div data-scheduler-range={id} {...stylex.props(s.range)}>
+								<div {...stylex.props(s.field)}>
 									<TimeSelect
 										label={`${props.label} start time`}
 										value={range().start}
@@ -323,8 +323,8 @@ function SchedulerDay(props: {
 										onChange={(value) => update(id, { start: value })}
 									/>
 								</div>
-								<span {...stylex.attrs(s.dash)}>–</span>
-								<div {...stylex.attrs(s.field)}>
+								<span {...stylex.props(s.dash)}>–</span>
+								<div {...stylex.props(s.field)}>
 									<TimeSelect
 										label={`${props.label} end time`}
 										value={range().end}
@@ -341,17 +341,17 @@ function SchedulerDay(props: {
 									tip="Remove"
 									onClick={() => remove(id)}
 								>
-									<IconX {...stylex.attrs(s.glyph)} />
+									<IconX {...stylex.props(s.glyph)} />
 								</IconButton>
 							</div>
 						)
 					}}
 				</For>
 				<Show when={!props.state.enabled}>
-					<span {...stylex.attrs(s.unavailable)}>Unavailable</span>
+					<span {...stylex.props(s.unavailable)}>Unavailable</span>
 				</Show>
 			</div>
-			<div {...stylex.attrs(s.desktopActions)}>
+			<div {...stylex.props(s.desktopActions)}>
 				<Actions />
 			</div>
 		</div>
@@ -395,7 +395,7 @@ export function AvailabilityScheduler(props: AvailabilitySchedulerProps) {
 			}
 		commit(next)
 	}
-	const attrs = () => stylex.attrs(s.root)
+	const attrs = () => stylex.props(s.root)
 	return (
 		<div ref={list} {...attrs()} class={[attrs().class, props.class]}>
 			<For each={WEEKDAYS}>

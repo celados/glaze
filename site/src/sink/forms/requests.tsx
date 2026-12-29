@@ -32,7 +32,7 @@ export default function Requests() {
 	)
 	return (
 		<Field name="requests" styles={s.root}>
-			<div {...stylex.attrs(ui.head)}>
+			<div {...stylex.props(ui.head)}>
 				<FieldLabel>Special requests</FieldLabel>
 				<FieldDescription
 					styles={s.count}
@@ -48,7 +48,7 @@ export default function Requests() {
 				maxlength={limit}
 				placeholder="Anything that helps the hotel prepare"
 			/>
-			<div {...stylex.attrs(s.chips)}>
+			<div {...stylex.props(s.chips)}>
 				<For each={requestChips}>
 					{(chip) => (
 						<button

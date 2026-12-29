@@ -45,6 +45,7 @@ import {
 import { slowMotion } from './motion-tempo.stylex'
 
 import '@celados/glaze/reset.css'
+import '@stylexjs/stylex/sheet.css'
 import '@celados/glaze/reveal.css'
 import '@celados/glaze/chart.css'
 import '@celados/glaze/markdown.css'
@@ -129,35 +130,24 @@ const darkQuery = matchMedia('(prefers-color-scheme: dark)')
 const [prefersDark, setPrefersDark] = createSignal(darkQuery.matches)
 darkQuery.addEventListener('change', (event) => setPrefersDark(event.matches))
 
-const STYLEX_DEV_ID = '__stylex_virtual__'
-const STYLEX_DEV_PATH = '/virtual:stylex.css'
-
 /**
- * In Storybook dev mode, Vite transforms a story's StyleX modules lazily on
- * first import, after the iframe's initial `/virtual:stylex.css` has already
- * returned. Wait for the freshly updated dev sheet before mounting the story
- * so the first visit neither renders unstyled nor triggers initial-load CSS
- * transitions when `virtual:stylex:runtime`'s HMR fetch lands a frame later.
+ * In Storybook's dev mode a story's modules are compiled when it is first
+ * imported, after the page got its StyleX sheet; the update with their styles
+ * lands a moment later. Fetch the current sheet before mounting the story, so
+ * the first visit neither renders unstyled nor starts transitions.
  */
 async function syncDevStylex(): Promise<Record<string, never>> {
-	try {
-		const response = await fetch(`${STYLEX_DEV_PATH}?t=${Date.now()}`, {
-			cache: 'no-store',
-		})
-		if (!response.ok) return {}
-		const css = await response.text()
-		let style = document.getElementById(STYLEX_DEV_ID)
-		if (!style) {
-			style = document.createElement('style')
-			style.id = STYLEX_DEV_ID
-			document.head.append(style)
-		}
-		if (style.textContent !== css) style.textContent = css
-		for (const link of document.querySelectorAll<HTMLLinkElement>(
-			'link[rel="stylesheet"]',
-		))
-			if (link.href.includes(STYLEX_DEV_PATH)) link.disabled = true
-	} catch {}
+	const { default: url } = await import('@stylexjs/stylex/sheet.css?url')
+	const sheet = new URL(url, location.href)
+	sheet.searchParams.set('direct', '')
+	const response = await fetch(sheet, { cache: 'no-store' })
+	const style = document.querySelector(
+		'style[data-vite-dev-id$="/stylex/sheet.css"]',
+	)
+	if (!response.ok || !style)
+		throw new Error('The StyleX sheet is not on the page')
+	const css = await response.text()
+	if (style.textContent !== css) style.textContent = css
 	return {}
 }
 
@@ -183,7 +173,7 @@ const themeRoot: Decorator = (Story, context) => {
 		const modeBundle = (grays[gray as GrayId] ?? grays.neutral)[theme]
 		if (!fluid && preset === 'custom')
 			return (
-				stylex.attrs(...customRootThemes(theme), ...tempoThemes, page.root)
+				stylex.props(...customRootThemes(theme), ...tempoThemes, page.root)
 					.class ?? ''
 			)
 				.split(' ')
@@ -198,7 +188,7 @@ const themeRoot: Decorator = (Story, context) => {
 				modeBundle,
 				extra: [...brandThemes, ...scalings[`${scaling}%`], ...tempoThemes],
 			})
-		const attrs = stylex.attrs(
+		const attrs = stylex.props(
 			...modeBundle,
 			...brandThemes,
 			shapeThemes[shape],

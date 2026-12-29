@@ -60,7 +60,7 @@ function Trigger(props: { label: string }) {
 
 function Actions(props: { done?: string; cancel?: string }) {
 	return (
-		<div {...stylex.attrs(styles.actions)}>
+		<div {...stylex.props(styles.actions)}>
 			<DialogClose
 				render={(close) => (
 					<button {...close} {...ghost()}>
@@ -141,7 +141,7 @@ export function DialogWidths(props: { width: Width }) {
 /** `modal={false}`: no scrim, the page stays usable, Tab can leave. */
 export function DialogNonModal() {
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Dialog modal={false}>
 				<Trigger label="Notes" />
 				<DialogContent>
@@ -164,7 +164,7 @@ export function DialogNonModal() {
 export function DialogNoDismiss() {
 	const [refused, setRefused] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Dialog
 				dismissible={false}
 				onDismissAttempt={(details) => setRefused(details.reason)}
@@ -187,7 +187,7 @@ export function DialogControlled() {
 	const [open, setOpen] = createSignal(false)
 	const [last, setLast] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Dialog
 				open={open()}
 				onOpenChange={(next, details) => {
@@ -232,7 +232,7 @@ export function DialogController() {
 	const dialog = createDialogController<Row, string>()
 	const [answer, setAnswer] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<For each={rows}>
 				{(row) => (
 					<DialogTrigger
@@ -314,7 +314,7 @@ export function DialogNestedOverlays() {
 			<DialogBackdrop />
 			<DialogContent width="lg">
 				<DialogTitle>Compose</DialogTitle>
-				<div {...stylex.attrs(styles.stage)}>
+				<div {...stylex.props(styles.stage)}>
 					<Menu onAction={(value) => setPicked(value)}>
 						<MenuTrigger
 							render={(trigger) => (
@@ -370,7 +370,7 @@ export function DialogScrollable() {
 			<DialogContent initialFocus="content">
 				<DialogTitle>Terms of service</DialogTitle>
 				<For each={terms}>
-					{(clause) => <p {...stylex.attrs(styles.paragraph)}>{clause}</p>}
+					{(clause) => <p {...stylex.props(styles.paragraph)}>{clause}</p>}
 				</For>
 				<Actions done="Accept" cancel="Decline" />
 			</DialogContent>
@@ -398,7 +398,7 @@ export function DialogPresentation(props: { presentation: Presentation }) {
 export function DialogNative() {
 	const [keys, setKeys] = createSignal(0)
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Dialog>
 				<DialogTrigger
 					data-probe="trigger"

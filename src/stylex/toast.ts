@@ -10,7 +10,6 @@ import { surfaceBg, surfaceShadow } from '../styles/surface.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { toastStyles as s } from '../styles/toast.stylex'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 import { surfaceLevel } from './surface'
 
 // `@celados/glaze/stylex/toast`: the Fluid toast stack, one function per part,
@@ -113,6 +112,6 @@ export function toastStyle(
 	const list = toastStyleList(options)
 	const parts = {} as Record<ToastPart, ToastPartStyle>
 	for (const part of Object.keys(list) as ToastPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

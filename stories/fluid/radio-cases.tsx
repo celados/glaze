@@ -40,7 +40,7 @@ export function RadioBasic() {
 	const [value, setValue] = createSignal<string | null>('email')
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<RadioGroup
 				aria-label="Contact method"
 				value={value()}
@@ -64,7 +64,7 @@ export function RadioBasic() {
 /** A disabled radio the arrows skip, and a whole disabled group. */
 export function RadioDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<RadioGroup aria-label="Plan" defaultValue="free">
 				<Radio index={0} value="free" label="Free" />
 				<Radio index={1} value="team" label="Team" disabled />
@@ -97,7 +97,7 @@ export function RadioForm() {
 	const [reason, setReason] = createSignal('none')
 	return (
 		<form
-			{...stylex.attrs(s.column)}
+			{...stylex.props(s.column)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				const entries = [...new FormData(event.currentTarget)].map(
@@ -119,7 +119,7 @@ export function RadioForm() {
 				<Radio index={0} value="standard" label="Standard" />
 				<Radio index={1} value="express" label="Express" />
 			</RadioGroup>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="submit" {...button({ variant: 'primary' })}>
 					Order
 				</button>
@@ -140,7 +140,7 @@ export function RadioController() {
 	const theme = createRadioGroupController()
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -165,7 +165,7 @@ export function RadioController() {
 /** The dot per accent. */
 export function RadioToned() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<RadioGroup aria-label="Brand" defaultValue="a">
 				<Radio index={0} value="a" label="Brand" />
 			</RadioGroup>
@@ -209,7 +209,7 @@ const plans = [
 export function RadioChoiceCard() {
 	const [plan, setPlan] = createSignal<string | null>('pro')
 	return (
-		<div {...stylex.attrs(s.wideColumn)}>
+		<div {...stylex.props(s.wideColumn)}>
 			<RadioGroup
 				variant="card"
 				aria-label="Plan"

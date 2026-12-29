@@ -51,7 +51,7 @@ function Slot(props: {
 		})
 	})
 	const slot = () =>
-		stylex.attrs(s.slot, props.compact ? s.compact : s.view, props.styles)
+		stylex.props(s.slot, props.compact ? s.compact : s.view, props.styles)
 	return (
 		<Show when={present()}>
 			<div
@@ -75,10 +75,10 @@ export function DynamicIsland(props: DynamicIslandProps) {
 				role="status"
 				aria-live="polite"
 				data-dynamic-island
-				{...stylex.attrs(s.root, props.styles)}
-				class={[stylex.attrs(s.root, props.styles).class, props.class]}
+				{...stylex.props(s.root, props.styles)}
+				class={[stylex.props(s.root, props.styles).class, props.class]}
 			>
-				<div data-island-sizer {...stylex.attrs(s.sizer)}>
+				<div data-island-sizer {...stylex.props(s.sizer)}>
 					{/* Read `compact` once: a second read would build its JSX twice. */}
 					<Show when={props.compact}>
 						{(compact) => (

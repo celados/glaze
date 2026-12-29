@@ -30,10 +30,10 @@ const brands = [
 
 export default function ThemingBrands() {
 	return (
-		<div {...stylex.attrs(s.brands)}>
+		<div {...stylex.props(s.brands)}>
 			<For each={brands}>
 				{(brand) => (
-					<div {...stylex.attrs(...brand.bundle, s.brand)}>
+					<div {...stylex.props(...brand.bundle, s.brand)}>
 						<span {...text({ role: 'caption', tone: 'muted' })}>
 							{brand.name}
 						</span>

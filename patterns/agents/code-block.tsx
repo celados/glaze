@@ -7,7 +7,7 @@ import {
 	ScrollAreaScrollbar,
 	ScrollAreaViewport,
 } from '@celados/glaze/scroll-area'
-import { toSolid, type StyleArg } from '@celados/glaze/stylex/compose'
+import { type StyleArg } from '@celados/glaze/stylex/compose'
 import { Tooltip, TooltipContent, TooltipTrigger } from '@celados/glaze/tooltip'
 import * as stylex from '@stylexjs/stylex'
 import { createSignal, For, omit, onCleanup, Show } from 'solid-js'
@@ -47,7 +47,7 @@ export type CodeBlockProps = Omit<
 	styles?: StyleArg
 }
 
-const look = (...styles: StyleArg[]) => toSolid(stylex.props(...styles))
+const look = (...styles: StyleArg[]) => stylex.props(...styles)
 
 /** Copy with the Clipboard API, falling back to a temporary textarea when it is unavailable or denied. */
 async function copyText(text: string) {

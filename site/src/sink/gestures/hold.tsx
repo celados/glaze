@@ -151,8 +151,8 @@ export default function HoldToDelete() {
 				aria-describedby={hint}
 				{...button({ variant: 'destructive' }, s.hold)}
 			>
-				<span aria-hidden="true" {...stylex.attrs(s.fill)} />
-				<span {...stylex.attrs(s.label)}>Delete project</span>
+				<span aria-hidden="true" {...stylex.props(s.fill)} />
+				<span {...stylex.props(s.label)}>Delete project</span>
 			</button>
 		)
 	}
@@ -179,25 +179,25 @@ export default function HoldToDelete() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<div {...stylex.attrs(s.project, deleted() && s.projectGone)}>
-				<span aria-hidden="true" {...stylex.attrs(s.icon)}>
+		<div {...stylex.props(s.root)}>
+			<div {...stylex.props(s.project, deleted() && s.projectGone)}>
+				<span aria-hidden="true" {...stylex.props(s.icon)}>
 					<IconTrash size={16} />
 				</span>
-				<span {...stylex.attrs(s.name)}>acme-storefront</span>
-				<span {...stylex.attrs(s.meta)}>Production · 128 deploys</span>
+				<span {...stylex.props(s.name)}>acme-storefront</span>
+				<span {...stylex.props(s.meta)}>Production · 128 deploys</span>
 			</div>
 			<Show
 				when={!deleted()}
 				fallback={
-					<div role="status" {...stylex.attrs(s.done)}>
+					<div role="status" {...stylex.props(s.done)}>
 						<span>Project deleted.</span>
 						<Undo />
 					</div>
 				}
 			>
 				<HoldButton />
-				<span id={hint} {...stylex.attrs(s.hint, early() && s.hintEarly)}>
+				<span id={hint} {...stylex.props(s.hint, early() && s.hintEarly)}>
 					{early() ? 'Keep holding to delete.' : 'Press and hold. Esc cancels.'}
 				</span>
 			</Show>

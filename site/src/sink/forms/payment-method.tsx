@@ -105,7 +105,7 @@ export default function PaymentMethod() {
 	const r = radioStyle()
 	return (
 		<form
-			{...stylex.attrs(s.form)}
+			{...stylex.props(s.form)}
 			onSubmit={(event) => event.preventDefault()}
 		>
 			<Field name="method">
@@ -113,19 +113,19 @@ export default function PaymentMethod() {
 				<RadioGroup
 					required
 					onValueChange={() => setDone(false)}
-					{...stylex.attrs(s.list)}
+					{...stylex.props(s.list)}
 				>
 					<For each={methods}>
 						{(method) => {
 							const Icon = dynamic(() => method.icon)
 							return (
-								<label {...stylex.attrs(s.row)}>
+								<label {...stylex.props(s.row)}>
 									<Icon
 										size={14}
 										aria-hidden="true"
-										{...stylex.attrs(s.icon)}
+										{...stylex.props(s.icon)}
 									/>
-									<span {...stylex.attrs(s.label)}>{method.label}</span>
+									<span {...stylex.props(s.label)}>{method.label}</span>
 									<span>{method.detail}</span>
 									<Radio value={method.value} {...r.radio()}>
 										<RadioIndicator {...r.indicator()} />
@@ -135,7 +135,7 @@ export default function PaymentMethod() {
 						}}
 					</For>
 				</RadioGroup>
-				<div {...stylex.attrs(s.foot)}>
+				<div {...stylex.props(s.foot)}>
 					<FieldError match="valueMissing" styles={s.error}>
 						Choose how to pay
 					</FieldError>

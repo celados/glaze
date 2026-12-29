@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function ButtonIcons() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Button leadingIcon={IconPlus} label="Create" />
 			<Button variant="secondary" trailingIcon={IconArrowRight} label="Next" />
 			<Button

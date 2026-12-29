@@ -47,13 +47,13 @@ const colors = [
 
 export default function BadgeColors() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<For each={colors}>
 					{([label, color]) => <Badge color={color}>{label}</Badge>}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<For each={colors}>
 					{([label, color]) => (
 						<Badge variant="dot" color={color}>

@@ -14,7 +14,7 @@ const sides = [
 
 export default function TooltipPlacement() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<For each={sides}>
 				{(item) => (
 					<Tooltip>

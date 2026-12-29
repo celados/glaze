@@ -20,7 +20,7 @@ export function MorphingModalPreview(props: {
 	const back = () => setView('options')
 	const close = () => setOpen(false)
 	return (
-		<div {...stylex.attrs(s.preview)}>
+		<div {...stylex.props(s.preview)}>
 			<MorphingModal
 				placement={props.placement}
 				container={props.portal}
@@ -38,35 +38,35 @@ export function MorphingModalPreview(props: {
 								when={current === 'options'}
 								fallback={
 									<>
-										<div {...stylex.attrs(s.subheader)}>
+										<div {...stylex.props(s.subheader)}>
 											<Show
 												when={current === 'private-key'}
 												fallback={
 													<IconScrollText
 														aria-hidden="true"
-														{...stylex.attrs(s.icon, s.bigIcon)}
+														{...stylex.props(s.icon, s.bigIcon)}
 													/>
 												}
 											>
 												<IconLock
 													aria-hidden="true"
-													{...stylex.attrs(s.icon, s.bigIcon)}
+													{...stylex.props(s.icon, s.bigIcon)}
 												/>
 											</Show>
 											<button
 												aria-label="Back"
 												onClick={back}
-												{...stylex.attrs(s.close)}
+												{...stylex.props(s.close)}
 											>
 												✕
 											</button>
 										</div>
-										<h2 {...stylex.attrs(s.heading)}>
+										<h2 {...stylex.props(s.heading)}>
 											{current === 'private-key'
 												? 'Private Key'
 												: 'Recovery Phrase'}
 										</h2>
-										<p {...stylex.attrs(s.description)}>
+										<p {...stylex.props(s.description)}>
 											{current === 'private-key'
 												? 'Your Private Key is the key used to back up your wallet. Keep it secret and secure at all times.'
 												: '12 words you can use to restore your wallet on any device. Write them down somewhere safe.'}
@@ -75,7 +75,7 @@ export function MorphingModalPreview(props: {
 											when={current === 'private-key'}
 											fallback={
 												<>
-													<div {...stylex.attrs(s.words)}>
+													<div {...stylex.props(s.words)}>
 														<For
 															each={[
 																'mountain',
@@ -93,8 +93,8 @@ export function MorphingModalPreview(props: {
 															]}
 														>
 															{(word, index) => (
-																<div {...stylex.attrs(s.word)}>
-																	<span {...stylex.attrs(s.number)}>
+																<div {...stylex.props(s.word)}>
+																	<span {...stylex.props(s.number)}>
 																		{index() + 1}.
 																	</span>
 																	{word}
@@ -102,10 +102,10 @@ export function MorphingModalPreview(props: {
 															)}
 														</For>
 													</div>
-													<div {...stylex.attrs(s.actions)}>
+													<div {...stylex.props(s.actions)}>
 														<button
 															onClick={back}
-															{...stylex.attrs(s.action, s.primary)}
+															{...stylex.props(s.action, s.primary)}
 														>
 															Done
 														</button>
@@ -113,41 +113,41 @@ export function MorphingModalPreview(props: {
 												</>
 											}
 										>
-											<hr {...stylex.attrs(s.divider)} />
-											<ul {...stylex.attrs(s.warnings)}>
-												<li {...stylex.attrs(s.warning)}>
+											<hr {...stylex.props(s.divider)} />
+											<ul {...stylex.props(s.warnings)}>
+												<li {...stylex.props(s.warning)}>
 													<IconShieldCheck
 														aria-hidden="true"
-														{...stylex.attrs(s.icon)}
+														{...stylex.props(s.icon)}
 													/>
 													Keep your private key safe
 												</li>
-												<li {...stylex.attrs(s.warning)}>
+												<li {...stylex.props(s.warning)}>
 													<IconScrollText
 														aria-hidden="true"
-														{...stylex.attrs(s.icon)}
+														{...stylex.props(s.icon)}
 													/>
 													Don't share it with anyone else
 												</li>
-												<li {...stylex.attrs(s.warning)}>
+												<li {...stylex.props(s.warning)}>
 													<IconBan
 														aria-hidden="true"
-														{...stylex.attrs(s.icon)}
+														{...stylex.props(s.icon)}
 													/>
 													If you lose it, we can't recover it
 												</li>
 											</ul>
-											<div {...stylex.attrs(s.actions)}>
-												<button onClick={back} {...stylex.attrs(s.action)}>
+											<div {...stylex.props(s.actions)}>
+												<button onClick={back} {...stylex.props(s.action)}>
 													Cancel
 												</button>
 												<button
 													onClick={back}
-													{...stylex.attrs(s.action, s.primary)}
+													{...stylex.props(s.action, s.primary)}
 												>
 													<IconScanFace
 														aria-hidden="true"
-														{...stylex.attrs(s.icon)}
+														{...stylex.props(s.icon)}
 													/>
 													Reveal
 												</button>
@@ -156,39 +156,39 @@ export function MorphingModalPreview(props: {
 									</>
 								}
 							>
-								<div {...stylex.attrs(s.header)}>
-									<h2 {...stylex.attrs(s.title)}>Options</h2>
+								<div {...stylex.props(s.header)}>
+									<h2 {...stylex.props(s.title)}>Options</h2>
 									<button
 										aria-label="Close"
 										onClick={close}
-										{...stylex.attrs(s.close)}
+										{...stylex.props(s.close)}
 									>
 										✕
 									</button>
 								</div>
-								<div {...stylex.attrs(s.rows)}>
+								<div {...stylex.props(s.rows)}>
 									<button
 										onClick={() => setView('private-key')}
-										{...stylex.attrs(s.row)}
+										{...stylex.props(s.row)}
 									>
-										<IconLock aria-hidden="true" {...stylex.attrs(s.icon)} />
+										<IconLock aria-hidden="true" {...stylex.props(s.icon)} />
 										View Private Key
 									</button>
 									<button
 										onClick={() => setView('recovery')}
-										{...stylex.attrs(s.row)}
+										{...stylex.props(s.row)}
 									>
 										<IconScrollText
 											aria-hidden="true"
-											{...stylex.attrs(s.icon)}
+											{...stylex.props(s.icon)}
 										/>
 										View Recovery Phrase
 									</button>
 									<button
 										onClick={close}
-										{...stylex.attrs(s.row, s.destructive)}
+										{...stylex.props(s.row, s.destructive)}
 									>
-										<IconTrash aria-hidden="true" {...stylex.attrs(s.icon)} />
+										<IconTrash aria-hidden="true" {...stylex.props(s.icon)} />
 										Remove Wallet
 									</button>
 								</div>
@@ -197,7 +197,7 @@ export function MorphingModalPreview(props: {
 					)}
 				</Show>
 			</MorphingModal>
-			<p {...stylex.attrs(s.hint)}>
+			<p {...stylex.props(s.hint)}>
 				Click a row. The modal morphs height to match new content.
 			</p>
 		</div>

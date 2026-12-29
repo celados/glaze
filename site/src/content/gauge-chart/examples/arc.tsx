@@ -8,7 +8,7 @@ import '@celados/glaze/chart.css'
 export default function GaugeChartArc() {
 	const [value, setValue] = createSignal(66)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<GaugeChart
 				value={value()}
 				centerValue={Math.round(value() * 6500)}

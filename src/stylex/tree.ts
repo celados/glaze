@@ -11,7 +11,6 @@ import {
 } from '../styles/checkbox.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { treeStyles as t } from '../styles/tree.stylex'
-import { toSolid } from './compose'
 
 /** A part's style list: StyleX's `StyleXStyles` rejects nested conditions. */
 const ordered = (...styles: unknown[]) => styles as StyleXStyles[]
@@ -113,6 +112,6 @@ export function treeStyle(
 	const list = treeStyleList(options)
 	const parts = {} as Record<TreePart, TreePartStyle>
 	for (const part of Object.keys(list) as TreePart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

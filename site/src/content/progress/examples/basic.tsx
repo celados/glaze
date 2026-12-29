@@ -24,9 +24,9 @@ const s = stylex.create({
 export default function ProgressBasic() {
 	const [value, setValue] = createSignal(40)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Progress value={value()}>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<ProgressLabel>Uploading</ProgressLabel>
 					<ProgressValue />
 				</div>
@@ -34,7 +34,7 @@ export default function ProgressBasic() {
 					<ProgressIndicator />
 				</ProgressTrack>
 			</Progress>
-			<div {...stylex.attrs(s.buttons)}>
+			<div {...stylex.props(s.buttons)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}

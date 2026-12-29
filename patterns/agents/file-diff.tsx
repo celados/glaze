@@ -141,21 +141,21 @@ export function FileDiff(props: FileDiffProps) {
 			onOpenChange={setOpen}
 			data-status={props.status ?? 'streaming'}
 			aria-busy={streaming() ? 'true' : 'false'}
-			class={[stylex.attrs(s.diffRoot).class, props.class]}
+			class={[stylex.props(s.diffRoot).class, props.class]}
 		>
 			<CollapsibleTrigger
 				id={`${id}-trigger`}
-				{...stylex.attrs(disclosureTriggerMarker, s.diffTrigger)}
+				{...stylex.props(disclosureTriggerMarker, s.diffTrigger)}
 			>
 				<IconFileCode aria-hidden="true" size={16} />
-				<span {...stylex.attrs(s.diffFilename)}>{props.file}</span>
+				<span {...stylex.props(s.diffFilename)}>{props.file}</span>
 				<Show when={additions()}>
-					<span {...stylex.attrs(s.diffCount, s.diffAddedText)}>
+					<span {...stylex.props(s.diffCount, s.diffAddedText)}>
 						+{additions()}
 					</span>
 				</Show>
 				<Show when={deletions()}>
-					<span {...stylex.attrs(s.diffCount, s.diffRemovedText)}>
+					<span {...stylex.props(s.diffCount, s.diffRemovedText)}>
 						−{deletions()}
 					</span>
 				</Show>
@@ -166,23 +166,23 @@ export function FileDiff(props: FileDiffProps) {
 					<IconLoaderCircle
 						aria-label="Applying changes"
 						size={14}
-						{...stylex.attrs(s.codeSpinner)}
+						{...stylex.props(s.codeSpinner)}
 					/>
 				</Show>
 				<IconChevronDown
 					aria-hidden="true"
 					size={14}
-					{...stylex.attrs(s.diffChevron)}
+					{...stylex.props(s.diffChevron)}
 				/>
 			</CollapsibleTrigger>
 			<CollapsiblePanel
 				keepMounted
 				role="region"
 				aria-labelledby={`${id}-trigger`}
-				{...stylex.attrs(s.disclosurePanel)}
+				{...stylex.props(s.disclosurePanel)}
 			>
-				<div {...stylex.attrs(s.diffIndent)}>
-					<div {...stylex.attrs(s.diffPanel)}>
+				<div {...stylex.props(s.diffIndent)}>
+					<div {...stylex.props(s.diffPanel)}>
 						<ScrollArea stickToEnd={streaming()}>
 							<ScrollAreaViewport
 								data-slot="file-diff-viewport"
@@ -198,20 +198,20 @@ export function FileDiff(props: FileDiffProps) {
 										{(line, index) => (
 											<div
 												data-change={line.type ?? 'context'}
-												{...stylex.attrs(
+												{...stylex.props(
 													s.diffLine,
 													line.type === 'added' && s.diffAdded,
 													line.type === 'removed' && s.diffRemoved,
 												)}
 											>
-												<span {...stylex.attrs(s.diffNumber)}>
+												<span {...stylex.props(s.diffNumber)}>
 													{line.oldLine}
 												</span>
-												<span {...stylex.attrs(s.diffNumber)}>
+												<span {...stylex.props(s.diffNumber)}>
 													{line.newLine}
 												</span>
 												<span
-													{...stylex.attrs(
+													{...stylex.props(
 														s.diffSign,
 														line.type === 'added' && s.diffAddedText,
 														line.type === 'removed' && s.diffRemovedText,
@@ -226,7 +226,7 @@ export function FileDiff(props: FileDiffProps) {
 												<AgentCodeLine
 													code={line.content}
 													tokens={tokens()?.[index()]}
-													class={stylex.attrs(s.diffContent).class}
+													class={stylex.props(s.diffContent).class}
 												/>
 											</div>
 										)}
@@ -237,11 +237,11 @@ export function FileDiff(props: FileDiffProps) {
 							<ScrollAreaScrollbar orientation="horizontal" />
 						</ScrollArea>
 						<Show when={props.copyText || props.onCopy}>
-							<div {...stylex.attrs(s.diffFooter)}>
+							<div {...stylex.props(s.diffFooter)}>
 								<Button
 									aria-label={copied() ? 'Copied' : 'Copy diff'}
 									onClick={copy}
-									{...stylex.attrs(s.codeCopy)}
+									{...stylex.props(s.codeCopy)}
 								>
 									<Show when={copied()} fallback={<IconCopy size={14} />}>
 										<IconCheck size={14} />

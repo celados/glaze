@@ -16,8 +16,7 @@ import * as stylex from '@stylexjs/stylex'
 // FF writes colors once as light-dark(); Glaze keeps explicit light and dark
 // themes, so dark is a theme a region can pin. The generated `system` themes
 // (system-themes.stylex.ts and the brand and gray modules) are FF's form: both modes as light-dark(), following
-// the element's `color-scheme` (viteOptions() keeps
-// light-dark() native in a consumer build).
+// the element's `color-scheme` (the StyleX plugin keeps light-dark() native).
 
 /**
  * The page's neutral values (light by default): what `colors` reads on the

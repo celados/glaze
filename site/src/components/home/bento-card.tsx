@@ -118,19 +118,19 @@ export function BentoCard(props: {
 	children: JSX.Element
 }) {
 	return (
-		<div {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.stage, props.stage)}>{props.children}</div>
-			<div {...stylex.attrs(s.footer)}>
+		<div {...stylex.props(s.card)}>
+			<div {...stylex.props(s.stage, props.stage)}>{props.children}</div>
+			<div {...stylex.props(s.footer)}>
 				<Show
 					when={props.href}
-					fallback={<div {...stylex.attrs(s.label)}>{props.name}</div>}
+					fallback={<div {...stylex.props(s.label)}>{props.name}</div>}
 				>
 					{(href) => (
 						<a
 							href={href()}
 							link
 							aria-label={`View ${props.name} documentation`}
-							{...stylex.attrs(s.label, s.link)}
+							{...stylex.props(s.label, s.link)}
 						>
 							{props.name}
 						</a>

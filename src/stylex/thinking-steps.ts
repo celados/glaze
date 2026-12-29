@@ -11,7 +11,6 @@ import {
 } from '../styles/collapsible.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { thinkingStepsStyles as s } from '../styles/thinking-steps.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/thinking-steps`: the Fluid Functionalism ThinkingSteps
 // look, one function per part. The raw styles are
@@ -211,6 +210,6 @@ export function thinkingStepsStyle(
 	const list = thinkingStepsStyleList(options)
 	const bound = {} as Record<ThinkingStepsPart, ThinkingStepsPartStyle>
 	for (const part of parts)
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

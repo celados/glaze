@@ -16,7 +16,7 @@ const s = stylex.create({
 export default function CheckboxParent() {
 	const [value, setValue] = createSignal(['cheese', 'peppers'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<CheckboxGroup
 				aria-label="Toppings"
 				name="toppings"

@@ -97,14 +97,14 @@ export default function DeleteProject() {
 	const [deleted, setDeleted] = createSignal(false)
 	let restore: HTMLButtonElement | undefined
 	return (
-		<div data-deleted={deleted() ? '' : undefined} {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(s.icon)}>
+		<div data-deleted={deleted() ? '' : undefined} {...stylex.props(s.card)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(s.icon)}>
 					<IconClock aria-hidden="true" size={16} />
 				</span>
-				<div {...stylex.attrs(s.text)}>
-					<p {...stylex.attrs(s.name)}>legacy-cron</p>
-					<p {...stylex.attrs(s.meta)}>
+				<div {...stylex.props(s.text)}>
+					<p {...stylex.props(s.name)}>legacy-cron</p>
+					<p {...stylex.props(s.meta)}>
 						{deleted() ? 'Deleted just now' : 'Last deploy 41 days ago'}
 					</p>
 				</div>
@@ -149,7 +149,7 @@ export default function DeleteProject() {
 				</Show>
 				<AlertDialogBackdrop />
 				<AlertDialogContent>
-					<span {...stylex.attrs(s.alertIcon)}>
+					<span {...stylex.props(s.alertIcon)}>
 						<IconTriangleAlert aria-hidden="true" size={16} />
 					</span>
 					<AlertDialogTitle>Delete legacy-cron?</AlertDialogTitle>
@@ -157,7 +157,7 @@ export default function DeleteProject() {
 						Its 12 deployments and both domains go with it. This can’t be
 						undone.
 					</AlertDialogDescription>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<AlertDialogClose
 							render={(props) => (
 								<button {...props} {...button({ variant: 'secondary' })}>

@@ -330,7 +330,7 @@ export function SidebarFixture(props: { mode: string }) {
 	return (
 		<div
 			data-frame
-			{...stylex.attrs(b.frame)}
+			{...stylex.props(b.frame)}
 			style={
 				mode in sidebarShortHeights
 					? `height:${sidebarShortHeights[mode as keyof typeof sidebarShortHeights]}px`
@@ -407,11 +407,11 @@ export function SidebarFixture(props: { mode: string }) {
 					</SidebarFooter>
 				</Sidebar>
 				<SidebarInset>
-					<div {...stylex.attrs(b.bar)}>
+					<div {...stylex.props(b.bar)}>
 						<SidebarTrigger />
 						<span>{sidebarCopy.title}</span>
 					</div>
-					<p {...stylex.attrs(b.body)}>{sidebarCopy.body}</p>
+					<p {...stylex.props(b.body)}>{sidebarCopy.body}</p>
 				</SidebarInset>
 			</SidebarProvider>
 		</div>

@@ -41,7 +41,7 @@ function ShellFit(props: { minWidth: number }) {
 			ref={(element) => {
 				marker = element
 			}}
-			{...stylex.attrs(s.marker)}
+			{...stylex.props(s.marker)}
 		/>
 	)
 }

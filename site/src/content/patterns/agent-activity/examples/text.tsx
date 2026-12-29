@@ -25,7 +25,7 @@ export default function AgentActivityText() {
 		return () => clearTimeout(timer)
 	})
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<AgentActivity
 				contentType="text"
 				items={reasoning

@@ -125,13 +125,13 @@ export function SidebarInsetProbe(props: SidebarInsetProbeArgs) {
 					</SidebarContent>
 				</Sidebar>
 				<SidebarInset data-testid="inset">
-					<header {...stylex.attrs(s.topbar)}>
+					<header {...stylex.props(s.topbar)}>
 						<SidebarTrigger />
 					</header>
-					<p {...stylex.attrs(s.body)} data-testid="page">
+					<p {...stylex.props(s.body)} data-testid="page">
 						{page()}
 					</p>
-					<p {...stylex.attrs(s.body)}>
+					<p {...stylex.props(s.body)}>
 						Below {props.mobileBreakpoint}px the page fills the screen.
 					</p>
 				</SidebarInset>

@@ -10,7 +10,6 @@ import { datePickerStyles as s } from '../styles/date-picker.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { buttonStyleList } from './button'
 import { calendarStyleList } from './calendar'
-import { toSolid } from './compose'
 import { controlFrameStyleList } from './control-frame'
 import { popoverStyleList } from './popover'
 
@@ -147,6 +146,6 @@ export function datePickerStyle(
 	const list = datePickerStyleList(options)
 	const parts = {} as Record<DatePickerPart, DatePickerPartStyle>
 	for (const part of Object.keys(list) as DatePickerPart[])
-		parts[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		parts[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return parts
 }

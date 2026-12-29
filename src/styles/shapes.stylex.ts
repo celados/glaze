@@ -164,7 +164,7 @@ export const shapeLarge = stylex.createTheme(shape, {
 
 /**
  * Radius levels, by Radix name plus FF's pill and sharp: spread one into a
- * region (`stylex.attrs(...themes.light, ...shapes.small)`). `rounded` is the
+ * region (`stylex.props(...themes.light, ...shapes.small)`). `rounded` is the
  * default.
  */
 export const shapes = {

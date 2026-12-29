@@ -1,4 +1,3 @@
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { ratingStyle } from '@celados/glaze/stylex/rating'
 import * as stylex from '@stylexjs/stylex'
 import { Rating, RatingItem } from '@ui-sdk/solid/rating'
@@ -19,7 +18,7 @@ const s = stylex.create({
 export function RatingComposed() {
 	const r = ratingStyle()
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<Rating aria-label="Composed" {...r.root()}>
 				<RatingItem {...r.item()} />
 			</Rating>

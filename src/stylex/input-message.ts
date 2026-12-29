@@ -14,7 +14,6 @@ import { kbdStyles } from '../styles/kbd.stylex'
 import { sizeThemes } from '../styles/theme-names'
 import { size } from '../styles/tokens.stylex'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 import { fluidHoverStyleList } from './fluid-hover'
 import { tokenInputStyleList } from './token-input'
 
@@ -210,7 +209,7 @@ export function inputMessageStyle(
 	const list = inputMessageStyleList(options)
 	const bound = {} as Record<InputMessagePart, InputMessagePartStyle>
 	for (const name of Object.keys(list) as InputMessagePart[])
-		bound[name] = (...styles) => toSolid(stylex.props(...list[name], ...styles))
+		bound[name] = (...styles) => stylex.props(...list[name], ...styles)
 	return bound
 }
 

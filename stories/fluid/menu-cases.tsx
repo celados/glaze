@@ -107,7 +107,7 @@ function Output(props: { value: string }) {
 export function MenuBasic() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu onAction={(value) => setPicked(value)}>
 				<Trigger label="Actions" />
 				<MenuContent>
@@ -142,7 +142,7 @@ export function MenuBasic() {
 export function MenuDescriptions() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu onAction={(value) => setPicked(value)}>
 				<Trigger label="Status" />
 				<MenuContent>
@@ -168,7 +168,7 @@ export function MenuCheckboxAndRadio() {
 	const [toolbar, setToolbar] = createSignal(true)
 	const [sort, setSort] = createSignal('name')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu>
 				<Trigger label="View" />
 				<MenuContent>
@@ -200,7 +200,7 @@ const tile = (letter: string) =>
 	function Tile(props: IconComponentProps) {
 		return (
 			<span
-				{...stylex.attrs(styles.tile)}
+				{...stylex.props(styles.tile)}
 				class={props.class}
 				aria-hidden="true"
 			>
@@ -218,13 +218,13 @@ export function MenuWorkspaceSwitcher() {
 	const [workspace, setWorkspace] = createSignal('acme')
 	const [created, setCreated] = createSignal(0)
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu onAction={(value) => value === 'new' && setCreated((n) => n + 1)}>
 				<MenuTrigger
 					render={(trigger) => (
-						<button {...trigger} {...stylex.attrs(styles.switcher)}>
-							<span {...stylex.attrs(styles.tile)}>A</span>
-							<span {...stylex.attrs(styles.switcherName)}>Acme Inc</span>
+						<button {...trigger} {...stylex.props(styles.switcher)}>
+							<span {...stylex.props(styles.tile)}>A</span>
+							<span {...stylex.props(styles.switcherName)}>Acme Inc</span>
 							<IconChevronDown size={16} />
 						</button>
 					)}
@@ -247,7 +247,7 @@ export function MenuWorkspaceSwitcher() {
 export function MenuSubmenus() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu onAction={(value) => setPicked(value)}>
 				<Trigger label="File" />
 				<MenuContent>
@@ -296,7 +296,7 @@ export function MenuLinks() {
 export function MenuStaysOpen() {
 	const [zoom, setZoom] = createSignal(100)
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu>
 				<Trigger label="Zoom" />
 				<MenuContent>
@@ -324,12 +324,12 @@ export function MenuStaysOpen() {
 export function MenuContext() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu onAction={(value) => setPicked(value)}>
 				<MenuContextTrigger
 					tabindex={0}
 					aria-label="Canvas"
-					{...stylex.attrs(styles.area)}
+					{...stylex.props(styles.area)}
 				>
 					Right-click here
 				</MenuContextTrigger>
@@ -370,7 +370,7 @@ const fileMenu: MenuData = [
 export function MenuFromData() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu items={fileMenu} onAction={(value) => setPicked(value)}>
 				<Trigger label="Data" />
 				<MenuContent />
@@ -394,7 +394,7 @@ export function MenuController() {
 	const menu = createMenuController<Row>()
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<For each={rows}>
 				{(row) => (
 					<MenuTrigger
@@ -431,7 +431,7 @@ export function MenuController() {
 export function MenuHints() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<Menu onAction={(value) => setPicked(value)}>
 				<Trigger label="Workspace" />
 				<MenuContent styles={styles.widePopup}>

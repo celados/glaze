@@ -68,7 +68,7 @@ export default function Stay() {
 		return value ? daysBetween(value[0], value[1]) : 0
 	}
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<Calendar
 				mode="range"
 				months={small() ? 1 : 2}
@@ -87,15 +87,15 @@ export default function Stay() {
 				}
 				styles={tight}
 			/>
-			<div aria-live="polite" {...stylex.attrs(s.sum)}>
-				<p {...stylex.attrs(s.place)}>Alfama, Lisbon</p>
-				<p {...stylex.attrs(s.nights)}>
+			<div aria-live="polite" {...stylex.props(s.sum)}>
+				<p {...stylex.props(s.place)}>Alfama, Lisbon</p>
+				<p {...stylex.props(s.nights)}>
 					{nights()}
-					<span {...stylex.attrs(s.unit)}>
+					<span {...stylex.props(s.unit)}>
 						{nights() === 1 ? ' night' : ' nights'}
 					</span>
 				</p>
-				<p {...stylex.attrs(s.dates)}>
+				<p {...stylex.props(s.dates)}>
 					{range()
 						? formatDateRange(range()![0], range()![1], 'en-GB')
 						: 'Pick check-in, then check-out'}

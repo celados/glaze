@@ -160,11 +160,11 @@ function CardArtwork(props: { detailsVisible: boolean }) {
 		direction = () =>
 			props.detailsVisible ? ('up' as const) : ('down' as const)
 	return (
-		<span {...stylex.attrs(c.artwork)}>
+		<span {...stylex.props(c.artwork)}>
 			<svg
 				aria-hidden="true"
 				viewBox="0 0 640 404"
-				{...stylex.attrs(c.artworkSvg)}
+				{...stylex.props(c.artworkSvg)}
 			>
 				<For each={Array.from({ length: 18 }, (_, index) => 72 + index * 24)}>
 					{(radius, index) => (
@@ -180,9 +180,9 @@ function CardArtwork(props: { detailsVisible: boolean }) {
 					)}
 				</For>
 			</svg>
-			<span {...stylex.attrs(c.sheen)} />
-			<span {...stylex.attrs(c.artworkNumber)}>
-				<span {...stylex.attrs(c.artworkName)}>Ada Lovelace</span>
+			<span {...stylex.props(c.sheen)} />
+			<span {...stylex.props(c.artworkNumber)}>
+				<span {...stylex.props(c.artworkName)}>Ada Lovelace</span>
 				<DigitSwap
 					value={
 						props.detailsVisible ? '3745 6987 4096 0806' : '•••• •••• •••• 0806'
@@ -192,31 +192,31 @@ function CardArtwork(props: { detailsVisible: boolean }) {
 					suffixLength={4}
 					glyphStyles={props.detailsVisible ? c.white : c.masked}
 					suffixStyles={c.white}
-					class={stylex.attrs(c.artworkDigits).class}
+					class={stylex.props(c.artworkDigits).class}
 				/>
 			</span>
-			<span {...stylex.attrs(c.chip)}>
-				<span {...stylex.attrs(c.chipVertical)} />
-				<span {...stylex.attrs(c.chipLine, c.chipUpper)} />
-				<span {...stylex.attrs(c.chipLine, c.chipLower)} />
-				<span {...stylex.attrs(c.chipEdge, c.chipLeft)} />
-				<span {...stylex.attrs(c.chipEdge, c.chipRight)} />
+			<span {...stylex.props(c.chip)}>
+				<span {...stylex.props(c.chipVertical)} />
+				<span {...stylex.props(c.chipLine, c.chipUpper)} />
+				<span {...stylex.props(c.chipLine, c.chipLower)} />
+				<span {...stylex.props(c.chipEdge, c.chipLeft)} />
+				<span {...stylex.props(c.chipEdge, c.chipRight)} />
 			</span>
-			<span {...stylex.attrs(c.logo)}>
-				Atlas <span {...stylex.attrs(c.diamond)} />
+			<span {...stylex.props(c.logo)}>
+				Atlas <span {...stylex.props(c.diamond)} />
 			</span>
-			<span {...stylex.attrs(c.artworkMeta)}>
-				<span {...stylex.attrs(c.artworkColumn)}>
-					<span {...stylex.attrs(c.artworkEyebrow)}>Expiry</span>
-					<span {...stylex.attrs(c.artworkValue)}>08/29</span>
+			<span {...stylex.props(c.artworkMeta)}>
+				<span {...stylex.props(c.artworkColumn)}>
+					<span {...stylex.props(c.artworkEyebrow)}>Expiry</span>
+					<span {...stylex.props(c.artworkValue)}>08/29</span>
 				</span>
-				<span {...stylex.attrs(c.artworkColumn)}>
-					<span {...stylex.attrs(c.artworkEyebrow)}>CVV</span>
+				<span {...stylex.props(c.artworkColumn)}>
+					<span {...stylex.props(c.artworkEyebrow)}>CVV</span>
 					<DigitSwap
 						value={props.detailsVisible ? '123' : '•••'}
 						animationKey={key()}
 						direction={direction()}
-						class={stylex.attrs(c.artworkValue, c.mono).class}
+						class={stylex.props(c.artworkValue, c.mono).class}
 					/>
 				</span>
 			</span>
@@ -226,7 +226,7 @@ function CardArtwork(props: { detailsVisible: boolean }) {
 export default function CardFolderBasic() {
 	const [details, setDetails] = createSignal(false)
 	return (
-		<div {...stylex.attrs(c.preview)}>
+		<div {...stylex.props(c.preview)}>
 			<CardFolder
 				title="Ada Lovelace"
 				cardNumber="3745 6987 4096 0806"

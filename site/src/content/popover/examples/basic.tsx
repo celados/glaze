@@ -29,7 +29,7 @@ export default function PopoverBasic() {
 				<PopoverTitle>Add a comment</PopoverTitle>
 				<PopoverDescription>Everyone on the file sees it.</PopoverDescription>
 				<input aria-label="Comment" placeholder="Looks good" {...input()} />
-				<div {...stylex.attrs(s.footer)}>
+				<div {...stylex.props(s.footer)}>
 					<PopoverClose
 						render={(props) => (
 							<button

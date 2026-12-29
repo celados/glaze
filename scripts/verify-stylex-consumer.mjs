@@ -14,11 +14,11 @@ export async function verifyStylexConsumer(parent, freePort) {
 		`
 import {defineConfig} from 'vite-plus';
 import solid from '@solidjs/vite-plugin';
-import stylex from '@stylexjs/unplugin';
-import {viteOptions} from '@celados/glaze/vite';
+import {stylex} from '@stylexjs/stylex/vite';
+import {layers} from '@celados/glaze/vite';
 export default defineConfig({
  root:import.meta.dirname,
- plugins:[stylex.vite(viteOptions(import.meta.dirname)),solid({start:true,ssr:true})],
+ plugins:[stylex({layers}),solid({start:true,ssr:true})],
  resolve:{dedupe:['solid-js','@solidjs/web']},
  optimizeDeps:{exclude:['solid-js','@solidjs/web']},
  ssr:{noExternal:[/@celados\\//],optimizeDeps:{exclude:['solid-js','@solidjs/web']}},
@@ -34,9 +34,8 @@ export default defineConfig({
 import {HydrationScript} from '@solidjs/web';
 import type {ParentProps} from 'solid-js';
 import '@celados/glaze/reset.css';
-export default function Document(props: ParentProps){return <html><head><HydrationScript/>
-{import.meta.env.DEV && <><link rel="stylesheet" href="/virtual:stylex.css"/><script type="module" src="/@id/virtual:stylex:runtime"/></>}
-</head><body>{props.children}</body></html>}`,
+import '@stylexjs/stylex/sheet.css';
+export default function Document(props: ParentProps){return <html><head><HydrationScript/></head><body>{props.children}</body></html>}`,
 	)
 	const app = `
 import * as stylex from '@stylexjs/stylex';
@@ -47,7 +46,7 @@ import {colors} from '@celados/glaze/tokens.stylex';
 const theme=stylex.createTheme(colors,{foreground:'#123456',background:'#ffffff'});
 // button() spreads class/style onto a native element. The tabs: the server and client must allocate the same
 // hydration ids for each item (Ark's machine ids and the indicator).
-export default function App(){const [count,setCount]=createSignal(0);return <main {...stylex.attrs(theme)}><button type="button" onClick={()=>setCount(count()+1)} {...button()}>Count {count()}</button><Tabs defaultValue="one"><TabsList aria-label="Scenes">{['One','Two','Three'].map(label=><TabsTab value={label.toLowerCase()} label={label}/>)}</TabsList></Tabs></main>}`
+export default function App(){const [count,setCount]=createSignal(0);return <main {...stylex.props(theme)}><button type="button" onClick={()=>setCount(count()+1)} {...button()}>Count {count()}</button><Tabs defaultValue="one"><TabsList aria-label="Scenes">{['One','Two','Three'].map(label=><TabsTab value={label.toLowerCase()} label={label}/>)}</TabsList></Tabs></main>}`
 	writeFileSync(path.join(cwd, 'src/App.tsx'), app)
 	writeFileSync(
 		path.join(cwd, 'tsconfig.json'),
@@ -62,8 +61,8 @@ export default function App(){const [count,setCount]=createSignal(0);return <mai
 		['--noEmit', '--project', path.join(cwd, 'tsconfig.json')],
 		{ cwd: parent, stdio: 'pipe' },
 	)
-	// Keep the package cwd: unplugin discovers dependencies from that manifest,
-	// while Vite's root selects the nested application (as in a web/ project).
+	// The app is nested in the package that installed its dependencies, as in a
+	// `web/` project: Vite's root is not the folder with `node_modules`.
 	const results = {}
 
 	for (const mode of ['dev', 'preview']) {
@@ -167,7 +166,10 @@ export default function App(){const [count,setCount]=createSignal(0);return <mai
 			)
 			await page.mouse.move(0, 0)
 			if (mode === 'dev') {
-				const css = await (await fetch(`${origin}/virtual:stylex.css`)).text()
+				const css = await page
+					.locator('style[data-vite-dev-id$="/stylex/sheet.css"]')
+					.first()
+					.evaluate((style) => style.textContent)
 				// reset must be the first layer declared. Lightning CSS may shorten the
 				// order statement to `@layer reset;` when the priority layers follow
 				// in order, so check the first @layer rule, not its spelling.

@@ -136,7 +136,7 @@ function StepButton(props: {
 			type="button"
 			aria-label={props.label}
 			aria-disabled={props.atBound ? 'true' : undefined}
-			{...stylex.attrs(s.step)}
+			{...stylex.props(s.step)}
 		>
 			{props.children}
 		</button>
@@ -156,12 +156,12 @@ export default function GuestStepper() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.card)}>
-			<div {...stylex.attrs(s.event)}>
-				<span {...stylex.attrs(s.name)}>Rooftop launch</span>
-				<span {...stylex.attrs(s.when)}>Fri · 7 PM</span>
+		<div {...stylex.props(s.card)}>
+			<div {...stylex.props(s.event)}>
+				<span {...stylex.props(s.name)}>Rooftop launch</span>
+				<span {...stylex.props(s.when)}>Fri · 7 PM</span>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<StepButton
 					label="Remove guest"
 					atBound={guests() === 0}
@@ -170,9 +170,9 @@ export default function GuestStepper() {
 				>
 					<IconMinus size={18} aria-hidden="true" />
 				</StepButton>
-				<output aria-live="polite" {...stylex.attrs(s.count)}>
-					<span {...stylex.attrs(s.number)}>{guests()}</span>
-					<span {...stylex.attrs(s.unit)}>
+				<output aria-live="polite" {...stylex.props(s.count)}>
+					<span {...stylex.props(s.number)}>{guests()}</span>
+					<span {...stylex.props(s.unit)}>
 						<IconUsers size={12} aria-hidden="true" />
 						guests
 					</span>
@@ -186,13 +186,13 @@ export default function GuestStepper() {
 					<IconPlus size={18} aria-hidden="true" />
 				</StepButton>
 			</div>
-			<div aria-hidden="true" {...stylex.attrs(s.capacity)}>
+			<div aria-hidden="true" {...stylex.props(s.capacity)}>
 				<span
-					{...stylex.attrs(s.bar)}
+					{...stylex.props(s.bar)}
 					style={{ transform: `scaleX(${guests() / CAPACITY})` }}
 				/>
 			</div>
-			<span {...stylex.attrs(s.left)}>
+			<span {...stylex.props(s.left)}>
 				{guests() === CAPACITY
 					? 'Venue full'
 					: `${CAPACITY - guests()} spots left`}

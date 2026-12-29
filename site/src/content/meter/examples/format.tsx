@@ -19,7 +19,7 @@ const s = stylex.create({
 
 export default function MeterFormat() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Meter value={42} max={64} format={{ style: 'unit', unit: 'gigabyte' }}>
 				<MeterLabel>Disk</MeterLabel>
 				<MeterValue />

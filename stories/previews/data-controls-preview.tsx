@@ -23,17 +23,17 @@ import { DemoColumn } from './demo-column'
 export function CommandPalettePreview() {
 	const [open, setOpen] = createSignal(false)
 	return (
-		<div data-fixture {...stylex.attrs(s.command)}>
+		<div data-fixture {...stylex.props(s.command)}>
 			<button
 				type="button"
 				onClick={() => setOpen(true)}
-				{...stylex.attrs(s.open)}
+				{...stylex.props(s.open)}
 			>
 				Open command palette
 			</button>
-			<p {...stylex.attrs(s.help)}>
-				Press <kbd {...stylex.attrs(s.kbd)}>⌘ J</kbd> (or{' '}
-				<kbd {...stylex.attrs(s.kbd)}>Ctrl J</kbd>) to open.
+			<p {...stylex.props(s.help)}>
+				Press <kbd {...stylex.props(s.kbd)}>⌘ J</kbd> (or{' '}
+				<kbd {...stylex.props(s.kbd)}>Ctrl J</kbd>) to open.
 			</p>
 			<CommandPalette
 				open={open()}
@@ -123,7 +123,7 @@ const SEARCH_ITEMS: MorphingSearchItem[] = [
 ]
 export function MorphingSearchPreview() {
 	return (
-		<div data-fixture {...stylex.attrs(s.search)}>
+		<div data-fixture {...stylex.props(s.search)}>
 			<DemoColumn>
 				<MorphingSearch items={SEARCH_ITEMS} placeholder="Find components" />
 			</DemoColumn>

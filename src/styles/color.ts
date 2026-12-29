@@ -16,7 +16,7 @@ import { pageColors } from './page-roles.stylex'
 
 // The per-component `color` and `highContrast` every accent-capable component
 // shares (Radix Themes' per-component accent). Components call
-// `colorStyles` and spread the result into their own `stylex.attrs` on the
+// `colorStyles` and spread the result into their own `stylex.props` on the
 // component root, before `styles`.
 
 /** A status color of the app's mode bundle (`status-themes.stylex.ts`). */

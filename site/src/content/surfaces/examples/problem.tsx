@@ -165,35 +165,35 @@ const swatches = [
 
 export default function SurfacesProblem() {
 	return (
-		<div {...stylex.attrs(s.ground)}>
+		<div {...stylex.props(s.ground)}>
 			<div {...surface({ level: 5, scope: true }, s.dialog)}>
-				<div {...stylex.attrs(s.header)}>
-					<span {...stylex.attrs(s.avatar)}>M</span>
+				<div {...stylex.props(s.header)}>
+					<span {...stylex.props(s.avatar)}>M</span>
 					<span {...text({ role: 'title' }, s.grow)}>
 						Invite to your workspace
 					</span>
-					<IconX {...stylex.attrs(s.close)} aria-hidden="true" />
+					<IconX {...stylex.props(s.close)} aria-hidden="true" />
 				</div>
-				<label {...stylex.attrs(s.field)}>
+				<label {...stylex.props(s.field)}>
 					<span {...text()}>Email</span>
 					<textarea
 						readonly
 						rows={2}
 						placeholder="email@gmail.com, email2@gmail.com..."
-						{...stylex.attrs(s.textarea)}
+						{...stylex.props(s.textarea)}
 					/>
 				</label>
-				<div {...stylex.attrs(s.field)}>
+				<div {...stylex.props(s.field)}>
 					<span {...text()}>Select role</span>
-					<div {...stylex.attrs(s.trigger)}>
+					<div {...stylex.props(s.trigger)}>
 						<span>Member</span>
-						<IconChevronDown {...stylex.attrs(s.chevron)} aria-hidden="true" />
+						<IconChevronDown {...stylex.props(s.chevron)} aria-hidden="true" />
 					</div>
 					{/* The dropdown's shadow, but the dialog's background. */}
 					<div {...surface({ level: 5, shadow: 3 }, s.menu, s.melted)}>
 						<For each={roles}>
 							{(role) => (
-								<div {...stylex.attrs(s.role, role.checked && s.checked)}>
+								<div {...stylex.props(s.role, role.checked && s.checked)}>
 									<role.icon
 										{...text(
 											{ tone: role.checked ? 'default' : 'muted' },
@@ -201,7 +201,7 @@ export default function SurfacesProblem() {
 										)}
 										aria-hidden="true"
 									/>
-									<span {...stylex.attrs(s.roleText)}>
+									<span {...stylex.props(s.roleText)}>
 										<span
 											{...text({
 												tone: role.checked ? 'default' : 'muted',
@@ -215,14 +215,14 @@ export default function SurfacesProblem() {
 										</span>
 									</span>
 									{role.checked && (
-										<IconCheck {...stylex.attrs(s.tick)} aria-hidden="true" />
+										<IconCheck {...stylex.props(s.tick)} aria-hidden="true" />
 									)}
 								</div>
 							)}
 						</For>
 					</div>
 				</div>
-				<div {...stylex.attrs(s.actions)}>
+				<div {...stylex.props(s.actions)}>
 					<button type="button" {...button({ variant: 'ghost' })}>
 						Cancel
 					</button>
@@ -231,13 +231,13 @@ export default function SurfacesProblem() {
 					</button>
 				</div>
 			</div>
-			<div {...stylex.attrs(s.legend)}>
+			<div {...stylex.props(s.legend)}>
 				<For each={swatches}>
 					{(swatch) => (
 						<span {...text({ role: 'caption' }, s.swatch)}>
-							<span {...stylex.attrs(s.chip, s.fill(swatch.hex))} />
-							<span {...stylex.attrs(swatch.bad && s.bad)}>{swatch.title}</span>
-							<span {...stylex.attrs(s.hex)}>{swatch.hex}</span>
+							<span {...stylex.props(s.chip, s.fill(swatch.hex))} />
+							<span {...stylex.props(swatch.bad && s.bad)}>{swatch.title}</span>
+							<span {...stylex.props(s.hex)}>{swatch.hex}</span>
 						</span>
 					)}
 				</For>

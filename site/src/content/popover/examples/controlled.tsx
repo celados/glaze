@@ -49,7 +49,7 @@ export default function PopoverControlled() {
 			>
 				Toggle from outside
 			</button>
-			<p {...stylex.attrs(s.log)}>{last()}</p>
+			<p {...stylex.props(s.log)}>{last()}</p>
 		</>
 	)
 }

@@ -224,7 +224,7 @@ export function ChatTurnPattern() {
 			case 'ask':
 				return (
 					<Show when={!item.done()}>
-						<div {...stylex.attrs(s.block)}>
+						<div {...stylex.props(s.block)}>
 							<AskUserQuestions
 								questions={clarify}
 								onComplete={(answers) => answer?.(label(answers))}
@@ -234,7 +234,7 @@ export function ChatTurnPattern() {
 				)
 			case 'steps':
 				return (
-					<div {...stylex.attrs(s.block)}>
+					<div {...stylex.props(s.block)}>
 						<DemoColumn width={320}>
 							<ThinkingSteps>
 								<ThinkingStepsHeader />
@@ -272,11 +272,11 @@ export function ChatTurnPattern() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<ScrollArea stickToEnd styles={s.scroll}>
 				<ScrollAreaViewport aria-label="Transcript" styles={s.viewport}>
 					<ScrollAreaContent>
-						<div {...stylex.attrs(s.transcript)}>
+						<div {...stylex.props(s.transcript)}>
 							<For each={items()}>{(item) => renderItem(item)}</For>
 						</div>
 					</ScrollAreaContent>

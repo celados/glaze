@@ -1,5 +1,4 @@
 import { attachFluidGroup } from '@celados/glaze/motion/group'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { radioStyle } from '@celados/glaze/stylex/radio'
 import * as stylex from '@stylexjs/stylex'
 import { Radio, RadioGroup, RadioIndicator } from '@ui-sdk/solid/radio'
@@ -91,7 +90,7 @@ function ComposedGroup() {
 
 export function RadioComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<ComposedGroup />
 			<GlazeRadioGroup aria-label="Pre-bound range">
 				<For each={rows}>

@@ -162,7 +162,7 @@ export function Steps(props: StepsProps) {
 							tabindex={-1}
 							data-step={index()}
 							hidden={index() !== step()}
-							{...stylex.attrs(s.panel)}
+							{...stylex.props(s.panel)}
 						>
 							{content()}
 						</div>
@@ -195,7 +195,7 @@ export function Steps(props: StepsProps) {
 			: `Step ${step() + 1} of ${count()}: ${props.items[step()]?.label ?? ''}`
 
 	const rootAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			props.size && sizes[props.size],
 			s.root,
 			props.orientation === 'vertical' && s.rootVertical,
@@ -207,7 +207,7 @@ export function Steps(props: StepsProps) {
 			<ol
 				role="list"
 				aria-label={props.label ?? 'Steps'}
-				{...stylex.attrs(
+				{...stylex.props(
 					s.list,
 					props.orientation === 'vertical' && s.listVertical,
 				)}
@@ -231,19 +231,19 @@ export function Steps(props: StepsProps) {
 								<span
 									aria-hidden="true"
 									{...marks}
-									{...stylex.attrs(s.indicator)}
+									{...stylex.props(s.indicator)}
 								>
 									{index() + 1}
 								</span>
 								<span id={labelId(index())}>{item.label}</span>
 								<Show when={status() === 'complete'}>
-									<span {...stylex.attrs(s.srOnly)}>, completed</span>
+									<span {...stylex.props(s.srOnly)}>, completed</span>
 								</Show>
 							</>
 						)
 						return (
 							<li
-								{...stylex.attrs(
+								{...stylex.props(
 									s.item,
 									props.orientation === 'vertical' && s.itemVertical,
 								)}
@@ -254,7 +254,7 @@ export function Steps(props: StepsProps) {
 										<span
 											aria-current={status() === 'current' ? 'step' : undefined}
 											{...marks}
-											{...stylex.attrs(s.trigger)}
+											{...stylex.props(s.trigger)}
 										>
 											{inner()}
 										</span>
@@ -267,7 +267,7 @@ export function Steps(props: StepsProps) {
 											go(index())
 										}}
 										{...marks}
-										{...stylex.attrs(s.trigger, s.pressable)}
+										{...stylex.props(s.trigger, s.pressable)}
 									>
 										{inner()}
 									</ButtonPrimitive>
@@ -276,7 +276,7 @@ export function Steps(props: StepsProps) {
 									<span
 										aria-hidden="true"
 										data-complete={flag(status() === 'complete')}
-										{...stylex.attrs(
+										{...stylex.props(
 											s.separator,
 											props.orientation === 'vertical' && s.separatorVertical,
 										)}
@@ -292,7 +292,7 @@ export function Steps(props: StepsProps) {
 					ref={(el) => {
 						body = el
 					}}
-					{...stylex.attrs(s.body)}
+					{...stylex.props(s.body)}
 				>
 					{panels()}
 					<Show when={props.completed}>
@@ -301,7 +301,7 @@ export function Steps(props: StepsProps) {
 								tabindex={-1}
 								data-step={count()}
 								hidden={!done()}
-								{...stylex.attrs(s.panel)}
+								{...stylex.props(s.panel)}
 							>
 								{completed()}
 							</div>
@@ -311,15 +311,15 @@ export function Steps(props: StepsProps) {
 						<Progress
 							value={count() === 0 ? 0 : (step() / count()) * 100}
 							aria-label="Progress"
-							{...stylex.attrs(s.progress)}
+							{...stylex.props(s.progress)}
 						>
-							<ProgressTrack {...stylex.attrs(s.track)}>
-								<ProgressIndicator {...stylex.attrs(s.fill)} />
+							<ProgressTrack {...stylex.props(s.track)}>
+								<ProgressIndicator {...stylex.props(s.fill)} />
 							</ProgressTrack>
 						</Progress>
 					</Show>
 					<Show when={props.controls !== false}>
-						<div {...stylex.attrs(s.nav)}>
+						<div {...stylex.props(s.nav)}>
 							<Button
 								variant="tertiary"
 								label={props.prevLabel ?? 'Back'}
@@ -342,7 +342,7 @@ export function Steps(props: StepsProps) {
 					</Show>
 				</div>
 			</Show>
-			<span role="status" {...stylex.attrs(s.srOnly)}>
+			<span role="status" {...stylex.props(s.srOnly)}>
 				{announcement()}
 			</span>
 		</div>

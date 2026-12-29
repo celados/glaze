@@ -229,13 +229,13 @@ export default function Player() {
 		)
 
 	return (
-		<div {...stylex.attrs(s.listen)}>
-			<div {...stylex.attrs(s.slot)}>
+		<div {...stylex.props(s.listen)}>
+			<div {...stylex.props(s.slot)}>
 				<div
 					ref={player}
 					data-playing={isPlaying() ? '' : undefined}
 					popover={lifted() ? 'manual' : undefined}
-					{...stylex.attrs(
+					{...stylex.props(
 						s.player,
 						lifted() &&
 							s.lifted(
@@ -245,18 +245,18 @@ export default function Player() {
 							),
 					)}
 				>
-					<span {...stylex.attrs(s.cover)} aria-hidden="true">
-						<span {...stylex.attrs(s.eq)}>
-							<span {...stylex.attrs(s.bar)} />
-							<span {...stylex.attrs(s.bar, s.bar2)} />
-							<span {...stylex.attrs(s.bar, s.bar3)} />
+					<span {...stylex.props(s.cover)} aria-hidden="true">
+						<span {...stylex.props(s.eq)}>
+							<span {...stylex.props(s.bar)} />
+							<span {...stylex.props(s.bar, s.bar2)} />
+							<span {...stylex.props(s.bar, s.bar3)} />
 						</span>
 					</span>
-					<span {...stylex.attrs(s.track)}>
-						<span {...stylex.attrs(s.title)}>Shipping on Fridays</span>
-						<span {...stylex.attrs(s.show)}>Changelog Radio · Ep. 112</span>
+					<span {...stylex.props(s.track)}>
+						<span {...stylex.props(s.title)}>Shipping on Fridays</span>
+						<span {...stylex.props(s.show)}>Changelog Radio · Ep. 112</span>
 					</span>
-					<span {...stylex.attrs(s.transport)}>
+					<span {...stylex.props(s.transport)}>
 						<button
 							type="button"
 							{...button({
@@ -294,10 +294,10 @@ export default function Player() {
 							<IconRotateCw size={16} />
 						</button>
 					</span>
-					<span {...stylex.attrs(s.progress)}>
-						<span {...stylex.attrs(s.time)}>{clock(elapsed())}</span>
+					<span {...stylex.props(s.progress)}>
+						<span {...stylex.props(s.time)}>{clock(elapsed())}</span>
 						<span
-							{...stylex.attrs(s.meter)}
+							{...stylex.props(s.meter)}
 							role="progressbar"
 							aria-label="Played"
 							aria-valuemin={0}
@@ -306,11 +306,11 @@ export default function Player() {
 							aria-valuetext={clock(elapsed())}
 						>
 							<span
-								{...stylex.attrs(s.fill)}
+								{...stylex.props(s.fill)}
 								style={{ width: `${(elapsed() / episodeLength) * 100}%` }}
 							/>
 						</span>
-						<span {...stylex.attrs(s.time)}>
+						<span {...stylex.props(s.time)}>
 							-{clock(episodeLength - elapsed())}
 						</span>
 					</span>
@@ -353,20 +353,20 @@ export default function Player() {
 					<DialogDescription>
 						The player keeps going. Pause or skip it while you’re here.
 					</DialogDescription>
-					<div {...stylex.attrs(s.link)}>
+					<div {...stylex.props(s.link)}>
 						<IconLink
 							size={14}
 							aria-hidden="true"
-							{...stylex.attrs(s.linkIcon)}
+							{...stylex.props(s.linkIcon)}
 						/>
 						<input
-							{...stylex.attrs(s.linkInput)}
+							{...stylex.props(s.linkInput)}
 							aria-label="Episode link"
 							readonly
 							value={`changelog.fm/112?t=${elapsed()}`}
 						/>
 					</div>
-					<div {...stylex.attrs(s.actions)}>
+					<div {...stylex.props(s.actions)}>
 						<DialogClose
 							render={(props) => (
 								<button {...props} {...button()}>

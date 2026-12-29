@@ -72,18 +72,18 @@ const s = stylex.create({
 /** Two settings rows: the whole row is the switch's label, so a press anywhere on it toggles. */
 export default function Radios() {
 	return (
-		<div {...stylex.attrs(s.radios)}>
+		<div {...stylex.props(s.radios)}>
 			<For each={rows}>
 				{(row, index) => {
 					const Icon = dynamic(() => row.icon)
 					return (
-						<label {...stylex.attrs(s.radio, index() > 0 && s.next)}>
-							<span {...stylex.attrs(s.icon)}>
+						<label {...stylex.props(s.radio, index() > 0 && s.next)}>
+							<span {...stylex.props(s.icon)}>
 								<Icon size={16} aria-hidden="true" />
 							</span>
-							<span {...stylex.attrs(s.text)}>
+							<span {...stylex.props(s.text)}>
 								<span>{row.label}</span>
-								<span {...stylex.attrs(s.detail)}>{row.detail}</span>
+								<span {...stylex.props(s.detail)}>{row.detail}</span>
 							</span>
 							<Switch color="success" defaultChecked={row.on} />
 						</label>

@@ -259,14 +259,14 @@ export default function Stack() {
 	)
 
 	return (
-		<div {...stylex.attrs(s.stack)}>
-			<div {...stylex.attrs(s.file)}>
-				<span {...stylex.attrs(s.fileIcon)} aria-hidden="true">
+		<div {...stylex.props(s.stack)}>
+			<div {...stylex.props(s.file)}>
+				<span {...stylex.props(s.fileIcon)} aria-hidden="true">
 					<IconFileText size={20} />
 				</span>
-				<span {...stylex.attrs(s.fileText)}>
-					<span {...stylex.attrs(s.fileName)}>Q3 report.pdf</span>
-					<span {...stylex.attrs(s.meta)}>
+				<span {...stylex.props(s.fileText)}>
+					<span {...stylex.props(s.fileName)}>Q3 report.pdf</span>
+					<span {...stylex.props(s.meta)}>
 						Shared with {people().length}{' '}
 						{people().length === 1 ? 'person' : 'people'}
 					</span>
@@ -311,14 +311,14 @@ export default function Stack() {
 								</button>
 							}
 						>
-							<ul {...stylex.attrs(s.people)}>
+							<ul {...stylex.props(s.people)}>
 								<For each={people()} keyed={(person) => person.name}>
 									{(person) => (
-										<li {...stylex.attrs(s.person)} data-person={person().name}>
-											<span {...stylex.attrs(s.avatar)} aria-hidden="true">
+										<li {...stylex.props(s.person)} data-person={person().name}>
+											<span {...stylex.props(s.avatar)} aria-hidden="true">
 												{person().initials}
 											</span>
-											<span {...stylex.attrs(s.name)}>{person().name}</span>
+											<span {...stylex.props(s.name)}>{person().name}</span>
 											<Menu
 												onOpenChange={(open) =>
 													setMenuFor(open ? person().name : null)
@@ -338,7 +338,7 @@ export default function Stack() {
 												}}
 											>
 												<MenuTrigger
-													{...stylex.attrs(s.role)}
+													{...stylex.props(s.role)}
 													aria-label={`${person().name}: ${person().role}`}
 													aria-keyshortcuts={hint.ariaKeyshortcuts()}
 												>
@@ -375,7 +375,7 @@ export default function Stack() {
 										<AlertDialogDescription>
 											{state.payload?.description}
 										</AlertDialogDescription>
-										<div {...stylex.attrs(s.confirmFooter)}>
+										<div {...stylex.props(s.confirmFooter)}>
 											<AlertDialogClose
 												render={(props) => (
 													<button {...props} {...button({ variant: 'ghost' })}>
@@ -399,16 +399,16 @@ export default function Stack() {
 					</PopoverContent>
 				</Popover>
 			</div>
-			<div {...stylex.attrs(s.layers)}>
-				<p {...stylex.attrs(s.layersLabel)}>Open layers</p>
-				<ol {...stylex.attrs(s.list)} aria-live="polite">
+			<div {...stylex.props(s.layers)}>
+				<p {...stylex.props(s.layersLabel)}>Open layers</p>
+				<ol {...stylex.props(s.list)} aria-live="polite">
 					<For
 						each={layers()}
-						fallback={<li {...stylex.attrs(s.layer, s.empty)}>Nothing open</li>}
+						fallback={<li {...stylex.props(s.layer, s.empty)}>Nothing open</li>}
 					>
 						{(layer, index) => (
 							<li
-								{...stylex.attrs(
+								{...stylex.props(
 									s.layer,
 									index() === layers().length - 1 && s.top,
 								)}

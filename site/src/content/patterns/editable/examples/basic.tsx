@@ -17,7 +17,7 @@ const s = stylex.create({
 export default function Basic() {
 	const [name, setName] = createSignal('Design studio')
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Editable
 				label="Workspace name"
 				value={name()}
@@ -26,7 +26,7 @@ export default function Basic() {
 				}}
 				description="Enter saves, Escape restores."
 			/>
-			<p {...stylex.attrs(s.saved)}>Saved: {name()}</p>
+			<p {...stylex.props(s.saved)}>Saved: {name()}</p>
 		</div>
 	)
 }

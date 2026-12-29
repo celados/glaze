@@ -38,7 +38,7 @@ export function ColorPickerComposed() {
 	const c = colorPickerStyle()
 	const list = colorPickerStyleList()
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<ColorPicker
 				aria-label="Composed"
 				defaultValue="#22c55e"

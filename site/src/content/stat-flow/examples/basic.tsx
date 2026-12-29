@@ -8,7 +8,7 @@ import '@celados/glaze/chart.css'
 export default function StatFlowBasic() {
 	const [requests, setRequests] = createSignal(1250)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<StatFlow value={requests()} label="Requests" />
 			<button
 				type="button"

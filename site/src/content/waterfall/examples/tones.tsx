@@ -27,7 +27,7 @@ const tone = (value: string): WaterfallTone | undefined =>
 
 export default function WaterfallTones() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Waterfall
 				aria-label="Requests by status"
 				items={requests}

@@ -110,40 +110,40 @@ export default function NewReleases() {
 		<Carousel
 			aria-label="New releases"
 			slidesPerPage="auto"
-			{...stylex.attrs(s.carousel)}
+			{...stylex.props(s.carousel)}
 		>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(text.stack)}>
-					<span {...stylex.attrs(s.heading)}>New this Friday</span>
-					<span {...stylex.attrs(text.sub)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(text.stack)}>
+					<span {...stylex.props(s.heading)}>New this Friday</span>
+					<span {...stylex.props(text.sub)}>
 						8 albums from artists you follow
 					</span>
 				</span>
-				<span {...stylex.attrs(s.nav)}>
+				<span {...stylex.props(s.nav)}>
 					<CarouselPrevious
 						aria-label="Previous albums"
-						{...stylex.attrs(s.round)}
+						{...stylex.props(s.round)}
 					>
 						<IconChevronLeft size={16} />
 					</CarouselPrevious>
-					<CarouselNext aria-label="Next albums" {...stylex.attrs(s.round)}>
+					<CarouselNext aria-label="Next albums" {...stylex.props(s.round)}>
 						<IconChevronRight size={16} />
 					</CarouselNext>
 				</span>
 			</div>
 			<CarouselViewport {...look.viewport()}>
-				<CarouselContent {...stylex.attrs(s.content)}>
+				<CarouselContent {...stylex.props(s.content)}>
 					<For each={releases}>
 						{(album) => (
 							<CarouselItem
 								aria-label={`${album.title} by ${album.artist}`}
-								{...stylex.attrs(s.slide)}
+								{...stylex.props(s.slide)}
 							>
 								<Cover hue={album.hue} size={108} title={album.title} />
-								<span {...stylex.attrs(text.ellipsis, s.slideTitle)}>
+								<span {...stylex.props(text.ellipsis, s.slideTitle)}>
 									{album.title}
 								</span>
-								<span {...stylex.attrs(text.sub)}>{album.artist}</span>
+								<span {...stylex.props(text.sub)}>{album.artist}</span>
 							</CarouselItem>
 						)}
 					</For>

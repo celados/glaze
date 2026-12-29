@@ -46,7 +46,7 @@ export function NumberInputDefault() {
 	const [commit, setCommit] = createSignal('none')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<NumberInput
 						value={value()}
@@ -143,13 +143,13 @@ const channels = [
 export function NumberInputChannels() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.grid)}>
+			<div {...stylex.props(s.grid)}>
 				<For each={channels}>
 					{(channel) => (
 						<NumberInput defaultValue={channel.defaultValue} min={channel.min}>
 							<NumberInputGroup>
 								<NumberInputScrubArea pixelsPerStep={1}>
-									<span aria-hidden="true" {...stylex.attrs(s.handle)}>
+									<span aria-hidden="true" {...stylex.props(s.handle)}>
 										{channel.handle}
 									</span>
 								</NumberInputScrubArea>
@@ -186,7 +186,7 @@ export function NumberInputInvalid() {
 export function NumberInputDisabled() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Disabled</FieldLabel>
 					<NumberInput defaultValue={3} disabled>
@@ -221,7 +221,7 @@ export function NumberInputForm() {
 	return (
 		<DemoColumn>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					setSubmitted(
@@ -253,7 +253,7 @@ export function NumberInputForm() {
 						</NumberInputGroup>
 					</NumberInput>
 				</Field>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button type="submit" {...button({ variant: 'primary' })}>
 						Continue
 					</button>
@@ -275,8 +275,8 @@ export function NumberInputController() {
 	const [value, setValue] = createSignal<number | null>(5)
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.column)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						{...button({ variant: 'secondary' })}
@@ -311,7 +311,7 @@ export function NumberInputController() {
 export function NumberInputToned() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field success>
 					<FieldLabel>Seats</FieldLabel>
 					<NumberInput defaultValue={4}>
@@ -343,7 +343,7 @@ export function NumberInputToned() {
 export function NumberInputSuffix() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Order size</FieldLabel>
 					<NumberInput defaultValue={10} min={1}>

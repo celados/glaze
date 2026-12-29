@@ -274,10 +274,10 @@ const wideAtMd = smalls.length % 2 === 1 ? smalls.at(-1) : undefined
 export function BentoGrid() {
 	return (
 		<div>
-			<div {...stylex.attrs(s.grid)}>
+			<div {...stylex.props(s.grid)}>
 				<For each={tiles}>
 					{(tile) => {
-						const sx = stylex.attrs(
+						const sx = stylex.props(
 							s.item,
 							tile.size === 'large' && s.large,
 							tile.size === 'medium' && s.medium,

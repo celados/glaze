@@ -42,14 +42,14 @@ const s = stylex.create({
 
 /** A card loading: avatar, title and meta lines, media, two text lines. */
 export const Default = previewStory(() => (
-	<div aria-busy="true" aria-label="Loading post" {...stylex.attrs(s.card)}>
-		<div {...stylex.attrs(s.row)}>
+	<div aria-busy="true" aria-label="Loading post" {...stylex.props(s.card)}>
+		<div {...stylex.props(s.row)}>
 			<span
 				aria-hidden="true"
 				data-testid="skeleton-circle"
 				{...skeleton({ shape: 'circle' }, s.avatar)}
 			/>
-			<div {...stylex.attrs(s.lines)}>
+			<div {...stylex.props(s.lines)}>
 				<span aria-hidden="true" {...skeleton({ shape: 'line' }, s.title)} />
 				<span aria-hidden="true" {...skeleton({ shape: 'line' }, s.meta)} />
 			</div>
@@ -72,10 +72,10 @@ export const Default = previewStory(() => (
 
 /** The three shapes, pulsing and `still`. */
 export const Shapes = previewStory(() => (
-	<div {...stylex.attrs(s.lines)}>
+	<div {...stylex.props(s.lines)}>
 		<For each={[false, true]}>
 			{(still) => (
-				<div {...stylex.attrs(s.shapes)} data-still={still ? '' : undefined}>
+				<div {...stylex.props(s.shapes)} data-still={still ? '' : undefined}>
 					<span aria-hidden="true" {...skeleton({ still }, s.block)} />
 					<span
 						aria-hidden="true"

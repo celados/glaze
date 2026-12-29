@@ -37,12 +37,12 @@ export default function ResizableNested() {
 						styles={[s.panel, s.editor]}
 					>
 						page.tsx
-						<span {...stylex.attrs(s.hint)}>Saved just now</span>
+						<span {...stylex.props(s.hint)}>Saved just now</span>
 					</ResizablePanel>
 					<ResizableHandle aria-label="Resize editor" />
 					<ResizablePanel minSize={25} styles={s.panel}>
 						Terminal
-						<span {...stylex.attrs(s.hint)}>Ready on port 3000</span>
+						<span {...stylex.props(s.hint)}>Ready on port 3000</span>
 					</ResizablePanel>
 				</Resizable>
 			</ResizablePanel>

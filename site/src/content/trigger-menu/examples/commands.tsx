@@ -45,7 +45,7 @@ const commands = [
 export default function TriggerMenuCommands() {
 	const [ran, setRan] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<TriggerMenu
 				triggers={[
 					{ char: '/', boundary: 'start', type: 'command', items: commands },
@@ -71,7 +71,7 @@ export default function TriggerMenuCommands() {
 				<TriggerMenuStatus />
 				<TriggerMenuContent />
 			</TriggerMenu>
-			<p {...stylex.attrs(s.readout)}>Command: {ran()}</p>
+			<p {...stylex.props(s.readout)}>Command: {ran()}</p>
 		</div>
 	)
 }

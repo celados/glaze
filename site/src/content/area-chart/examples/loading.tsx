@@ -14,7 +14,7 @@ export default function AreaChartLoadingState() {
 	const [state, setState] = createSignal<State>('pulse')
 	const loadingStyle = () => (state() === 'sweep' ? 'sweep' : 'pulse')
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<SegmentedControl
 				aria-label="Chart state"
 				value={state()}

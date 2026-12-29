@@ -10,7 +10,7 @@ export function span(styles?: StyleXStyles, text?: string) {
 }
 export function applyStyles(node: Element, ...styles: StyleXStyles[]) {
 	const props = stylex.props(...styles)
-	node.setAttribute('class', props.className ?? '')
+	node.setAttribute('class', props.class ?? '')
 	// attrs() in StyleX 0.19 lowercases generated camelCase custom properties in
 	// development. DOM setProperty preserves their case and compiler contract.
 	if (node instanceof HTMLElement || node instanceof SVGElement) {

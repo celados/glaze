@@ -109,7 +109,7 @@ export default function BookSearch() {
 	})
 	const [chosen, setChosen] = createSignal<Book>(catalog[0])
 	return (
-		<div {...stylex.attrs(s.search)}>
+		<div {...stylex.props(s.search)}>
 			<Field>
 				<FieldLabel>Find a book</FieldLabel>
 				<Autocomplete
@@ -123,7 +123,7 @@ export default function BookSearch() {
 					}}
 				>
 					<AutocompleteInput icon={IconSearch} placeholder="Title or author" />
-					<AutocompleteStatus {...stylex.attrs(text.visuallyHidden)}>
+					<AutocompleteStatus {...stylex.props(text.visuallyHidden)}>
 						{(state) =>
 							state.status === 'error'
 								? 'Couldn’t reach the catalog.'
@@ -142,8 +142,8 @@ export default function BookSearch() {
 										{...look.item(s.item)}
 									>
 										<Cover hue={book.hue} size={22} />
-										<span {...stylex.attrs(text.ellipsis)}>{book.label}</span>
-										<span {...stylex.attrs(text.sub, s.author)}>
+										<span {...stylex.props(text.ellipsis)}>{book.label}</span>
+										<span {...stylex.props(text.sub, s.author)}>
 											{book.author}
 										</span>
 									</AutocompleteItem>
@@ -153,11 +153,11 @@ export default function BookSearch() {
 					</AutocompleteContent>
 				</Autocomplete>
 			</Field>
-			<div {...stylex.attrs(s.card)} aria-live="polite">
+			<div {...stylex.props(s.card)} aria-live="polite">
 				<Cover hue={chosen().hue} size={44} />
-				<span {...stylex.attrs(text.stack)}>
-					<span {...stylex.attrs(text.title)}>{chosen().label}</span>
-					<span {...stylex.attrs(text.sub)}>
+				<span {...stylex.props(text.stack)}>
+					<span {...stylex.props(text.title)}>{chosen().label}</span>
+					<span {...stylex.props(text.sub)}>
 						{chosen().author} · {chosen().year}
 					</span>
 				</span>

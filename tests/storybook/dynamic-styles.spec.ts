@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test'
 
 import { collectErrors, storyUrl } from './story'
 
-// Solid serializes dynamic styles with stylex.attrs(). @stylexjs/stylex 0.19.1
+// Solid serializes dynamic styles with stylex.props(). @stylexjs/stylex 0.19.1
 // kebab-cased the custom property name (`--x-grid-template-columns`) while the
 // compiled rule reads `var(--x-gridTemplateColumns)`, so every multi-word dynamic
 // style was silently dropped (fixed upstream in facebook/stylex#1711; patched in

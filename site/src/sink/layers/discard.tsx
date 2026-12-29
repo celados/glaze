@@ -150,12 +150,12 @@ export default function Note() {
 	const po = popoverStyle()
 
 	return (
-		<div {...stylex.attrs(s.task)}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(s.check)} aria-hidden="true" />
-				<span {...stylex.attrs(s.text)}>
-					<span {...stylex.attrs(s.title)}>Rotate the staging keys</span>
-					<span {...stylex.attrs(s.meta)}>Due today · Infra</span>
+		<div {...stylex.props(s.task)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(s.check)} aria-hidden="true" />
+				<span {...stylex.props(s.text)}>
+					<span {...stylex.props(s.title)}>Rotate the staging keys</span>
+					<span {...stylex.props(s.meta)}>Due today · Infra</span>
 				</span>
 			</div>
 			<NotePopup.Root
@@ -176,20 +176,20 @@ export default function Note() {
 					}
 				}}
 			>
-				<NotePopup.Trigger {...stylex.attrs(s.trigger)}>
+				<NotePopup.Trigger {...stylex.props(s.trigger)}>
 					<IconPencil
 						size={13}
 						aria-hidden="true"
-						{...stylex.attrs(s.triggerIcon)}
+						{...stylex.props(s.triggerIcon)}
 					/>
-					<span {...stylex.attrs(s.noteText)}>{note() || 'Add a note'}</span>
+					<span {...stylex.props(s.noteText)}>{note() || 'Add a note'}</span>
 				</NotePopup.Trigger>
 				<NotePopup.Content
 					{...po.content(s.pop)}
 					sideOffset={10}
 					collisionPadding={12}
 				>
-					<NotePopup.Arrow {...stylex.attrs(s.arrow)} />
+					<NotePopup.Arrow {...stylex.props(s.arrow)} />
 					<NotePopup.Title {...po.title(s.popTitle)}>Edit note</NotePopup.Title>
 					<NotePopup.Description {...po.description(s.popDesc)}>
 						Only your team sees it.
@@ -208,7 +208,7 @@ export default function Note() {
 					<Show
 						when={asking()}
 						fallback={
-							<div {...stylex.attrs(s.actions)}>
+							<div {...stylex.props(s.actions)}>
 								<NotePopup.Close
 									{...button({ variant: 'secondary', size: 'compact' })}
 								>
@@ -223,9 +223,9 @@ export default function Note() {
 							</div>
 						}
 					>
-						<div {...stylex.attrs(s.discard)} role="alert">
+						<div {...stylex.props(s.discard)} role="alert">
 							<span>Discard changes?</span>
-							<span {...stylex.attrs(s.discardActions)}>
+							<span {...stylex.props(s.discardActions)}>
 								<button
 									type="button"
 									{...button({ variant: 'secondary', size: 'compact' })}

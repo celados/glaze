@@ -40,7 +40,7 @@ export default function MessageConversation() {
 		},
 	)
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<MessageGroup spacing="default">
 				<Message from="user">
 					<DefaultMessageAvatar from="user" />

@@ -34,13 +34,13 @@ export default function CommandPaletteBasic() {
 		onSelect: () => setRan(label),
 	})
 	return (
-		<div {...stylex.attrs(c.preview)}>
+		<div {...stylex.props(c.preview)}>
 			<Button
 				variant="secondary"
 				label="Open command palette"
 				onClick={() => setOpen(true)}
 			/>
-			<p {...stylex.attrs(c.ran)}>Ran: {ran()} · ⌘J / Ctrl J toggles it</p>
+			<p {...stylex.props(c.ran)}>Ran: {ran()} · ⌘J / Ctrl J toggles it</p>
 			<CommandPalette
 				open={open()}
 				onOpenChange={setOpen}

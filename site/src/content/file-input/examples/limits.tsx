@@ -22,7 +22,7 @@ const s = stylex.create({
 export default function FileInputLimits() {
 	const [rejected, setRejected] = createSignal<FileRejection[]>([])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FileInput
 				multiple
 				accept="image/*"
@@ -32,7 +32,7 @@ export default function FileInputLimits() {
 				hint="PNG, JPG or GIF, up to 1 MB each."
 				onReject={setRejected}
 			/>
-			<ul {...stylex.attrs(s.note)}>
+			<ul {...stylex.props(s.note)}>
 				<For each={rejected()}>
 					{(rejection) => (
 						<li>

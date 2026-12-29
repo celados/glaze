@@ -115,10 +115,10 @@ export default function BookContents() {
 	const [expanded, setExpanded] = createSignal(['part-1'])
 	const rows = createMemo(() => visibleTreeRows(contents, expanded()))
 	return (
-		<div {...stylex.attrs(s.toc)}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(s.title)}>The Cartographer’s Daughter</span>
-				<span {...stylex.attrs(text.sub)}>Ines Varga · 204 pages</span>
+		<div {...stylex.props(s.toc)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(s.title)}>The Cartographer’s Daughter</span>
+				<span {...stylex.props(text.sub)}>Ines Varga · 204 pages</span>
 			</div>
 			<Tree
 				aria-label="Contents"
@@ -140,7 +140,7 @@ export default function BookContents() {
 								<Show
 									when={row().item.children}
 									fallback={
-										<span {...stylex.attrs(s.num)}>
+										<span {...stylex.props(s.num)}>
 											{row().item.value.slice(3)}
 										</span>
 									}
@@ -151,13 +151,13 @@ export default function BookContents() {
 								</Show>
 								<span {...look.text()}>
 									<Show when={row().item.children} fallback={row().item.label}>
-										<span {...stylex.attrs(s.part)}>
+										<span {...stylex.props(s.part)}>
 											{partNames[row().item.value]}
 										</span>{' '}
 										{row().item.label}
 									</Show>
 								</span>
-								<span {...stylex.attrs(s.page)}>
+								<span {...stylex.props(s.page)}>
 									{contentPages[row().item.value]}
 								</span>
 							</TreeItemLabel>

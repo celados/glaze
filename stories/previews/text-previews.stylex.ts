@@ -85,7 +85,7 @@ export const textPreviewStyles = stylex.create({
 		fontWeight: 500,
 		color: colors.foreground,
 		cursor: 'pointer',
-		':active': { transform: 'scale(0.97)' },
+		transform: { default: null, ':active': 'scale(0.97)' },
 	},
 	cardNumber: { display: 'flex', width: 320, flexDirection: 'column', gap: 20 },
 	digits: {
@@ -115,7 +115,10 @@ export const textPreviewStyles = stylex.create({
 			default: 'transparent',
 			':hover': { default: null, [canHover]: colors.muted },
 		},
-		':focus-visible': { boxShadow: `0 0 0 2px ${brand.focusRing}` },
+		boxShadow: {
+			default: null,
+			':focus-visible': `0 0 0 2px ${brand.focusRing}`,
+		},
 	},
 	badges: {
 		display: 'flex',

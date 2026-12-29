@@ -15,7 +15,7 @@ const p = stylex.create({
 
 function KnockoutBracketPreview() {
 	return (
-		<div {...stylex.attrs(p.fixtures)}>
+		<div {...stylex.props(p.fixtures)}>
 			<KnockoutBracket rounds={bracketRounds} thirdPlace={THIRD_PLACE} />
 		</div>
 	)

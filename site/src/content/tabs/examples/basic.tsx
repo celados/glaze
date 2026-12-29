@@ -18,7 +18,7 @@ const tabs = ['Teamspaces', 'Recents', 'Favorites', 'Shared']
 export default function TabsBasic() {
 	const [selected, setSelected] = createSignal('Teamspaces')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tabs
 				value={selected()}
 				onValueChange={(next) => next !== null && setSelected(next)}
@@ -29,7 +29,7 @@ export default function TabsBasic() {
 				<For each={tabs}>
 					{(tab) => (
 						<TabsPanel value={tab}>
-							<p {...stylex.attrs(s.panel)}>{tab} content goes here.</p>
+							<p {...stylex.props(s.panel)}>{tab} content goes here.</p>
 						</TabsPanel>
 					)}
 				</For>

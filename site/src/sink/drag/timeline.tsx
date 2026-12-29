@@ -280,14 +280,14 @@ const s = stylex.create({
 function Waveform(props: { on?: boolean }) {
 	return (
 		<svg
-			{...stylex.attrs(s.wave, props.on && s.waveOn)}
+			{...stylex.props(s.wave, props.on && s.waveOn)}
 			viewBox="0 0 120 40"
 			preserveAspectRatio="none"
 			aria-hidden="true"
 		>
 			<For each={BY_SECTION}>
 				{(group) => (
-					<g {...stylex.attrs(s.bars, hue.tint)} data-kind={group.kind}>
+					<g {...stylex.props(s.bars, hue.tint)} data-kind={group.kind}>
 						<For each={group.bars}>
 							{(bar) => (
 								<rect
@@ -312,7 +312,7 @@ export default function TimelineDemo() {
 	const current = () => sectionAt(time())
 	return (
 		<Slider
-			{...stylex.attrs(s.root)}
+			{...stylex.props(s.root)}
 			value={time()}
 			min={0}
 			max={SONG}
@@ -337,33 +337,33 @@ export default function TimelineDemo() {
 				}
 			}}
 		>
-			<div {...stylex.attrs(s.head)}>
-				<p {...stylex.attrs(s.lcd)} aria-hidden="true">
-					<span {...stylex.attrs(s.clock)}>{clock(time())}</span>
-					<span {...stylex.attrs(s.total)}>/ 1:00.0</span>
+			<div {...stylex.props(s.head)}>
+				<p {...stylex.props(s.lcd)} aria-hidden="true">
+					<span {...stylex.props(s.clock)}>{clock(time())}</span>
+					<span {...stylex.props(s.total)}>/ 1:00.0</span>
 				</p>
-				<p {...stylex.attrs(s.section)} data-on={section() ? '' : undefined}>
+				<p {...stylex.props(s.section)} data-on={section() ? '' : undefined}>
 					<span
-						{...stylex.attrs(s.dot, hue.tint)}
+						{...stylex.props(s.dot, hue.tint)}
 						data-kind={current().kind}
 						aria-hidden="true"
 					/>
 					{section() ? section()!.label : `In ${current().label}`}
 				</p>
-				<p {...stylex.attrs(s.meta)}>
-					<span {...stylex.attrs(s.track)}>Glasshouse · demo 3</span>
-					<span {...stylex.attrs(s.free)}>
+				<p {...stylex.props(s.meta)}>
+					<span {...stylex.props(s.track)}>Glasshouse · demo 3</span>
+					<span {...stylex.props(s.free)}>
 						<kbd {...kbd()}>⌘</kbd> scrubs freely
 					</span>
 				</p>
 			</div>
-			<SliderControl {...stylex.attrs(s.control)}>
-				<div {...stylex.attrs(s.layer, s.art)} aria-hidden="true">
-					<div {...stylex.attrs(s.lanes)}>
+			<SliderControl {...stylex.props(s.control)}>
+				<div {...stylex.props(s.layer, s.art)} aria-hidden="true">
+					<div {...stylex.props(s.lanes)}>
 						<For each={SECTIONS}>
 							{(candidate, index) => (
 								<span
-									{...stylex.attrs(s.lane, hue.tint)}
+									{...stylex.props(s.lane, hue.tint)}
 									data-kind={candidate.kind}
 									data-active={candidate === section() ? '' : undefined}
 									style={{
@@ -373,15 +373,15 @@ export default function TimelineDemo() {
 										),
 									}}
 								>
-									<span {...stylex.attrs(s.laneText)}>{candidate.label}</span>
+									<span {...stylex.props(s.laneText)}>{candidate.label}</span>
 								</span>
 							)}
 						</For>
 					</div>
-					<div {...stylex.attrs(s.waves)}>
+					<div {...stylex.props(s.waves)}>
 						<Waveform />
 						<div
-							{...stylex.attrs(s.played)}
+							{...stylex.props(s.played)}
 							style={{
 								'clip-path': `inset(0 calc(100% - ${percent(time())}) 0 0)`,
 							}}
@@ -390,14 +390,14 @@ export default function TimelineDemo() {
 						</div>
 					</div>
 				</div>
-				<SliderTrack {...stylex.attrs(s.layer, s.rail)}>
-					<SliderIndicator {...stylex.attrs(s.fill)} />
-					<SliderThumb aria-label="Playhead" {...stylex.attrs(s.thumb)}>
-						<span {...stylex.attrs(s.cap)} aria-hidden="true" />
+				<SliderTrack {...stylex.props(s.layer, s.rail)}>
+					<SliderIndicator {...stylex.props(s.fill)} />
+					<SliderThumb aria-label="Playhead" {...stylex.props(s.thumb)}>
+						<span {...stylex.props(s.cap)} aria-hidden="true" />
 					</SliderThumb>
 				</SliderTrack>
 			</SliderControl>
-			<div {...stylex.attrs(s.ruler)} aria-hidden="true">
+			<div {...stylex.props(s.ruler)} aria-hidden="true">
 				<For each={['0:00', '0:15', '0:30', '0:45', '1:00']}>
 					{(mark) => <span>{mark}</span>}
 				</For>

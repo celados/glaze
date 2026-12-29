@@ -42,7 +42,7 @@ const s = stylex.create({
 function Dialog(props: { good: boolean }) {
 	const popover = () => {
 		if (props.good) return surface({ level: 7, scope: true }, s.popover)
-		return stylex.attrs(s.popover, s.badPopover)
+		return stylex.props(s.popover, s.badPopover)
 	}
 	return (
 		<div {...surface({ level: 5, scope: true }, s.dialog)}>
@@ -50,7 +50,7 @@ function Dialog(props: { good: boolean }) {
 			<div {...popover()}>
 				<For each={['Can view', 'Can comment', 'Can edit']}>
 					{(label) => (
-						<div {...stylex.attrs(s.item)}>
+						<div {...stylex.props(s.item)}>
 							<span {...text()}>{label}</span>
 						</div>
 					)}
@@ -63,7 +63,7 @@ function Dialog(props: { good: boolean }) {
 function Nested(props: { inner: typeof s.badInner | typeof s.goodInner }) {
 	return (
 		<div {...surface({ level: 3 }, s.outer)}>
-			<div {...stylex.attrs(s.inner, props.inner)} />
+			<div {...stylex.props(s.inner, props.inner)} />
 		</div>
 	)
 }

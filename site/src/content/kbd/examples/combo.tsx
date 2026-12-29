@@ -7,7 +7,7 @@ const s = stylex.create({
 
 export default function KbdCombo() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			{/* ⌘K on a Mac, Ctrl K elsewhere */}
 			<KeyCaps keys="mod+k" />
 			<KeyCaps keys="mod+shift+p" />

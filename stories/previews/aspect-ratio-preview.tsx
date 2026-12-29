@@ -92,8 +92,8 @@ export function AspectRatioFrame(props: {
 export function AspectRatioPreview() {
 	const [name, setName] = createSignal<RatioName>('16-9')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div role="group" aria-label="Aspect ratio" {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div role="group" aria-label="Aspect ratio" {...stylex.props(s.row)}>
 				<For each={Object.keys(ratios) as RatioName[]}>
 					{(item) => (
 						<button
@@ -118,7 +118,7 @@ export function AspectRatioPreview() {
 /** One frame per ratio of the Playground args. */
 export function AspectRatioPlayground(props: AspectRatioArgs) {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<AspectRatioFrame ratio={ratios[props.ratio]} fit={props.fit} />
 		</div>
 	)
@@ -127,15 +127,15 @@ export function AspectRatioPlayground(props: AspectRatioArgs) {
 /** Common ratios side by side. */
 export function AspectRatioRatios() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={['16-9', '1-1', '4-3'] as RatioName[]}>
 				{(item) => (
-					<figure {...stylex.attrs(s.figure)}>
+					<figure {...stylex.props(s.figure)}>
 						<AspectRatioFrame
 							ratio={ratios[item]}
 							testId={`aspect-ratio-${item}`}
 						/>
-						<figcaption {...stylex.attrs(s.caption)}>
+						<figcaption {...stylex.props(s.caption)}>
 							{ratioLabel(item)}
 						</figcaption>
 					</figure>
@@ -148,16 +148,16 @@ export function AspectRatioRatios() {
 /** `cover` crops the image to fill; `contain` letterboxes it. */
 export function AspectRatioFits() {
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={['cover', 'contain'] as AspectRatioFit[]}>
 				{(fit) => (
-					<figure {...stylex.attrs(s.figure)}>
+					<figure {...stylex.props(s.figure)}>
 						<AspectRatioFrame
 							ratio={1}
 							fit={fit}
 							testId={`aspect-ratio-${fit}`}
 						/>
-						<figcaption {...stylex.attrs(s.caption)}>{fit}</figcaption>
+						<figcaption {...stylex.props(s.caption)}>{fit}</figcaption>
 					</figure>
 				)}
 			</For>

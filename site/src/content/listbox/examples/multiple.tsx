@@ -15,7 +15,7 @@ const topics = [
 export default function ListboxMultiple() {
 	const [picked, setPicked] = createSignal<string[]>(['comments', 'mentions'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Listbox
 				aria-label="Email me about"
 				multiple

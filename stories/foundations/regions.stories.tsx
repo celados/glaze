@@ -101,17 +101,17 @@ type BrandChoice = keyof typeof brandChoices
 function Sample(props: { ground: Ground; brand: RegionBrand }) {
 	return (
 		<section
-			{...stylex.attrs(
+			{...stylex.props(
 				...region({ ground: props.ground, brand: props.brand }),
 				s.block,
 			)}
 		>
-			<p {...stylex.attrs(s.eyebrow)}>{props.ground} ground</p>
-			<h3 {...stylex.attrs(s.title)}>Ship the release</h3>
-			<p {...stylex.attrs(s.muted)}>
+			<p {...stylex.props(s.eyebrow)}>{props.ground} ground</p>
+			<h3 {...stylex.props(s.title)}>Ship the release</h3>
+			<p {...stylex.props(s.muted)}>
 				Muted text reads on the ground too, proven per brand and mode.
 			</p>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button type="button" {...button()}>
 					Publish
 				</button>
@@ -122,7 +122,7 @@ function Sample(props: { ground: Ground; brand: RegionBrand }) {
 					Later
 				</button>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<Switch label="Notify" defaultChecked />
 				<Switch label="Mute" />
 				<Checkbox label="Public" defaultChecked />
@@ -144,8 +144,8 @@ export const Grounds: StoryObj<{ brand: BrandChoice }> = {
 		brand: { control: 'select', options: Object.keys(brandChoices) },
 	},
 	render: (args) => (
-		<div {...stylex.attrs(s.stage)}>
-			<div {...stylex.attrs(s.columns)}>
+		<div {...stylex.props(s.stage)}>
+			<div {...stylex.props(s.columns)}>
 				<For each={['page', 'tint', 'solid'] as const}>
 					{(ground) => (
 						<Sample ground={ground} brand={brandChoices[args.brand]} />
@@ -165,21 +165,21 @@ export const Brands = () => {
 		(id): id is Exclude<BrandId, 'default'> => id !== 'default',
 	)
 	return (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<For each={['tint', 'solid'] as const}>
 				{(ground) => (
-					<div {...stylex.attrs(s.tiles)}>
+					<div {...stylex.props(s.tiles)}>
 						<For each={ids}>
 							{(id) => (
 								<div
-									{...stylex.attrs(
+									{...stylex.props(
 										...region({ ground, brand: brands[id] }),
 										s.tile,
 									)}
 								>
-									<p {...stylex.attrs(s.tileName)}>{id}</p>
-									<p {...stylex.attrs(s.muted)}>{ground}</p>
-									<div {...stylex.attrs(s.row)}>
+									<p {...stylex.props(s.tileName)}>{id}</p>
+									<p {...stylex.props(s.muted)}>{ground}</p>
+									<div {...stylex.props(s.row)}>
 										<button type="button" {...button({ size: 'compact' })}>
 											Go
 										</button>
@@ -204,15 +204,15 @@ export const Brands = () => {
  * a list opened from the ground reads as on the page too.
  */
 export const ReturnToPage = () => (
-	<div {...stylex.attrs(s.stage)}>
+	<div {...stylex.props(s.stage)}>
 		<section
-			{...stylex.attrs(...region({ ground: 'solid', brand: violet }), s.block)}
+			{...stylex.props(...region({ ground: 'solid', brand: violet }), s.block)}
 		>
-			<h3 {...stylex.attrs(s.title)}>Claim your handle</h3>
-			<p {...stylex.attrs(s.muted)}>
+			<h3 {...stylex.props(s.title)}>Claim your handle</h3>
+			<p {...stylex.props(s.muted)}>
 				The card and the list below are page surfaces on a solid region.
 			</p>
-			<div {...stylex.attrs(s.columns)}>
+			<div {...stylex.props(s.columns)}>
 				<Card>
 					<CardContent>
 						<Field name="handle" invalid>
@@ -222,7 +222,7 @@ export const ReturnToPage = () => (
 						</Field>
 					</CardContent>
 				</Card>
-				<div {...stylex.attrs(s.listRoom)}>
+				<div {...stylex.props(s.listRoom)}>
 					<Select
 						items={[
 							{ value: 'monthly', label: 'Monthly' },
@@ -245,14 +245,14 @@ export const ReturnToPage = () => (
  * region that pins a mode names its gray as well as its brand.
  */
 export const Nested = () => (
-	<div {...stylex.attrs(s.stage)}>
+	<div {...stylex.props(s.stage)}>
 		<section
-			{...stylex.attrs(...region({ ground: 'solid', brand: blue }), s.block)}
+			{...stylex.props(...region({ ground: 'solid', brand: blue }), s.block)}
 		>
-			<h3 {...stylex.attrs(s.title)}>Solid, blue</h3>
-			<section {...stylex.attrs(...region({ ground: 'page' }), s.block)}>
-				<p {...stylex.attrs(s.eyebrow)}>page inside solid</p>
-				<div {...stylex.attrs(s.row)}>
+			<h3 {...stylex.props(s.title)}>Solid, blue</h3>
+			<section {...stylex.props(...region({ ground: 'page' }), s.block)}>
+				<p {...stylex.props(s.eyebrow)}>page inside solid</p>
+				<div {...stylex.props(s.row)}>
 					<button type="button" {...button()}>
 						Page action
 					</button>
@@ -261,14 +261,14 @@ export const Nested = () => (
 			</section>
 		</section>
 		<section
-			{...stylex.attrs(
+			{...stylex.props(
 				...region({ ground: 'tint', brand: grass, gray: slate, mode: 'dark' }),
 				s.block,
 			)}
 		>
-			<p {...stylex.attrs(s.eyebrow)}>tint, dark mode pinned</p>
-			<h3 {...stylex.attrs(s.title)}>Grass on slate, always dark</h3>
-			<div {...stylex.attrs(s.row)}>
+			<p {...stylex.props(s.eyebrow)}>tint, dark mode pinned</p>
+			<h3 {...stylex.props(s.title)}>Grass on slate, always dark</h3>
+			<div {...stylex.props(s.row)}>
 				<button type="button" {...button()}>
 					Continue
 				</button>
@@ -284,21 +284,21 @@ export const Nested = () => (
  * tests/ssr/hydration/components/regions.tsx). The lists read as on the page.
  */
 export const SelectInside = () => (
-	<div {...stylex.attrs(s.stage)}>
-		<div {...stylex.attrs(s.columns)}>
+	<div {...stylex.props(s.stage)}>
+		<div {...stylex.props(s.columns)}>
 			<For each={['tint', 'solid'] as const}>
 				{(ground) => (
 					<section
 						data-testid={`region-${ground}`}
-						{...stylex.attrs(...region({ ground, brand: violet }), s.block)}
+						{...stylex.props(...region({ ground, brand: violet }), s.block)}
 					>
-						<p {...stylex.attrs(s.eyebrow)}>{ground} ground</p>
-						<div {...stylex.attrs(s.row)}>
+						<p {...stylex.props(s.eyebrow)}>{ground} ground</p>
+						<div {...stylex.props(s.row)}>
 							<button type="button" {...button()}>
 								Save
 							</button>
 						</div>
-						<div {...stylex.attrs(s.listRoom)}>
+						<div {...stylex.props(s.listRoom)}>
 							<Select
 								items={[
 									{ value: 'monthly', label: 'Monthly' },

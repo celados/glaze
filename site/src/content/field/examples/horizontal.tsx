@@ -18,7 +18,7 @@ const s = stylex.create({ column: { width: 480, maxWidth: '100%' } })
 
 export default function FieldHorizontal() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FieldGroup>
 				<Field orientation="horizontal">
 					<FieldLabel>Language</FieldLabel>

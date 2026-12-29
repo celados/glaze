@@ -303,7 +303,7 @@ export function CardComposeExample() {
 				<button
 					type="button"
 					onClick={() => setDismissed(false)}
-					{...stylex.attrs(s.restore)}
+					{...stylex.props(s.restore)}
 				>
 					Restore card
 				</button>

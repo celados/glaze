@@ -41,22 +41,22 @@ const s = stylex.create({
 export default function AgentDisclosureBasic() {
 	const [open, setOpen] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<button
 				type="button"
 				aria-expanded={open() ? 'true' : 'false'}
 				aria-controls="thoughts"
 				onClick={() => setOpen(!open())}
-				{...stylex.attrs(s.toggle)}
+				{...stylex.props(s.toggle)}
 			>
 				Thought for 12 seconds
 				<IconChevronDown
 					size={14}
-					{...stylex.attrs(s.chevron, open() && s.turned)}
+					{...stylex.props(s.chevron, open() && s.turned)}
 				/>
 			</button>
 			<AgentDisclosure id="thoughts" open={open()}>
-				<p {...stylex.attrs(s.thoughts)}>
+				<p {...stylex.props(s.thoughts)}>
 					The request asks for a summary of last week’s incidents. Two of them
 					share a root cause in the retry queue, so I will group them and lead
 					with the fix that landed on Thursday, then list the one that is still

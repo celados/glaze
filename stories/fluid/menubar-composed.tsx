@@ -1,6 +1,5 @@
 import { motion } from '@celados/glaze/motion'
 import { attachFluidHover } from '@celados/glaze/motion/fluid-hover'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { menuStyle, menuStyleList } from '@celados/glaze/stylex/menu'
 import { menubarStyle } from '@celados/glaze/stylex/menubar'
 import { scrollAreaStyle } from '@celados/glaze/stylex/scroll-area'
@@ -81,7 +80,7 @@ function ComposedMenu(props: {
 export function MenubarComposed() {
 	const [picked, setPicked] = createSignal('none')
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<Menubar aria-label="Composed" {...menubarStyle().root()}>
 				<ComposedMenu label="File" onAction={setPicked} />
 				<ComposedMenu label="Edit" onAction={setPicked} />

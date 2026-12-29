@@ -1,6 +1,5 @@
 import { attachFluidGroup } from '@celados/glaze/motion/group'
 import { checkboxStyle } from '@celados/glaze/stylex/checkbox'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import * as stylex from '@stylexjs/stylex'
 import {
 	Checkbox,
@@ -167,12 +166,12 @@ function PreBoundGroup(props: { name: string }) {
 
 export function CheckboxComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
-			<div data-key="composed" {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
+			<div data-key="composed" {...stylex.props(s.column)}>
 				<ComposedCheckbox label="Composed" />
 				<ComposedGroup name="Composed alerts" />
 			</div>
-			<div data-key="pre-bound" {...toSolid(stylex.props(s.column))}>
+			<div data-key="pre-bound" {...stylex.props(s.column)}>
 				<GlazeCheckbox label="Pre-bound" />
 				<PreBoundGroup name="Pre-bound alerts" />
 			</div>

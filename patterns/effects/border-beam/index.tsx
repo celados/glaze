@@ -32,7 +32,7 @@ export function BorderBeam(props: BorderBeamProps) {
 		controller?.update(next)
 	})
 	return (
-		<div ref={ref} data-border-beam="" {...stylex.attrs(s.root, props.styles)}>
+		<div ref={ref} data-border-beam="" {...stylex.props(s.root, props.styles)}>
 			{props.children}
 		</div>
 	)

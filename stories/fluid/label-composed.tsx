@@ -16,7 +16,7 @@ const s = stylex.create({
 
 export function LabelComposed() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Label for="composed-plan" {...labelStyle().root()}>
 				Composed plan
 			</Label>

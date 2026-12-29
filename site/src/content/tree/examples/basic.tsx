@@ -37,7 +37,7 @@ const files: TreeItemData[] = [
 export default function TreeBasic() {
 	const [value, setValue] = createSignal<string | null>('app/page.tsx')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tree
 				aria-label="Files"
 				items={files}
@@ -45,7 +45,7 @@ export default function TreeBasic() {
 				value={value()}
 				onValueChange={setValue}
 			/>
-			<p {...stylex.attrs(s.readout)}>Selected: {value() ?? 'nothing'}</p>
+			<p {...stylex.props(s.readout)}>Selected: {value() ?? 'nothing'}</p>
 		</div>
 	)
 }

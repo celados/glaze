@@ -54,7 +54,7 @@ export function MetallicButton(props: MetallicButtonProps) {
 		}),
 	)
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			m.root,
 			m.ghost,
 			m.metallicRoot,
@@ -78,19 +78,19 @@ export function MetallicButton(props: MetallicButtonProps) {
 			<span
 				aria-hidden="true"
 				data-metallic-silver
-				{...stylex.attrs(m.metallicSilver)}
+				{...stylex.props(m.metallicSilver)}
 			/>
 			<span
 				aria-hidden="true"
 				data-metallic-shimmer
-				{...stylex.attrs(m.metallicShimmer)}
+				{...stylex.props(m.metallicShimmer)}
 			/>
 			<span
 				aria-hidden="true"
-				{...stylex.attrs(m.metallicInner, hovered() && m.metallicInnerHover)}
+				{...stylex.props(m.metallicInner, hovered() && m.metallicInnerHover)}
 			/>
-			<span aria-hidden="true" {...stylex.attrs(m.metallicEdge)} />
-			<span {...stylex.attrs(m.metallicContent)}>{props.children}</span>
+			<span aria-hidden="true" {...stylex.props(m.metallicEdge)} />
+			<span {...stylex.props(m.metallicContent)}>{props.children}</span>
 		</button>
 	)
 }

@@ -20,10 +20,10 @@ const levels: ShapeId[] = ['none', 'small', 'rounded', 'large', 'pill', 'sharp']
 
 export default function ThemingShapes() {
 	return (
-		<div {...stylex.attrs(s.levels)}>
+		<div {...stylex.props(s.levels)}>
 			<For each={levels}>
 				{(level) => (
-					<div {...stylex.attrs(...shapes[level], s.level)}>
+					<div {...stylex.props(...shapes[level], s.level)}>
 						<span {...text({ role: 'caption', tone: 'muted' })}>
 							shapes.{level}
 						</span>

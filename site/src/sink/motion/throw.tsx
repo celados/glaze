@@ -193,13 +193,13 @@ export default function ThrowCard() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.deck)}>
+		<div {...stylex.props(s.deck)}>
 			<For each={Object.keys(PLACES)}>
 				{(id) => {
 					const depth = () => deck().indexOf(id)
 					return (
 						<div
-							{...stylex.attrs(s.place)}
+							{...stylex.props(s.place)}
 							ref={(el) => (cards[id] = el)}
 							data-depth={depth()}
 							style={{ '--depth': String(depth()) }}
@@ -218,11 +218,11 @@ export default function ThrowCard() {
 								if (deck()[0] === id) key(event)
 							}}
 						>
-							<span aria-hidden="true" {...stylex.attrs(s.face, s.map)}>
+							<span aria-hidden="true" {...stylex.props(s.face, s.map)}>
 								<IconPin size={16} />
 							</span>
-							<span {...stylex.attrs(s.face, s.name)}>{PLACES[id]!.name}</span>
-							<span {...stylex.attrs(s.face, s.kind)}>{PLACES[id]!.kind}</span>
+							<span {...stylex.props(s.face, s.name)}>{PLACES[id]!.name}</span>
+							<span {...stylex.props(s.face, s.kind)}>{PLACES[id]!.kind}</span>
 						</div>
 					)
 				}}

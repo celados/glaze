@@ -40,12 +40,12 @@ function Panel(props: { label: string }) {
 
 export default function ThemingScoped() {
 	return (
-		<div {...stylex.attrs(s.regions)}>
-			<div {...stylex.attrs(s.region)}>
+		<div {...stylex.props(s.regions)}>
+			<div {...stylex.props(s.region)}>
 				<Panel label="The page's theme" />
 			</div>
 			<div
-				{...stylex.attrs(
+				{...stylex.props(
 					...themes.dark,
 					...violet.dark,
 					...sizes.compact,

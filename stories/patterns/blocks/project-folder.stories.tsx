@@ -58,7 +58,7 @@ const s = stylex.create({
 
 function ProjectFolderPreview() {
 	return (
-		<div {...stylex.attrs(s.folder)}>
+		<div {...stylex.props(s.folder)}>
 			<ProjectFolder
 				title="Brand direction"
 				description="Updated recently"
@@ -67,7 +67,7 @@ function ProjectFolderPreview() {
 					id,
 					content: (
 						<span
-							{...stylex.attrs(
+							{...stylex.props(
 								s.paper,
 								id === 'moss'
 									? s.moss
@@ -80,10 +80,10 @@ function ProjectFolderPreview() {
 												: s.sand,
 							)}
 						>
-							<span {...stylex.attrs(s.markBar)} />
-							<span {...stylex.attrs(s.paperLine, s.lineOne)} />
-							<span {...stylex.attrs(s.paperLine, s.lineTwo)} />
-							<span {...stylex.attrs(s.mark)}>
+							<span {...stylex.props(s.markBar)} />
+							<span {...stylex.props(s.paperLine, s.lineOne)} />
+							<span {...stylex.props(s.paperLine, s.lineTwo)} />
+							<span {...stylex.props(s.mark)}>
 								{String.fromCharCode(65 + index)}
 							</span>
 						</span>

@@ -72,26 +72,26 @@ const s = stylex.create({
 /** One tab stop for the group: arrows move and pick, Tab leaves. */
 export default function NumberFormats() {
 	return (
-		<FormatRoot {...stylex.attrs(s.root)}>
+		<FormatRoot {...stylex.props(s.root)}>
 			{(state) => {
 				const current = () =>
 					FORMATS.find((item) => item.value === state.format) ?? FORMATS[0]
 				return (
 					<>
-						<p {...stylex.attrs(s.amount)}>
+						<p {...stylex.props(s.amount)}>
 							{formatNumber(1234567.89, current().value, {
 								style: 'currency',
 								currency: current().currency,
 							})}
 						</p>
-						<p {...stylex.attrs(s.rule)}>{current().rule}</p>
-						<FormatGroup aria-label="Number format" {...stylex.attrs(s.group)}>
+						<p {...stylex.props(s.rule)}>{current().rule}</p>
+						<FormatGroup aria-label="Number format" {...stylex.props(s.group)}>
 							<For each={FORMATS}>
 								{(item) => (
 									<FormatOption
 										value={item.value}
 										aria-label={item.name}
-										{...stylex.attrs(s.option)}
+										{...stylex.props(s.option)}
 									>
 										{item.label}
 									</FormatOption>

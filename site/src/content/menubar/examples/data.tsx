@@ -36,7 +36,7 @@ const file: MenuData = [
 export default function MenubarFromData() {
 	const [picked, setPicked] = createSignal('nothing yet')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Menubar aria-label="Application">
 				<Menu items={file} onAction={setPicked}>
 					<MenuTrigger>File</MenuTrigger>
@@ -47,7 +47,7 @@ export default function MenubarFromData() {
 					<MenuContent />
 				</Menu>
 			</Menubar>
-			<p {...stylex.attrs(s.readout)}>Picked: {picked()}</p>
+			<p {...stylex.props(s.readout)}>Picked: {picked()}</p>
 		</div>
 	)
 }

@@ -211,8 +211,8 @@ import { Markdown } from '@celados/glaze/markdown'
 ## Setup
 
 The installed README's **Downstream package contract** is the setup: Solid consumers
-compile Glaze's TSX with their Solid 2 compiler and StyleX with `viteOptions` from
-`@celados/glaze/vite`. Glaze has no React binding. Imports are per module (no root barrel),
+compile Glaze's TSX with their Solid 2 compiler and StyleX with its Vite plugin
+(`stylex({ layers })`, `layers` from `@celados/glaze/vite`). Glaze has no React binding. Imports are per module (no root barrel),
 one per layer ([the four layers](#the-four-layers)). `@ui-sdk/core` and `@ui-sdk/solid`
 are exact peers. Install both at the version in the installed Glaze manifest's `peerDependencies`
 and update them together when upgrading Glaze. Rendering Markdown needs `@celados/glaze/markdown.css`

@@ -149,18 +149,18 @@ export default function Inbox() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.inbox)}>
-			<p {...stylex.attrs(s.head)}>
-				<IconBell aria-hidden="true" {...stylex.attrs(s.icon)} />
+		<div {...stylex.props(s.inbox)}>
+			<p {...stylex.props(s.head)}>
+				<IconBell aria-hidden="true" {...stylex.props(s.icon)} />
 				Inbox
-				<span {...stylex.attrs(s.count)}>{items().length}</span>
+				<span {...stylex.props(s.count)}>{items().length}</span>
 			</p>
 			<Show
 				when={items().length}
 				fallback={
 					<div {...surface({ level: 2 }, s.zero)}>
-						<p {...stylex.attrs(s.zeroTitle)}>All caught up</p>
-						<p {...stylex.attrs(s.zeroNote)}>Zero inbox, zero config ▲</p>
+						<p {...stylex.props(s.zeroTitle)}>All caught up</p>
+						<p {...stylex.props(s.zeroNote)}>Zero inbox, zero config ▲</p>
 						<button
 							type="button"
 							{...button({ variant: 'secondary' })}
@@ -176,9 +176,9 @@ export default function Inbox() {
 						{(item, index) => {
 							const Icon = dynamic(() => item.icon)
 							return (
-								<li {...stylex.attrs(s.row, index() > 0 && s.ruled)}>
-									<Icon aria-hidden="true" {...stylex.attrs(s.icon)} />
-									<span {...stylex.attrs(s.title)}>{item.title}</span>
+								<li {...stylex.props(s.row, index() > 0 && s.ruled)}>
+									<Icon aria-hidden="true" {...stylex.props(s.icon)} />
+									<span {...stylex.props(s.title)}>{item.title}</span>
 									<button
 										type="button"
 										aria-label={`Archive: ${item.title}`}

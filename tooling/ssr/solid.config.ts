@@ -1,12 +1,11 @@
-import { viteOptions } from '@celados/glaze/vite'
 import solid from '@solidjs/vite-plugin'
-import stylex from '@stylexjs/unplugin'
+import { stylex } from '@stylexjs/stylex/vite'
 import { defineConfig } from 'vite-plus'
 
 // Server-render gate: plain Node has no `window`, `document`
 // or `matchMedia`, so a render-time browser global throws here.
 export default defineConfig({
-	plugins: [stylex.vite(viteOptions(process.cwd())), solid({ ssr: true })],
+	plugins: [stylex(), solid({ ssr: true })],
 	resolve: { dedupe: ['solid-js', '@solidjs/web'] },
 	test: {
 		environment: 'node',

@@ -42,7 +42,7 @@ function Elevated(props: { label: string; children?: JSX.Element }) {
 
 export default function SurfacesElevated() {
 	return (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<div {...surface({ level: 1 }, s.box, s.page)}>
 				<span {...text({ role: 'caption', tone: 'muted' })}>Page</span>
 				<SurfaceProvider value={1}>

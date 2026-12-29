@@ -132,11 +132,11 @@ export function QueuedStackPreview() {
 	const remove = (item: QueuedMessage) =>
 		setQueue((list) => list.filter((entry) => entry.id !== item.id))
 	return (
-		<div {...stylex.attrs(s.page)}>
+		<div {...stylex.props(s.page)}>
 			{/* The stack floats over the transcript's tail, as over a scrolled
 			    message list; the transcript keeps the collapsed pile clear. */}
 			<div
-				{...stylex.attrs(s.transcript)}
+				{...stylex.props(s.transcript)}
 				style={{
 					'padding-bottom': `${queue().length ? collapsedStackHeight(queue().length, QUEUE_CARD_H) + 8 : 0}px`,
 				}}
@@ -149,7 +149,7 @@ export function QueuedStackPreview() {
 					)}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.dock)}>
+			<div {...stylex.props(s.dock)}>
 				<QueuedStack
 					queue={queue()}
 					onQueueChange={setQueue}
@@ -186,7 +186,7 @@ export function QueuedStackPreview() {
 					/>
 				</div>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					onClick={() => setStatus('idle')}

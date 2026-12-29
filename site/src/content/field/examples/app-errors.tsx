@@ -21,7 +21,7 @@ const s = stylex.create({ column: { width: 384, maxWidth: '100%' } })
 export default function FieldAppErrors() {
 	const [taken, setTaken] = createSignal<string | null>('That handle is taken')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<FieldGroup>
 				<Field name="handle" invalid={taken() ? true : undefined}>
 					<FieldLabel>Handle</FieldLabel>

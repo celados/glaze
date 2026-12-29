@@ -92,40 +92,40 @@ export function CommandPalette(props: CommandPaletteProps) {
 	}
 	return (
 		<Dialog open={open()} onOpenChange={(next) => commit(next)}>
-			<DialogBackdrop {...stylex.attrs(s.backdrop)} />
+			<DialogBackdrop {...stylex.props(s.backdrop)} />
 			<DialogContent
 				ref={(element) => (content = element)}
 				aria-label="Command palette"
-				{...stylex.attrs(s.panel)}
+				{...stylex.props(s.panel)}
 			>
 				<Command onAction={run}>
-					<div {...stylex.attrs(s.header)}>
-						<IconSearch aria-hidden="true" {...stylex.attrs(s.search)} />
+					<div {...stylex.props(s.header)}>
+						<IconSearch aria-hidden="true" {...stylex.props(s.search)} />
 						<CommandInput
 							aria-label="Search commands"
 							placeholder={props.placeholder ?? 'Type a command or search…'}
-							{...stylex.attrs(s.input)}
+							{...stylex.props(s.input)}
 						/>
 						<kbd aria-hidden="true" {...kbd(s.escape)}>
 							Esc
 						</kbd>
 					</div>
-					<CommandEmpty {...stylex.attrs(s.empty)}>
+					<CommandEmpty {...stylex.props(s.empty)}>
 						{props.emptyMessage ?? 'No results found.'}
 					</CommandEmpty>
-					<CommandList aria-label="Commands" {...stylex.attrs(s.list)}>
+					<CommandList aria-label="Commands" {...stylex.props(s.list)}>
 						<ScrollArea styles={s.scroll}>
 							<ScrollAreaViewport tabindex={-1} styles={s.viewport}>
 								<ScrollAreaContent ref={highlight} styles={s.rows}>
 									<span
 										data-search-highlight
 										aria-hidden="true"
-										{...stylex.attrs(s.highlight)}
+										{...stylex.props(s.highlight)}
 									/>
 									<For each={groups()}>
 										{(group) => (
 											<CommandGroup>
-												<CommandGroupLabel {...stylex.attrs(s.groupLabel)}>
+												<CommandGroupLabel {...stylex.props(s.groupLabel)}>
 													{group[0]}
 												</CommandGroupLabel>
 												<For each={group[1]}>
@@ -142,27 +142,27 @@ export function CommandPalette(props: CommandPaletteProps) {
 																	item.group ?? '',
 																	...(item.keywords ?? []),
 																]}
-																{...stylex.attrs(s.option)}
+																{...stylex.props(s.option)}
 															>
 																<Show
 																	when={item.icon}
 																	fallback={
 																		<Show when={hasIcons()}>
-																			<span {...stylex.attrs(s.icon)} />
+																			<span {...stylex.props(s.icon)} />
 																		</Show>
 																	}
 																>
 																	<Icon
 																		aria-hidden="true"
-																		{...stylex.attrs(s.icon)}
+																		{...stylex.props(s.icon)}
 																	/>
 																</Show>
-																<span {...stylex.attrs(s.label)}>
+																<span {...stylex.props(s.label)}>
 																	{item.label}
 																</span>
 																<Show when={item.badge}>
 																	{(badge) => (
-																		<span {...stylex.attrs(s.badge)}>
+																		<span {...stylex.props(s.badge)}>
 																			{badge()()}
 																		</span>
 																	)}

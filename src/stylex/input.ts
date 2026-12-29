@@ -8,7 +8,6 @@ import type { ControlVariant } from './control-frame'
 
 import { controlFrameStyles as s } from '../styles/control-frame.stylex'
 import { shapeThemes, sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `input()`: the ordered StyleX styles of one native text control. It is the
 // control frame's `self` box (src/styles/control-frame.stylex.ts), the one a
@@ -86,4 +85,4 @@ export function inputStyleList(
  * ranges and hidden inputs are not text entry; leave them alone.
  */
 export const input = (options?: InputOptions, ...styles: InputStyle[]) =>
-	toSolid(stylex.props(inputStyleList(options, styles)))
+	stylex.props(inputStyleList(options, styles))

@@ -10,7 +10,6 @@ import { colorStyles } from '../styles/color'
 import { sizeThemes } from '../styles/theme-names'
 import { toggleStyles as s } from '../styles/toggle.stylex'
 import { buttonStyleList } from './button'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/toggle`: the Toggle look (FF's ghost Button that holds
 // a pressed tint) and the ToggleGroup row, one function per part. The raw
@@ -118,7 +117,7 @@ export function toggleStyle(
 	const bind =
 		(part: TogglePart): TogglePartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		toggle: bind('toggle'),
 		icon: bind('icon'),

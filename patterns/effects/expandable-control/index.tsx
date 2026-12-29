@@ -65,7 +65,7 @@ export function ExpandableButton(props: ExpandableButtonProps) {
 		attachExpandableControl(element, 'button', () => setPresent(false)),
 	)
 	return (
-		<span {...stylex.attrs(s.wrapper)}>
+		<span {...stylex.props(s.wrapper)}>
 			<button
 				type="button"
 				aria-label={typeof props.label === 'string' ? props.label : undefined}
@@ -73,21 +73,21 @@ export function ExpandableButton(props: ExpandableButtonProps) {
 				ref={[attach, props.ref]}
 				aria-expanded={state.expanded() ? 'true' : 'false'}
 				data-expanded={state.expanded() ? 'true' : 'false'}
-				class={[stylex.attrs(s.button).class, props.class]}
+				class={[stylex.props(s.button).class, props.class]}
 				onClick={(event) => {
 					props.onClick?.(event)
 					if (!event.defaultPrevented && !props.disabled)
 						state.set(!state.expanded())
 				}}
 			>
-				<span aria-hidden="true" {...stylex.attrs(s.icon)}>
+				<span aria-hidden="true" {...stylex.props(s.icon)}>
 					{props.icon}
 				</span>
 				<Show when={present()}>
 					<span
 						data-expandable-reveal
 						aria-hidden="true"
-						{...stylex.attrs(s.reveal)}
+						{...stylex.props(s.reveal)}
 					>
 						{props.label}
 					</span>
@@ -103,11 +103,11 @@ export function ExpandableChip(props: ExpandableChipProps) {
 		attachExpandableControl(element, 'chip', () => {}),
 	)
 	return (
-		<span {...stylex.attrs(s.wrapper)}>
+		<span {...stylex.props(s.wrapper)}>
 			<div
 				ref={attach}
 				data-expanded={state.expanded() ? 'true' : 'false'}
-				class={[stylex.attrs(s.chip).class, props.class]}
+				class={[stylex.props(s.chip).class, props.class]}
 			>
 				<button
 					ref={(element) => {
@@ -117,7 +117,7 @@ export function ExpandableChip(props: ExpandableChipProps) {
 					aria-expanded={state.expanded() ? 'true' : 'false'}
 					disabled={props.disabled}
 					class={[
-						stylex.attrs(s.chipTrigger, state.expanded() && s.chipExpanded)
+						stylex.props(s.chipTrigger, state.expanded() && s.chipExpanded)
 							.class,
 						props.labelClassName,
 					]}
@@ -128,7 +128,7 @@ export function ExpandableChip(props: ExpandableChipProps) {
 				<span
 					data-expandable-reveal
 					aria-hidden={state.expanded() ? 'false' : 'true'}
-					{...stylex.attrs(
+					{...stylex.props(
 						s.chipReveal,
 						state.expanded() && s.chipRevealExpanded,
 					)}
@@ -139,7 +139,7 @@ export function ExpandableChip(props: ExpandableChipProps) {
 						aria-label={props.actionLabel}
 						disabled={props.disabled || !state.expanded()}
 						class={[
-							stylex.attrs(s.action, props.disabled && s.disabled).class,
+							stylex.props(s.action, props.disabled && s.disabled).class,
 							props.actionClassName,
 						]}
 						onClick={() => {

@@ -5,7 +5,6 @@ import {
 } from '@celados/glaze/icons'
 import { motion } from '@celados/glaze/motion'
 import { attachFluidHover } from '@celados/glaze/motion/fluid-hover'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { paginationStyle } from '@celados/glaze/stylex/pagination'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -100,7 +99,7 @@ function ComposedPager(props: { name: string }) {
 
 export function PaginationComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.column))}>
+		<div {...stylex.props(s.column)}>
 			<ComposedPager name="Composed" />
 			<Pager aria-label="Pre-bound" pageCount={10} defaultPage={1} />
 		</div>

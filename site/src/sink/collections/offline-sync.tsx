@@ -87,12 +87,12 @@ export default function OfflineSync() {
 		)
 
 	return (
-		<div {...stylex.attrs(s.sync)}>
-			<div {...stylex.attrs(s.head)}>
-				<span {...stylex.attrs(text.label)}>Keep offline</span>
-				<span {...stylex.attrs(text.mono)}>{total().toFixed(1)} MB</span>
+		<div {...stylex.props(s.sync)}>
+			<div {...stylex.props(s.head)}>
+				<span {...stylex.props(text.label)}>Keep offline</span>
+				<span {...stylex.props(text.mono)}>{total().toFixed(1)} MB</span>
 			</div>
-			<ul {...stylex.attrs(s.list)} aria-label="Playlists to keep offline">
+			<ul {...stylex.props(s.list)} aria-label="Playlists to keep offline">
 				<For each={syncTree.visible(expanded())}>
 					{(key) => {
 						const node = syncInfo.get(key)!
@@ -100,7 +100,7 @@ export default function OfflineSync() {
 						const open = () => expanded().includes(key)
 						return (
 							<li
-								{...stylex.attrs(s.row)}
+								{...stylex.props(s.row)}
 								style={{ '--level': `${syncTree.level(key) * 16}px` }}
 							>
 								<Show when={branch} fallback={<span />}>
@@ -126,7 +126,7 @@ export default function OfflineSync() {
 									}
 									styles={s.check}
 								/>
-								<span {...stylex.attrs(text.mono)}>
+								<span {...stylex.props(text.mono)}>
 									{branch
 										? `${syncTree.children(key).length} songs`
 										: `${node.mb?.toFixed(1)} MB`}

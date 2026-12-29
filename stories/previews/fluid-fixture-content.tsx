@@ -405,7 +405,7 @@ function BannerCase(props: { mode: string }) {
 		)
 	if (mode === 'fixed')
 		return (
-			<div style={{ width: '520px' }} {...stylex.attrs(f.frame)}>
+			<div style={{ width: '520px' }} {...stylex.props(f.frame)}>
 				<Banner
 					variant="fixed"
 					status="info"
@@ -418,7 +418,7 @@ function BannerCase(props: { mode: string }) {
 						<BannerAction variant="primary">Upgrade</BannerAction>
 					</BannerActions>
 				</Banner>
-				<p {...stylex.attrs(f.plainBlock)}>{bannerCopy.content}</p>
+				<p {...stylex.props(f.plainBlock)}>{bannerCopy.content}</p>
 			</div>
 		)
 	if (mode === 'motion' || mode === 'fixed-motion') {
@@ -440,7 +440,7 @@ function BannerCase(props: { mode: string }) {
 						gap: fixed ? '0px' : '12px',
 						'margin-top': '16px',
 					}}
-					{...stylex.attrs(fixed && f.frame)}
+					{...stylex.props(fixed && f.frame)}
 				>
 					<Banner
 						open={open()}
@@ -457,7 +457,7 @@ function BannerCase(props: { mode: string }) {
 					</Banner>
 					<p
 						data-key="content"
-						{...stylex.attrs(fixed ? f.plainBlock : f.framedBlock)}
+						{...stylex.props(fixed ? f.plainBlock : f.framedBlock)}
 					>
 						{bannerCopy.content}
 					</p>

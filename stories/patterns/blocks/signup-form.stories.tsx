@@ -51,7 +51,7 @@ function SignUpFormPreview() {
 		}
 	}
 	return (
-		<div {...stylex.attrs(s.signup)}>
+		<div {...stylex.props(s.signup)}>
 			<SignUpForm
 				description="Sign up with taken@example.com to see the failure state."
 				errorMessage={error()}
@@ -59,7 +59,7 @@ function SignUpFormPreview() {
 				footer={
 					<>
 						Already have an account?{' '}
-						<button type="button" {...stylex.attrs(s.signIn)}>
+						<button type="button" {...stylex.props(s.signIn)}>
 							Sign in
 						</button>
 					</>

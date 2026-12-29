@@ -33,7 +33,7 @@ export function PasswordInputDefault() {
 	const [visible, setVisible] = createSignal('hidden')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field name="password">
 					<FieldLabel>Password</FieldLabel>
 					<PasswordInput
@@ -91,7 +91,7 @@ export function PasswordInputInvalid() {
 export function PasswordInputDisabled() {
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<Field>
 					<FieldLabel>Disabled</FieldLabel>
 					<PasswordInput disabled defaultValue="secret">
@@ -121,7 +121,7 @@ export function PasswordInputForm() {
 	return (
 		<DemoColumn>
 			<form
-				{...stylex.attrs(s.column)}
+				{...stylex.props(s.column)}
 				onSubmit={(event) => {
 					event.preventDefault()
 					const data = new FormData(event.currentTarget)
@@ -143,7 +143,7 @@ export function PasswordInputForm() {
 					</PasswordInput>
 					<FieldError match="valueMissing">Enter your password.</FieldError>
 				</Field>
-				<div {...stylex.attrs(s.row)}>
+				<div {...stylex.props(s.row)}>
 					<button type="submit" {...button({ variant: 'primary' })}>
 						Sign in
 					</button>
@@ -188,8 +188,8 @@ export function PasswordInputController() {
 	const [value, setValue] = createSignal('')
 	return (
 		<DemoColumn>
-			<div {...stylex.attrs(s.column)}>
-				<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.column)}>
+				<div {...stylex.props(s.row)}>
 					<button
 						type="button"
 						{...button({ variant: 'secondary' })}

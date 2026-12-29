@@ -60,20 +60,20 @@ export function HoldActionButton(props: HoldActionButtonProps) {
 			data-hold-type={props.type ?? 'vertical'}
 			data-hold-duration={props.holdDuration ?? 1600}
 			data-hold-state={state()}
-			class={[stylex.attrs(s.root).class, props.class]}
+			class={[stylex.props(s.root).class, props.class]}
 		>
-			<span aria-hidden="true" {...stylex.attrs(s.clip)}>
+			<span aria-hidden="true" {...stylex.props(s.clip)}>
 				<span
 					data-hold-fill
 					aria-hidden="true"
-					class={[stylex.attrs(s.fill).class, props.fillClassName]}
+					class={[stylex.props(s.fill).class, props.fillClassName]}
 				>
 					<svg
 						data-hold-wave
 						viewBox={horizontal() ? '0 0 24 240' : '0 0 240 24'}
 						preserveAspectRatio="none"
 						aria-hidden="true"
-						{...stylex.attrs(s.wave, horizontal() ? s.horizontal : s.vertical)}
+						{...stylex.props(s.wave, horizontal() ? s.horizontal : s.vertical)}
 					>
 						<path
 							d={
@@ -86,21 +86,21 @@ export function HoldActionButton(props: HoldActionButtonProps) {
 					</svg>
 				</span>
 			</span>
-			<span class={[stylex.attrs(s.labels).class, props.labelClassName]}>
-				<span data-hold-label {...stylex.attrs(s.label)}>
+			<span class={[stylex.props(s.labels).class, props.labelClassName]}>
+				<span data-hold-label {...stylex.props(s.label)}>
 					{props.children}
 				</span>
 				<span
 					data-hold-label
 					aria-hidden={state() !== 'holding' ? 'true' : 'false'}
-					{...stylex.attrs(s.label, s.hidden)}
+					{...stylex.props(s.label, s.hidden)}
 				>
 					{props.holdingLabel ?? 'Keep holding'}
 				</span>
 				<span
 					data-hold-label
 					aria-hidden={state() !== 'complete' ? 'true' : 'false'}
-					{...stylex.attrs(s.label, s.hidden)}
+					{...stylex.props(s.label, s.hidden)}
 				>
 					{props.completeLabel ?? 'Done'}
 				</span>

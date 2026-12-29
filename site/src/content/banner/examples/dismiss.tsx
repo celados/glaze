@@ -28,7 +28,7 @@ const s = stylex.create({
 export default function BannerDismiss() {
 	const [open, setOpen] = createSignal(true)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<span
 				aria-hidden="true"
 				{...skeleton({ shape: 'line' }, s.line, s.short)}

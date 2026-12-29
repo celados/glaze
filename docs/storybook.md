@@ -36,7 +36,7 @@ Live: https://ui.celados.com/storybook/, inside the documentation site, redeploy
 | Path                                                          | Role                                                                                                                                                                                            |
 | ------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.storybook/main.ts`                                          | Stories glob, `public/` (favicon) as the static dir, `storybook-solidjs-vite` with docgen off                                                                                                   |
-| `.storybook/vite.config.ts`                                   | Storybook's Vite config: StyleX with `viteOptions`, Solid client mode, the single-runtime graph check                                                                                           |
+| `.storybook/vite.config.ts`                                   | Storybook's Vite config: StyleX's plugin with `layers`, Solid client mode, the single-runtime graph check                                                                                       |
 | `.storybook/preview.tsx`                                      | `@celados/glaze/reset.css` and the Inter font (`@fontsource-variable/inter/opsz.css`, a devDependency; Glaze ships no font), toolbar globals, the decorator that themes `<html>`, native inputs |
 | `.storybook/custom-theme.stylex.ts`                           | The `preset: custom` app theme (#29)                                                                                                                                                            |
 | `.storybook/wrangler.jsonc`                                   | Serves the built `storybook-static/` locally for the static-build e2e; never deployed (ui.celados.com is the site, Storybook under `/storybook/`)                                               |
@@ -114,7 +114,7 @@ toolbar) so URLs still parse.
 | `preset` | stock, custom                            | The #29 custom app theme on non-Fluid stories                             |
 
 **Copy theme** at the bottom of the panel copies the app-side root theme for the current
-choices (`stylex.attrs(...themes.<mode>, ...<brand>.<mode>, ...shapes.<radius>, …)`, with
+choices (`stylex.props(...themes.<mode>, ...<brand>.<mode>, ...shapes.<radius>, …)`, with
 `<gray>.<mode>` for a gray), importing each chosen theme's own module
 (`@celados/glaze/tokens/brands/<id>.stylex`, `.../grays/<id>.stylex`) so the app pays only
 for those. The decorator itself reads `brands`/`grays` from `src/styles/theme-catalog.ts`. Swatch colors come from `.storybook/brand-swatches.ts`, generated with the scales

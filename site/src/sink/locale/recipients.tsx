@@ -117,9 +117,9 @@ export default function Recipients() {
 			.trim()
 
 	return (
-		<div {...stylex.attrs(s.mail)}>
-			<div {...stylex.attrs(s.sheet)}>
-				<pre dir="ltr" {...stylex.attrs(s.sheetText)}>
+		<div {...stylex.props(s.mail)}>
+			<div {...stylex.props(s.sheet)}>
+				<pre dir="ltr" {...stylex.props(s.sheetText)}>
 					{sheet}
 				</pre>
 				<button
@@ -146,12 +146,12 @@ export default function Recipients() {
 					styles={s.editor}
 				/>
 			</TokenInput>
-			<p aria-live="polite" {...stylex.attrs(s.foot)}>
+			<p aria-live="polite" {...stylex.props(s.foot)}>
 				<span>
 					{count()} {count() === 1 ? 'recipient' : 'recipients'}
 					<Show when={stray()}>
 						{(rest) => (
-							<em {...stylex.attrs(s.stray)}> · “{rest()}” isn’t an email</em>
+							<em {...stylex.props(s.stray)}> · “{rest()}” isn’t an email</em>
 						)}
 					</Show>
 				</span>
@@ -164,7 +164,7 @@ export default function Recipients() {
 					Clear
 				</button>
 			</p>
-			<p dir="ltr" {...stylex.attrs(s.sends)}>
+			<p dir="ltr" {...stylex.props(s.sends)}>
 				{toText(value(), emailCodec) || ' '}
 			</p>
 		</div>

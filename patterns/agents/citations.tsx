@@ -61,7 +61,7 @@ export function Citation(props: CitationProps) {
 		<a
 			href={`#${targetId(props.idPrefix, props.citationId)}`}
 			aria-label={`View citation ${props.index}`}
-			class={[stylex.attrs(s.inline).class, props.class]}
+			class={[stylex.props(s.inline).class, props.class]}
 		>
 			{props.index}
 		</a>
@@ -89,7 +89,7 @@ export function CitationFavicon(props: { url?: string; class?: string }) {
 	return (
 		<span
 			aria-hidden="true"
-			class={[stylex.attrs(s.favicon).class, props.class]}
+			class={[stylex.props(s.favicon).class, props.class]}
 		>
 			<Show when={src()} fallback={<IconGlobe aria-hidden="true" size={14} />}>
 				<img
@@ -99,7 +99,7 @@ export function CitationFavicon(props: { url?: string; class?: string }) {
 					width={16}
 					height={16}
 					referrerpolicy="no-referrer"
-					{...stylex.attrs(s.image)}
+					{...stylex.props(s.image)}
 				/>
 			</Show>
 		</span>
@@ -107,12 +107,12 @@ export function CitationFavicon(props: { url?: string; class?: string }) {
 }
 export function CitationStack(props: CitationStackProps) {
 	return (
-		<span aria-hidden="true" class={[stylex.attrs(s.stack).class, props.class]}>
+		<span aria-hidden="true" class={[stylex.props(s.stack).class, props.class]}>
 			<For each={props.citations.slice(0, props.limit ?? 3)}>
 				{(citation) => (
 					<CitationFavicon
 						url={citation.url}
-						class={stylex.attrs(s.stackedFavicon).class}
+						class={stylex.props(s.stackedFavicon).class}
 					/>
 				)}
 			</For>
@@ -123,19 +123,19 @@ function CitationBody(props: { citation: CitationItem; index: number }) {
 	return (
 		<>
 			<CitationFavicon url={props.citation.url} />
-			<span {...stylex.attrs(s.body)}>
-				<span {...stylex.attrs(s.title)}>{props.citation.title}</span>
+			<span {...stylex.props(s.body)}>
+				<span {...stylex.props(s.title)}>{props.citation.title}</span>
 				<Show when={props.citation.domain}>
-					<span {...stylex.attrs(s.domain)}>{props.citation.domain}</span>
+					<span {...stylex.props(s.domain)}>{props.citation.domain}</span>
 				</Show>
 			</span>
-			<span {...stylex.attrs(s.tail)}>
-				<span {...stylex.attrs(s.index)}>{props.index}</span>
+			<span {...stylex.props(s.tail)}>
+				<span {...stylex.props(s.index)}>{props.index}</span>
 				<Show when={props.citation.url}>
 					<IconExternalLink
 						aria-hidden="true"
 						size={14}
-						{...stylex.attrs(s.external)}
+						{...stylex.props(s.external)}
 					/>
 				</Show>
 			</span>
@@ -147,7 +147,7 @@ export function CitationList(props: CitationListProps) {
 	const prefix = () => props.idPrefix ?? `citation-list-${id}`
 	const attach = motion<HTMLDivElement>(attachListPresence)
 	return (
-		<div ref={attach} class={[stylex.attrs(s.list).class, props.class]}>
+		<div ref={attach} class={[stylex.props(s.list).class, props.class]}>
 			<For each={props.citations}>
 				{(citation, index) => (
 					<div>
@@ -156,7 +156,7 @@ export function CitationList(props: CitationListProps) {
 							fallback={
 								<div
 									id={targetId(prefix(), citation.id)}
-									{...stylex.attrs(s.row)}
+									{...stylex.props(s.row)}
 								>
 									<CitationBody citation={citation} index={index() + 1} />
 								</div>
@@ -167,7 +167,7 @@ export function CitationList(props: CitationListProps) {
 								href={citation.url}
 								target="_blank"
 								rel="noreferrer noopener"
-								{...stylex.attrs(s.row)}
+								{...stylex.props(s.row)}
 							>
 								<CitationBody citation={citation} index={index() + 1} />
 							</a>
@@ -191,21 +191,21 @@ export function Citations(props: CitationsProps) {
 		props.onOpenChange?.(next)
 	}
 	return (
-		<div class={[stylex.attrs(s.root).class, props.class]}>
+		<div class={[stylex.props(s.root).class, props.class]}>
 			<button
 				type="button"
 				aria-expanded={open() ? 'true' : 'false'}
 				aria-controls={`${id}-content`}
 				onClick={toggle}
-				{...stylex.attrs(s.trigger)}
+				{...stylex.props(s.trigger)}
 			>
 				<IconBookOpenText aria-hidden="true" size={16} />
-				<span {...stylex.attrs(s.label)}>{props.title ?? 'Sources'}</span>
-				<span {...stylex.attrs(s.count)}>{props.citations.length}</span>
+				<span {...stylex.props(s.label)}>{props.title ?? 'Sources'}</span>
+				<span {...stylex.props(s.count)}>{props.citations.length}</span>
 				<IconChevronDown
 					aria-hidden="true"
 					size={14}
-					{...stylex.attrs(
+					{...stylex.props(
 						agentStyles.diffChevron,
 						open() && agentStyles.diffChevronOpen,
 					)}
@@ -215,7 +215,7 @@ export function Citations(props: CitationsProps) {
 				<CitationList
 					citations={props.citations}
 					idPrefix={prefix()}
-					class={stylex.attrs(s.listSpacing).class}
+					class={stylex.props(s.listSpacing).class}
 				/>
 			</AgentDisclosure>
 		</div>

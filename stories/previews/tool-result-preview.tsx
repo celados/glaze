@@ -100,7 +100,7 @@ export function ToolResultPreview(props: { request?: boolean }) {
 	const [run, setRun] = createSignal(1)
 	const replay = () => setRun(run() + 1)
 	return (
-		<div {...stylex.attrs(s.diffPreview, preview.tall)}>
+		<div {...stylex.props(s.diffPreview, preview.tall)}>
 			<Show when={run()} keyed>
 				{(_run) => <ToolRun request={props.request ?? false} replay={replay} />}
 			</Show>

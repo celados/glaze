@@ -24,7 +24,7 @@ const variants: { variant: MessageBubbleVariant; text: string }[] = [
 
 export default function MessageVariants() {
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<MessageBubbleGroup spacing="default">
 				<For each={variants}>
 					{(item, index) => (

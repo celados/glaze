@@ -29,7 +29,7 @@ const sizes: Record<string, string> = {
 export default function WaterfallNetwork() {
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Waterfall
 				aria-label="Network requests"
 				items={requests}
@@ -43,7 +43,7 @@ export default function WaterfallNetwork() {
 					`${sizes[request.value]}, starts at ${start}, takes ${duration}`
 				}
 			/>
-			<p {...stylex.attrs(s.readout)}>Selected: {value() ?? 'nothing'}</p>
+			<p {...stylex.props(s.readout)}>Selected: {value() ?? 'nothing'}</p>
 		</div>
 	)
 }

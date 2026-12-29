@@ -18,13 +18,13 @@ export default function HoverCardBasic() {
 		<span>
 			Reviewed by{' '}
 			<HoverCard>
-				<HoverCardTrigger href="#hollis" {...stylex.attrs(s.link)}>
+				<HoverCardTrigger href="#hollis" {...stylex.props(s.link)}>
 					@hollis
 				</HoverCardTrigger>
 				<HoverCardContent>
-					<div {...stylex.attrs(s.profile)}>
-						<p {...stylex.attrs(s.name)}>Hollis Grant</p>
-						<p {...stylex.attrs(s.bio)}>
+					<div {...stylex.props(s.profile)}>
+						<p {...stylex.props(s.name)}>Hollis Grant</p>
+						<p {...stylex.props(s.bio)}>
 							Design engineer on the payments team.
 						</p>
 						<a href="#hollis/posts">Posts</a>

@@ -6,7 +6,7 @@ import { attachAgentProse, type ProseClasses } from './agent-prose.motion'
 export function prose(kind: 'bubble' | 'response') {
 	const response = kind === 'response',
 		classFor = (...styles: stylex.StyleXStyles[]) =>
-			stylex.attrs(...styles).class ?? ''
+			stylex.props(...styles).class ?? ''
 	const classes: ProseClasses = {
 		link: classFor(s.link),
 		code: classFor(s.code, response ? s.responseCode : s.bubbleCode),

@@ -29,7 +29,7 @@ const s = stylex.create({
 })
 
 function Box(props: { children: JSX.Element }) {
-	return <div {...stylex.attrs(s.box)}>{props.children}</div>
+	return <div {...stylex.props(s.box)}>{props.children}</div>
 }
 
 const linear = (defaultStep: number, orientation?: 'vertical') =>
@@ -88,7 +88,7 @@ export const ContinueInPanel = previewStory(() => {
 					label,
 					get content() {
 						return (
-							<div {...stylex.attrs(s.panel)}>
+							<div {...stylex.props(s.panel)}>
 								{content}
 								<div>
 									<Button

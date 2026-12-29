@@ -5,7 +5,6 @@ import * as stylex from '@stylexjs/stylex'
 import type { StyleArg } from './compose'
 
 import { fluidHoverStyles as s } from '../styles/fluid-hover.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/fluid-hover`: the fluid hover's look, for a list you
 // own. The raw styles are src/styles/fluid-hover.stylex.ts; the motion is
@@ -49,7 +48,7 @@ const fluidHoverIndexAttribute = 'data-fluid-hover-index'
  * positioned does not need it.
  */
 export const fluidHoverList = (...styles: FluidHoverStyle[]) =>
-	toSolid(stylex.props(...fluidHoverStyleList().list, ...styles))
+	stylex.props(...fluidHoverStyleList().list, ...styles)
 
 /**
  * One row of the list: registers it under `index` (the order the rows are in;
@@ -61,7 +60,7 @@ export const fluidHoverItem = (
 	index: number,
 	...styles: FluidHoverStyle[]
 ) => ({
-	...toSolid(stylex.props(...fluidHoverStyleList().item, ...styles)),
+	...stylex.props(...fluidHoverStyleList().item, ...styles),
 	[fluidHoverIndexAttribute]: index,
 })
 
@@ -79,4 +78,4 @@ export const fluidHoverIndex = (index: number) => ({
  * the highlight. Extra StyleX styles compose after it.
  */
 export const fluidHoverHighlight = (...styles: FluidHoverStyle[]) =>
-	toSolid(stylex.props(...fluidHoverStyleList().highlight, ...styles))
+	stylex.props(...fluidHoverStyleList().highlight, ...styles)

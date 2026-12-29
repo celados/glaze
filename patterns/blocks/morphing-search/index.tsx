@@ -115,9 +115,9 @@ export function MorphingSearch(props: MorphingSearchProps) {
 	)
 	const highlight = motion((list: HTMLElement) => attachSearchCursor(list))
 	const fade = motion(attachSearchList)
-	const attrs = () => stylex.attrs(s.anchor, props.iconOnly && s.iconAnchor)
+	const attrs = () => stylex.props(s.anchor, props.iconOnly && s.iconAnchor)
 	return (
-		<div ref={attach} {...stylex.attrs(s.root)}>
+		<div ref={attach} {...stylex.props(s.root)}>
 			<Dialog open={open()} onOpenChange={(next) => commit(next)}>
 				<div
 					data-search-anchor
@@ -127,53 +127,53 @@ export function MorphingSearch(props: MorphingSearchProps) {
 					<div
 						data-search-shell
 						aria-hidden="true"
-						{...stylex.attrs(s.shell)}
+						{...stylex.props(s.shell)}
 					/>
 					<DialogTrigger
 						data-search-trigger
 						aria-label={placeholder()}
 						shortcut={shortcut() || undefined}
-						{...stylex.attrs(s.trigger, props.iconOnly && s.iconTrigger)}
+						{...stylex.props(s.trigger, props.iconOnly && s.iconTrigger)}
 					/>
 					<div
 						aria-hidden="true"
 						data-open={open() ? '' : undefined}
-						{...stylex.attrs(s.label, props.iconOnly && s.iconLabel)}
+						{...stylex.props(s.label, props.iconOnly && s.iconLabel)}
 					>
-						<IconSearch {...stylex.attrs(s.glyph)} />
+						<IconSearch {...stylex.props(s.glyph)} />
 						<Show when={!props.iconOnly}>
-							<span {...stylex.attrs(s.placeholder)}>{placeholder()}</span>
+							<span {...stylex.props(s.placeholder)}>{placeholder()}</span>
 							<Show when={shortcut()}>
 								<kbd {...kbd()}>{shortcut().toUpperCase()}</kbd>
 							</Show>
 						</Show>
 					</div>
 				</div>
-				<DialogContent aria-label="Search" {...stylex.attrs(s.dialog)}>
+				<DialogContent aria-label="Search" {...stylex.props(s.dialog)}>
 					<Command
 						query={query()}
 						onQueryChange={changeQuery}
 						filter="contains"
 						onAction={run}
 					>
-						<div {...stylex.attrs(s.header, props.iconOnly && s.iconHeader)}>
-							<IconSearch aria-hidden="true" {...stylex.attrs(s.glyph)} />
+						<div {...stylex.props(s.header, props.iconOnly && s.iconHeader)}>
+							<IconSearch aria-hidden="true" {...stylex.props(s.glyph)} />
 							<CommandInput
 								aria-label={placeholder()}
 								placeholder={placeholder()}
-								{...stylex.attrs(s.input)}
+								{...stylex.props(s.input)}
 							/>
 							<kbd aria-hidden="true" {...kbd()}>
 								Esc
 							</kbd>
 						</div>
-						<div ref={fade} {...stylex.attrs(s.results)}>
-							<CommandEmpty {...stylex.attrs(s.empty)}>
+						<div ref={fade} {...stylex.props(s.results)}>
+							<CommandEmpty {...stylex.props(s.empty)}>
 								{props.emptyMessage ?? 'No results found.'}
 							</CommandEmpty>
 							<CommandList
 								aria-label="Search results"
-								{...stylex.attrs(s.list)}
+								{...stylex.props(s.list)}
 							>
 								<ScrollArea styles={s.scroll}>
 									<ScrollAreaViewport tabindex={-1} styles={s.viewport}>
@@ -181,7 +181,7 @@ export function MorphingSearch(props: MorphingSearchProps) {
 											<span
 												data-search-highlight
 												aria-hidden="true"
-												{...stylex.attrs(s.highlight)}
+												{...stylex.props(s.highlight)}
 											/>
 											<For each={props.items}>
 												{(item) => {
@@ -197,20 +197,20 @@ export function MorphingSearch(props: MorphingSearchProps) {
 																item.description ?? '',
 																...(item.keywords ?? []),
 															]}
-															{...stylex.attrs(s.option)}
+															{...stylex.props(s.option)}
 														>
 															<Show when={item.icon}>
 																<Icon
 																	aria-hidden="true"
-																	{...stylex.attrs(s.itemIcon)}
+																	{...stylex.props(s.itemIcon)}
 																/>
 															</Show>
-															<span {...stylex.attrs(s.text)}>
-																<span {...stylex.attrs(s.title)}>
+															<span {...stylex.props(s.text)}>
+																<span {...stylex.props(s.title)}>
 																	{item.title}
 																</span>
 																<Show when={item.description}>
-																	<span {...stylex.attrs(s.description)}>
+																	<span {...stylex.props(s.description)}>
 																		{item.description}
 																	</span>
 																</Show>

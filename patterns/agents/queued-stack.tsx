@@ -18,7 +18,7 @@ import {
 	ScrollAreaViewport,
 } from '@celados/glaze/scroll-area'
 import { resolveSpring } from '@celados/glaze/springs'
-import { toSolid, type StyleArg } from '@celados/glaze/stylex/compose'
+import { type StyleArg } from '@celados/glaze/stylex/compose'
 import {
 	createTooltipController,
 	Tooltip,
@@ -155,7 +155,7 @@ function availableAbove(element: HTMLElement, floor: number): number {
 }
 
 /** `{ class, style }` for a Solid element from StyleX styles. */
-const look = (...styles: StyleArg[]) => toSolid(stylex.props(...styles))
+const look = (...styles: StyleArg[]) => stylex.props(...styles)
 
 export function QueuedStack(props: QueuedStackProps) {
 	const [measured, setMeasured] = createSignal(QUEUE_CARD_H)

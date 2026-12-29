@@ -35,7 +35,7 @@ const s = stylex.create({
 export function NumberInputComposed() {
 	const n = numberInputStyle()
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<NumberInput defaultValue={3} min={0} max={5} {...n.root()}>
 				<NumberInputGroup
 					render={(p) => (

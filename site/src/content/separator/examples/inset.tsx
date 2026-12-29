@@ -30,14 +30,14 @@ const details = [
 
 export default function SeparatorInset() {
 	return (
-		<div {...stylex.attrs(s.card)}>
+		<div {...stylex.props(s.card)}>
 			<For each={details}>
 				{([term, value], index) => (
 					<>
 						{index() > 0 && <Separator inset />}
-						<dl {...stylex.attrs(s.row)}>
+						<dl {...stylex.props(s.row)}>
 							<dt>{term}</dt>
-							<dd {...stylex.attrs(s.value)}>{value}</dd>
+							<dd {...stylex.props(s.value)}>{value}</dd>
 						</dl>
 					</>
 				)}

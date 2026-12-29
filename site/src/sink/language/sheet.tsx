@@ -166,21 +166,21 @@ const s = stylex.create({
 /** Shift + arrows (or a drag) select a block; copy it, or paste rows back in. */
 export default function Sheet() {
 	return (
-		<SheetRoot {...stylex.attrs(s.root)}>
+		<SheetRoot {...stylex.props(s.root)}>
 			{(state) => (
 				<>
-					<div {...stylex.attrs(s.main)}>
-						<div aria-hidden="true" {...stylex.attrs(s.grid, s.letters)}>
+					<div {...stylex.props(s.main)}>
+						<div aria-hidden="true" {...stylex.props(s.grid, s.letters)}>
 							<span />
 							<For each={SHEET_COLS}>
-								{(letter) => <span {...stylex.attrs(s.label)}>{letter}</span>}
+								{(letter) => <span {...stylex.props(s.label)}>{letter}</span>}
 							</For>
 						</div>
-						<SheetBoard aria-label="Trip budget" {...stylex.attrs(s.board)}>
+						<SheetBoard aria-label="Trip budget" {...stylex.props(s.board)}>
 							<For each={ROWS}>
 								{(row) => (
-									<div role="row" {...stylex.attrs(s.grid, row > 0 && s.rule)}>
-										<span aria-hidden="true" {...stylex.attrs(s.label, s.num)}>
+									<div role="row" {...stylex.props(s.grid, row > 0 && s.rule)}>
+										<span aria-hidden="true" {...stylex.props(s.label, s.num)}>
 											{row + 1}
 										</span>
 										<For each={SHEET_COLS}>
@@ -189,7 +189,7 @@ export default function Sheet() {
 													id={`lg-cell-${row}-${col()}`}
 													row={row}
 													col={col()}
-													{...stylex.attrs(s.cell, row === 0 && s.head)}
+													{...stylex.props(s.cell, row === 0 && s.head)}
 												>
 													{(cell) => cell.text}
 												</SheetCell>
@@ -199,30 +199,30 @@ export default function Sheet() {
 								)}
 							</For>
 						</SheetBoard>
-						<div {...stylex.attrs(s.hint)}>
+						<div {...stylex.props(s.hint)}>
 							<Hint>
 								<Kbd>Shift</Kbd>+<Kbd>arrows</Kbd> select, then copy or paste
 							</Hint>
 						</div>
 					</div>
-					<aside aria-live="polite" {...stylex.attrs(s.side)}>
-						<p {...stylex.attrs(s.ref)}>{state.label}</p>
-						<dl {...stylex.attrs(s.stats)}>
+					<aside aria-live="polite" {...stylex.props(s.side)}>
+						<p {...stylex.props(s.ref)}>{state.label}</p>
+						<dl {...stylex.props(s.stats)}>
 							<div>
-								<dt {...stylex.attrs(s.dt)}>Sum</dt>
-								<dd {...stylex.attrs(s.dd)}>
+								<dt {...stylex.props(s.dt)}>Sum</dt>
+								<dd {...stylex.props(s.dd)}>
 									{formatNumber(state.sum, 'en-GB')}
 								</dd>
 							</div>
 							<div>
-								<dt {...stylex.attrs(s.dt)}>Count</dt>
-								<dd {...stylex.attrs(s.dd)}>{state.count}</dd>
+								<dt {...stylex.props(s.dt)}>Count</dt>
+								<dd {...stylex.props(s.dd)}>{state.count}</dd>
 							</div>
 						</dl>
-						<p {...stylex.attrs(s.note)}>
+						<p {...stylex.props(s.note)}>
 							{state.note || 'Tab-separated, like any sheet'}
 						</p>
-						<div {...stylex.attrs(s.actions)}>
+						<div {...stylex.props(s.actions)}>
 							<SheetCopy
 								{...button({
 									variant: 'secondary',

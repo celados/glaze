@@ -97,13 +97,13 @@ export default function SurfacesLevels() {
 	const [range, setRange] = createSignal([1, 4])
 	const [hovered, setHovered] = createSignal<number | null>(null)
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.stage)}>
-				<div {...stylex.attrs(s.ghost)} aria-hidden="true">
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.stage)}>
+				<div {...stylex.props(s.ghost)} aria-hidden="true">
 					{stack(1, 8, () => null)}
 				</div>
 				<div
-					{...stylex.attrs(s.live)}
+					{...stylex.props(s.live)}
 					onPointerOver={(event) => {
 						const target = event.target as HTMLElement
 						const box = target.closest<HTMLElement>('[data-surface]')
@@ -114,7 +114,7 @@ export default function SurfacesLevels() {
 					{stack(range()[0]!, range()[1]!, hovered)}
 				</div>
 			</div>
-			<div {...stylex.attrs(s.slider)}>
+			<div {...stylex.props(s.slider)}>
 				<Slider
 					aria-label="Levels"
 					value={range()}

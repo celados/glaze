@@ -6,7 +6,7 @@ const s = stylex.create({ row: { display: 'flex', gap: 16 } })
 
 export default function TooltipShortcut() {
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<Tooltip shortcut="mod+s">
 				<TooltipTrigger
 					render={(props) => (

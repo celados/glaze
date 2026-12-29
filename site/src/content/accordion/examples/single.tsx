@@ -41,7 +41,7 @@ const items = [
 
 export default function AccordionSingle() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion defaultValue={['item-1']}>
 				<For each={items}>
 					{(item) => (

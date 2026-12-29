@@ -38,8 +38,8 @@ export default function InputMessageAttachments() {
 		setFiles([photo(), receipt()])
 	})
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.transcript)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.transcript)}>
 				<For each={sent()}>
 					{(message) => (
 						<ChatMessage from="user" files={message.files}>

@@ -155,8 +155,8 @@ export function PaginationTable() {
 		if (next !== page()) setPage(next)
 	}
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(f.columns)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(f.columns)}>
 				<Field>
 					<FieldLabel>Rows per page</FieldLabel>
 					<FieldControl
@@ -229,7 +229,7 @@ export function PaginationTable() {
 				}}
 				siblings={0}
 			/>
-			<output aria-label="Page status" {...stylex.attrs(f.result)}>
+			<output aria-label="Page status" {...stylex.props(f.result)}>
 				Page {page()} of {Math.max(1, Math.ceil(count() / pageSize()))} ·{' '}
 				{count()} projects
 			</output>
@@ -325,7 +325,7 @@ export function PaginationLinks(props: {
 				)
 			: undefined
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Pagination
 				pageCount={10}
 				page={page()}
@@ -410,7 +410,7 @@ export function PaginationRtl() {
 export function PaginationNativeProps() {
 	const [keys, setKeys] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Pagination
 				pageCount={5}
 				aria-label="Results pages"

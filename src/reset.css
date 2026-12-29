@@ -62,3 +62,13 @@
 		display: none !important;
 	}
 }
+
+/*
+ * What an app puts in a busy button fades out under the spinner. The button
+ * sets the variable (`button.stylex.ts`); any other busy element leaves it
+ * unset, and its children keep their opacity. Outside the layers on purpose:
+ * a child's own StyleX `opacity` must not bring it back.
+ */
+:where([aria-busy='true']) > * {
+	opacity: var(--glaze-busy-content, revert-layer);
+}

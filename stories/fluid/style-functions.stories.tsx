@@ -71,7 +71,7 @@ export const Compose = previewStory(() => {
 	const t = table()
 	const raised = surface({ level: 3 }, s.box)
 	return (
-		<div data-testid="compose" {...stylex.attrs(s.page)}>
+		<div data-testid="compose" {...stylex.props(s.page)}>
 			<a href="#docs" {...c.root(s.link)}>
 				<div {...c.header()}>
 					<span {...c.eyebrow()}>Guide</span>
@@ -79,7 +79,7 @@ export const Compose = previewStory(() => {
 					<p {...c.description()}>The whole card is the link.</p>
 				</div>
 			</a>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<a href="#changes" {...b.root(touch.target, s.link)}>
 					<span {...b.label()}>What is new</span>
 				</a>
@@ -110,8 +110,8 @@ export const ComponentsMatch = previewStory(() => {
 	const t = table()
 	const bn = banner({ status: 'warning', description: true })
 	return (
-		<div data-testid="match" {...stylex.attrs(s.page)}>
-			<div {...stylex.attrs(s.pair)}>
+		<div data-testid="match" {...stylex.props(s.page)}>
+			<div {...stylex.props(s.pair)}>
 				<div data-pair="card" data-side="component">
 					<Card>
 						<CardHeader>
@@ -134,7 +134,7 @@ export const ComponentsMatch = previewStory(() => {
 					</div>
 				</div>
 			</div>
-			<div {...stylex.attrs(s.row)}>
+			<div {...stylex.props(s.row)}>
 				<span data-pair="badge" data-side="component">
 					<Badge variant="dot" color="success">
 						Live
@@ -147,7 +147,7 @@ export const ComponentsMatch = previewStory(() => {
 					</span>
 				</span>
 			</div>
-			<div {...stylex.attrs(s.pair)}>
+			<div {...stylex.props(s.pair)}>
 				<div data-pair="table" data-side="component">
 					<Table>
 						<TableHeader>
@@ -179,7 +179,7 @@ export const ComponentsMatch = previewStory(() => {
 					</div>
 				</div>
 			</div>
-			<div {...stylex.attrs(s.pair)}>
+			<div {...stylex.props(s.pair)}>
 				<div data-pair="banner" data-side="component">
 					<Banner status="warning">
 						<BannerTitle>Heads up</BannerTitle>

@@ -73,12 +73,12 @@ export function WheelPicker(props: WheelPickerProps) {
 		)
 	return (
 		<div
-			class={[frame().className, props.class].filter(Boolean).join(' ')}
+			class={[frame().class, props.class].filter(Boolean).join(' ')}
 			style={frame().style}
 		>
 			<div
 				aria-hidden="true"
-				{...stylex.attrs(s.band, s.rowHeight(geometry().itemHeight))}
+				{...stylex.props(s.band, s.rowHeight(geometry().itemHeight))}
 			/>
 			<Listbox
 				ref={motion<HTMLDivElement>((element) =>
@@ -117,7 +117,7 @@ export function WheelPicker(props: WheelPickerProps) {
 						<ListboxItem
 							value={optionValue(option())}
 							disabled={optionDisabled(option())}
-							{...stylex.attrs(s.row, s.rowHeight(geometry().itemHeight))}
+							{...stylex.props(s.row, s.rowHeight(geometry().itemHeight))}
 						>
 							{optionLabel(option())}
 						</ListboxItem>

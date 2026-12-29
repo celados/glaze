@@ -346,10 +346,10 @@ function SwipeToast(props: {
 	const out = () => dismissing() || leaving()
 	const ToastIcon = dynamic(() => props.toast.icon)
 	return (
-		<li {...stylex.attrs(s.row)} data-leaving={leaving() ? '' : undefined}>
-			<div {...stylex.attrs(s.slot)}>
+		<li {...stylex.props(s.row)} data-leaving={leaving() ? '' : undefined}>
+			<div {...stylex.props(s.slot)}>
 				<div
-					{...stylex.attrs(s.behind, offset() < 0 ? s.end : s.start)}
+					{...stylex.props(s.behind, offset() < 0 ? s.end : s.start)}
 					aria-hidden="true"
 					data-dragging={dragging() ? '' : undefined}
 					data-dismissing={out() ? '' : undefined}
@@ -362,28 +362,28 @@ function SwipeToast(props: {
 				</div>
 				<div
 					ref={card}
-					{...stylex.attrs(s.toast)}
+					{...stylex.props(s.toast)}
 					data-dragging={dragging() ? '' : undefined}
 					onPointerDown={pointerdown}
 					style={{ translate: `${offset()}px 0` }}
 				>
 					<span
-						{...stylex.attrs(s.icon, s[props.toast.kind])}
+						{...stylex.props(s.icon, s[props.toast.kind])}
 						aria-hidden="true"
 					>
 						<ToastIcon size={16} />
 					</span>
-					<span {...stylex.attrs(s.text)}>
-						<span {...stylex.attrs(s.top)}>
-							<span {...stylex.attrs(s.title)}>{props.toast.title}</span>
-							<span {...stylex.attrs(s.ago)}>{props.toast.time}</span>
+					<span {...stylex.props(s.text)}>
+						<span {...stylex.props(s.top)}>
+							<span {...stylex.props(s.title)}>{props.toast.title}</span>
+							<span {...stylex.props(s.ago)}>{props.toast.time}</span>
 						</span>
-						<span {...stylex.attrs(s.body)}>{props.toast.body}</span>
+						<span {...stylex.props(s.body)}>{props.toast.body}</span>
 					</span>
 					<button
 						type="button"
 						data-close=""
-						{...stylex.attrs(s.close)}
+						{...stylex.props(s.close)}
 						aria-label={`Dismiss ${props.toast.title}`}
 						onClick={() => dismiss(1, true)}
 					>
@@ -415,12 +415,12 @@ export default function ToastsDemo() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.root)} data-round={returned() ? '' : undefined}>
-			<header {...stylex.attrs(s.head)}>
-				<p {...stylex.attrs(s.time)}>8:15</p>
-				<p {...stylex.attrs(s.date)}>Tuesday, November 3</p>
+		<div {...stylex.props(s.root)} data-round={returned() ? '' : undefined}>
+			<header {...stylex.props(s.head)}>
+				<p {...stylex.props(s.time)}>8:15</p>
+				<p {...stylex.props(s.date)}>Tuesday, November 3</p>
 			</header>
-			<ul ref={list} aria-label="Notifications" {...stylex.attrs(s.list)}>
+			<ul ref={list} aria-label="Notifications" {...stylex.props(s.list)}>
 				<For each={toasts()} keyed={(toast) => toast.id}>
 					{(toast, index) => (
 						<SwipeToast
@@ -432,7 +432,7 @@ export default function ToastsDemo() {
 					)}
 				</For>
 				<Show when={toasts().length === 0}>
-					<li {...stylex.attrs(s.empty)}>Nothing new since 8:00</li>
+					<li {...stylex.props(s.empty)}>Nothing new since 8:00</li>
 				</Show>
 			</ul>
 			<button

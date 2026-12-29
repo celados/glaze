@@ -80,7 +80,7 @@ function Item(props: {
 		}
 	})
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<button
 				type="button"
 				aria-pressed={props.selected ? 'true' : 'false'}
@@ -88,7 +88,7 @@ function Item(props: {
 				{...text({}, s.item, props.selected && s.on)}
 			>
 				<span
-					{...stylex.attrs(s.weight(props.settings[props.selected ? 1 : 0]))}
+					{...stylex.props(s.weight(props.settings[props.selected ? 1 : 0]))}
 				>
 					{label}
 				</span>
@@ -124,8 +124,8 @@ export default function TypographyWeight() {
 	const [paired, setPaired] = createSignal<number | null>(null)
 	const toggle = () => setSelected((value) => !value)
 	return (
-		<div {...stylex.attrs(s.pair)}>
-			<div {...stylex.attrs(s.specimen)}>
+		<div {...stylex.props(s.pair)}>
+			<div {...stylex.props(s.specimen)}>
 				<Item
 					settings={["'wght' 400", "'wght' 550"]}
 					selected={selected()}
@@ -136,7 +136,7 @@ export default function TypographyWeight() {
 					<span aria-hidden="true">❌</span> Weight only{wider(plain())}
 				</span>
 			</div>
-			<div {...stylex.attrs(s.specimen)}>
+			<div {...stylex.props(s.specimen)}>
 				<Item
 					settings={[font.normal, font.semibold]}
 					selected={selected()}

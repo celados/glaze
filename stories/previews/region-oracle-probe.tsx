@@ -96,7 +96,7 @@ function Case(props: {
 	pointer: boolean
 }) {
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			...region({
 				ground: props.ground,
 				brand: brands[props.id],
@@ -140,7 +140,7 @@ function Case(props: {
 				</Progress>
 				<i
 					data-probe="focus-ring"
-					{...stylex.attrs(styles.ring)}
+					{...stylex.props(styles.ring)}
 					style={{ 'background-color': brand.focusRing }}
 				/>
 				<Show when={props.ground !== 'solid'}>
@@ -173,7 +173,7 @@ export function RegionOracleProbe(props: { pointer?: boolean }) {
 			<For each={modes}>
 				{([mode, bundle]) => (
 					<div
-						{...stylex.attrs(
+						{...stylex.props(
 							...region({ gray: themes, mode: bundle }),
 							styles.mode,
 						)}

@@ -63,8 +63,8 @@ function DatePickerPlayground(props: { values: PlaygroundValues }) {
 			? undefined
 			: (props.values.size as 'default' | 'compact')
 	return (
-		<div {...stylex.attrs(s.stage)}>
-			<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.stage)}>
+			<div {...stylex.props(s.column)}>
 				{/* Remounted when the mode flips: a date and a range are different values. */}
 				<Show when={String(props.values.mode)} keyed>
 					{(_mode) => {

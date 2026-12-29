@@ -71,27 +71,27 @@ const s = stylex.create({
 export default function Rating() {
 	const [value, setValue] = createSignal(4)
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.place)}>Ryokan Kikuya, Kanazawa</p>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.place)}>Ryokan Kikuya, Kanazawa</p>
 			<RatingRoot
 				value={value()}
 				onValueChange={setValue}
 				aria-label="Rate your stay"
-				{...stylex.attrs(s.stars)}
+				{...stylex.props(s.stars)}
 			>
 				<For each={STARS}>
 					{(star) => (
 						<RatingStar
 							value={String(star)}
 							aria-label={`${star} ${star === 1 ? 'star' : 'stars'}, ${VERDICTS[star]}`}
-							{...stylex.attrs(s.star)}
+							{...stylex.props(s.star)}
 						>
 							<IconStarFilled size={30} aria-hidden="true" />
 						</RatingStar>
 					)}
 				</For>
 			</RatingRoot>
-			<p aria-live="polite" {...stylex.attrs(s.word)}>
+			<p aria-live="polite" {...stylex.props(s.word)}>
 				{VERDICTS[value()]}
 			</p>
 		</div>

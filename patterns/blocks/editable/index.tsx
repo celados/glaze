@@ -390,10 +390,10 @@ export function Editable(props: EditableProps) {
 						if (editing()) input?.focus()
 						else start('invalid')
 					}}
-					{...stylex.attrs(s.formField)}
+					{...stylex.props(s.formField)}
 				/>
 				<Show when={controls()}>
-					<span {...stylex.attrs(s.triggers)}>
+					<span {...stylex.props(s.triggers)}>
 						<FrameAction
 							ref={(element: HTMLButtonElement) => {
 								editTrigger = element

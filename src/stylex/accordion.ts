@@ -7,7 +7,6 @@ import type { StyleArg, StyleProps } from './compose'
 
 import { accordionPartStyles as s } from '../styles/accordion.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/accordion`: the Fluid Functionalism Accordion look,
 // one function per part. The raw styles are src/styles/accordion.stylex.ts.
@@ -128,6 +127,6 @@ export function accordionStyle(
 	const list = accordionStyleList(options)
 	const bound = {} as Record<AccordionPart, AccordionPartStyle>
 	for (const part of Object.keys(list) as AccordionPart[])
-		bound[part] = (...styles) => toSolid(stylex.props(...list[part], ...styles))
+		bound[part] = (...styles) => stylex.props(...list[part], ...styles)
 	return bound
 }

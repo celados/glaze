@@ -21,21 +21,21 @@ const s = stylex.create({
 
 export default function SurfacesCorners() {
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.column)}>
 				<span {...text({ role: 'caption', tone: 'muted' })}>
 					❌ 24 inside 24
 				</span>
 				<div {...surface({ level: 3 }, s.outer)}>
-					<div {...stylex.attrs(s.inner, s.same)} />
+					<div {...stylex.props(s.inner, s.same)} />
 				</div>
 			</div>
-			<div {...stylex.attrs(s.column)}>
+			<div {...stylex.props(s.column)}>
 				<span {...text({ role: 'caption', tone: 'muted' })}>
 					✅ 16 inside 24
 				</span>
 				<div {...surface({ level: 3 }, s.outer)}>
-					<div {...stylex.attrs(s.inner, s.concentric)} />
+					<div {...stylex.props(s.inner, s.concentric)} />
 				</div>
 			</div>
 		</div>

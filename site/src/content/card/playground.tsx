@@ -129,7 +129,7 @@ function CardPlayground(props: { values: PlaygroundValues }) {
 		</Show>
 	)
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<CardGroup
 				orientation={o().inline ? 'inline' : 'card'}
 				columns={o().columns}

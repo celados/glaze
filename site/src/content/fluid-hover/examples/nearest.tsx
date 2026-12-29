@@ -123,8 +123,8 @@ export default function FluidHoverShowTheMath() {
 		setCursorY(clientY - list.getBoundingClientRect().top)
 	}
 	return (
-		<div {...stylex.attrs(s.demo)}>
-			<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.demo)}>
+			<div {...stylex.props(s.frame)}>
 				<div
 					ref={motion((list) =>
 						attachFluidHover(list, {
@@ -145,18 +145,18 @@ export default function FluidHoverShowTheMath() {
 						)}
 					</For>
 					<Show when={showMath()}>
-						<div aria-hidden="true" {...stylex.attrs(s.overlay)}>
+						<div aria-hidden="true" {...stylex.props(s.overlay)}>
 							<For each={boundaries()}>
-								{(y) => <div {...stylex.attrs(s.boundary, s.at(y))} />}
+								{(y) => <div {...stylex.props(s.boundary, s.at(y))} />}
 							</For>
 							<Show when={cursorY()}>
-								{(y) => <div {...stylex.attrs(s.cursor, s.at(y()))} />}
+								{(y) => <div {...stylex.props(s.cursor, s.at(y()))} />}
 							</Show>
-							<div {...stylex.attrs(s.rail)}>
+							<div {...stylex.props(s.rail)}>
 								<For each={centers()}>
 									{(center, i) => (
 										<div
-											{...stylex.attrs(
+											{...stylex.props(
 												s.dot,
 												i() === active() && s.winner,
 												s.at(center),
@@ -166,7 +166,7 @@ export default function FluidHoverShowTheMath() {
 								</For>
 								<Show when={cursorY() !== null && winner() !== null}>
 									<div
-										{...stylex.attrs(
+										{...stylex.props(
 											s.reach,
 											s.span(
 												Math.min(cursorY()!, winner()!),
@@ -175,7 +175,7 @@ export default function FluidHoverShowTheMath() {
 										)}
 									/>
 									<span
-										{...stylex.attrs(
+										{...stylex.props(
 											s.distance,
 											s.at((cursorY()! + winner()!) / 2),
 										)}

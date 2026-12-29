@@ -160,17 +160,17 @@ export default function Schedule() {
 	const chosen = () => releaseSlots.find((slot) => slot.id === scheduled())
 	const look = popoverStyle()
 	return (
-		<div {...stylex.attrs(s.root)}>
-			<p {...stylex.attrs(s.tag)}>
+		<div {...stylex.props(s.root)}>
+			<p {...stylex.props(s.tag)}>
 				<IconGitPullRequest
 					aria-hidden="true"
 					size={16}
-					{...stylex.attrs(s.tagIcon)}
+					{...stylex.props(s.tagIcon)}
 				/>
 				Release
 			</p>
-			<p {...stylex.attrs(s.version)}>v2.14.0</p>
-			<p {...stylex.attrs(s.meta)}>
+			<p {...stylex.props(s.version)}>v2.14.0</p>
+			<p {...stylex.props(s.meta)}>
 				{chosen()
 					? `Ships ${chosen()!.day.toLowerCase()} at ${chosen()!.time}`
 					: '12 commits since v2.13.2'}
@@ -193,7 +193,7 @@ export default function Schedule() {
 					collisionPadding={12}
 					{...look.content(s.panel)}
 				>
-					<PopoverArrow {...stylex.attrs(s.arrow)} />
+					<PopoverArrow {...stylex.props(s.arrow)} />
 					<PopoverTitle {...look.title()}>Ship v2.14.0</PopoverTitle>
 					<PopoverDescription styles={s.description}>
 						Rolls out to all regions.
@@ -201,7 +201,7 @@ export default function Schedule() {
 					<div
 						role="radiogroup"
 						aria-label="Release time"
-						{...stylex.attrs(s.slots)}
+						{...stylex.props(s.slots)}
 					>
 						<For each={releaseSlots}>
 							{(slot) => (
@@ -209,11 +209,11 @@ export default function Schedule() {
 									type="button"
 									role="radio"
 									aria-checked={pick() === slot.id ? 'true' : 'false'}
-									{...stylex.attrs(s.slot)}
+									{...stylex.props(s.slot)}
 									onClick={() => setPick(slot.id)}
 								>
 									<span>{slot.day}</span>
-									<span {...stylex.attrs(s.time)}>{slot.time}</span>
+									<span {...stylex.props(s.time)}>{slot.time}</span>
 								</button>
 							)}
 						</For>

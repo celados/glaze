@@ -14,6 +14,8 @@ export const buttonVars = stylex.defineVars({
 	ring: '1px',
 	inset: '0px',
 	shadowDuration: '180ms',
+	/** Opacity of the label, glyphs and key caps: 0 while the button is busy. */
+	contentOpacity: '1',
 	/**
 	 * The loading spinner's arc length, animated per lap. A registered
 	 * `<angle>` so the arcs grow and shrink smoothly; without `@property`

@@ -49,21 +49,21 @@ const views = ['Overview', 'Activity', 'Settings', 'Members']
 function Row(props: { reserved: boolean }) {
 	const [view, setView] = createSignal('Overview')
 	return (
-		<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.row)}>
 			<For each={views}>
 				{(label) => (
 					<button
 						type="button"
 						aria-pressed={view() === label ? 'true' : 'false'}
 						onClick={() => setView(label)}
-						{...stylex.attrs(s.item, !props.reserved && s.plain)}
+						{...stylex.props(s.item, !props.reserved && s.plain)}
 					>
 						{props.reserved ? (
-							<span {...stylex.attrs(s.cell)}>
-								<span aria-hidden="true" {...stylex.attrs(s.layer, s.reserve)}>
+							<span {...stylex.props(s.cell)}>
+								<span aria-hidden="true" {...stylex.props(s.layer, s.reserve)}>
 									{label}
 								</span>
-								<span {...stylex.attrs(s.layer, view() === label && s.on)}>
+								<span {...stylex.props(s.layer, view() === label && s.on)}>
 									{label}
 								</span>
 							</span>
@@ -79,7 +79,7 @@ function Row(props: { reserved: boolean }) {
 
 export default function MotionWeight() {
 	return (
-		<div {...stylex.attrs(s.demo)}>
+		<div {...stylex.props(s.demo)}>
 			<span {...text({ role: 'caption', tone: 'muted' })}>
 				fontWeight 400 → 600
 			</span>

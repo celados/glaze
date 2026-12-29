@@ -25,7 +25,7 @@ import {
 export function OverflowActionsPreview() {
 	const [expanded, setExpanded] = createSignal(false)
 	return (
-		<div {...stylex.attrs(a.overflowPreview)}>
+		<div {...stylex.props(a.overflowPreview)}>
 			<OverflowActions
 				primaryActions={[
 					{ id: 'preview', label: 'Preview', icon: <I.IconEye size={16} /> },
@@ -67,7 +67,7 @@ export function ExpandableActionBarPreview() {
 			label: 'Send',
 			icon: (
 				<span
-					{...stylex.attrs(a.previewHoverIcon)}
+					{...stylex.props(a.previewHoverIcon)}
 					ref={motion<HTMLElement>((element) =>
 						attachActionPreviewIcon(element, 'send'),
 					)}
@@ -82,7 +82,7 @@ export function ExpandableActionBarPreview() {
 			label: 'Copy',
 			icon: (
 				<span
-					{...stylex.attrs(a.previewHoverIcon)}
+					{...stylex.props(a.previewHoverIcon)}
 					ref={motion<HTMLElement>((element) =>
 						attachActionPreviewIcon(element, 'copy'),
 					)}
@@ -97,7 +97,7 @@ export function ExpandableActionBarPreview() {
 			label: 'Export',
 			icon: (
 				<span
-					{...stylex.attrs(a.previewHoverIcon)}
+					{...stylex.props(a.previewHoverIcon)}
 					ref={motion<HTMLElement>((element) =>
 						attachActionPreviewIcon(element, 'download'),
 					)}
@@ -112,7 +112,7 @@ export function ExpandableActionBarPreview() {
 			label: 'Archive',
 			icon: (
 				<span
-					{...stylex.attrs(a.previewHoverIcon)}
+					{...stylex.props(a.previewHoverIcon)}
 					ref={motion<HTMLElement>((element) =>
 						attachActionPreviewIcon(element, 'archive'),
 					)}
@@ -126,7 +126,7 @@ export function ExpandableActionBarPreview() {
 			label: 'Alerts',
 			icon: (
 				<span
-					{...stylex.attrs(a.previewHoverIcon)}
+					{...stylex.props(a.previewHoverIcon)}
 					ref={motion<HTMLElement>((element) =>
 						attachActionPreviewIcon(element, 'alerts'),
 					)}
@@ -141,7 +141,7 @@ export function ExpandableActionBarPreview() {
 			label: 'Settings',
 			icon: (
 				<span
-					{...stylex.attrs(a.previewHoverIcon)}
+					{...stylex.props(a.previewHoverIcon)}
 					ref={motion<HTMLElement>((element) =>
 						attachActionPreviewIcon(element, 'settings'),
 					)}
@@ -152,8 +152,8 @@ export function ExpandableActionBarPreview() {
 		},
 	]
 	return (
-		<div {...stylex.attrs(a.preview)}>
-			<div {...stylex.attrs(a.previewRail)}>
+		<div {...stylex.props(a.preview)}>
+			<div {...stylex.props(a.previewRail)}>
 				<ExpandableActionBar
 					items={actions.map((item) => ({
 						...item,
@@ -169,9 +169,9 @@ export function ExpandableActionBarPreview() {
 				ref={press}
 				type="button"
 				onClick={() => setExpanded((value) => !value)}
-				{...stylex.attrs(a.previewToggle)}
+				{...stylex.props(a.previewToggle)}
 			>
-				<span ref={toggle} {...stylex.attrs(a.previewToggleIcon)}>
+				<span ref={toggle} {...stylex.props(a.previewToggleIcon)}>
 					<svg
 						width="14"
 						height="14"
@@ -198,15 +198,15 @@ export function ExpandableActionBarPreview() {
 type MenuIcon = (props: { size?: number }) => JSX.Element
 function Menu(props: { rows: { icon: MenuIcon; label: string }[] }) {
 	return (
-		<div {...stylex.attrs(s.menu)}>
+		<div {...stylex.props(s.menu)}>
 			<For each={props.rows}>
 				{(row) => (
-					<button type="button" {...stylex.attrs(s.row)}>
-						<span {...stylex.attrs(s.muted)}>
+					<button type="button" {...stylex.props(s.row)}>
+						<span {...stylex.props(s.muted)}>
 							<row.icon size={16} />
 						</span>
-						<span {...stylex.attrs(s.rowLabel)}>{row.label}</span>
-						<I.IconChevronRight size={16} {...stylex.attrs(s.muted)} />
+						<span {...stylex.props(s.rowLabel)}>{row.label}</span>
+						<I.IconChevronRight size={16} {...stylex.props(s.muted)} />
 					</button>
 				)}
 			</For>
@@ -215,7 +215,7 @@ function Menu(props: { rows: { icon: MenuIcon; label: string }[] }) {
 }
 export function ExpandableTabsPreview() {
 	return (
-		<div {...stylex.attrs(s.tabs)}>
+		<div {...stylex.props(s.tabs)}>
 			<ExpandableTabs
 				items={[
 					{
@@ -325,14 +325,14 @@ export function MorphingTabsPreview() {
 				id: room.id,
 				label: room.title,
 				content: (
-					<div {...stylex.attrs(s.room)}>
-						<div {...stylex.attrs(s.roomInner)}>
-							<p {...stylex.attrs(s.eyebrow)}>{room.eyebrow}</p>
-							<h3 {...stylex.attrs(s.roomTitle)}>{room.title}</h3>
-							<p {...stylex.attrs(s.roomDetail)}>{room.detail}</p>
-							<div {...stylex.attrs(s.roomHint)}>
+					<div {...stylex.props(s.room)}>
+						<div {...stylex.props(s.roomInner)}>
+							<p {...stylex.props(s.eyebrow)}>{room.eyebrow}</p>
+							<h3 {...stylex.props(s.roomTitle)}>{room.title}</h3>
+							<p {...stylex.props(s.roomDetail)}>{room.detail}</p>
+							<div {...stylex.props(s.roomHint)}>
 								<span
-									{...stylex.attrs(
+									{...stylex.props(
 										s.dot,
 										room.id === 'room-2'
 											? s.orange
@@ -350,7 +350,7 @@ export function MorphingTabsPreview() {
 		),
 		[value, setValue] = createSignal<string | null>('room-2')
 	return (
-		<div {...stylex.attrs(s.rooms)}>
+		<div {...stylex.props(s.rooms)}>
 			<MorphingTabs
 				items={items()}
 				value={value()}
@@ -371,7 +371,7 @@ export function MorphingTabsPreview() {
 					})
 				}
 				ariaLabel="Rooms"
-				class={stylex.attrs(s.roomRoot).class}
+				class={stylex.props(s.roomRoot).class}
 			/>
 		</div>
 	)

@@ -31,7 +31,7 @@ const components = [
 export default function ComboboxHideSelected() {
 	const [values, setValues] = createSignal<string[]>(['button', 'combobox'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			{/* hideSelected: a pick leaves the list; the chip is the way back. */}
 			<Combobox
 				multiple

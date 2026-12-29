@@ -56,15 +56,15 @@ type Row = { icon: typeof IconFileText; label: string }
 
 function Menu(props: { rows: Row[] }) {
 	return (
-		<div {...stylex.attrs(s.menu)}>
+		<div {...stylex.props(s.menu)}>
 			<For each={props.rows}>
 				{(row) => (
-					<button type="button" {...stylex.attrs(s.row)}>
-						<span {...stylex.attrs(s.muted)}>
+					<button type="button" {...stylex.props(s.row)}>
+						<span {...stylex.props(s.muted)}>
 							<row.icon size={16} />
 						</span>
-						<span {...stylex.attrs(s.label)}>{row.label}</span>
-						<span {...stylex.attrs(s.muted)}>
+						<span {...stylex.props(s.label)}>{row.label}</span>
+						<span {...stylex.props(s.muted)}>
 							<IconChevronRight size={16} />
 						</span>
 					</button>
@@ -76,7 +76,7 @@ function Menu(props: { rows: Row[] }) {
 
 export default function ExpandableTabsBasic() {
 	return (
-		<div {...stylex.attrs(s.stage)}>
+		<div {...stylex.props(s.stage)}>
 			<ExpandableTabs
 				items={[
 					{

@@ -77,16 +77,16 @@ const s = stylex.create({
 /** Focus the list and type: letters jump to the matching currency. */
 export default function Typeahead() {
 	return (
-		<div {...stylex.attrs(s.root)}>
+		<div {...stylex.props(s.root)}>
 			<ScrollArea styles={s.listFrame}>
 				<ScrollAreaViewport styles={s.listViewport}>
 					<ScrollAreaContent>
-						<CurrencyList aria-label="Currencies" {...stylex.attrs(s.list)}>
+						<CurrencyList aria-label="Currencies" {...stylex.props(s.list)}>
 							<For each={CURRENCIES}>
 								{([name, code]) => (
-									<CurrencyItem value={code} {...stylex.attrs(s.item)}>
+									<CurrencyItem value={code} {...stylex.props(s.item)}>
 										<span>{name}</span>
-										<span aria-hidden="true" {...stylex.attrs(s.code)}>
+										<span aria-hidden="true" {...stylex.props(s.code)}>
 											{code}
 										</span>
 									</CurrencyItem>

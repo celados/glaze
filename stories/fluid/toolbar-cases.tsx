@@ -57,7 +57,7 @@ export function ToolbarBasic(props: {
 }) {
 	const [log, setLog] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Toolbar
 				aria-label="Formatting"
 				surface={props.surface}
@@ -99,7 +99,7 @@ export function ToolbarBasic(props: {
 export function ToolbarMenu() {
 	const [log, setLog] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Toolbar aria-label="Document">
 				<ToolbarButton label="Save" onClick={() => setLog('Saved')} />
 				<Menu onAction={(value) => setLog(`Shared by ${value}`)}>
@@ -192,7 +192,7 @@ export function ToolbarShortcuts() {
 export function ToolbarDisabled() {
 	const [log, setLog] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Toolbar aria-label="Message">
 				<ToolbarButton label="Reply" onClick={() => setLog('Reply')} />
 				<Tooltip>
@@ -256,7 +256,7 @@ export function ToolbarLinks() {
 export function ToolbarController() {
 	const controller = createToolbarController()
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}

@@ -7,7 +7,6 @@ import type { StyleArg } from './compose'
 
 import { textRoles, textTones, textWeights } from '../styles/text.stylex'
 import { sizeThemes } from '../styles/theme-names'
-import { toSolid } from './compose'
 
 // `text()`: the type system of skills/glaze/references/system.md as one style
 // function.
@@ -98,4 +97,4 @@ export function textStyleList(
  * wear `title`). Extra StyleX styles compose after and win conflicts.
  */
 export const text = (options?: TextOptions, ...styles: TextStyle[]) =>
-	toSolid(stylex.props(textStyleList(options, styles)))
+	stylex.props(textStyleList(options, styles))

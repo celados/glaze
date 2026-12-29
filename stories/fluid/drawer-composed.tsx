@@ -1,5 +1,4 @@
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { drawerStyle } from '@celados/glaze/stylex/drawer'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -93,7 +92,7 @@ function PreBoundDrawer() {
 
 export function DrawerComposed() {
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<ComposedDrawer />
 			<PreBoundDrawer />
 		</div>

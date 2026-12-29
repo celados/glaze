@@ -32,12 +32,12 @@ export default function DrawerSides() {
 					<DrawerBackdrop />
 					<DrawerContent>
 						<DrawerTitle>Navigation</DrawerTitle>
-						<nav aria-label="Sections" {...stylex.attrs(s.links)}>
+						<nav aria-label="Sections" {...stylex.props(s.links)}>
 							<a href="#inbox">Inbox</a>
 							<a href="#drafts">Drafts</a>
 							<a href="#sent">Sent</a>
 						</nav>
-						<div {...stylex.attrs(s.footer)}>
+						<div {...stylex.props(s.footer)}>
 							<DrawerClose
 								render={(props) => (
 									<button {...props} {...button({ variant: 'ghost' })}>

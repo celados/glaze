@@ -12,14 +12,14 @@ const s = stylex.create({
 
 export default function CollapsibleBasic() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Collapsible>
 				<CollapsibleTrigger label="Advanced settings" />
 				<CollapsiblePanel>
-					<p {...stylex.attrs(s.line)}>
+					<p {...stylex.props(s.line)}>
 						Requests retry twice before they fail.
 					</p>
-					<p {...stylex.attrs(s.line)}>
+					<p {...stylex.props(s.line)}>
 						Timeouts follow the workspace default of 30 seconds.
 					</p>
 				</CollapsiblePanel>

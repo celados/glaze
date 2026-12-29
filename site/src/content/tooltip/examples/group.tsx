@@ -20,7 +20,7 @@ const tools = [
 
 export default function TooltipGroup() {
 	return (
-		<div role="toolbar" aria-label="Table" {...stylex.attrs(s.toolbar)}>
+		<div role="toolbar" aria-label="Table" {...stylex.props(s.toolbar)}>
 			<For each={tools}>
 				{(tool) => (
 					<Tooltip>

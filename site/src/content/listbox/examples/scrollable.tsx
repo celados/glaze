@@ -14,7 +14,7 @@ const zones = Array.from({ length: 27 }, (_, index) => {
 
 export default function ListboxScrollable() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Listbox
 				aria-label="Time zone"
 				items={zones}

@@ -8,7 +8,7 @@ const s = stylex.create({
 
 export default function CheckboxDescription() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Field orientation="horizontal">
 				<Checkbox defaultChecked />
 				<FieldLabel>Product updates</FieldLabel>

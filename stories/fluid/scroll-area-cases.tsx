@@ -54,9 +54,9 @@ const columns = Array.from({ length: 12 }, (_, index) => `Column ${index + 1}`)
 
 function Rows(props: { count?: number; wide?: boolean }) {
 	return (
-		<ul {...stylex.attrs(s.rows, props.wide && s.wideRows)}>
+		<ul {...stylex.props(s.rows, props.wide && s.wideRows)}>
 			<For each={rows.slice(0, props.count ?? rows.length)}>
-				{(row) => <li {...stylex.attrs(s.row)}>{row}</li>}
+				{(row) => <li {...stylex.props(s.row)}>{row}</li>}
 			</For>
 		</ul>
 	)
@@ -85,9 +85,9 @@ export function ScrollAreaHorizontal() {
 		<ScrollArea type="auto" styles={[s.box, s.wide]}>
 			<ScrollAreaViewport role="region" aria-label="Columns">
 				<ScrollAreaContent>
-					<div {...stylex.attrs(s.columns)}>
+					<div {...stylex.props(s.columns)}>
 						<For each={columns}>
-							{(column) => <div {...stylex.attrs(s.column)}>{column}</div>}
+							{(column) => <div {...stylex.props(s.column)}>{column}</div>}
 						</For>
 					</div>
 				</ScrollAreaContent>
@@ -117,11 +117,11 @@ export function ScrollAreaBoth(props: { type?: ScrollAreaType }) {
 export function ScrollAreaTypes() {
 	const types: ScrollAreaType[] = ['hover', 'scroll', 'auto', 'always']
 	return (
-		<div {...stylex.attrs(s.grid)}>
+		<div {...stylex.props(s.grid)}>
 			<For each={types}>
 				{(type) => (
-					<div {...stylex.attrs(s.stack)}>
-						<code {...stylex.attrs(s.label)}>type="{type}"</code>
+					<div {...stylex.props(s.stack)}>
+						<code {...stylex.props(s.label)}>type="{type}"</code>
 						<ScrollArea type={type} styles={s.box}>
 							<ScrollAreaViewport role="region" aria-label={`Rows, ${type}`}>
 								<ScrollAreaContent>
@@ -159,7 +159,7 @@ export function ScrollAreaController() {
 					: 'middle',
 		)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<button
 				type="button"
 				{...button({ variant: 'secondary' })}
@@ -197,7 +197,7 @@ export function ScrollAreaInPopover() {
 			<PopoverContent styles={s.popover}>
 				<PopoverTitle>Terms of service</PopoverTitle>
 				<For each={rows.slice(0, 20)}>
-					{(row) => <p {...stylex.attrs(s.paragraph)}>Clause {row}.</p>}
+					{(row) => <p {...stylex.props(s.paragraph)}>Clause {row}.</p>}
 				</For>
 			</PopoverContent>
 		</Popover>

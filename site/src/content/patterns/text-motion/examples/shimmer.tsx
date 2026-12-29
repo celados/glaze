@@ -10,11 +10,11 @@ const s = stylex.create({
 
 export default function TextShimmerExample() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<TextShimmer class={stylex.attrs(s.large).class}>
+		<div {...stylex.props(s.column)}>
+			<TextShimmer class={stylex.props(s.large).class}>
 				Loading projects…
 			</TextShimmer>
-			<TextShimmer duration={1.5} class={stylex.attrs(s.small).class}>
+			<TextShimmer duration={1.5} class={stylex.props(s.small).class}>
 				Faster shimmer
 			</TextShimmer>
 		</div>

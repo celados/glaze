@@ -37,7 +37,7 @@ const files: TreeItemData[] = [
 export default function TreeMultiple() {
 	const [value, setValue] = createSignal<string[]>(['package.json'])
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Tree
 				aria-label="Files"
 				mode="multiple"
@@ -46,7 +46,7 @@ export default function TreeMultiple() {
 				value={value()}
 				onValueChange={setValue}
 			/>
-			<p {...stylex.attrs(s.readout)}>
+			<p {...stylex.props(s.readout)}>
 				Selected: {value().join(', ') || 'nothing'}
 			</p>
 		</div>

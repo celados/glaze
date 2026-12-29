@@ -8,7 +8,6 @@ import {
 	controlFrameStyles as s,
 	frameMarker,
 } from '../styles/control-frame.stylex'
-import { toSolid } from './compose'
 
 /** A part's style list: StyleX's `StyleXStyles` rejects nested conditions. */
 const ordered = (...styles: unknown[]) => styles as StyleXStyles[]
@@ -160,7 +159,7 @@ export function controlFrameStyle(
 	const bind =
 		(part: ControlFramePart): ControlFramePartStyle =>
 		(...styles) =>
-			toSolid(stylex.props(...list[part], ...styles))
+			stylex.props(...list[part], ...styles)
 	return {
 		frame: bind('frame'),
 		control: bind('control'),

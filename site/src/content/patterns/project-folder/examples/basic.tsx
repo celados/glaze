@@ -56,19 +56,19 @@ const papers = [
 
 export default function ProjectFolderBasic() {
 	return (
-		<div {...stylex.attrs(c.preview)}>
+		<div {...stylex.props(c.preview)}>
 			<ProjectFolder
 				title="Brand direction"
 				description="Updated recently"
 				previews={papers.map(([id, color], index) => ({
 					id,
 					content: (
-						<span {...stylex.attrs(c.paper, c.tint(color))}>
-							<span {...stylex.attrs(c.bar)} />
+						<span {...stylex.props(c.paper, c.tint(color))}>
+							<span {...stylex.props(c.bar)} />
 							<For each={[32, 44]}>
-								{(top) => <span {...stylex.attrs(c.line, c.at(top))} />}
+								{(top) => <span {...stylex.props(c.line, c.at(top))} />}
 							</For>
-							<span {...stylex.attrs(c.mark)}>
+							<span {...stylex.props(c.mark)}>
 								{String.fromCharCode(65 + index)}
 							</span>
 						</span>

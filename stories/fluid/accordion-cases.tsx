@@ -48,7 +48,7 @@ function Items(props: { items: readonly Entry[] }) {
 						<AccordionTrigger label={item.label} />
 					</AccordionHeader>
 					<AccordionPanel>
-						<p {...stylex.attrs(s.text)}>{item.body}</p>
+						<p {...stylex.props(s.text)}>{item.body}</p>
 					</AccordionPanel>
 				</AccordionItem>
 			)}
@@ -62,7 +62,7 @@ function Items(props: { items: readonly Entry[] }) {
  */
 export function AccordionDisabled() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion aria-label="Account help">
 				<AccordionItem value="history">
 					<AccordionHeader>
@@ -127,8 +127,8 @@ export function AccordionController() {
 	const [value, setValue] = createSignal<string[]>(['week-1'])
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<button
 					type="button"
 					{...button({ variant: 'secondary' })}
@@ -179,7 +179,7 @@ export function AccordionController() {
 /** `keepMounted` on one panel keeps a draft while it is closed. */
 export function AccordionKeepMounted() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion defaultValue={['reply']}>
 				<AccordionItem value="reply">
 					<AccordionHeader>
@@ -189,7 +189,7 @@ export function AccordionKeepMounted() {
 						<textarea
 							aria-label="Message"
 							rows={3}
-							{...stylex.attrs(s.field)}
+							{...stylex.props(s.field)}
 						/>
 					</AccordionPanel>
 				</AccordionItem>
@@ -210,7 +210,7 @@ export function AccordionKeepMounted() {
  */
 export function AccordionFindInPage() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<a href="#refund-timeline">Jump to the refund timeline</a>
 			<Accordion hiddenUntilFound>
 				<AccordionItem value="fruit">
@@ -226,7 +226,7 @@ export function AccordionFindInPage() {
 						<AccordionTrigger label="Refunds" />
 					</AccordionHeader>
 					<AccordionPanel>
-						<p id="refund-timeline" {...stylex.attrs(s.text)}>
+						<p id="refund-timeline" {...stylex.props(s.text)}>
 							Timeline: your bank shows the refund 5 to 7 business days later.
 						</p>
 					</AccordionPanel>
@@ -242,7 +242,7 @@ export function AccordionFindInPage() {
  */
 export function AccordionNested() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion defaultValue={['billing']}>
 				<AccordionItem value="profile">
 					<AccordionHeader>
@@ -300,7 +300,7 @@ const tall = [
  */
 export function AccordionMotion() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion>
 				<AccordionItem value="tall">
 					<AccordionHeader>
@@ -308,7 +308,7 @@ export function AccordionMotion() {
 					</AccordionHeader>
 					<AccordionPanel>
 						<For each={tall}>
-							{(line) => <p {...stylex.attrs(s.text)}>{line}</p>}
+							{(line) => <p {...stylex.props(s.text)}>{line}</p>}
 						</For>
 					</AccordionPanel>
 				</AccordionItem>
@@ -319,7 +319,7 @@ export function AccordionMotion() {
 					<AccordionPanel>One line.</AccordionPanel>
 				</AccordionItem>
 			</Accordion>
-			<p data-testid="after" {...stylex.attrs(s.after)}>
+			<p data-testid="after" {...stylex.props(s.after)}>
 				Below the accordion
 			</p>
 		</div>
@@ -329,7 +329,7 @@ export function AccordionMotion() {
 /** Right to left: the chevron points to the line's end, on the left. */
 export function AccordionRtl() {
 	return (
-		<div dir="rtl" {...stylex.attrs(s.column)}>
+		<div dir="rtl" {...stylex.props(s.column)}>
 			<Accordion defaultValue={['open']}>
 				<Items
 					items={[
@@ -350,7 +350,7 @@ export function AccordionNativeProps() {
 	const [keys, setKeys] = createSignal('none')
 	const [presses, setPresses] = createSignal(0)
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion
 				data-testid="native-accordion"
 				style={{ 'margin-inline-start': '2px' }}

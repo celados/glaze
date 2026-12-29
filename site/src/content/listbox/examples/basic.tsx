@@ -15,7 +15,7 @@ const topics = [
 export default function ListboxBasic() {
 	const [topic, setTopic] = createSignal<string | null>('mentions')
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Listbox
 				aria-label="Topic"
 				items={topics}

@@ -321,11 +321,11 @@ function BoardCard(props: {
 			children: (
 				<>
 					<Avatar name={who().name} size="md" color={violet.system} />
-					<span {...stylex.attrs(shared.grow)}>
-						<div {...stylex.attrs(s.name)}>{who().name}</div>
-						<div {...stylex.attrs(s.role)}>{who().role}</div>
+					<span {...stylex.props(shared.grow)}>
+						<div {...stylex.props(s.name)}>{who().name}</div>
+						<div {...stylex.props(s.role)}>{who().role}</div>
 					</span>
-					<span {...stylex.attrs(s.menuColumn)}>
+					<span {...stylex.props(s.menuColumn)}>
 						<Menu
 							onAction={(value) => {
 								const at = index()
@@ -449,7 +449,7 @@ function BoardColumn(props: {
 						'header',
 						() => ({ value: props.id }),
 						{
-							...stylex.attrs(s.header),
+							...stylex.props(s.header),
 							children: (
 								<>
 									<span>{title()}</span>
@@ -496,7 +496,7 @@ function BoardColumn(props: {
 									'cards',
 									() => ({ value: props.id }),
 									{
-										...stylex.attrs(s.cards),
+										...stylex.props(s.cards),
 										children: (
 											<For each={props.state.lists[props.id] ?? []}>
 												{(card) => (
@@ -546,7 +546,7 @@ export function DragAndDropBoard() {
 						undefined,
 						{
 							ref: (el: HTMLElement) => (root = el),
-							...stylex.attrs(s.board),
+							...stylex.props(s.board),
 							children: (state: BoardState) => {
 								createFlip(
 									() => root,

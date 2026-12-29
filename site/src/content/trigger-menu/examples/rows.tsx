@@ -19,7 +19,7 @@ const s = stylex.create({
 
 export default function TriggerMenuRows() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<TriggerMenu triggers={[{ char: '@' }]}>
 				<Field>
 					<FieldLabel>Message</FieldLabel>

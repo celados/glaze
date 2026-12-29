@@ -86,26 +86,26 @@ const s = stylex.create({
 /** Drag across the pad (saturation across, brightness up), or focus the thumb and use the arrows. */
 export default function ColorPad() {
 	return (
-		<PadParts.Root {...stylex.attrs(s.color)}>
+		<PadParts.Root {...stylex.props(s.color)}>
 			{(state) => {
 				const hex = () =>
 					hsvToHex(HUE, state.color.s / 100, state.color.v / 100)
 				return (
 					<>
-						<PadParts.Pad {...stylex.attrs(s.pad)}>
-							<PadParts.Thumb {...stylex.attrs(s.thumb)} />
+						<PadParts.Pad {...stylex.props(s.pad)}>
+							<PadParts.Thumb {...stylex.props(s.thumb)} />
 						</PadParts.Pad>
-						<div {...stylex.attrs(s.side)}>
+						<div {...stylex.props(s.side)}>
 							<span
-								{...stylex.attrs(
+								{...stylex.props(
 									s.swatch(
 										hsvToHex(HUE, state.color.s / 100, state.color.v / 100),
 									),
 								)}
 							/>
-							<span {...stylex.attrs(s.label)}>Accent</span>
-							<span {...stylex.attrs(s.hex)}>{hex()}</span>
-							<span {...stylex.attrs(s.sv)}>
+							<span {...stylex.props(s.label)}>Accent</span>
+							<span {...stylex.props(s.hex)}>{hex()}</span>
+							<span {...stylex.props(s.sv)}>
 								S {state.color.s} · B {state.color.v}
 							</span>
 						</div>

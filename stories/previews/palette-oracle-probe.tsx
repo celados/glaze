@@ -82,7 +82,7 @@ export function PaletteOracleProbe() {
 						brandIds.map((id) => (
 							<div
 								data-case={`${gray}/${id}/${mode}`}
-								{...stylex.attrs(...grays[gray][bundle], ...brands[id][bundle])}
+								{...stylex.props(...grays[gray][bundle], ...brands[id][bundle])}
 								style={{ 'color-scheme': scheme(mode) }}
 							>
 								<Probes />
@@ -92,14 +92,14 @@ export function PaletteOracleProbe() {
 					// Split placement: the gray on an outer element, the brand on an inner one.
 					(['neutral', 'slate'] as const).map((gray) => (
 						<div
-							{...stylex.attrs(...grays[gray][bundle])}
+							{...stylex.props(...grays[gray][bundle])}
 							style={{ 'color-scheme': scheme(mode) }}
 						>
 							<For each={brandIds}>
 								{(id) => (
 									<div
 										data-case={`${gray}/${id}/${mode}/split`}
-										{...stylex.attrs(...brands[id][bundle])}
+										{...stylex.props(...brands[id][bundle])}
 									>
 										<Probes />
 									</div>
@@ -111,7 +111,7 @@ export function PaletteOracleProbe() {
 					// subtree, and every gray alone inside another gray's. Each must
 					// resolve as it does at the root (FF's `brandDefault` included).
 					<div
-						{...stylex.attrs(
+						{...stylex.props(
 							...grays.neutral[bundle],
 							...brands.orange[bundle],
 						)}
@@ -121,7 +121,7 @@ export function PaletteOracleProbe() {
 							{(id) => (
 								<div
 									data-case={`neutral/${id}/${mode}/in-orange`}
-									{...stylex.attrs(...brands[id][bundle])}
+									{...stylex.props(...brands[id][bundle])}
 								>
 									<Probes />
 								</div>
@@ -129,14 +129,14 @@ export function PaletteOracleProbe() {
 						</For>
 					</div>,
 					<div
-						{...stylex.attrs(...grays.mauve[bundle], ...brands.violet[bundle])}
+						{...stylex.props(...grays.mauve[bundle], ...brands.violet[bundle])}
 						style={{ 'color-scheme': scheme(mode) }}
 					>
 						<For each={grayIds}>
 							{(gray) => (
 								<div
 									data-case={`${gray}/violet/${mode}/in-mauve`}
-									{...stylex.attrs(...grays[gray][bundle])}
+									{...stylex.props(...grays[gray][bundle])}
 								>
 									<Probes />
 								</div>
@@ -146,7 +146,7 @@ export function PaletteOracleProbe() {
 					// An app's own neutrals and brand scale (grayRoles, brandRoles).
 					<div
 						data-case={`app/app/${mode}`}
-						{...stylex.attrs(...appGray[bundle], celadosScale, brandRoles)}
+						{...stylex.props(...appGray[bundle], celadosScale, brandRoles)}
 						style={{ 'color-scheme': scheme(mode) }}
 					>
 						<Probes />

@@ -41,23 +41,23 @@ const sample = 'Give every component the same motion'
 
 export default function TypographyBalance() {
 	return (
-		<div {...stylex.attrs(s.pair)}>
-			<div {...stylex.attrs(s.specimen)}>
-				<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.pair)}>
+			<div {...stylex.props(s.specimen)}>
+				<div {...stylex.props(s.frame)}>
 					<p {...text({ role: 'title' }, s.sample, s.wrap)}>{sample}</p>
 				</div>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.caption)}>
 					<span aria-hidden="true">❌</span>{' '}
-					<code {...stylex.attrs(s.code)}>wrap</code> leaves a short last line
+					<code {...stylex.props(s.code)}>wrap</code> leaves a short last line
 				</span>
 			</div>
-			<div {...stylex.attrs(s.specimen)}>
-				<div {...stylex.attrs(s.frame)}>
+			<div {...stylex.props(s.specimen)}>
+				<div {...stylex.props(s.frame)}>
 					<p {...text({ role: 'title' }, s.sample, s.balance)}>{sample}</p>
 				</div>
 				<span {...text({ role: 'caption', tone: 'muted' }, s.caption)}>
 					<span aria-hidden="true">✅</span>{' '}
-					<code {...stylex.attrs(s.code)}>balance</code> evens the lines
+					<code {...stylex.props(s.code)}>balance</code> evens the lines
 				</span>
 			</div>
 		</div>

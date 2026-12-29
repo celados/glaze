@@ -12,7 +12,7 @@ export default function Controlled() {
 	const [title, setTitle] = createSignal('Draft')
 	const [editing, setEditing] = createSignal(false)
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<Button
 				label="Rename"
 				variant="secondary"

@@ -21,12 +21,12 @@ export function SystemThemeProbe() {
 				(['light', 'dark'] as const).flatMap((mode) => [
 					<div
 						data-probe={`${id}-${mode}-stock`}
-						{...stylex.attrs(...grays[gray][mode], ...brands.violet[mode])}
+						{...stylex.props(...grays[gray][mode], ...brands.violet[mode])}
 						style={{ 'color-scheme': mode }}
 					/>,
 					<div
 						data-probe={`${id}-${mode}-system`}
-						{...stylex.attrs(...grays[gray].system, ...brands.violet.system)}
+						{...stylex.props(...grays[gray].system, ...brands.violet.system)}
 						style={{ 'color-scheme': mode }}
 					/>,
 				]),

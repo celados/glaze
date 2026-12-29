@@ -52,9 +52,9 @@ export default function ScrollAreaHorizontal() {
 		<ScrollArea type="auto" styles={s.box}>
 			<ScrollAreaViewport role="region" aria-label="Months">
 				<ScrollAreaContent>
-					<div {...stylex.attrs(s.months)}>
+					<div {...stylex.props(s.months)}>
 						<For each={months}>
-							{(month) => <div {...stylex.attrs(s.month)}>{month}</div>}
+							{(month) => <div {...stylex.props(s.month)}>{month}</div>}
 						</For>
 					</div>
 				</ScrollAreaContent>

@@ -35,9 +35,9 @@ export default function DialogScrolling() {
 			<DialogContent initialFocus="content">
 				<DialogTitle>Terms of service</DialogTitle>
 				<For each={clauses}>
-					{(clause) => <p {...stylex.attrs(s.clause)}>{clause}</p>}
+					{(clause) => <p {...stylex.props(s.clause)}>{clause}</p>}
 				</For>
-				<div {...stylex.attrs(s.footer)}>
+				<div {...stylex.props(s.footer)}>
 					<DialogClose
 						render={(props) => (
 							<button {...props} {...button({ variant: 'ghost' })}>

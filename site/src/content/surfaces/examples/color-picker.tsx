@@ -17,7 +17,7 @@ const s = stylex.create({
 export default function SurfacesColorPicker() {
 	// Open the format menu: it lands one surface above the picker's panel.
 	return (
-		<div {...stylex.attrs(s.ground)}>
+		<div {...stylex.props(s.ground)}>
 			<ColorPicker aria-label="Fill" defaultValue="#6B97FF" />
 		</div>
 	)

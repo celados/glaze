@@ -51,7 +51,7 @@ const triggers: TriggerDefinition[] = [
 
 export default function TriggerMenuTriggers() {
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<TriggerMenu triggers={triggers}>
 				<Field>
 					<FieldLabel>Message</FieldLabel>

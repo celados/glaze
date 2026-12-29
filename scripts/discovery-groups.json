@@ -261,7 +261,7 @@
 		"modules": {
 			"motion": "Solid ref adapter for a framework-neutral DOM attachment.",
 			"icons": "The `Icon<Name>` glyphs Glaze's components draw; use them for app chrome next to Glaze.",
-			"stylex/compose": "Compose helpers: `withStyleX`, `chain`, `toSolid`, `isSlot`, to layer style functions on UI SDK parts.",
+			"stylex/compose": "Compose helpers: `withStyleX`, `chain`, `isSlot`, to layer style functions on UI SDK parts.",
 			"tokens/regions": "`region()`: a section on the page, on its brand's tint or solid color, with proven inks; popups and Cards return to the page."
 		}
 	}

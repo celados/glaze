@@ -5,7 +5,6 @@ import * as stylex from '@stylexjs/stylex'
 import type { StyleArg } from './compose'
 
 import { aspectRatioStyles as s } from '../styles/aspect-ratio.stylex'
-import { toSolid } from './compose'
 
 // `@celados/glaze/stylex/aspect-ratio`: a frame of a fixed ratio and the
 // layers inside it. The ratio change glides with `attachAspectRatioMotion`
@@ -92,7 +91,7 @@ export const aspectRatio = (
 	options: AspectRatioOptions,
 	...styles: AspectRatioStyle[]
 ) => ({
-	...toSolid(stylex.props(aspectRatioStyleList(options, styles))),
+	...stylex.props(aspectRatioStyleList(options, styles)),
 	[aspectRatioAttribute]: options.ratio,
 })
 
@@ -104,4 +103,4 @@ export const aspectRatio = (
 export const aspectRatioFill = (
 	options?: AspectRatioFillOptions,
 	...styles: AspectRatioStyle[]
-) => toSolid(stylex.props(aspectRatioFillStyleList(options, styles)))
+) => stylex.props(aspectRatioFillStyleList(options, styles))

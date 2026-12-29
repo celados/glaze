@@ -3,7 +3,6 @@ import * as stylex from '@stylexjs/stylex'
 import type { StyleArg } from './compose'
 
 import { chartStyles as s } from '../styles/chart.stylex'
-import { toSolid } from './compose'
 
 /**
  * The ordered StyleX styles of a chart root, for composing this look with
@@ -20,4 +19,4 @@ export function chartStyleList(): Record<'root', StyleArg[]> {
  * its own root.
  */
 export const chart = (...styles: StyleArg[]) =>
-	toSolid(stylex.props(...chartStyleList().root, ...styles))
+	stylex.props(...chartStyleList().root, ...styles)

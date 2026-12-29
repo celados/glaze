@@ -5,7 +5,7 @@ import '@celados/glaze/chart.css'
 
 export default function GaugeChartLinear() {
 	return (
-		<div {...stylex.attrs(s.stack)}>
+		<div {...stylex.props(s.stack)}>
 			<GaugeChart
 				orientation="linear"
 				value={72}

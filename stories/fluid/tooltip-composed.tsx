@@ -1,6 +1,5 @@
 import { KeyCaps } from '@celados/glaze/kbd'
 import { button } from '@celados/glaze/stylex/button'
-import { toSolid } from '@celados/glaze/stylex/compose'
 import { tooltipStyle, tooltipStyleList } from '@celados/glaze/stylex/tooltip'
 import * as stylex from '@stylexjs/stylex'
 import {
@@ -30,7 +29,7 @@ export function TooltipComposed() {
 	const look = tooltipStyle()
 	const parts = tooltipStyleList()
 	return (
-		<div {...toSolid(stylex.props(s.row))}>
+		<div {...stylex.props(s.row)}>
 			<Tooltip shortcut="mod+k">
 				<TooltipTrigger
 					render={(trigger) => (

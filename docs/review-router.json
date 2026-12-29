@@ -83,7 +83,7 @@
 				"docs/ui-sdk-migration/conventions.md",
 				"node_modules/@ui-sdk/solid/docs/styling-and-animation.md"
 			],
-			"check": "One module per component: `<name>(options?, ...styles)` or `<name>Style(options?)` returning one `(...styles) => { class, style }` per part, plus the exported style lists. Every function goes through `stylex.props` (never `stylex.attrs`), the app's styles last. The header comment states the structure the selectors assume (parts, data-slots, :has() relations) and matches them. No JSX, no UI SDK, no motion."
+			"check": "One module per component: `<name>(options?, ...styles)` or `<name>Style(options?)` returning one `(...styles) => { class, style }` per part, plus the exported style lists. Every function goes through `stylex.props`, the app's styles last. The header comment states the structure the selectors assume (parts, data-slots, :has() relations) and matches them. No JSX, no UI SDK, no motion."
 		},
 		{
 			"id": "styles-and-tokens",

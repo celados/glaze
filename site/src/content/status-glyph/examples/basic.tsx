@@ -27,8 +27,8 @@ export default function StatusGlyphBasic() {
 			{(status) => (
 				<StatusGlyph
 					status={status}
-					strokeClass={stylex.attrs(s.mark).class}
-					{...stylex.attrs(s.glyph, s[status])}
+					strokeClass={stylex.props(s.mark).class}
+					{...stylex.props(s.glyph, s[status])}
 				/>
 			)}
 		</For>

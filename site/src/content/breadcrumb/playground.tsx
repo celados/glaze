@@ -110,7 +110,7 @@ function BreadcrumbPlayground(props: {
 		props.report({ sibling: String(index) })
 	}
 	return (
-		<div {...stylex.attrs(s.frame)}>
+		<div {...stylex.props(s.frame)}>
 			<Show when={shape()} keyed>
 				{(_shape) => (
 					<Trail

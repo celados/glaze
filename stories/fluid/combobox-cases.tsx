@@ -165,7 +165,7 @@ export function ComboboxLong() {
 export function ComboboxMultiple() {
 	const [picked, setPicked] = createSignal<string[]>(['next', 'astro'])
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Combobox
 					multiple
@@ -193,7 +193,7 @@ export function ComboboxHideSelected(props: { defaultValue?: string[] }) {
 		props.defaultValue ?? ['next'],
 	)
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Combobox
 					multiple
@@ -226,7 +226,7 @@ export function ComboboxHideSelected(props: { defaultValue?: string[] }) {
 export function ComboboxHideSelectedGuarded() {
 	const [note, setNote] = createSignal('')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Combobox
 					multiple
@@ -267,7 +267,7 @@ export function ComboboxHideSelectedGuarded() {
 /** `variant`: framed at rest, or invisible until hovered or focused. */
 export function ComboboxVariants() {
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Combobox items={frameworks}>
 					<ComboboxInput aria-label="Bordered" placeholder="Bordered" />
@@ -297,7 +297,7 @@ export function ComboboxVariants() {
 /** Chips past the first line wrap under the clear button and the chevron. */
 export function ComboboxManyChips() {
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Combobox
 					multiple
@@ -317,7 +317,7 @@ export function ComboboxCreating() {
 	const [labels, setLabels] = createSignal(['Bug', 'Feature', 'Design'])
 	const [value, setValue] = createSignal<string[]>(['Bug'])
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Combobox<string, true>
 					multiple
@@ -375,7 +375,7 @@ export function ComboboxError() {
 /** `disabled` and `readOnly`: neither opens nor changes. */
 export function ComboboxLocked() {
 	return (
-		<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.stage)}>
 			<DemoColumn>
 				<Combobox items={frameworks} defaultValue="next" disabled>
 					<ComboboxInput aria-label="Disabled" />
@@ -409,8 +409,8 @@ export function ComboboxControlled() {
 	const [open, setOpen] = createSignal(false)
 	const [reason, setReason] = createSignal('none')
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.stage)}>
 				<DemoColumn>
 					<Combobox
 						items={frameworks}
@@ -458,8 +458,8 @@ export function ComboboxControllerCase() {
 	const combobox = createComboboxController()
 	const [value, setValue] = createSignal<string | null>(null)
 	return (
-		<div {...stylex.attrs(styles.column)}>
-			<div {...stylex.attrs(styles.stage)}>
+		<div {...stylex.props(styles.column)}>
+			<div {...stylex.props(styles.stage)}>
 				<DemoColumn>
 					<Combobox
 						items={frameworks}
@@ -519,7 +519,7 @@ export function ComboboxForm() {
 	const [sent, setSent] = createSignal('')
 	return (
 		<form
-			{...stylex.attrs(styles.form)}
+			{...stylex.props(styles.form)}
 			onSubmit={(event) => {
 				event.preventDefault()
 				setSent(
@@ -546,7 +546,7 @@ export function ComboboxForm() {
 					<ComboboxContent />
 				</Combobox>
 			</DemoColumn>
-			<div {...stylex.attrs(styles.stage)}>
+			<div {...stylex.props(styles.stage)}>
 				<button type="submit" {...secondary()}>
 					Submit
 				</button>
@@ -565,7 +565,7 @@ export function ComboboxForm() {
 export function ComboboxNative() {
 	const [keys, setKeys] = createSignal('')
 	return (
-		<div {...stylex.attrs(styles.column)}>
+		<div {...stylex.props(styles.column)}>
 			<DemoColumn>
 				<Combobox items={frameworks}>
 					<ComboboxInput

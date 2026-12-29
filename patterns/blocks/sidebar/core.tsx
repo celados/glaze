@@ -444,7 +444,7 @@ export function SidebarProvider(props: SidebarProviderProps) {
 		'style',
 		'children',
 	)
-	const attrs = () => stylex.attrs(s.provider, props.styles)
+	const attrs = () => stylex.props(s.provider, props.styles)
 	return (
 		<SidebarContext value={value}>
 			<div
@@ -843,7 +843,7 @@ export function SidebarShell(props: SidebarShellProps) {
 		setHydrated(true)
 	})
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			shellMarker,
 			s.shell,
 			view.clip ? s.shellClip : s.shellPeek,
@@ -859,7 +859,7 @@ export function SidebarShell(props: SidebarShellProps) {
 			props.styles,
 		)
 	const panelAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.panel,
 			props.side === 'left' ? s.panelLeft : s.panelRight,
 			props.variant === 'floating' && s.panelFloating,
@@ -867,7 +867,7 @@ export function SidebarShell(props: SidebarShellProps) {
 			view.icon && s.panelFill,
 		)
 	const bodyAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.body,
 			props.variant === 'floating' && s.bodyFloating,
 			props.variant === 'floating' &&
@@ -1013,18 +1013,18 @@ function PeekOverlay(props: {
 	)
 	onSettled(() => () => clearTimeout(unmount))
 	const stripAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			peekStripMarker,
 			s.peekStrip,
 			props.side === 'left' ? s.peekStripLeft : s.peekStripRight,
 		)
 	const lineAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.peekLine,
 			props.side === 'left' ? s.peekStripLeft : s.peekStripRight,
 		)
 	const cardAttrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.peekCard,
 			props.side === 'left'
 				? props.variant === 'floating'
@@ -1312,7 +1312,7 @@ export function SidebarRail(props: SidebarRailProps) {
 		},
 	}
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			railMarker,
 			s.rail,
 			sb.side === 'left' ? s.railLeft : s.railRight,
@@ -1320,7 +1320,7 @@ export function SidebarRail(props: SidebarRailProps) {
 				(sb.side === 'left' ? s.railFloatingLeft : s.railFloatingRight),
 		)
 	const lineClass = () =>
-		stylex.attrs(
+		stylex.props(
 			s.railLine,
 			props.tooltipOpen && s.railLineOn,
 			sb.side === 'left' ? s.railLineLeft : s.railLineRight,
@@ -1339,13 +1339,13 @@ export function SidebarRail(props: SidebarRailProps) {
 			content={
 				// The flex column escapes the tooltip surface's text-box trim, so BOTH
 				// lines re-apply it and the gap alone carries the line rhythm.
-				<span {...stylex.attrs(s.tipColumn)}>
-					<span {...stylex.attrs(s.trim)}>
-						<span {...stylex.attrs(s.semibold)}>Drag</span> to resize
+				<span {...stylex.props(s.tipColumn)}>
+					<span {...stylex.props(s.trim)}>
+						<span {...stylex.props(s.semibold)}>Drag</span> to resize
 					</span>
-					<span {...stylex.attrs(s.tipRow)}>
-						<span {...stylex.attrs(s.trim)}>
-							<span {...stylex.attrs(s.semibold)}>Click</span> to{' '}
+					<span {...stylex.props(s.tipRow)}>
+						<span {...stylex.props(s.trim)}>
+							<span {...stylex.props(s.semibold)}>Click</span> to{' '}
 							{sb.open ? 'collapse' : 'expand'}
 						</span>
 						<TooltipShortcut shortcut={key()} {...tooltipStyle().shortcut()} />
@@ -1404,7 +1404,7 @@ export function SidebarInset(props: SidebarInsetProps) {
 	// The inset card is a desktop frame: below the drawer breakpoint (where the
 	// shell hides) the inset is the plain full-bleed main (#340).
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			s.inset,
 			sb && insetCard[sb.mobileBreakpoint],
 			sb && !insetCard[sb.mobileBreakpoint] && sb.isMobile && s.insetPlain,
@@ -1431,7 +1431,7 @@ export type SidebarInputProps = JSX.InputHTMLAttributes<HTMLInputElement> & {
 export function SidebarInput(props: SidebarInputProps) {
 	const rail = useIconRail()
 	const attrs = () =>
-		stylex.attrs(s.input, rail.collapsed && s.railHidden, props.styles)
+		stylex.props(s.input, rail.collapsed && s.railHidden, props.styles)
 	return (
 		<input
 			data-sidebar="input"
@@ -1453,7 +1453,7 @@ export type SidebarSectionProps = Omit<
 
 export function SidebarHeader(props: SidebarSectionProps) {
 	const native = omit(props, 'class', 'styles', 'children')
-	const attrs = () => stylex.attrs(s.header, props.styles)
+	const attrs = () => stylex.props(s.header, props.styles)
 	return (
 		<div
 			{...native}
@@ -1468,7 +1468,7 @@ export function SidebarHeader(props: SidebarSectionProps) {
 
 export function SidebarFooter(props: SidebarSectionProps) {
 	const native = omit(props, 'class', 'styles', 'children')
-	const attrs = () => stylex.attrs(s.footer, props.styles)
+	const attrs = () => stylex.props(s.footer, props.styles)
 	return (
 		<div
 			{...native}
@@ -1483,7 +1483,7 @@ export function SidebarFooter(props: SidebarSectionProps) {
 
 export function SidebarSeparator(props: SidebarSectionProps) {
 	const native = omit(props, 'class', 'styles', 'children')
-	const attrs = () => stylex.attrs(s.separator, props.styles)
+	const attrs = () => stylex.props(s.separator, props.styles)
 	return (
 		<div
 			{...native}
@@ -1572,7 +1572,7 @@ export function SidebarGroup(props: SidebarGroupProps) {
 		},
 		shown,
 	}
-	const attrs = () => stylex.attrs(s.group, props.styles)
+	const attrs = () => stylex.props(s.group, props.styles)
 	// A collapsible group is UI SDK's Collapsible: its label is the trigger
 	// (aria-expanded, aria-controls) and its content the panel, which animates
 	// its measured height and unmounts while closed.
@@ -1616,9 +1616,9 @@ export function SidebarGroupHeader(props: SidebarSectionProps) {
 	return (
 		<div
 			{...native}
-			{...stylex.attrs(headerMarker, s.headerRow, props.styles)}
+			{...stylex.props(headerMarker, s.headerRow, props.styles)}
 			class={joinClass(
-				stylex.attrs(headerMarker, s.headerRow, props.styles).class,
+				stylex.props(headerMarker, s.headerRow, props.styles).class,
 				props.class,
 			)}
 		>
@@ -1636,9 +1636,9 @@ export function SidebarGroupLabel(props: SidebarGroupLabelProps) {
 	const rail = useIconRail()
 	const native = omit(props, 'class', 'styles', 'children')
 	const plain = () =>
-		stylex.attrs(s.label, rail.collapsed && s.railHidden, props.styles)
+		stylex.props(s.label, rail.collapsed && s.railHidden, props.styles)
 	const toggle = () =>
-		stylex.attrs(
+		stylex.props(
 			s.label,
 			s.labelToggle,
 			rail.collapsed && s.railHidden,
@@ -1679,7 +1679,7 @@ export function SidebarGroupLabel(props: SidebarGroupLabelProps) {
 					    open action popup) reveals it. Collapsed keeps it visible as the
 					    reopen cue. */}
 					<span
-						{...stylex.attrs(
+						{...stylex.props(
 							s.chevronBox,
 							g().open() ? s.chevronReveal : s.chevronShown,
 						)}
@@ -1710,8 +1710,8 @@ function ChevronTurn(props: { open: boolean }) {
 		{ defer: true },
 	)
 	return (
-		<span ref={attach} {...stylex.attrs(s.chevronTurn)}>
-			<IconChevronRight strokeWidth={1.5} {...stylex.attrs(s.chevronIcon)} />
+		<span ref={attach} {...stylex.props(s.chevronTurn)}>
+			<IconChevronRight strokeWidth={1.5} {...stylex.props(s.chevronIcon)} />
 		</span>
 	)
 }
@@ -1748,7 +1748,7 @@ export function SidebarGroupAction(props: SidebarGroupActionProps) {
 		return group?.registerAction()
 	})
 	const attrs = () =>
-		stylex.attrs(
+		stylex.props(
 			groupActionMarker,
 			s.groupAction,
 			inCluster ? s.groupActionCluster : s.groupActionAbsolute,
@@ -1767,7 +1767,7 @@ export function SidebarGroupAction(props: SidebarGroupActionProps) {
 			class={joinClass(attrs().class, props.class)}
 		>
 			<Show when={props.icon} fallback={props.children}>
-				<Icon strokeWidth={1.5} {...stylex.attrs(s.actionIcon)} />
+				<Icon strokeWidth={1.5} {...stylex.props(s.actionIcon)} />
 			</Show>
 		</button>
 	)
@@ -1782,7 +1782,7 @@ export function SidebarGroupActions(props: SidebarSectionProps) {
 	const rail = useIconRail()
 	const native = omit(props, 'class', 'styles', 'children')
 	const attrs = () =>
-		stylex.attrs(s.groupActions, rail.collapsed && s.railHidden, props.styles)
+		stylex.props(s.groupActions, rail.collapsed && s.railHidden, props.styles)
 	return (
 		<div
 			{...native}
@@ -1802,7 +1802,7 @@ export function SidebarGroupActions(props: SidebarSectionProps) {
 export function SidebarGroupContent(props: SidebarSectionProps) {
 	const context = useContext(GroupContext)
 	const native = omit(props, 'class', 'styles', 'children')
-	const attrs = () => stylex.attrs(s.groupContent, props.styles)
+	const attrs = () => stylex.props(s.groupContent, props.styles)
 	const block = () => (
 		<div
 			{...native}
@@ -1815,7 +1815,7 @@ export function SidebarGroupContent(props: SidebarSectionProps) {
 	)
 	return (
 		<Show when={context?.collapsible} fallback={block()}>
-			<CollapsiblePanel {...stylex.attrs(s.groupPanel)}>
+			<CollapsiblePanel {...stylex.props(s.groupPanel)}>
 				{block()}
 			</CollapsiblePanel>
 		</Show>

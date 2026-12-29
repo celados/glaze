@@ -332,7 +332,7 @@ export function FooterCalloutStack(props: {
 
 	return (
 		<div
-			{...stylex.attrs(s.pile, s.pileHeight)}
+			{...stylex.props(s.pile, s.pileHeight)}
 			style={`height:${expanded() ? expandedHeight() : collapsedHeight()}px`}
 			onPointerEnter={() => setHovered(true)}
 			onPointerLeave={() => setHovered(false)}
@@ -360,7 +360,7 @@ export function FooterCalloutStack(props: {
 								wrappers.set(card.id, node)
 								if (untrack(index) === 0) setFront(node)
 							}}
-							{...stylex.attrs(s.layer)}
+							{...stylex.props(s.layer)}
 							style={`z-index:${100 - index()};transform:${transform()};opacity:${opacity()}`}
 						>
 							<CalloutCard

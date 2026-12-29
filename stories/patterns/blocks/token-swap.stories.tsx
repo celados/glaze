@@ -11,7 +11,7 @@ const s = stylex.create({
 
 function SwapPreview() {
 	return (
-		<div {...stylex.attrs(s.schedulerStage)}>
+		<div {...stylex.props(s.schedulerStage)}>
 			<MultiChainSwap />
 		</div>
 	)

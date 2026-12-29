@@ -21,7 +21,7 @@ const s = stylex.create({
 
 export default function AccordionStandalone() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Accordion defaultValue={['item-1']}>
 				<AccordionItem value="item-1">
 					<AccordionHeader>

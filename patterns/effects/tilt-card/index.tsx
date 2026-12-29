@@ -10,10 +10,10 @@ export function TiltCard(props: { children: Element; preview?: boolean }) {
 		<div
 			data-testid="tilt-card"
 			ref={motion(attachTilt)}
-			{...stylex.attrs(tiltStyles.root, props.preview && tiltStyles.preview)}
+			{...stylex.props(tiltStyles.root, props.preview && tiltStyles.preview)}
 		>
 			{props.children}
-			<div data-glare aria-hidden="true" {...stylex.attrs(tiltStyles.glare)} />
+			<div data-glare aria-hidden="true" {...stylex.props(tiltStyles.glare)} />
 		</div>
 	)
 }

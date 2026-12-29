@@ -213,7 +213,7 @@ function StreamingDescription(props: {
 		props.done || !props.active ? props.text : props.text.slice(0, count())
 	return (
 		<Show when={shown()}>
-			<span {...stylex.attrs(s.streamed)}>{shown()}</span>
+			<span {...stylex.props(s.streamed)}>{shown()}</span>
 		</Show>
 	)
 }

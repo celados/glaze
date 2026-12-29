@@ -29,7 +29,7 @@ const components = [
 
 export default function AutocompleteBasic() {
 	return (
-		<div {...stylex.attrs(s.column)}>
+		<div {...stylex.props(s.column)}>
 			<Autocomplete items={components} defaultValue="Ta">
 				<AutocompleteInput
 					placeholder="Find a component…"

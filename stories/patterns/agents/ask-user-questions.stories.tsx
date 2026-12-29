@@ -56,7 +56,7 @@ const s = stylex.create({
 
 function Frame(props: { children: JSX.Element }) {
 	return (
-		<div data-testid="ask-user-questions" {...stylex.attrs(s.frame)}>
+		<div data-testid="ask-user-questions" {...stylex.props(s.frame)}>
 			{props.children}
 		</div>
 	)
@@ -174,7 +174,7 @@ export const LateParent = previewStory(() => {
 				answers={answers()}
 				onAnswersChange={(next) => setQueue((queued) => [...queued, next])}
 			/>
-			<div {...stylex.attrs(s.echo)}>
+			<div {...stylex.props(s.echo)}>
 				<Button
 					onClick={deliver}
 					disabled={queue().length === 0}
@@ -200,7 +200,7 @@ export const ApprovalDecision = previewStory(() => {
 		<Frame>
 			<Show
 				when={verdict() === null}
-				fallback={<p {...stylex.attrs(s.verdict)}>{verdict()}</p>}
+				fallback={<p {...stylex.props(s.verdict)}>{verdict()}</p>}
 			>
 				<AskUserQuestions
 					questions={[

@@ -73,10 +73,10 @@ export default function QueuedStackBasic() {
 	const remove = (item: QueuedMessage) =>
 		setQueue((list) => list.filter((entry) => entry.id !== item.id))
 	return (
-		<div {...stylex.attrs(s.page)}>
+		<div {...stylex.props(s.page)}>
 			{/* The collapsed pile floats over the transcript's tail; keep it clear. */}
 			<div
-				{...stylex.attrs(
+				{...stylex.props(
 					s.transcript,
 					s.gutter(
 						queue().length
@@ -93,7 +93,7 @@ export default function QueuedStackBasic() {
 					)}
 				</For>
 			</div>
-			<div {...stylex.attrs(s.dock)}>
+			<div {...stylex.props(s.dock)}>
 				<QueuedStack
 					queue={queue()}
 					onQueueChange={setQueue}

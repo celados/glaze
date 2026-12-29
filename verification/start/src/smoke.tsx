@@ -12,7 +12,7 @@ import { shell } from './shell.styles'
 export function Smoke() {
 	const [saves, setSaves] = createSignal(0)
 	return (
-		<section data-testid="smoke" {...stylex.attrs(shell.row)}>
+		<section data-testid="smoke" {...stylex.props(shell.row)}>
 			<button
 				type="button"
 				data-testid="button"

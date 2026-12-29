@@ -212,13 +212,13 @@ export default function TenThousand() {
 	}
 
 	return (
-		<div {...stylex.attrs(s.lib)}>
-			<header {...stylex.attrs(s.head)}>
-				<div {...stylex.attrs(text.stack, s.headStack)}>
-					<span {...stylex.attrs(s.count)}>
-						10,000 <span {...stylex.attrs(s.unit)}>tracks</span>
+		<div {...stylex.props(s.lib)}>
+			<header {...stylex.props(s.head)}>
+				<div {...stylex.props(text.stack, s.headStack)}>
+					<span {...stylex.props(s.count)}>
+						10,000 <span {...stylex.props(s.unit)}>tracks</span>
 					</span>
-					<span {...stylex.attrs(text.mono)} aria-live="polite">
+					<span {...stylex.props(text.mono)} aria-live="polite">
 						{rows().length} rows in the DOM
 					</span>
 				</div>
@@ -246,7 +246,7 @@ export default function TenThousand() {
 						<div
 							role="list"
 							aria-label="Tracks"
-							{...stylex.attrs(s.box)}
+							{...stylex.props(s.box)}
 							style={{ height: `${size()}px` }}
 						>
 							<For each={rows()} keyed={(row) => row.key}>
@@ -258,26 +258,26 @@ export default function TenThousand() {
 											aria-setsize={LIBRARY_SIZE}
 											aria-posinset={row().index + 1}
 											data-jumped={jumped() === row().index ? '' : undefined}
-											{...stylex.attrs(s.row)}
+											{...stylex.props(s.row)}
 											style={{
 												transform: `translateY(${row().start}px)`,
 												height: `${row().size}px`,
 											}}
 										>
 											<Cover hue={track().hue} size={34} />
-											<span {...stylex.attrs(text.stack)}>
-												<span {...stylex.attrs(text.title)}>
+											<span {...stylex.props(text.stack)}>
+												<span {...stylex.props(text.title)}>
 													{track().title}
 												</span>
-												<span {...stylex.attrs(text.sub)}>
+												<span {...stylex.props(text.sub)}>
 													{track().artist}
 												</span>
 											</span>
-											<span {...stylex.attrs(text.stack, s.meta)}>
-												<span {...stylex.attrs(text.mono)}>
+											<span {...stylex.props(text.stack, s.meta)}>
+												<span {...stylex.props(text.mono)}>
 													{clock(track().secs)}
 												</span>
-												<span {...stylex.attrs(text.mono)}>
+												<span {...stylex.props(text.mono)}>
 													#{(row().index + 1).toLocaleString('en-US')}
 												</span>
 											</span>
@@ -288,7 +288,7 @@ export default function TenThousand() {
 						</div>
 					</ScrollAreaContent>
 				</ScrollAreaViewport>
-				<div {...stylex.attrs(s.fade)} />
+				<div {...stylex.props(s.fade)} />
 				<ScrollAreaScrollbar orientation="vertical" />
 			</ScrollArea>
 		</div>

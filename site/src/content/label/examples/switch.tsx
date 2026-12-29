@@ -9,8 +9,8 @@ const s = stylex.create({
 
 export default function LabelSwitch() {
 	return (
-		<div {...stylex.attrs(s.column)}>
-			<div {...stylex.attrs(s.row)}>
+		<div {...stylex.props(s.column)}>
+			<div {...stylex.props(s.row)}>
 				<Switch id="label-updates" />
 				<Label for="label-updates">Email me product updates</Label>
 			</div>

@@ -104,18 +104,18 @@ function GitHubButton() {
 export function Credit(props: { inset?: boolean; styles?: StyleXStyles }) {
 	return (
 		<div
-			{...stylex.attrs(
+			{...stylex.props(
 				s.credit,
 				(props.inset ?? true) && s.inset,
 				props.styles,
 			)}
 		>
-			<p {...stylex.attrs(s.label)}>
+			<p {...stylex.props(s.label)}>
 				Design:{' '}
 				<a
 					href="https://www.fluidfunctionalism.com"
 					rel="external"
-					{...stylex.attrs(s.creditLink)}
+					{...stylex.props(s.creditLink)}
 				>
 					Fluid Functionalism
 				</a>
@@ -138,13 +138,13 @@ export function Credit(props: { inset?: boolean; styles?: StyleXStyles }) {
 export function SettingsPanel() {
 	return (
 		<section aria-labelledby="settings-title">
-			<div {...stylex.attrs(s.head)}>
-				<h2 id="settings-title" {...stylex.attrs(s.headTitle)}>
+			<div {...stylex.props(s.head)}>
+				<h2 id="settings-title" {...stylex.props(s.headTitle)}>
 					Make them yours
 				</h2>
 				<GitHubButton />
 			</div>
-			<div aria-hidden="true" {...stylex.attrs(s.hairline)} />
+			<div aria-hidden="true" {...stylex.props(s.hairline)} />
 			<SettingsSentence styles={s.panelSentence} />
 		</section>
 	)
@@ -159,10 +159,10 @@ export function MobileSettings(props: { styles?: StyleXStyles }) {
 	return (
 		<section
 			aria-labelledby="mobile-settings-title"
-			{...stylex.attrs(s.mobile, props.styles)}
+			{...stylex.props(s.mobile, props.styles)}
 		>
-			<div {...stylex.attrs(s.mobileHead)}>
-				<h2 id="mobile-settings-title" {...stylex.attrs(s.mobileTitle)}>
+			<div {...stylex.props(s.mobileHead)}>
+				<h2 id="mobile-settings-title" {...stylex.props(s.mobileTitle)}>
 					Make them yours
 				</h2>
 				<GitHubButton />
