@@ -1,0 +1,152 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/toggle",
+		"docs": "components/toggle.md",
+		"seam": "src/primitives/toggle.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the button, aria-pressed, the group's tab stop) is asserted on the real server render in tests/ssr/hydration/components/toggle.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": [
+		{
+			"factory": "createToggleController",
+			"type": "ToggleController"
+		},
+		{
+			"factory": "createToggleGroupController",
+			"type": "ToggleGroupController",
+			"instantiations": [["'bold' | 'italic'"]]
+		}
+	],
+	"exports": {
+		"Toggle": {
+			"props": "Toggle",
+			"propsType": "ToggleProps",
+			"own": [
+				"variant",
+				"label",
+				"icon",
+				"mirror",
+				"size",
+				"color",
+				"highContrast",
+				"styles"
+			],
+			"withheld": {
+				"children": "the toggle's structure is Glaze's (glyph and label through `icon` and `label`); free-form content uses @ui-sdk/solid/toggle directly"
+			}
+		},
+		"ToggleGroup": {
+			"props": "ToggleGroup",
+			"propsType": "ToggleGroupProps",
+			"own": ["variant", "size", "color", "highContrast", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["string"], ["'bold' | 'italic' | 'underline'"]],
+				"calls": [
+					{
+						"name": "no inference source",
+						"props": "{ 'aria-label': 'Formatting' }"
+					},
+					{
+						"name": "value infers T and types onValueChange",
+						"props": "{ value: ['a'] as ('a' | 'b')[], onValueChange: (next) => exactly<('a' | 'b')[]>()(next) }"
+					}
+				]
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Toggle.Root",
+			"to": "Toggle",
+			"kind": "renamed",
+			"note": "the content comes through `label` and `icon`"
+		},
+		{
+			"from": "Toggle.Indicator",
+			"to": null,
+			"kind": "dropped",
+			"note": "style the pressed state on `data-pressed`"
+		},
+		{
+			"from": "ToggleGroup.Root",
+			"to": "ToggleGroup",
+			"kind": "renamed"
+		},
+		{
+			"from": "ToggleGroup.Item",
+			"to": "Toggle with value",
+			"kind": "reshaped",
+			"note": "a group's items are Toggles with a `value`"
+		},
+		{
+			"from": "ToggleGroupRootProvider",
+			"to": "ToggleGroup with controller={createToggleGroupController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{ "from": "pressed", "to": "pressed", "kind": "same" },
+		{ "from": "defaultPressed", "to": "defaultPressed", "kind": "same" },
+		{ "from": "disabled", "to": "disabled", "kind": "same" },
+		{
+			"from": "value (ToggleGroup)",
+			"to": "value",
+			"kind": "same",
+			"note": "always an array, single or multiple"
+		},
+		{
+			"from": "deselectable",
+			"to": "deselectable",
+			"kind": "same"
+		},
+		{
+			"from": "rovingFocus",
+			"to": null,
+			"kind": "dropped",
+			"note": "a group always has one tab stop"
+		},
+		{ "from": "loopFocus", "to": "loop", "kind": "renamed" },
+		{ "from": null, "to": "controller", "kind": "new" },
+		{ "from": null, "to": "render", "kind": "new" },
+		{ "from": null, "to": "focusableWhenDisabled", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onPressedChange(pressed)",
+			"to": "onPressedChange(pressed, details)",
+			"note": "the new state comes first, unchanged"
+		},
+		{
+			"from": "onValueChange(details: { value })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"toggle\"][data-part=\"root\"]",
+			"to": "[data-slot=\"toggle\"]"
+		},
+		{
+			"from": "[data-scope=\"toggle-group\"][data-part=\"root\"]",
+			"to": "[data-slot=\"toggle-group\"]"
+		},
+		{
+			"from": "[data-state=\"on\"]",
+			"to": "[data-pressed]"
+		},
+		{
+			"from": "[data-disabled]",
+			"to": "[data-disabled]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useToggleGroup(props) + ToggleGroupRootProvider value",
+			"to": "createToggleGroupController() passed as controller; mirror state through value / onValueChange"
+		}
+	]
+}

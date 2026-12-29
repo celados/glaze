@@ -1,0 +1,92 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/tree",
+		"docs": "components/tree.md",
+		"seam": "src/primitives/tree.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/tree.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createTreeController",
+		"type": "TreeController"
+	},
+	"exports": {
+		"Tree": {
+			"props": "Tree",
+			"propsType": "TreeProps",
+			"own": ["size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["'single'"], ["'multiple'"]],
+				"calls": [
+					{
+						"name": "no inference source: Mode takes its default",
+						"props": "{ onValueChange: (value) => exactly<string | null>()(value) }"
+					},
+					{
+						"name": "mode multiple switches the value to string[]",
+						"props": "{ mode: 'multiple', onValueChange: (value) => exactly<string[]>()(value) }"
+					}
+				]
+			}
+		},
+		"TreeItem": {
+			"props": "TreeItem",
+			"propsType": "TreeItemProps",
+			"own": ["icon", "styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "TreeView (Ark: tree collection, branch, branch control, item)",
+			"to": "Tree items={…} (Glaze rows) or Tree > TreeItem label=… > TreeItem…",
+			"kind": "reshaped",
+			"note": "nested TreeItems are a branch's children; Glaze puts them in a TreeGroup"
+		}
+	],
+	"props": [
+		{
+			"from": "collection",
+			"to": "items | paths",
+			"kind": "reshaped"
+		},
+		{
+			"from": "selectionMode=\"multiple\"",
+			"to": "mode=\"multiple\"",
+			"kind": "renamed"
+		},
+		{
+			"from": "expandedValue | defaultExpandedValue",
+			"to": "expanded | defaultExpanded",
+			"kind": "renamed"
+		},
+		{
+			"from": "selectedValue | defaultSelectedValue",
+			"to": "value | defaultValue",
+			"kind": "renamed"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onExpandedChange(details)",
+			"to": "onExpandedChange(expanded, details)",
+			"rewrite": "(details) => f(details.expandedValue) → (expanded) => f(expanded)"
+		},
+		{
+			"from": "onSelectionChange(details)",
+			"to": "onValueChange(value, details)",
+			"kind": "renamed"
+		}
+	],
+	"attributes": [],
+	"hooks": [
+		{
+			"from": "useTreeView()",
+			"to": "createTreeController()",
+			"kind": "reshaped"
+		}
+	]
+}

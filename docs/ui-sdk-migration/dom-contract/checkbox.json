@@ -1,0 +1,89 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/checkbox.tsx",
+	"uiSdk": {
+		"page": "checkbox",
+		"entry": "@ui-sdk/solid/checkbox"
+	},
+	"files": ["tests/shape-sharp.spec.ts", "tests/storybook/fluid-group.spec.ts"],
+	"composes": ["field"],
+	"parts": {
+		"Checkbox": {
+			"element": "`<button type=\"button\">`, the square",
+			"aria": "`role=\"checkbox\"`, `aria-checked` (`true`, `false`, `mixed`), `aria-readonly`, `aria-disabled` + `disabled`, `aria-invalid` (in a Field), `aria-controls` on a `parent`"
+		},
+		"CheckboxIndicator": {
+			"element": "`<span>` inside the square, mounted while checked or mixed"
+		},
+		"CheckboxGroup": {
+			"element": "`<div role=\"group\">`"
+		}
+	},
+	"observed": [
+		{
+			"part": "form input",
+			"element": "`<input type=\"checkbox\">`, after the checkbox",
+			"slot": "checkbox-input",
+			"attributes": {},
+			"native": "`checked`, `name`, `value`, `required`, `form`",
+			"aria": "`aria-hidden=\"true\"`, `tabindex=\"-1\"`",
+			"note": "Not in UI SDK's docs table; rendered by 0.1.0-beta.1. Tests may read it, never click or focus it."
+		},
+		{
+			"part": "group form input",
+			"element": "`<input type=\"checkbox\">`, after the group",
+			"slot": "checkbox-group-input",
+			"attributes": {},
+			"native": "`required`, `form`",
+			"aria": "`aria-hidden=\"true\"`, `tabindex=\"-1\"`",
+			"note": "Not in UI SDK's docs table; rendered by 0.1.0-beta.1 for the group's validity. Tests never click or focus it."
+		}
+	],
+	"glaze": [
+		{
+			"part": "row",
+			"element": "`<label>` around the checkbox and its text",
+			"slot": null,
+			"attributes": {},
+			"aria": "names the checkbox (its text is the accessible name)",
+			"note": "No attribute: styles read the checkbox through `:has(> [data-slot=\"checkbox\"]\u2026)`."
+		},
+		{
+			"part": "group row",
+			"element": "`CheckboxItem`'s `<label>`",
+			"slot": null,
+			"attributes": {
+				"data-fluid-hover-index": "The row's `index`: the group's fluid layers (src/motion/fluid/group.ts) find their rows by it."
+			}
+		},
+		{
+			"part": "group layers",
+			"element": "`CheckboxGroup`'s painted layers (`src/motion/fluid/group.ts`)",
+			"slot": null,
+			"attributes": {
+				"data-fluid-layer": "On every layer the group paints (selected backgrounds, highlight, ring); gone when the group unmounts.",
+				"data-fluid-selection": "A checked rows' background; contiguous checked rows share one.",
+				"data-fluid-exiting": "A selection background on its way out (a split or an uncheck).",
+				"data-fluid-ring": "The keyboard ring, on the row with keyboard focus; never after a pointer press.",
+				"data-fluid-hover-active": "On the row the group's pointer or keyboard lights."
+			},
+			"note": "Glaze's fluid list motion, shared with the Ark RadioGroup (not rebuilt)."
+		},
+		{
+			"part": "marks",
+			"element": "two `<svg>` in the indicator",
+			"slot": null,
+			"attributes": {
+				"data-mark": "`check` or `indeterminate`: which mark the svg draws. The indicator's `data-indeterminate` decides which is drawn."
+			}
+		},
+		{
+			"part": "label text",
+			"element": "`<span>` after the checkbox",
+			"slot": null,
+			"attributes": {},
+			"note": "Styled through `[data-checked] ~` / `[data-indeterminate] ~` on the checkbox."
+		}
+	],
+	"selectors": "`:hover`, `:active` and `:focus-visible` on the row and the checkbox, `@media (forced-colors: active)`, `@media (hover: hover) and (pointer: fine)`, an ancestor `[dir=\"rtl\"]`, Field's `data-orientation`, parts and disabled field (through Field's `choiceControlStyles.dim`) for the square beside a field's text and in Field's choice card."
+}

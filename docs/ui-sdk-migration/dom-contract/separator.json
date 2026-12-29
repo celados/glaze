@@ -1,0 +1,23 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/separator.tsx",
+	"uiSdk": {
+		"page": "separator",
+		"entry": "@ui-sdk/solid/separator"
+	},
+	"parts": {
+		"Separator": {
+			"element": "`<div>` (or an `<hr>` through `render`)",
+			"aria": "`role=\"separator\"` with `aria-orientation`, or `role=\"none\"` without it when `decorative`"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "label",
+			"element": "a `<span>` inside the separator with `label`: the text between the two rules (the separator's `::before` and `::after`)",
+			"slot": null,
+			"attributes": {}
+		}
+	]
+}

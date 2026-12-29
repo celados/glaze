@@ -1,0 +1,176 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/date-input",
+		"docs": "components/date-input.md",
+		"seam": "src/primitives/date-input.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the group, the segments, the form value) is asserted on the real server render in tests/ssr/hydration/components/date-input.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createDateInputController",
+		"type": "DateInputController"
+	},
+	"exports": {
+		"DateInput": {
+			"props": "DateInput",
+			"propsType": "DateInputProps",
+			"own": ["size", "variant", "styles"],
+			"withheld": {
+				"children": "Glaze renders the segments (and a Field's success tick); segments of your own use @ui-sdk/solid/date-input directly"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "DateInput.Root",
+			"to": "DateInput",
+			"kind": "renamed"
+		},
+		{
+			"from": "DateInput.Control",
+			"to": null,
+			"kind": "dropped",
+			"note": "the root is the box"
+		},
+		{
+			"from": "DateInput.Segment",
+			"to": null,
+			"kind": "dropped",
+			"note": "Glaze renders UI SDK's DateInputSegment per segment"
+		},
+		{
+			"from": "DateInput.Label",
+			"to": "FieldLabel",
+			"kind": "reshaped",
+			"note": "put the input in a Field, or `aria-label`"
+		},
+		{
+			"from": "DateInput.HiddenInput",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK renders the form input"
+		},
+		{
+			"from": "DateInputRootProvider",
+			"to": "DateInput with controller={createDateInputController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "value (DateValue)",
+			"to": "value (ISO string | null)",
+			"kind": "reshaped",
+			"note": "ISO strings, no date library"
+		},
+		{
+			"from": "defaultValue",
+			"to": "defaultValue",
+			"kind": "reshaped",
+			"note": "ISO strings"
+		},
+		{
+			"from": "granularity",
+			"to": "granularity",
+			"kind": "same"
+		},
+		{
+			"from": "hourCycle",
+			"to": "hourCycle",
+			"kind": "same"
+		},
+		{
+			"from": "min",
+			"to": "min",
+			"kind": "reshaped",
+			"note": "an ISO string"
+		},
+		{
+			"from": "max",
+			"to": "max",
+			"kind": "reshaped",
+			"note": "an ISO string"
+		},
+		{
+			"from": "isDateUnavailable",
+			"to": "unavailable",
+			"kind": "reshaped",
+			"note": "date matchers as data, or a function"
+		},
+		{
+			"from": "selectionMode=\"range\"",
+			"to": null,
+			"kind": "dropped",
+			"note": "two DateInputs, or a DatePicker with mode=\"range\""
+		},
+		{
+			"from": "locale",
+			"to": "locale",
+			"kind": "same"
+		},
+		{
+			"from": "invalid",
+			"to": null,
+			"kind": "dropped",
+			"note": "Field `invalid`; out of range is UI SDK's own `data-invalid`"
+		},
+		{
+			"from": "disabled",
+			"to": "disabled",
+			"kind": "same"
+		},
+		{
+			"from": "readOnly",
+			"to": "readOnly",
+			"kind": "same"
+		},
+		{
+			"from": "required",
+			"to": "required",
+			"kind": "same"
+		},
+		{
+			"from": "name",
+			"to": "name",
+			"kind": "same"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value, valueAsString })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.valueAsString[0]) → (value) => f(value)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"date-input\"][data-part=\"root\"]",
+			"to": "[data-slot=\"date-input\"]"
+		},
+		{
+			"from": "[data-scope=\"date-input\"][data-part=\"segment\"]",
+			"to": "[data-slot=\"date-input-segment\"]"
+		},
+		{
+			"from": "[data-type]",
+			"to": "[data-type]"
+		},
+		{
+			"from": "[data-placeholder-shown]",
+			"to": "[data-empty]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useDateInput(props) + DateInputRootProvider value",
+			"to": "createDateInputController() passed as controller; mirror state through value / onValueChange"
+		}
+	]
+}

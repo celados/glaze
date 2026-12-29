@@ -1,0 +1,109 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/trigger-menu.tsx",
+	"uiSdk": {
+		"page": "trigger-menu",
+		"entry": "@ui-sdk/solid/trigger-menu"
+	},
+	"files": ["src/styles/popup.stylex.ts"],
+	"composes": ["menu", "scroll-area", "field", "popover"],
+	"parts": {
+		"TriggerMenuInput": {
+			"element": "`<textarea>` (an `<input>` through `render`), usually a Glaze `FieldControl`'s",
+			"aria": "a textarea stays a textbox with `aria-controls` while open and `aria-activedescendant` after an arrow key; an input is a `combobox` with `aria-expanded`"
+		},
+		"TriggerMenuContent": {
+			"element": "`<div popover=\"manual\">` in the top layer, rendered in place, placed at the caret by UI SDK",
+			"aria": "`role=\"presentation\"`; the listbox is `TriggerMenuList`"
+		},
+		"TriggerMenuItem": {
+			"element": "`<div>`",
+			"aria": "`role=\"option\"`, `aria-selected` on the highlighted row after an arrow key, `aria-disabled`, `aria-describedby` (Glaze's description)"
+		},
+		"TriggerMenuItemIcon": {
+			"element": "`<span>`",
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		"TriggerMenuEmpty": {
+			"element": "`<div>`"
+		}
+	},
+	"observed": [
+		{
+			"part": "TriggerMenuList",
+			"element": "`<div>`; `role=\"listbox\"`, named as the field is; `aria-busy` while items load (`aria-busy` per the page's Styling section)",
+			"slot": "trigger-menu-list",
+			"attributes": {},
+			"note": "The page: \"Each part has a data-slot, such as trigger-menu-item\"; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "TriggerMenuStatus",
+			"element": "`<div>`; `role=\"status\"` (polite)",
+			"slot": "trigger-menu-status",
+			"attributes": {},
+			"note": "The page: \"Each part has a data-slot, such as trigger-menu-item\"; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "TriggerMenuHint",
+			"element": "`<span>`, placed at the caret by UI SDK (inline `position: fixed`); `aria-hidden=\"true\"`",
+			"slot": "trigger-menu-hint",
+			"attributes": {},
+			"note": "The page: \"Each part has a data-slot, such as trigger-menu-item\"; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "TriggerMenuGroup",
+			"element": "`<div>`; `role=\"group\"`, labelled by its label",
+			"slot": "trigger-menu-group",
+			"attributes": {},
+			"note": "The page: \"Each part has a data-slot, such as trigger-menu-item\"; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "TriggerMenuGroupLabel",
+			"element": "`<div>`",
+			"slot": "trigger-menu-group-label",
+			"attributes": {},
+			"note": "The page: \"Each part has a data-slot, such as trigger-menu-item\"; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "TriggerMenuSeparator",
+			"element": "`<div>`, hidden from screen readers",
+			"slot": "trigger-menu-separator",
+			"attributes": {},
+			"note": "The page: \"Each part has a data-slot, such as trigger-menu-item\"; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "TriggerMenuContent placement",
+			"element": "the content",
+			"slot": "trigger-menu-content",
+			"attributes": {
+				"data-side": "`top`, `right`, `bottom` or `left`: the side it opened on, after flipping",
+				"data-align": "`start`, `center` or `end`"
+			},
+			"note": "Rendered by 0.1.0-beta.2; the anchored popup motion reads `data-side`. No `data-presentation`: the list never presents as a sheet."
+		}
+	],
+	"glaze": [
+		{
+			"part": "row text",
+			"element": "`<span>` column in each row: the label `<span>` and the description `<span id aria-hidden>`",
+			"slot": null,
+			"attributes": {},
+			"note": "Menu's row text: lit through `:is([data-highlighted] *)`."
+		},
+		{
+			"part": "body",
+			"element": "Glaze's ScrollArea inside the content, around its children",
+			"slot": null,
+			"attributes": {},
+			"note": "`composes`: scroll-area."
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the popup's scroll content, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "Menu's sliding highlight: it follows the row with `data-highlighted` (the arrows, focus staying in the field) and the pointer, on the `fast` spring. While it fades out, a second one can exist for a moment."
+		}
+	],
+	"selectors": "The anchored popup motion on `[data-starting-style]` / `[data-ending-style]` and `[data-side]`; rows on `[data-highlighted]` and `[data-disabled]`; the empty line on `[data-empty]` / `[data-loading]`; the list on `[aria-busy=\"true\"]`; `@media (forced-colors: active)`, `@media (prefers-reduced-motion: reduce)`. `--available-width`, `--available-height` and `--transform-origin` are read on the content."
+}

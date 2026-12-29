@@ -1,0 +1,281 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/checkbox",
+		"docs": "components/checkbox.md",
+		"seam": "src/primitives/checkbox.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (roles, mixed state, the drawn marks, form inputs, the parent's state from allValues) is asserted on the real server render in tests/ssr/hydration/components/checkbox.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": [
+		{
+			"factory": "createCheckboxController",
+			"type": "CheckboxController"
+		},
+		{
+			"factory": "createCheckboxGroupController",
+			"type": "CheckboxGroupController",
+			"instantiations": [["'mon' | 'tue' | 'wed'"]]
+		}
+	],
+	"exports": {
+		"Checkbox": {
+			"props": "Checkbox",
+			"propsType": "CheckboxProps",
+			"own": ["label", "size", "color", "highContrast", "styles"],
+			"withheld": {
+				"children": "Glaze renders the checkbox's content (the indicator and its tick and dash); the label comes through `label`, and free-form content uses @ui-sdk/solid/checkbox directly"
+			}
+		},
+		"CheckboxGroup": {
+			"props": "CheckboxGroup",
+			"propsType": "CheckboxGroupProps",
+			"own": ["size", "color", "highContrast", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["string"], ["'mon' | 'tue' | 'wed'"]],
+				"calls": [
+					{
+						"name": "no inference source",
+						"props": "{ 'aria-label': 'Days' }"
+					},
+					{
+						"name": "value infers T and types onValueChange",
+						"props": "{ value: ['a'] as ('a' | 'b')[], onValueChange: (next) => exactly<('a' | 'b')[]>()(next) }"
+					},
+					{
+						"name": "defaultValue types the state of class",
+						"props": "{ defaultValue: ['q'] as ('q' | 'r')[], class: (state) => String(state.value.length) }"
+					}
+				]
+			}
+		},
+		"CheckboxItem": {
+			"props": "Checkbox",
+			"propsType": "CheckboxItemProps",
+			"own": ["label", "index"],
+			"withheld": {
+				"children": "row structure is Glaze's (the square, its marks and the label); free-form content uses @ui-sdk/solid/checkbox directly"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Checkbox (Ark Root: the <label> row, host of native attributes)",
+			"to": "Checkbox (UI SDK Checkbox: the <button role=\"checkbox\">, host of native attributes; with `label`, Glaze wraps it in a <label> row)",
+			"kind": "reshaped",
+			"note": "id, data-*, aria-*, style, class, styles, handlers and render now land on the checkbox button (the square), not on the row"
+		},
+		{
+			"from": "Checkbox.Control (the square)",
+			"to": "Checkbox",
+			"kind": "renamed",
+			"note": "the button is the square; its border is its own"
+		},
+		{
+			"from": "Checkbox.Indicator / the svg[data-checked] ticks",
+			"to": "CheckboxIndicator (mounted while checked or mixed; holds svg[data-mark=\"check\"] and svg[data-mark=\"indeterminate\"])",
+			"kind": "reshaped"
+		},
+		{
+			"from": "Checkbox.Label",
+			"to": null,
+			"kind": "dropped",
+			"note": "the row is a native <label>; its text is a plain span"
+		},
+		{
+			"from": "Checkbox.HiddenInput (the focus target, named by aria-label)",
+			"to": null,
+			"kind": "dropped",
+			"note": "the button carries role=\"checkbox\", focus and aria-label; UI SDK renders its own hidden input[data-slot=\"checkbox-input\"] for forms"
+		},
+		{
+			"from": "CheckboxRootProvider",
+			"to": "Checkbox with controller={createCheckboxController()}",
+			"kind": "reshaped"
+		},
+		{
+			"from": "CheckboxGroup (Ark Checkbox.Group)",
+			"to": "CheckboxGroup (UI SDK CheckboxGroup)",
+			"kind": "same",
+			"note": "the fluid layers (merged checked rows, hover highlight, focus ring) read each row's checked state; `checkedIndices` is gone"
+		},
+		{
+			"from": "CheckboxItem",
+			"to": "CheckboxItem",
+			"kind": "same",
+			"note": "UI SDK's Checkbox in a Glaze row; native attributes land on the checkbox button, not on the row"
+		}
+	],
+	"props": [
+		{
+			"from": "checked",
+			"to": "checked",
+			"kind": "same",
+			"note": "true, false or 'indeterminate'"
+		},
+		{ "from": "defaultChecked", "to": "defaultChecked", "kind": "same" },
+		{ "from": "disabled", "to": "disabled", "kind": "same" },
+		{ "from": "readOnly", "to": "readOnly", "kind": "same" },
+		{ "from": "required", "to": "required", "kind": "same" },
+		{ "from": "name", "to": "name", "kind": "same" },
+		{ "from": "form", "to": "form", "kind": "same" },
+		{
+			"from": "value",
+			"to": "value",
+			"kind": "reshaped",
+			"note": "string only; what the hidden input submits while checked (default \"on\"), and the row's value in a group"
+		},
+		{
+			"from": "ids",
+			"to": "id",
+			"kind": "reshaped",
+			"note": "`id` names the checkbox button (a <label for> points at it); the hidden input takes no id"
+		},
+		{
+			"from": "invalid",
+			"to": null,
+			"kind": "dropped",
+			"note": "a UI SDK Field around the checkbox (Field invalid) sets aria-invalid / data-invalid"
+		},
+		{
+			"from": "aria-describedby",
+			"to": "aria-describedby",
+			"kind": "reshaped",
+			"note": "a native attribute of the checkbox button (was routed to the hidden input)"
+		},
+		{
+			"from": "aria-label",
+			"to": "aria-label",
+			"kind": "reshaped",
+			"note": "a native attribute of the checkbox button (was routed to the hidden input)"
+		},
+		{
+			"from": "dir",
+			"to": null,
+			"kind": "dropped",
+			"note": "direction comes from the DOM"
+		},
+		{ "from": "getRootNode", "to": null, "kind": "dropped" },
+		{ "from": "label", "to": "label", "kind": "same" },
+		{ "from": "color", "to": "color", "kind": "same" },
+		{ "from": "highContrast", "to": "highContrast", "kind": "same" },
+		{
+			"from": "styles",
+			"to": "styles",
+			"kind": "reshaped",
+			"note": "composed on the checkbox (the square), no longer on the row"
+		},
+		{
+			"from": "class",
+			"to": "class",
+			"kind": "reshaped",
+			"note": "on the checkbox (the square); may be a function of CheckboxState"
+		},
+		{ "from": null, "to": "size", "kind": "new" },
+		{ "from": null, "to": "controller", "kind": "new" },
+		{
+			"from": null,
+			"to": "parent",
+			"kind": "new",
+			"note": "a group's select-all row; pass `allValues` on the group"
+		},
+		{ "from": null, "to": "render", "kind": "new" },
+		{ "from": null, "to": "debug", "kind": "new" },
+		{
+			"from": "CheckboxGroup checkedIndices",
+			"to": null,
+			"kind": "dropped",
+			"note": "the group reads each row's checked state; give rows a `value` and the group `value` / `defaultValue`, or rows their own `checked`"
+		},
+		{
+			"from": "CheckboxGroup maxSelectedValues",
+			"to": null,
+			"kind": "dropped",
+			"note": "not a UI SDK option; cancel in onValueChange (details.cancel())"
+		},
+		{
+			"from": "CheckboxGroup invalid",
+			"to": null,
+			"kind": "dropped",
+			"note": "a UI SDK Field around the group"
+		},
+		{ "from": null, "to": "CheckboxGroup allValues", "kind": "new" },
+		{ "from": null, "to": "CheckboxGroup required", "kind": "new" },
+		{ "from": null, "to": "CheckboxGroup form", "kind": "new" },
+		{ "from": null, "to": "CheckboxGroup controller", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onCheckedChange(details: { checked })",
+			"to": "onCheckedChange(checked, details: { reason, event, cancel(), canceled })",
+			"rewrite": "(details) => f(details.checked) → (checked) => f(checked)"
+		},
+		{
+			"from": "CheckboxGroup onValueChange(details: { value })",
+			"to": "CheckboxGroup onValueChange(value, details: { reason, event, cancel(), canceled })",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"checkbox\"][data-part=\"root\"], [data-checkbox-root]",
+			"to": "the <label> around [data-slot=\"checkbox\"]",
+			"note": "no attribute: select the checkbox"
+		},
+		{
+			"from": "[data-scope=\"checkbox\"][data-part=\"control\"], [data-checkbox-control]",
+			"to": "[data-slot=\"checkbox\"]"
+		},
+		{
+			"from": "svg[data-checked=\"true\"]",
+			"to": "[data-slot=\"checkbox-indicator\"] svg[data-mark=\"check\"]",
+			"note": "the indicator is mounted only while checked or mixed"
+		},
+		{
+			"from": "svg[data-mark=\"indeterminate\"][data-checked=\"true\"]",
+			"to": "[data-slot=\"checkbox-indicator\"][data-indeterminate]"
+		},
+		{ "from": "[data-state=\"checked\"]", "to": "[data-checked]" },
+		{ "from": "[data-state=\"unchecked\"]", "to": "[data-unchecked]" },
+		{ "from": "[data-state=\"indeterminate\"]", "to": "[data-indeterminate]" },
+		{ "from": "[data-disabled]", "to": "[data-disabled]" },
+		{ "from": "[data-readonly]", "to": "[data-readonly]" },
+		{
+			"from": "[data-invalid]",
+			"to": "[aria-invalid=\"true\"]",
+			"note": "set by a UI SDK Field"
+		},
+		{
+			"from": "[data-focus-visible]",
+			"to": ":focus-visible",
+			"note": "the checkbox button is the focus target"
+		},
+		{
+			"from": "[data-checkbox-label]",
+			"to": "the row's text span",
+			"note": "no attribute: query the checkbox by role and name"
+		},
+		{
+			"from": "input[type=\"checkbox\"] (the focus target)",
+			"to": "[role=\"checkbox\"] (the button)",
+			"note": "query the checkbox by role; the hidden input is input[data-slot=\"checkbox-input\"], aria-hidden"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useCheckbox(props) + CheckboxRootProvider value",
+			"to": "createCheckboxController() passed as controller; mirror state through checked / onCheckedChange (controller reads are not reactive)"
+		},
+		{
+			"from": "useCheckboxGroup(props)",
+			"to": "createCheckboxGroupController() passed to CheckboxGroup as controller"
+		},
+		{
+			"from": "useCheckboxContext() / useCheckboxGroupContext()",
+			"to": null,
+			"note": "no context hook: read state through render(props, state), children(state) or a function class/style"
+		}
+	]
+}

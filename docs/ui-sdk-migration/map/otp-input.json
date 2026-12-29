@@ -1,0 +1,146 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/otp-input",
+		"docs": "components/otp-input.md",
+		"seam": "src/primitives/otp-input.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the input, the slots, the code) is asserted on the real server render in tests/ssr/hydration/components/otp-input.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createOTPInputController",
+		"type": "OTPInputController"
+	},
+	"exports": {
+		"OTPInput": {
+			"props": "OTPInput",
+			"propsType": "OTPInputProps",
+			"own": ["size", "groups", "styles"],
+			"withheld": {
+				"children": "Glaze renders the slots, in `groups` with a dash between; other slots or separators use @ui-sdk/solid/otp-input directly"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "PinInput",
+			"to": "OTPInput",
+			"kind": "renamed",
+			"note": "Glaze's pin input is UI SDK's OTP input; the module is `@celados/glaze/otp-input`"
+		},
+		{ "from": "PinInput.Root", "to": "OTPInput", "kind": "renamed" },
+		{
+			"from": "PinInput.Control",
+			"to": null,
+			"kind": "dropped",
+			"note": "Glaze renders the groups (`groups`)"
+		},
+		{
+			"from": "PinInput.Input",
+			"to": null,
+			"kind": "dropped",
+			"note": "one native input under the slots, not one per cell; Glaze renders the slots"
+		},
+		{
+			"from": "PinInput.HiddenInput",
+			"to": null,
+			"kind": "dropped",
+			"note": "the one native input submits"
+		},
+		{
+			"from": "PinInput.Label",
+			"to": "FieldLabel",
+			"kind": "reshaped",
+			"note": "put the input in a Field, or `aria-label`"
+		},
+		{
+			"from": "PinInputRootProvider",
+			"to": "OTPInput with controller={createOTPInputController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "value (string[])",
+			"to": "value (string)",
+			"kind": "reshaped",
+			"note": "the code as one string"
+		},
+		{
+			"from": "defaultValue (string[])",
+			"to": "defaultValue (string)",
+			"kind": "reshaped"
+		},
+		{ "from": "count", "to": "maxLength", "kind": "renamed" },
+		{
+			"from": "type (\"numeric\" | \"alphanumeric\" | \"alphabetic\")",
+			"to": "pattern",
+			"kind": "reshaped",
+			"note": "`\"digits\"`, `\"letters\"`, `\"alphanumeric\"` or a RegExp"
+		},
+		{
+			"from": "mask",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK has no masked slots"
+		},
+		{
+			"from": "otp",
+			"to": "autoComplete",
+			"kind": "reshaped",
+			"note": "`\"one-time-code\"` is UI SDK's default"
+		},
+		{
+			"from": "invalid",
+			"to": null,
+			"kind": "dropped",
+			"note": "Field `invalid`, or `aria-invalid`"
+		},
+		{ "from": "disabled", "to": "disabled", "kind": "same" },
+		{ "from": "readOnly", "to": "readOnly", "kind": "same" },
+		{ "from": "required", "to": "required", "kind": "same" },
+		{ "from": "name", "to": "name", "kind": "same" },
+		{
+			"from": null,
+			"to": "groups",
+			"kind": "new",
+			"note": "Glaze's: slots per group"
+		},
+		{ "from": null, "to": "controller", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value, valueAsString })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.valueAsString) → (value) => f(value)"
+		},
+		{
+			"from": "onValueComplete(details)",
+			"to": "onValueCommit(value, details)",
+			"rewrite": "(details) => f(details.valueAsString) → (value) => f(value)"
+		},
+		{
+			"from": "onValueInvalid(details)",
+			"to": null,
+			"note": "dropped: a character the pattern refuses is ignored"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"pin-input\"][data-part=\"root\"]",
+			"to": "[data-slot=\"otp-input\"]"
+		},
+		{
+			"from": "[data-scope=\"pin-input\"][data-part=\"input\"]",
+			"to": "[data-slot=\"otp-input-slot\"]"
+		},
+		{ "from": "[data-complete]", "to": "[data-complete]" }
+	],
+	"hooks": [
+		{
+			"from": "usePinInput(props) + PinInputRootProvider value",
+			"to": "createOTPInputController() passed as controller; mirror state through value / onValueChange"
+		}
+	]
+}

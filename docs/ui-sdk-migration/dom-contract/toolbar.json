@@ -1,0 +1,54 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/toolbar.tsx",
+	"uiSdk": {
+		"page": "toolbar",
+		"entry": "@ui-sdk/solid/toolbar"
+	},
+	"composes": ["toggle", "segmented-control", "menu", "tooltip", "button"],
+	"parts": {
+		"Toolbar": {
+			"element": "`<div>`",
+			"aria": "`role=\"toolbar\"`, `aria-orientation`; named by the app's `aria-label`"
+		},
+		"ToolbarButton": {
+			"element": "`<button type=\"button\">` (or the `render` element: a menu or tooltip trigger)",
+			"aria": "`aria-disabled` when disabled and focusable; native `disabled` with `focusableWhenDisabled={false}`"
+		},
+		"ToolbarLink": {
+			"element": "`<a>`",
+			"aria": "`aria-disabled` in a disabled group"
+		},
+		"ToolbarInput": {
+			"element": "`<input>`",
+			"aria": "`aria-disabled` when disabled"
+		},
+		"ToolbarGroup": {
+			"element": "`<div>`",
+			"aria": "`role=\"group\"`, named by the app's `aria-label`"
+		},
+		"ToolbarSeparator": {
+			"element": "`<div>`",
+			"aria": "`role=\"separator\"`, `aria-orientation` across the toolbar"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "item content",
+			"element": "an `aria-hidden` glyph (`<svg>`) and a `<span>` label inside `ToolbarButton` and `ToolbarLink`",
+			"slot": null,
+			"attributes": {},
+			"note": "No attribute of its own."
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts in the toolbar root, absolutely positioned on the lit item's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {
+				"data-fluid-hover-active": "On the item the toolbar's fill lights (never a pressed toggle or a disabled item)."
+			},
+			"note": "FF's one gliding hover fill (craft.md#toolbar: one fill for every button, toggle and trigger; a pressed toggle and a disabled item are never lit). Items are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	]
+}

@@ -1,0 +1,25 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/token-input.tsx",
+	"uiSdk": {
+		"page": "token-input",
+		"entry": "@ui-sdk/solid/token-input"
+	},
+	"parts": {
+		"TokenInputEditor": {
+			"element": "`<div contenteditable>`",
+			"aria": "`role=\"textbox\"`, `aria-multiline`, `aria-placeholder`; named by `aria-label` or a Field label"
+		},
+		"TokenInputToken": {
+			"element": "`<span>` inside UI SDK's token host",
+			"aria": "read as its label and kind"
+		},
+		"TokenInputTokenRemove": {
+			"element": "`<span>`",
+			"aria": "hidden from assistive technology (Backspace removes tokens)"
+		}
+	},
+	"observed": [],
+	"glaze": [],
+	"selectors": "`:focus`, `:hover`, `[aria-invalid=\"true\"]`, `::before` with `content: attr(aria-placeholder)` while `[data-empty]`, `@media (forced-colors: active)`."
+}

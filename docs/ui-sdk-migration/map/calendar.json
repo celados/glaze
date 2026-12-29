@@ -1,0 +1,169 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/calendar",
+		"docs": "components/calendar.md",
+		"seam": "src/primitives/calendar.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the grid, the selected day, today from the `today` prop) is asserted on the real server render in tests/ssr/hydration/components/calendar.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "no case of its own: the controlled `value` goes straight to UI SDK's root (the repack's own scope); a pending value is covered by DatePicker's case, which renders the same Calendar parts"
+	},
+	"controller": {
+		"factory": "createCalendarController",
+		"type": "CalendarController"
+	},
+	"exports": {
+		"Calendar": {
+			"props": "Calendar",
+			"propsType": "CalendarProps",
+			"own": [
+				"size",
+				"dayDetail",
+				"orientation",
+				"cellSize",
+				"weekNumbers",
+				"previousLabel",
+				"nextLabel",
+				"styles"
+			],
+			"withheld": {
+				"children": "Glaze renders the header and a grid per month; another structure (month and year selects, custom days) uses @ui-sdk/solid/calendar directly with stylex/calendar"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Calendar (Fluid, all-in-one)",
+			"to": "Calendar",
+			"kind": "same"
+		},
+		{
+			"from": "DatePicker.View / Table / TableCell (Ark)",
+			"to": "CalendarGrid, CalendarWeekdays, CalendarWeeks, CalendarDay",
+			"kind": "manual",
+			"note": "Glaze renders them; compose them from @celados/glaze/primitives/calendar for another structure"
+		},
+		{
+			"from": "stacked / auto layout",
+			"to": "months wrap when narrow",
+			"kind": "reshaped",
+			"note": "the months row wraps; no option"
+		}
+	],
+	"props": [
+		{
+			"from": "selectionMode",
+			"to": "mode",
+			"kind": "renamed",
+			"note": "\"single\" | \"multiple\" | \"range\""
+		},
+		{
+			"from": "value (DateValue[])",
+			"to": "value (ISO string | string[] | [start, end] | null)",
+			"kind": "reshaped"
+		},
+		{
+			"from": "numOfMonths",
+			"to": "months",
+			"kind": "renamed"
+		},
+		{
+			"from": "isDateUnavailable",
+			"to": "unavailable",
+			"kind": "reshaped",
+			"note": "date matchers as data, or a function"
+		},
+		{
+			"from": "startOfWeek",
+			"to": "weekStartsOn",
+			"kind": "renamed"
+		},
+		{
+			"from": "fixedWeeks",
+			"to": "fixedWeeks",
+			"kind": "same"
+		},
+		{
+			"from": "showOutsideDays",
+			"to": "showOutsideDays",
+			"kind": "same"
+		},
+		{
+			"from": "weekNumbers",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's calendar has no week numbers"
+		},
+		{
+			"from": "compact",
+			"to": "size",
+			"kind": "reshaped",
+			"note": "size=\"compact\""
+		},
+		{
+			"from": "fill",
+			"to": null,
+			"kind": "dropped",
+			"note": "the cells are the control height; size the calendar's container"
+		},
+		{
+			"from": "dayDetail",
+			"to": "dayDetail",
+			"kind": "same",
+			"note": "Glaze's: a function of the ISO date"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value, valueAsString })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.valueAsString) → (value) => f(value)"
+		},
+		{
+			"from": "onViewChange / onFocusChange",
+			"to": "onMonthChange(month, details) / onFocusedChange(date, details)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"date-picker\"][data-part=\"table-cell-trigger\"]",
+			"to": "[data-slot=\"calendar-day\"]"
+		},
+		{
+			"from": "[data-in-range]",
+			"to": "[data-range-middle]"
+		},
+		{
+			"from": "[data-range-start]",
+			"to": "[data-range-start]"
+		},
+		{
+			"from": "[data-range-end]",
+			"to": "[data-range-end]"
+		},
+		{
+			"from": "[data-today]",
+			"to": "[data-today]"
+		},
+		{
+			"from": "[data-outside-range]",
+			"to": "[data-outside]"
+		},
+		{
+			"from": "[data-unavailable]",
+			"to": "[data-unavailable]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useDatePicker(inline) + RootProvider",
+			"to": "createCalendarController() passed as controller"
+		}
+	]
+}

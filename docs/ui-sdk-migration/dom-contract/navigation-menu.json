@@ -1,0 +1,78 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/navigation-menu.tsx",
+	"uiSdk": {
+		"page": "navigation-menu",
+		"entry": "@ui-sdk/solid/navigation-menu"
+	},
+	"parts": {
+		"NavigationMenu": {
+			"element": "`<nav>`",
+			"aria": "a navigation landmark, named by the app's `aria-label`"
+		},
+		"NavigationMenuList": {
+			"element": "`<ul>`"
+		},
+		"NavigationMenuItem": {
+			"element": "`<li>`"
+		},
+		"NavigationMenuTrigger": {
+			"element": "`<button type=\"button\">`",
+			"aria": "`aria-expanded`, `aria-controls` while its panel is mounted"
+		},
+		"NavigationMenuContent": {
+			"element": "`<div>`, in the viewport or its own popup"
+		},
+		"NavigationMenuLink": {
+			"element": "`<a>`",
+			"aria": "`aria-current=\"page\"` with `current`"
+		},
+		"NavigationMenuLinkIcon": {
+			"element": "`<span>` around the glyph",
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		"NavigationMenuViewport": {
+			"element": "`<div>`, the shared popup"
+		},
+		"NavigationMenuIndicator": {
+			"element": "`<div>`, the last child of the root (rendered by Glaze)",
+			"aria": "presentational"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "chevron",
+			"element": "`<svg>` after the trigger's label",
+			"slot": null,
+			"attributes": {},
+			"aria": "`aria-hidden=\"true\"`",
+			"note": "Turns over through the trigger's `[data-open]`."
+		},
+		{
+			"part": "link text",
+			"element": "two `<span>` in a link: the label and the description",
+			"slot": null,
+			"attributes": {},
+			"aria": "both are the link's name"
+		},
+		{
+			"part": "current section mark",
+			"element": "`::before` on a bar trigger or bar link carrying `aria-current=\"true\"` or `data-current-section` (not exact-match `aria-current=\"page\"`)",
+			"slot": null,
+			"attributes": {
+				"data-current-section": "Present on a `NavigationMenuTrigger` or top-level `NavigationMenuLink` when `currentSection` is set (suppressed when `current` is also set)."
+			},
+			"aria": "`aria-current=\"true\"` when `currentSection` is set; `aria-current=\"page\"` wins when `current` is also set",
+			"note": "Foreground ink plus a 2px bottom mark (inline-start edge under `[data-orientation=\"vertical\"]`)."
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the bar's `<ul>` and each panel, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding list highlight (decisions, \"Deferred requirements\"): it springs between rows on `fast` and lights the trigger or link under the pointer or with DOM focus, never a current link. While it fades out after the pointer leaves, a second one can exist for a moment. Rows are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible` (outlines), `[data-slot=\"navigation-menu-viewport\"] > *` (a panel in the viewport), `[data-open] > *` (the chevron), `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`, an ancestor `[dir=\"rtl\"]` (not `:dir()`), `[data-orientation=\"vertical\"]`."
+}

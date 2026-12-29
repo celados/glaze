@@ -1,0 +1,431 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/slider",
+		"docs": "components/slider.md",
+		"seam": "src/primitives/slider.ts"
+	},
+	"controller": {
+		"factory": "createSliderController",
+		"type": "SliderController",
+		"instantiations": [["number"], ["number[]"], ["[number, number]"]]
+	},
+	"exports": {
+		"Slider": {
+			"props": "Slider",
+			"propsType": "SliderProps",
+			"own": [
+				"label",
+				"thumbLabels",
+				"showValue",
+				"valuePosition",
+				"steps",
+				"variant",
+				"showSteps",
+				"size",
+				"color",
+				"highContrast",
+				"hideFill",
+				"thumbColor",
+				"thumbBorderColor",
+				"trackStyles",
+				"styles"
+			],
+			"withheld": {
+				"children": "Glaze renders the slider's parts (value, control, track, indicator, one thumb per value); the label comes through `label`, and free-form content uses @ui-sdk/solid/slider directly"
+			},
+			"generic": {
+				"instantiations": [
+					["number | number[]"],
+					["number"],
+					["number[]"],
+					["[number, number]"]
+				],
+				"calls": [
+					{
+						"name": "no inference source keeps the default",
+						"props": "{ min: 0, max: 10 }"
+					},
+					{
+						"name": "a number value types onValueChange",
+						"props": "{ value: 3 as number, onValueChange: (next) => exactly<number>()(next) }"
+					},
+					{
+						"name": "an array defaultValue types onValueCommit",
+						"props": "{ defaultValue: [1, 2], onValueCommit: (next) => exactly<number[]>()(next) }"
+					},
+					{
+						"name": "a typed controller infers Value",
+						"props": "{ controller: undefined as unknown as import('@ui-sdk/solid/slider').SliderController<number>, onValueChange: (next) => exactly<number>()(next) }"
+					}
+				]
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Slider (one component, two engines: a comfortable <div data-slider-engine> row or a compact one, over an invisible Ark Root; native attributes on the engine root)",
+			"to": "Slider (UI SDK Slider: the role=\"group\" <div data-slot=\"slider\">, host of native attributes)",
+			"kind": "reshaped",
+			"note": "id, data-*, aria-*, style, class, handlers and render land on UI SDK's group; Glaze renders SliderValue, SliderControl, SliderTrack, SliderIndicator and one SliderThumb per value inside it"
+		},
+		{
+			"from": "Ark Slider.Thumb (role=\"slider\" <div>, the focus target)",
+			"to": "SliderThumb (a <div data-slot=\"slider-thumb\"> holding a native <input type=\"range\" role=\"slider\">, the focus target)",
+			"kind": "reshaped",
+			"note": "the value is the input's `value`, not aria-valuenow"
+		},
+		{
+			"from": "Ark Slider.HiddenInput (one per thumb, only with `name`)",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK renders one hidden input[data-slot=\"slider-input\"] for the whole slider: a number, or a range as \"start/end\""
+		}
+	],
+	"props": [
+		{
+			"from": "value",
+			"to": "value",
+			"kind": "reshaped",
+			"note": "number[] → a number for one thumb, an array for a range",
+			"rewrite": "value={[x]} → value={x}; value={[a, b]} stays"
+		},
+		{
+			"from": "defaultValue",
+			"to": "defaultValue",
+			"kind": "reshaped",
+			"note": "number[] → a number for one thumb, an array for a range",
+			"rewrite": "defaultValue={[x]} → defaultValue={x}"
+		},
+		{
+			"from": "min",
+			"to": "min",
+			"kind": "same"
+		},
+		{
+			"from": "max",
+			"to": "max",
+			"kind": "same"
+		},
+		{
+			"from": "step",
+			"to": "step",
+			"kind": "same"
+		},
+		{
+			"from": "largeStep",
+			"to": "largeStep",
+			"kind": "same"
+		},
+		{
+			"from": "minStepsBetweenThumbs",
+			"to": "minStepsBetweenThumbs",
+			"kind": "same"
+		},
+		{
+			"from": "disabled",
+			"to": "disabled",
+			"kind": "same"
+		},
+		{
+			"from": "readOnly",
+			"to": "readOnly",
+			"kind": "same"
+		},
+		{
+			"from": "name",
+			"to": "name",
+			"kind": "same"
+		},
+		{
+			"from": "form",
+			"to": "form",
+			"kind": "same"
+		},
+		{
+			"from": "formatValue",
+			"to": "format",
+			"kind": "renamed",
+			"note": "UI SDK's `format` takes Intl.NumberFormat options or a function of the value; it formats SliderValue and each thumb's aria-valuetext"
+		},
+		{
+			"from": "getAriaValueText",
+			"to": "format",
+			"kind": "manual",
+			"note": "aria-valuetext is UI SDK's formatted value, the same text SliderValue shows; a spoken text that differs from the shown one has no UI SDK option (record, Gaps)"
+		},
+		{
+			"from": "label",
+			"to": "label",
+			"kind": "reshaped",
+			"note": "a single thumb is named by the label (aria-label); a range thumb \"<label> minimum\" / \"<label> maximum\" as before, and the group by the label. The `track` look shows it as \"<label>: \" before the value, the rows inside the row"
+		},
+		{
+			"from": "aria-label",
+			"to": "aria-label",
+			"kind": "reshaped",
+			"note": "names the group; a single thumb takes it too. The array form becomes `thumbLabels`"
+		},
+		{
+			"from": "aria-label (string[])",
+			"to": "thumbLabels",
+			"kind": "renamed"
+		},
+		{
+			"from": "variant",
+			"to": "variant",
+			"kind": "reshaped",
+			"note": "Default rule, from props only (the old engine also measured the density theme, which is gone): `track` (the old compact engine) when the slider has a range, `steps`, `showSteps`, `showValue`, `valuePosition`, `trackStyles`, `hideFill`, `thumbColor`, `thumbBorderColor`, is vertical, or `size=\"compact\"`; `pips` otherwise. `variant=\"pips\"` / `\"scrubber\"` stay. Codemod: a call site with none of those props that rendered under a compact density theme (the old engine measured `size.control < 32px` where it mounted) gets `variant=\"track\"`."
+		},
+		{
+			"from": "size",
+			"to": "size",
+			"kind": "same",
+			"note": "`compact` picks the `track` look when `variant` is not set, as the old engine did; it also pins the density theme"
+		},
+		{
+			"from": "steps",
+			"to": "steps",
+			"kind": "same",
+			"note": "Glaze's snap layer over UI SDK: min/max are the list's ends, UI SDK steps on the list's grid (the gcd of its gaps), and each change is turned into the entry it means (nearest to the pointer, neighbour for a key). Positions are numeric; the value, form value and aria-valuenow are the entries"
+		},
+		{
+			"from": "showSteps",
+			"to": "showSteps",
+			"kind": "same"
+		},
+		{
+			"from": "showValue",
+			"to": "showValue",
+			"kind": "same"
+		},
+		{
+			"from": "valuePosition",
+			"to": "valuePosition",
+			"kind": "same",
+			"note": "`left` (default), `right`, `top`, `bottom`, `tooltip` on the `track` look, as before; the side value is click-to-edit"
+		},
+		{
+			"from": "hideFill",
+			"to": "hideFill",
+			"kind": "same"
+		},
+		{
+			"from": "thumbColor",
+			"to": "thumbColor",
+			"kind": "same"
+		},
+		{
+			"from": "thumbBorderColor",
+			"to": "thumbBorderColor",
+			"kind": "same"
+		},
+		{
+			"from": "trackStyles",
+			"to": "trackStyles",
+			"kind": "reshaped",
+			"note": "composed on the visible shape: the `track` look's pill or the row"
+		},
+		{
+			"from": "fillStyles",
+			"to": null,
+			"kind": "dropped",
+			"note": "no call site used it; the fill is UI SDK's indicator, styled through `color`"
+		},
+		{
+			"from": "color",
+			"to": "color",
+			"kind": "same"
+		},
+		{
+			"from": "highContrast",
+			"to": "highContrast",
+			"kind": "same"
+		},
+		{
+			"from": "styles",
+			"to": "styles",
+			"kind": "reshaped",
+			"note": "composed on UI SDK's group"
+		},
+		{
+			"from": "class",
+			"to": "class",
+			"kind": "reshaped",
+			"note": "on UI SDK's group; may be a function of SliderState"
+		},
+		{
+			"from": "data-key",
+			"to": "data-key",
+			"kind": "same",
+			"note": "a native attribute of the group"
+		},
+		{
+			"from": "invalid",
+			"to": null,
+			"kind": "dropped",
+			"note": "a UI SDK Field around the slider marks it invalid"
+		},
+		{
+			"from": "ids",
+			"to": "label",
+			"kind": "manual",
+			"note": "UI SDK generates the thumbs' input ids (its `thumbInputId` is internal to its Field), so `<label for>` cannot reach a thumb. Name it with `label`, `aria-label`, `thumbLabels`, or put it in UI SDK's Field with a FieldLabel (`@ui-sdk/solid/field`), which focuses the first thumb. `id` lands on the group"
+		},
+		{
+			"from": null,
+			"to": "orientation",
+			"kind": "new",
+			"note": "withheld by the old component (its engines drew horizontally); the `track` look draws vertical sliders"
+		},
+		{
+			"from": "origin",
+			"to": null,
+			"kind": "dropped"
+		},
+		{
+			"from": "thumbAlignment",
+			"to": null,
+			"kind": "dropped"
+		},
+		{
+			"from": "thumbSize",
+			"to": null,
+			"kind": "dropped"
+		},
+		{
+			"from": "thumbCollisionBehavior",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's thumbs never pass each other"
+		},
+		{
+			"from": null,
+			"to": "required",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "locale",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "render",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "debug",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value: number[] })",
+			"to": "onValueChange(value, details: { reason, event, thumb, cancel(), canceled })",
+			"rewrite": "(details) => f(details.value[0]) → (value) => f(value); (details) => f(details.value) → (value) => f(value) for a range"
+		},
+		{
+			"from": "onValueChangeEnd(details: { value: number[] })",
+			"to": "onValueCommit(value, details: { reason, thumb })",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		},
+		{
+			"from": "onFocusChange(details)",
+			"to": "onFocusIn / onFocusOut",
+			"note": "on the slider (they bubble from the thumbs' inputs; the root's own onFocus / onBlur do not fire for a thumb); the thumb is event.target"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-slider-engine], [data-scope=\"slider\"][data-part=\"root\"]",
+			"to": "[data-slot=\"slider\"]"
+		},
+		{
+			"from": "[data-slider-track], [data-slider-area]",
+			"to": "[data-slot=\"slider-control\"]",
+			"note": "the press target (the old track); the knob centers' span is [data-slot=\"slider-track\"] inside it"
+		},
+		{
+			"from": "[data-slider-pill], [data-slider-row]",
+			"to": "[data-slot=\"slider-preview\"] parent",
+			"note": "the visible shape is Glaze's element around the hover preview, without an attribute of its own"
+		},
+		{
+			"from": "[data-slider-fill]",
+			"to": "[data-slot=\"slider-indicator\"]"
+		},
+		{
+			"from": "[data-slider-thumb], [data-slider-line], [data-scope=\"slider\"][data-part=\"thumb\"]",
+			"to": "[data-slot=\"slider-thumb\"]",
+			"note": "the `track` thumb is the 20px box; the 16px knob is its ::before"
+		},
+		{
+			"from": "[data-slider-value-display]",
+			"to": "[data-slot=\"slider-value\"]",
+			"note": "the row's value is also [data-slot=\"slider-value\"]"
+		},
+		{
+			"from": "[data-slider-text] (label)",
+			"to": "[data-slot=\"slider-label\"]"
+		},
+		{
+			"from": "[data-slider-dot], [data-slider-pip]",
+			"to": "[data-slot=\"slider-step\"]"
+		},
+		{
+			"from": "[data-slider-preview]",
+			"to": "[data-slot=\"slider-preview\"]",
+			"note": "`data-shown` while it shows"
+		},
+		{
+			"from": "[data-fluid-layer] (value tooltips)",
+			"to": "[data-slot=\"slider-tooltip\"]"
+		},
+		{
+			"from": "click-to-edit <input type=\"number\">",
+			"to": "[data-slot=\"slider-value-input\"]",
+			"note": "named \"Edit <thumb name>\""
+		},
+		{
+			"from": "[role=\"slider\"][aria-valuenow]",
+			"to": "input[role=\"slider\"] value",
+			"note": "read the range input's value"
+		},
+		{
+			"from": "[data-slider-ring], [data-slider-gutter], [data-slider-handle]",
+			"to": null,
+			"note": "the ring is the thumb's outline, the gutter the control's ::before, the grab strip the line's ::after"
+		},
+		{
+			"from": "[data-disabled]",
+			"to": "[data-disabled]"
+		},
+		{
+			"from": "[data-dragging]",
+			"to": "[data-dragging]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useSlider(props) + SliderRootProvider value",
+			"to": "createSliderController() passed as controller; mirror the value through value / onValueChange (controller reads are not reactive)"
+		},
+		{
+			"from": "useSliderContext()",
+			"to": null,
+			"note": "no context hook: read state through render(props, state) or a function class/style"
+		},
+		{
+			"from": "@celados/glaze/motion/slider attachComfortableSlider / attachCompactSlider",
+			"to": "@celados/glaze/motion/slider createSliderPointer",
+			"note": "the engines are gone (positions are UI SDK's, motion is CSS on its attributes); the module now holds only Glaze's pointer feedback CSS cannot do (the hover preview and value, the track-press spring window), which the styled Slider uses"
+		}
+	]
+}

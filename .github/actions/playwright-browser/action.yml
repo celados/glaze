@@ -1,0 +1,36 @@
+name: Playwright browser
+description: >
+  Install the Chrome for Testing build the installed @playwright/test expects.
+  Every Glaze browser check runs on it, locally and in CI; the system Google
+  Chrome is never used. Run after the dependency install.
+runs:
+  using: composite
+  steps:
+    # On celados-linux the browsers live in the runner's tool cache, a host
+    # directory every pod shares: a Playwright version is
+    # downloaded once for the pool, not ~175 MB through the proxy per job.
+    # `playwright install` holds a lock on the directory, so pods installing at
+    # once wait for each other. No GC: a pod must not delete a browser another
+    # pod (or repository) is running; versions accumulate like Node's and Bun's.
+    # BUN_INSTALL_CACHE_DIR is the pool's mark (it mounts the host Bun cache).
+    - id: where
+      shell: bash
+      run: |
+        echo "version=$(node -p "require('@playwright/test/package.json').version")" >> "$GITHUB_OUTPUT"
+        if [ -n "${BUN_INSTALL_CACHE_DIR:-}" ] && [ -n "${RUNNER_TOOL_CACHE:-}" ]; then
+          echo "PLAYWRIGHT_BROWSERS_PATH=$RUNNER_TOOL_CACHE/ms-playwright" >> "$GITHUB_ENV"
+          echo "PLAYWRIGHT_SKIP_BROWSER_GC=1" >> "$GITHUB_ENV"
+        else
+          echo "cache=true" >> "$GITHUB_OUTPUT"
+        fi
+    # Off the pool, the Actions cache: one entry per Playwright version.
+    - if: steps.where.outputs.cache == 'true'
+      uses: actions/cache@v6
+      with:
+        path: ~/.cache/ms-playwright
+        key: ms-playwright-${{ runner.os }}-${{ runner.arch }}-${{ steps.where.outputs.version }}
+    # A no-op when the browser is there. The runner image ships Chrome's system
+    # libraries, so no `--with-deps` (apt) is needed. `--no-shell`: every
+    # config runs `channel: 'chromium'`, never the old-headless shell.
+    - shell: bash
+      run: bunx playwright install --no-shell chromium

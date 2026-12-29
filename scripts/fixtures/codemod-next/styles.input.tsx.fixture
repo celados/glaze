@@ -1,0 +1,34 @@
+// Style functions and motion: the utilisation layer's module paths.
+import type { IconComponent } from '@celados/glaze/button'
+import { button, buttonIcon } from '@celados/glaze/button'
+import { input } from '@celados/glaze/input'
+import { kbd, kbdGroup } from '@celados/glaze/kbd'
+import { skeleton } from '@celados/glaze/skeleton'
+import { text } from '@celados/glaze/text'
+import { dropIndicator, flashMoved, type FlashOptions } from '@celados/glaze/dnd'
+import { aspectRatio } from '@celados/glaze/aspect-ratio'
+import { fluidHoverItem } from '@celados/glaze/fluid-hover'
+import { avatar } from '@celados/glaze/avatar-styles'
+import { badge } from '@celados/glaze/badge-styles'
+import { banner } from '@celados/glaze/banner-styles'
+import { card } from '@celados/glaze/card-styles'
+import { surface } from '@celados/glaze/surface-styles'
+import { table } from '@celados/glaze/table-styles'
+import { surfaceLevel, surfaceScopeTheme, Surface } from '@celados/glaze/surface'
+import { attachFluidHoverList } from '@celados/glaze/motion/hover-list'
+import { resolveSpring } from '@celados/glaze/motion/springs'
+import { attachFluidTable, type TableOptions } from '@celados/glaze/motion/table'
+import { motion } from '@celados/glaze/motion'
+import { Switch } from '@celados/glaze/switch'
+import '@celados/glaze/reset.css'
+
+export function Row(props: { icon: IconComponent; options: TableOptions }) {
+	const t = table()
+	return (
+		<div ref={motion((el) => attachFluidTable(el, { highlightClass: t.highlight().class }))}>
+			<div ref={motion((el) => attachFluidHoverList(el, {}))} />
+			<Surface level={surfaceLevel(2)} />
+			<Switch label="Wi-Fi" />
+		</div>
+	)
+}

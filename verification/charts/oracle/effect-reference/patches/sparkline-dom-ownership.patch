@@ -1,0 +1,101 @@
+# Upstream defect in Poggen/fluid-effect-ui at faa9e205d13b313af0e99c2f727b5936ece1ed00:
+#
+# `effect-ui/charts/sparkline.ts` declaratively writes `transform="translate(${hovered?.x ?? 0} 0)"`
+# on `[data-sparkline-guide]` (line 184) and `cy="${active ? hovered.y : 0}"` on
+# `[data-sparkline-dot]` (line 209) on every hover index change, while `sparkline-host.ts`
+# imperatively animates those exact two DOM attributes via `motion-dom` springs
+# (`motionX.on('change', ...)` and `motionY.on('change', ...)`).
+#
+# Because `@effect/ui`'s `BrowserHost` flushes DOM patches asynchronously after `motion-dom`'s rAF
+# callback whenever the spring loop wakes from idle (e.g. after settling), every hover index
+# crossing clobbers `transform` and `cy` to the raw target coordinates for 1-2 frames before
+# snapping back to the spring trajectory:
+#
+# - `sparkline-hover-default` sweep (`guide`): frames 2-13 jump to raw pointer targets
+#   (207.1 -> 241.5 -> 276.0 -> ... -> 689.2); on frame 14 when the pointer stops, `ref`
+#   teleports backwards 280.5 px to 408.7 and springs forward (408.7 -> 448.1 -> 485.7 -> ...),
+#   matching Glaze's spring trajectory to 0.0 px.
+# - `sparkline-area` key-end (`guide`): frames 1-2 flash to target 792.5 for two frames, then
+#   teleport backwards 729.9 px to 62.6 on frame 3 and spring forward (62.6 -> 124.0 -> 207.6 -> ...),
+#   matching Glaze to 0.0 px.
+# - `sparkline-area` scrub (`guide`): 100-297 px single-frame forward spikes on every index
+#   crossing (frames 2, 5, 8, 11, 14, 17, 20, 23, 26, 29, 31, 34).
+# - `sparkline-line` key-home (`dot`): frame 1 flashes `cy` to target 17.1 before snapping back
+#   to 7.2 on frame 2.
+#
+# This patch captures the initial coordinates once in `init` so first paint preserves real
+# coordinates for a non-null controlled `hoverIndex`, while never rewriting `transform`/`cy` on
+# subsequent renders so `sparkline-host.ts` (left byte-identical) owns all spring updates.
+# Applied and byte-verified on every run by `scripts/chart-oracle/effect-ui.mjs`.
+diff --git a/effect-ui/charts/sparkline.ts b/effect-ui/charts/sparkline.ts
+index 74db813..82075d4 100644
+--- a/effect-ui/charts/sparkline.ts
++++ b/effect-ui/charts/sparkline.ts
+@@ -60,6 +60,8 @@ function sparklineSvg(
+   layout: SparklineLayout,
+   width: number,
+   hover: number | null,
++  initialX: number,
++  initialY: number,
+ ) {
+   const height = sparklineHeight(props)
+   const padding = sparklinePadding(props)
+@@ -181,7 +183,7 @@ function sparklineSvg(
+       ),
+       h.g
+         .attr('data-sparkline-guide', '')
+-        .attrs({ 'aria-hidden': 'true', transform: `translate(${hovered?.x ?? 0} 0)` })
++        .attrs({ 'aria-hidden': 'true', transform: `translate(${initialX} 0)` })
+         .class('pointer-events-none', active ? '' : 'hidden')
+         .children(
+           variant === false
+@@ -206,7 +208,7 @@ function sparklineSvg(
+           props.dot !== false &&
+             h.circle.attrs({
+               'data-sparkline-dot': '',
+-              cy: String(active ? hovered.y : 0),
++              cy: String(initialY),
+               r: '3.5',
+               fill: color,
+               stroke: 'var(--chart-background)',
+@@ -219,12 +221,30 @@ function sparklineSvg(
+ export const Sparkline = Html.component({
+   name: 'Bklit.Sparkline',
+   props: SparklineProps,
+-  model: Schema.Struct({ width: Schema.Finite, index: HoverIndex }),
++  model: Schema.Struct({
++    width: Schema.Finite,
++    index: HoverIndex,
++    initialX: Schema.Finite,
++    initialY: Schema.Finite,
++  }),
+   message: Message,
+   events: SparklineEvents,
+   restore: false,
+ }).make({
+-  init: () => ({ width: sparklineWidth, index: null }),
++  init: ($) => {
++    const hover = $.props.hoverIndex ?? null
++    const point =
++      hover === null
++        ? undefined
++        : sparklineLayout($.props, $.props.width ?? sparklineWidth).points[hover]
++    const valid = point !== undefined && Number.isFinite(point.y)
++    return {
++      width: sparklineWidth,
++      index: null,
++      initialX: valid ? point.x : 0,
++      initialY: valid ? point.y : 0,
++    }
++  },
+   update: {
+     Measured: ($, { width }) => (width === $.model.width ? $.model : $.evolve({ width })),
+     HoverObserved: ($, { index }) =>
+@@ -245,6 +265,6 @@ export const Sparkline = Html.component({
+         width: props.width === undefined ? '' : `${width}px`,
+       })
+       .onMount(MountSparkline({ configuration: props, width, hover }))
+-      .children(sparklineSvg(h, props, layout, width, hover))
++      .children(sparklineSvg(h, props, layout, width, hover, model.initialX, model.initialY))
+   },
+ })

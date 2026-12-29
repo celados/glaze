@@ -1,0 +1,276 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/dialog",
+		"docs": "components/dialog.md",
+		"seam": "src/primitives/dialog.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/dialog.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createDialogController",
+		"type": "DialogController",
+		"instantiations": [["{ name: string }", "string"]]
+	},
+	"exports": {
+		"Dialog": {
+			"props": "Dialog",
+			"propsType": "DialogProps",
+			"own": [],
+			"withheld": {}
+		},
+		"DialogTrigger": {
+			"props": "DialogTrigger",
+			"propsType": "DialogTriggerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"DialogClose": {
+			"props": "DialogClose",
+			"propsType": "DialogCloseProps",
+			"own": [],
+			"withheld": {}
+		},
+		"DialogBackdrop": {
+			"props": "DialogBackdrop",
+			"propsType": "DialogBackdropProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"DialogContent": {
+			"props": "DialogContent",
+			"propsType": "DialogContentProps",
+			"own": [
+				"closeButton",
+				"closeLabel",
+				"contentStyles",
+				"size",
+				"styles",
+				"width"
+			],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["unknown"],
+					["{ name: string; role: string }"],
+					["string"]
+				],
+				"calls": [
+					{
+						"name": "an annotated children payload types the other state functions",
+						"props": "{ children: (state: import('@ui-sdk/solid/dialog').DialogContentState<{ id: number }>) => String(state.payload?.id), class: (state) => String(exactly<{ id: number } | undefined>()(state.payload)) }"
+					}
+				]
+			}
+		},
+		"DialogTitle": {
+			"props": "DialogTitle",
+			"propsType": "DialogTitleProps",
+			"own": [],
+			"withheld": {}
+		},
+		"DialogDescription": {
+			"props": "DialogDescription",
+			"propsType": "DialogDescriptionProps",
+			"own": [],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Dialog.Root",
+			"to": "Dialog",
+			"kind": "renamed"
+		},
+		{
+			"from": "Dialog.Trigger",
+			"to": "DialogTrigger",
+			"kind": "renamed"
+		},
+		{
+			"from": "Dialog.Backdrop",
+			"to": "DialogBackdrop",
+			"kind": "renamed",
+			"note": "optional: a non-modal dialog leaves it out"
+		},
+		{
+			"from": "Dialog.Positioner + Dialog.Content",
+			"to": "DialogContent",
+			"kind": "reshaped",
+			"note": "no Positioner: the panel centers itself in the top layer"
+		},
+		{
+			"from": "Dialog.Title",
+			"to": "DialogTitle",
+			"kind": "renamed"
+		},
+		{
+			"from": "Dialog.Description",
+			"to": "DialogDescription",
+			"kind": "renamed"
+		},
+		{
+			"from": "Dialog.CloseTrigger",
+			"to": "DialogClose",
+			"kind": "renamed",
+			"note": "`value` reports a return value, `action` keeps it open while a Promise runs"
+		},
+		{
+			"from": "Portal",
+			"to": null,
+			"kind": "dropped",
+			"note": "the content renders in place in the top layer; `container` moves it"
+		},
+		{
+			"from": "DialogRootProvider",
+			"to": "Dialog with controller={createDialogController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "open",
+			"to": "open",
+			"kind": "same"
+		},
+		{
+			"from": "defaultOpen",
+			"to": "defaultOpen",
+			"kind": "same"
+		},
+		{
+			"from": "closeOnEscape",
+			"to": "onOpenChange",
+			"kind": "reshaped",
+			"rewrite": "closeOnEscape={false} → onOpenChange={(open, details) => details.reason === 'escape-key' && details.cancel()}, or dismissible={false}"
+		},
+		{
+			"from": "closeOnInteractOutside",
+			"to": "onOpenChange",
+			"kind": "reshaped",
+			"rewrite": "closeOnInteractOutside={false} → onOpenChange={(open, details) => details.reason === 'outside-press' && details.cancel()}, or dismissible={false}"
+		},
+		{
+			"from": "onEscapeKeyDown | onPointerDownOutside | onFocusOutside | onInteractOutside",
+			"to": "onOpenChange(open, details) and onDismissAttempt",
+			"kind": "reshaped",
+			"note": "details.reason and details.event say what happened"
+		},
+		{
+			"from": "onExitComplete | onEnterComplete",
+			"to": "onOpenChangeComplete(open)",
+			"kind": "renamed"
+		},
+		{
+			"from": "lazyMount | unmountOnExit | present | immediate | skipAnimationOnMount",
+			"to": null,
+			"kind": "dropped",
+			"note": "core owns presence: the content mounts while open and through its exit; keepMounted keeps it hidden"
+		},
+		{
+			"from": "ids | id | translations | dir | getRootNode",
+			"to": null,
+			"kind": "dropped",
+			"note": "ids are generated (an author id on a part wins); direction is read from computed style"
+		},
+		{
+			"from": "modal",
+			"to": "modal",
+			"kind": "reshaped",
+			"note": "true (default), 'trap-focus' (focus trapped, page usable) or false"
+		},
+		{
+			"from": "trapFocus | preventScroll",
+			"to": "modal",
+			"kind": "reshaped",
+			"note": "modal={true} traps focus and locks scroll; 'trap-focus' only traps"
+		},
+		{
+			"from": "role=\"alertdialog\"",
+			"to": "AlertDialog (@celados/glaze/alert-dialog)",
+			"kind": "reshaped",
+			"note": "a separate component with its own entry"
+		},
+		{
+			"from": "initialFocusEl",
+			"to": "DialogContent initialFocus",
+			"kind": "reshaped",
+			"note": "an element, a selector, () => element, 'content' or 'none'"
+		},
+		{
+			"from": "finalFocusEl",
+			"to": "DialogContent finalFocus",
+			"kind": "reshaped"
+		},
+		{
+			"from": "restoreFocus",
+			"to": "DialogContent finalFocus",
+			"kind": "reshaped",
+			"note": "false → finalFocus=\"none\""
+		},
+		{
+			"from": "placement (left | right sheet)",
+			"to": "Drawer side (@celados/glaze/drawer)",
+			"kind": "manual",
+			"note": "an edge sheet is a Drawer; a bottom sheet is presentation=\"sheet\""
+		},
+		{
+			"from": null,
+			"to": "Dialog dismissible, onDismissAttempt, closeOnOutsidePress, presentation, persistentElements, pendingAnnouncement, controller, onPayloadChange, debug",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "DialogTrigger payload, shortcut, controller, focusableWhenDisabled",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "DialogContent width ('sm' | 'lg' | 'xl'), size, styles, contentStyles, container, keepMounted, children as (state) => JSX",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"closed\"]",
+			"to": "[data-closed]",
+			"note": "style an exit on [data-ending-style]"
+		},
+		{
+			"from": "[data-scope=\"dialog\"][data-part=\"content\"]",
+			"to": "[data-slot=\"dialog-content\"]"
+		},
+		{
+			"from": "[data-scope=\"dialog\"][data-part=\"backdrop\"]",
+			"to": "[data-slot=\"dialog-backdrop\"]"
+		},
+		{
+			"from": "[data-scope=\"dialog\"][data-part=\"positioner\"]",
+			"to": null,
+			"note": "no positioner"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useDialog(props) + DialogRootProvider value",
+			"to": "createDialogController() passed as controller (reads are not reactive)"
+		},
+		{
+			"from": "useDialogContext()",
+			"to": null,
+			"note": "read the state through DialogContent's children / class / style functions, or controller reads"
+		}
+	]
+}

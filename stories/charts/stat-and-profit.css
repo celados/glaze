@@ -1,0 +1,10 @@
+/* Use Effect UI's default foreground in the StatFlow comparison fixture. */
+.stat-and-profit-oracle .gc-stat-value {
+	color: oklch(0.147999 0.0039982 228.752);
+}
+
+@media (prefers-color-scheme: dark) {
+	.stat-and-profit-oracle .gc-stat-value {
+		color: oklch(0.987 0.002 197.1);
+	}
+}

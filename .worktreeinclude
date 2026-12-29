@@ -1,0 +1,3 @@
+# Gitignored files Claude Code copies into its native worktrees (gitignore
+# syntax). scripts/worktree-setup.mjs covers plain `git worktree add`.
+AGENTS.local.md

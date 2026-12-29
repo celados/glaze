@@ -1,0 +1,32 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"jsx": "preserve",
+		"jsxImportSource": "@solidjs/web",
+		"strict": true,
+		"noEmit": true,
+		"skipLibCheck": true,
+		// Consumers type-check the shipped source with these on (delta's apps),
+		// so Glaze holds itself to them.
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true,
+		"types": ["vite/client", "node"],
+		// Site examples that stories import reach their pattern as `~/patterns/…`
+		// (site/tsconfig.json, site/vite.config.ts).
+		"paths": { "~/patterns/*": ["./patterns/*"] }
+	},
+	"include": [
+		"src",
+		"patterns",
+		"stories",
+		".storybook",
+		"tests",
+		"vite.config.ts",
+		"playwright.config.ts",
+		"tooling"
+	]
+}

@@ -1,0 +1,44 @@
+// Component modules renamed from 0.33, removed modules and the checks.
+import { RadioGroup, RadioItem } from '@celados/glaze/radio-group'
+import { RatingGroup, type RatingGroupProps } from '@celados/glaze/rating-group'
+import { SegmentGroup } from '@celados/glaze/segment-group'
+import { TreeView, TreeViewFolder } from '@celados/glaze/tree-view'
+import { TagsInput } from '@celados/glaze/tags-input'
+import { PinInput as Pin } from '@celados/glaze/pin-input'
+import { CommandMenu, CommandMenuItem } from '@celados/glaze/command-menu'
+import { FileUpload } from '@celados/glaze/file-upload'
+import { ToggleGroup } from '@celados/glaze/toggle-group'
+import { Steps } from '@celados/glaze/steps'
+import { Clipboard } from '@celados/glaze/clipboard'
+import { Dialog } from '@celados/glaze/headless/dialog'
+import { oncePending } from '@celados/glaze/primitives/pending'
+import { SelectRootProvider } from '@celados/glaze/select'
+
+const parts = { RatingGroup }
+
+export function Form(props: RatingGroupProps) {
+	return (
+		<>
+			<RadioGroup label="Plan">
+				<RadioItem value="a" label="A" />
+			</RadioGroup>
+			<RatingGroup {...props} />
+			<SegmentGroup />
+			<TreeView>
+				<TreeViewFolder />
+			</TreeView>
+			<TagsInput />
+			<Pin />
+			<CommandMenu>
+				<CommandMenuItem />
+			</CommandMenu>
+			<FileUpload />
+			<ToggleGroup />
+			<Steps />
+			<Clipboard />
+			<Dialog.Root />
+			<SelectRootProvider />
+			{String(parts.RatingGroup) + String(oncePending)}
+		</>
+	)
+}

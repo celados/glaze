@@ -1,0 +1,19 @@
+{
+	"$comment": "Shared by every component; a component task does not edit this file. `markers`: attributes stories and tests set to find or read an element. They are not public DOM contract: the library never renders or styles them, and listing one only lets a test select on it. `harness`: files of the shared test harness (the conformance runner, the motion samplers) that serve every rebuilt component and may select on the vocabulary of all of them (scripts/dom-contract.mjs).",
+	"markers": {
+		"data-testid": "Set by stories and apps to find an element in a test; the library never renders or styles it.",
+		"data-readout": "Set by the stories' `Readout` (stories/fluid/input-story.tsx) on the value a test reads; the library never renders or styles it.",
+		"data-ready": "Set by the stories' review stage (stories/fluid/review-stage.tsx) once a story has mounted; tests wait on it. The library never renders or styles it.",
+		"data-key": "Set by stories on an element a test finds (like `data-testid`); the library never renders or styles it.",
+		"data-probe": "An arbitrary app attribute the Native stories pass to prove that `data-*` reaches the host; the library never renders or styles it.",
+		"data-case": "Set by the pending-values probe (stories/previews/pending-values-probe.tsx) on each case's section; tests find a case by it. The library never renders or styles it.",
+		"data-native-scrollbar-demo": "Set by a demo that shows the platform's scrollbar on purpose (the Scrollbars page's problem demo); exempts it from the native scrollbar guard (tests/native-scrollbars.ts). The library never renders or styles it.",
+		"data-brands": "Set by the palette and region oracle probes (stories/previews/*-oracle-probe.tsx) on their root to the number of catalog brands they render; the oracle specs derive their case counts from it. The library never renders or styles it.",
+		"data-active": "Set by the Toc diagnostics probe (stories/previews/toc-probe.tsx) on every link, the way @solidjs/router marks same-page `#hash` links; the spec checks it changes nothing. The library never renders or styles it."
+	},
+	"harness": [
+		"tests/conformance/contract.ts",
+		"tests/conformance/runner.spec.ts",
+		"tests/storybook/popup-frames.ts"
+	]
+}

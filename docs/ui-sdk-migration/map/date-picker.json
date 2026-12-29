@@ -1,0 +1,170 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/date-picker",
+		"docs": "components/date-picker.md",
+		"seam": "src/primitives/date-picker.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the formatted date in the input, the hidden form input) is asserted on the real server render in tests/ssr/hydration/components/date-picker.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createDatePickerController",
+		"type": "DatePickerController"
+	},
+	"exports": {
+		"DatePicker": {
+			"props": "DatePicker",
+			"propsType": "DatePickerProps",
+			"own": [
+				"size",
+				"variant",
+				"label",
+				"endLabel",
+				"placeholder",
+				"endPlaceholder",
+				"clearable",
+				"clearLabel",
+				"triggerLabel",
+				"previousLabel",
+				"nextLabel",
+				"presets",
+				"styles"
+			],
+			"withheld": {
+				"children": "Glaze renders the box (the input or a range's two, Clear, the trigger) and the panel (the calendar, the presets); another structure (the hint, month and year selects, custom days, another placement) uses @celados/glaze/primitives/date-picker with stylex/date-picker"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "DatePicker (Fluid, all-in-one)",
+			"to": "DatePicker",
+			"kind": "same"
+		},
+		{
+			"from": "DatePicker.Control / Input / Trigger / ClearTrigger (Ark)",
+			"to": "DatePickerInput, DatePickerTrigger, DatePickerClear in the control frame",
+			"kind": "manual",
+			"note": "Glaze renders them; compose them from @celados/glaze/primitives/date-picker for another structure"
+		},
+		{
+			"from": "DatePicker.Positioner / Content (Ark)",
+			"to": "DatePickerContent",
+			"kind": "manual",
+			"note": "UI SDK's popup: top layer, no positioner; a sheet on small touch screens"
+		},
+		{
+			"from": "DatePicker.PresetTrigger (Ark)",
+			"to": "DatePickerPreset",
+			"kind": "manual",
+			"note": "Glaze renders `presets` under the calendar"
+		}
+	],
+	"props": [
+		{
+			"from": "label",
+			"to": "label",
+			"kind": "reshaped",
+			"note": "optional: the input's name where no Field labels it"
+		},
+		{
+			"from": "value (DateValue[])",
+			"to": "value (ISO string | [start, end] | null)",
+			"kind": "reshaped"
+		},
+		{
+			"from": "selectionMode",
+			"to": "mode",
+			"kind": "renamed",
+			"note": "\"single\" | \"range\"; several dates are Calendar's `mode=\"multiple\"`"
+		},
+		{
+			"from": "time / defaultTime / onTimeChange / timeRange / step / hourCycle",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's date picker has no time; put a TimeInput beside it"
+		},
+		{
+			"from": "variant (\"outline\" | \"ghost\")",
+			"to": null,
+			"kind": "dropped",
+			"note": "one box; a quiet one is stylex/date-picker on the primitive"
+		},
+		{
+			"from": "clearable",
+			"to": "clearable",
+			"kind": "same"
+		},
+		{
+			"from": "error",
+			"to": null,
+			"kind": "dropped",
+			"note": "a Field's `invalid` and `FieldError`"
+		},
+		{
+			"from": "presets",
+			"to": "presets",
+			"kind": "reshaped",
+			"note": "`{ label, value }` with an ISO value"
+		},
+		{
+			"from": "booked / isDateUnavailable",
+			"to": "unavailable",
+			"kind": "reshaped",
+			"note": "date matchers as data, or a function"
+		},
+		{
+			"from": "numOfMonths",
+			"to": "months",
+			"kind": "renamed"
+		},
+		{
+			"from": "portal",
+			"to": "container",
+			"kind": "renamed"
+		},
+		{
+			"from": "compact",
+			"to": "size",
+			"kind": "reshaped",
+			"note": "size=\"compact\""
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value, valueAsString })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.valueAsString) → (value) => f(value)"
+		},
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"date-picker\"][data-part=\"content\"]",
+			"to": "[data-slot=\"date-picker-content\"]"
+		},
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-invalid]",
+			"to": "[data-invalid]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useDatePicker + RootProvider",
+			"to": "createDatePickerController() passed as controller"
+		}
+	]
+}

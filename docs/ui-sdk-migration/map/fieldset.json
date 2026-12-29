@@ -1,0 +1,85 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/field",
+		"docs": "components/field.md",
+		"seam": "src/primitives/fieldset.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (a native disabled `<fieldset>` and its `<legend>`) is asserted on the real server render in tests/ssr/hydration/components/fieldset.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "no case: a field set holds no value; the fields inside are their components' cases"
+	},
+	"exports": {
+		"FieldSet": {
+			"props": "FieldSet",
+			"propsType": "FieldSetProps",
+			"own": ["size", "styles"],
+			"withheld": {}
+		},
+		"FieldLegend": {
+			"props": "FieldLegend",
+			"propsType": "FieldLegendProps",
+			"own": ["variant", "styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Fieldset (Fluid, all-in-one: legend, description, error)",
+			"to": "FieldSet, FieldLegend; Field's FieldDescription",
+			"kind": "reshaped",
+			"note": "the set and its legend are parts; a description right inside the set describes it"
+		},
+		{
+			"from": "FieldsetRootProvider",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's FieldSet has no controller"
+		}
+	],
+	"props": [
+		{
+			"from": "legend",
+			"to": "FieldLegend children",
+			"kind": "reshaped"
+		},
+		{
+			"from": "legendVariant (\"legend\" | \"label\")",
+			"to": "FieldLegend variant (\"title\" | \"label\")",
+			"kind": "reshaped"
+		},
+		{
+			"from": "description",
+			"to": "FieldDescription inside the set",
+			"kind": "reshaped"
+		},
+		{
+			"from": "error / invalid",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's field set has no invalid state; errors belong to the fields inside"
+		},
+		{
+			"from": "disabled",
+			"to": "disabled",
+			"kind": "same"
+		}
+	],
+	"callbacks": [],
+	"attributes": [
+		{
+			"from": "[data-scope=\"fieldset\"][data-part=\"root\"]",
+			"to": "[data-slot=\"field-set\"]"
+		},
+		{
+			"from": "[data-disabled]",
+			"to": "[data-disabled]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useFieldset + FieldsetRootProvider",
+			"to": null
+		}
+	]
+}

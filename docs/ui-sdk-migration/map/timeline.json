@@ -1,0 +1,98 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/timeline",
+		"docs": "components/timeline.md",
+		"seam": "src/primitives/timeline.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the list, the current step, the marks) is asserted on the real server render in tests/ssr/hydration/components/timeline.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "Timeline has no controlled input (UI SDK's Timeline takes no value; a step's status is plain data)"
+	},
+	"controller": {
+		"factory": "createTimelineController",
+		"type": "TimelineController"
+	},
+	"exports": {
+		"Timeline": {
+			"props": "Timeline",
+			"propsType": "TimelineProps",
+			"own": ["size", "color", "highContrast", "styles"],
+			"withheld": {}
+		},
+		"TimelineItem": {
+			"props": "TimelineItem",
+			"propsType": "TimelineItemProps",
+			"own": ["label", "time", "datetime", "description", "icon"],
+			"withheld": {
+				"children": "row structure is Glaze's (marker, connector, title, time, description); free-form events use @ui-sdk/solid/timeline directly"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Steps.Root",
+			"to": "Timeline with orientation=\"horizontal\"",
+			"kind": "manual",
+			"note": "a step indicator is a Timeline with a `status` per item; a wizard's navigation (next, previous, clickable triggers, content panels) is the app's"
+		},
+		{
+			"from": "Steps.Item",
+			"to": "TimelineItem with status",
+			"kind": "reshaped",
+			"note": "`label` (the step's title), `description`; `status` is complete, current or upcoming"
+		},
+		{
+			"from": "Steps.Trigger, Steps.Content, Steps.NextTrigger, Steps.PrevTrigger, Steps.Progress",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's Timeline shows the steps; moving between them is the app's (a pattern)"
+		},
+		{
+			"from": "StepsRootProvider",
+			"to": "TimelineItem status from the app's step",
+			"kind": "manual",
+			"note": "no controller of steps: derive each status from the app's current step"
+		}
+	],
+	"props": [
+		{
+			"from": "step",
+			"to": "status",
+			"kind": "manual",
+			"note": "per item: complete before the step, current at it, upcoming after"
+		},
+		{
+			"from": "linear",
+			"to": null,
+			"kind": "dropped",
+			"note": "steps are not triggers"
+		},
+		{ "from": "orientation", "to": "orientation", "kind": "same" },
+		{ "from": null, "to": "loop", "kind": "new" },
+		{ "from": null, "to": "feed", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onStepChange(details: { step })",
+			"to": null,
+			"note": "the app owns the step"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"steps\"][data-part=\"item\"]",
+			"to": "[data-slot=\"timeline-item\"]"
+		},
+		{ "from": "[data-complete]", "to": "[data-complete]" },
+		{ "from": "[data-current]", "to": "[data-current]" },
+		{ "from": "[data-incomplete]", "to": "[data-upcoming]" }
+	],
+	"hooks": [
+		{
+			"from": "useSteps(props)",
+			"to": null,
+			"note": "the app keeps the step and maps it to each item's status"
+		}
+	]
+}

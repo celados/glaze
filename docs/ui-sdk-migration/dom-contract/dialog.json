@@ -1,0 +1,57 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/dialog.tsx",
+	"uiSdk": {
+		"page": "dialog",
+		"entry": "@ui-sdk/solid/dialog"
+	},
+	"composes": ["scroll-area", "menu", "popover", "select"],
+	"parts": {
+		"DialogTrigger": {
+			"element": "`<button type=\"button\">` (or the `render` element)",
+			"aria": "`aria-haspopup=\"dialog\"`, `aria-controls`; `inert` while a modal dialog is open"
+		},
+		"DialogBackdrop": {
+			"element": "`<div popover=\"manual\">` in the top layer, given no geometry by UI SDK: Glaze covers the viewport",
+			"aria": "`role=\"presentation\"`"
+		},
+		"DialogContent": {
+			"element": "`<div popover=\"manual\">` in the top layer, rendered in place; UI SDK gives it no geometry: Glaze centers it",
+			"aria": "`role=\"dialog\"`, `aria-labelledby` (the title), `aria-describedby` (the description), `aria-modal=\"true\"` while modal"
+		},
+		"DialogClose": {
+			"element": "`<button type=\"button\">`"
+		}
+	},
+	"observed": [
+		{
+			"part": "DialogTitle slot",
+			"element": "the title (`<h2>`)",
+			"slot": "dialog-title",
+			"attributes": {},
+			"note": "Not in UI SDK's table; rendered by 0.1.0-beta.2. The body names its region from it."
+		},
+		{
+			"part": "DialogDescription slot",
+			"element": "the description (`<p>`)",
+			"slot": "dialog-description",
+			"attributes": {}
+		}
+	],
+	"glaze": [
+		{
+			"part": "body",
+			"element": "Glaze's ScrollArea (src/components/scroll-area.tsx) inside the content, around the children",
+			"slot": null,
+			"attributes": {},
+			"note": "ScrollArea's own parts and attributes (`composes`: scroll-area); its viewport is a `region` named as the dialog is."
+		},
+		{
+			"part": "close button",
+			"element": "UI SDK's `DialogClose` (`data-slot=\"dialog-close\"`) after the body, a ghost icon button with an `<svg>` ✕, named `closeLabel` (\"Close\"); absent with `closeButton={false}`",
+			"slot": null,
+			"attributes": {}
+		}
+	],
+	"selectors": "`:not([data-presentation=\"sheet\"])` to center and pose the panel (an AlertDialog carries no `data-presentation`), `[data-presentation=\"sheet\"]` to size a sheet, `[data-starting-style]` / `[data-ending-style]` for the enter and exit on the `slow` spring tokens and the `moderate` exit for the scrim, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`. `--visual-viewport-height` is read on the content."
+}

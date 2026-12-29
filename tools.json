@@ -1,0 +1,11 @@
+{
+	"tools": [
+		{
+			"name": "glaze",
+			"method": "bun-global",
+			"package": "@celados/glaze",
+			"verify": "glaze --version",
+			"note": "Glaze's CLI: `glaze palette <name> <accent> [--gray <hex>]` writes a brand (and gray) StyleX module from any color, Radix's custom-palette generator plus ground pairs under a contrast proof (docs/color-regions.md). In an app, `bun x glaze palette …` runs the installed package's bin."
+		}
+	]
+}

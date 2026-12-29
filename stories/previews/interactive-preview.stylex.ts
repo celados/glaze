@@ -1,0 +1,92 @@
+import * as stylex from '@stylexjs/stylex'
+
+import { colors } from '../../src/styles/tokens.stylex'
+
+const canHover = '@media (hover: hover) and (pointer: fine)'
+
+export const interactivePreviewStyles = stylex.create({
+	swipeStage: {
+		display: 'flex',
+		minHeight: 384,
+		width: '100%',
+		alignItems: 'center',
+		justifyContent: 'center',
+	},
+	card: {
+		width: '100%',
+		maxWidth: 384,
+		borderRadius: 32,
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: colors.border,
+		backgroundColor: colors.background,
+		padding: 12,
+		boxShadow: '0 25px 50px -12px rgb(0 0 0 / .25)',
+	},
+	header: {
+		display: 'flex',
+		flexWrap: 'wrap',
+		alignItems: 'center',
+		justifyContent: 'space-between',
+		gap: 8,
+		marginBottom: 12,
+		paddingInline: 4,
+	},
+	title: {
+		margin: 0,
+		fontSize: 14,
+		lineHeight: '20px',
+		fontWeight: 600,
+		color: colors.foreground,
+	},
+	subtitle: {
+		margin: 0,
+		fontSize: 12,
+		lineHeight: '16px',
+		color: colors.mutedForeground,
+	},
+	reset: {
+		display: 'inline-flex',
+		height: 32,
+		alignItems: 'center',
+		gap: 6,
+		borderRadius: 9999,
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: colors.border,
+		paddingInline: 12,
+		fontSize: 12,
+		lineHeight: '16px',
+		fontWeight: 500,
+		color: {
+			default: colors.mutedForeground,
+			':hover': { default: null, [canHover]: colors.foreground },
+		},
+		transition: 'color 150ms',
+	},
+	icon: { width: 16, height: 16 },
+	smallIcon: { width: 14, height: 14 },
+	leading: {
+		display: 'grid',
+		width: 40,
+		height: 40,
+		placeItems: 'center',
+		borderRadius: 12,
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: colors.border,
+		backgroundColor: colors.background,
+		color: colors.mutedForeground,
+	},
+	footer: {
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'space-between',
+		marginTop: 12,
+		paddingInline: 4,
+		fontSize: 11,
+		lineHeight: '16.5px',
+		fontWeight: 500,
+		color: colors.mutedForeground,
+	},
+})

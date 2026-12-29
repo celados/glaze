@@ -1,0 +1,293 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/popover",
+		"docs": "components/popover.md",
+		"seam": "src/primitives/popover.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (roles, state, ids) is asserted on the real server render in tests/ssr/hydration/components/popover.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createPopoverController",
+		"type": "PopoverController",
+		"instantiations": [["{ name: string; role: string }"], ["string", "number"]]
+	},
+	"exports": {
+		"Popover": {
+			"props": "Popover",
+			"propsType": "PopoverProps",
+			"own": [],
+			"withheld": {}
+		},
+		"PopoverTrigger": {
+			"props": "PopoverTrigger",
+			"propsType": "PopoverTriggerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"PopoverClose": {
+			"props": "PopoverClose",
+			"propsType": "PopoverCloseProps",
+			"own": [],
+			"withheld": {}
+		},
+		"PopoverContent": {
+			"props": "PopoverContent",
+			"propsType": "PopoverContentProps",
+			"own": ["contentStyles", "size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["unknown"],
+					["{ name: string; role: string }"],
+					["string"]
+				],
+				"calls": [
+					{
+						"name": "an annotated children payload types the other state functions",
+						"props": "{ children: (state: import('@ui-sdk/solid/popover').PopoverContentState<{ id: number }>) => String(state.payload?.id), class: (state) => String(exactly<{ id: number } | undefined>()(state.payload)) }"
+					}
+				]
+			}
+		},
+		"PopoverTitle": {
+			"props": "PopoverTitle",
+			"propsType": "PopoverTitleProps",
+			"own": [],
+			"withheld": {}
+		},
+		"PopoverDescription": {
+			"props": "PopoverDescription",
+			"propsType": "PopoverDescriptionProps",
+			"own": ["styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Popover.Root",
+			"to": "Popover",
+			"kind": "renamed"
+		},
+		{
+			"from": "Popover.Trigger",
+			"to": "PopoverTrigger",
+			"kind": "renamed"
+		},
+		{
+			"from": "Popover.Positioner + Popover.Content",
+			"to": "PopoverContent",
+			"kind": "reshaped",
+			"note": "no Positioner: placement is flat props on the content (side, align, sideOffset, alignOffset, collisionPadding, anchor)"
+		},
+		{
+			"from": "Popover.Title",
+			"to": "PopoverTitle",
+			"kind": "renamed"
+		},
+		{
+			"from": "Popover.Description",
+			"to": "PopoverDescription",
+			"kind": "renamed"
+		},
+		{
+			"from": "Popover.CloseTrigger",
+			"to": "PopoverClose",
+			"kind": "renamed"
+		},
+		{
+			"from": "Popover.Anchor",
+			"to": "PopoverContent anchor={element}",
+			"kind": "reshaped"
+		},
+		{
+			"from": "Popover.Arrow",
+			"to": "PopoverArrow (@ui-sdk/solid/popover)",
+			"kind": "reshaped",
+			"note": "no styled part until a design exists; apps take UI SDK's"
+		},
+		{
+			"from": "Popover.Portal",
+			"to": null,
+			"kind": "dropped",
+			"note": "the content renders in place in the top layer; `container` moves it"
+		},
+		{
+			"from": "PopoverRootProvider",
+			"to": "Popover with controller={createPopoverController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "open",
+			"to": "open",
+			"kind": "same"
+		},
+		{
+			"from": "defaultOpen",
+			"to": "defaultOpen",
+			"kind": "same"
+		},
+		{
+			"from": "modal",
+			"to": "modal",
+			"kind": "reshaped",
+			"note": "adds 'trap-focus' (focus trapped, page usable, no aria-modal)"
+		},
+		{
+			"from": "positioning",
+			"to": "PopoverContent side / align / sideOffset / alignOffset / collisionPadding",
+			"kind": "reshaped",
+			"note": "placement '<side>-<align>' → side, align ('start' | 'end'; none → 'center'); gutter → sideOffset; strategy dropped (top layer)"
+		},
+		{
+			"from": "closeOnEscape",
+			"to": "onOpenChange",
+			"kind": "reshaped",
+			"rewrite": "closeOnEscape={false} → onOpenChange={(open, details) => details.reason === 'escape-key' && details.cancel()}, or dismissible={false}"
+		},
+		{
+			"from": "closeOnInteractOutside",
+			"to": "onOpenChange",
+			"kind": "reshaped",
+			"rewrite": "closeOnInteractOutside={false} → onOpenChange={(open, details) => details.reason === 'outside-press' && details.cancel()}, or dismissible={false}"
+		},
+		{
+			"from": "autoFocus",
+			"to": "PopoverContent initialFocus",
+			"kind": "reshaped",
+			"note": "'auto' | 'none'"
+		},
+		{
+			"from": "initialFocusEl",
+			"to": "PopoverContent initialFocus",
+			"kind": "reshaped",
+			"note": "an element or () => element"
+		},
+		{
+			"from": "finalFocusEl",
+			"to": "PopoverContent finalFocus",
+			"kind": "reshaped"
+		},
+		{
+			"from": "restoreFocus",
+			"to": "PopoverContent finalFocus",
+			"kind": "reshaped",
+			"note": "false → finalFocus=\"none\""
+		},
+		{
+			"from": "onEscapeKeyDown | onPointerDownOutside | onFocusOutside | onInteractOutside",
+			"to": "onOpenChange(open, details) and onDismissAttempt",
+			"kind": "reshaped",
+			"note": "details.reason and details.event say what happened"
+		},
+		{
+			"from": "onExitComplete | onEnterComplete",
+			"to": "onOpenChangeComplete(open)",
+			"kind": "renamed"
+		},
+		{
+			"from": "lazyMount | unmountOnExit | present | immediate | skipAnimationOnMount",
+			"to": null,
+			"kind": "dropped",
+			"note": "core owns presence: the content mounts while open and through its exit"
+		},
+		{
+			"from": "portalled",
+			"to": null,
+			"kind": "dropped",
+			"note": "top layer, rendered in place; PopoverContent `container` moves it"
+		},
+		{
+			"from": "ids | id",
+			"to": null,
+			"kind": "dropped",
+			"note": "ids are generated; an author id on a part wins"
+		},
+		{
+			"from": "triggerValue | defaultTriggerValue | onTriggerValueChange",
+			"to": "PopoverTrigger payload + onPayloadChange / controller",
+			"kind": "reshaped"
+		},
+		{
+			"from": "persistentElements | translations | dir | getRootNode",
+			"to": null,
+			"kind": "dropped",
+			"note": "no UI SDK equivalent; direction is read from computed style"
+		},
+		{
+			"from": "PopoverContent portal",
+			"to": "PopoverContent container",
+			"kind": "renamed"
+		},
+		{
+			"from": "PopoverContent contentStyles | size | styles | class",
+			"to": "PopoverContent contentStyles | size | styles | class",
+			"kind": "same",
+			"note": "class and style may be functions of the content state"
+		},
+		{
+			"from": null,
+			"to": "Popover dismissible, onDismissAttempt, openOnHover, delay, closeDelay, presentation, controller, onPayloadChange, debug",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "PopoverTrigger payload, shortcut, controller, focusableWhenDisabled",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "PopoverContent side, align, sideOffset (Glaze default 6), alignOffset, collisionPadding, arrowPadding, anchor, container, initialFocus, finalFocus, keepMounted, children as (state) => JSX",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"closed\"]",
+			"to": "[data-closed]",
+			"note": "style an exit on [data-ending-style]"
+		},
+		{
+			"from": "[data-placement]",
+			"to": "[data-side] + [data-align]"
+		},
+		{
+			"from": "[data-fluid-popover-content], [data-scope=\"popover\"][data-part=\"content\"]",
+			"to": "[data-slot=\"popover-content\"]"
+		},
+		{
+			"from": "[data-scope=\"popover\"][data-part=\"trigger\"]",
+			"to": "[data-slot=\"popover-trigger\"]"
+		},
+		{
+			"from": "[data-popover-positioner]",
+			"to": null,
+			"note": "no positioner: measure the content"
+		}
+	],
+	"hooks": [
+		{
+			"from": "usePopover(props) + PopoverRootProvider value",
+			"to": "createPopoverController() passed as controller (reads are not reactive)"
+		},
+		{
+			"from": "usePopoverContext()",
+			"to": null,
+			"note": "read the state through PopoverContent's children / class / style functions, or controller reads"
+		}
+	]
+}

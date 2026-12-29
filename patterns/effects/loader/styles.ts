@@ -1,0 +1,95 @@
+import { colors, font } from '@celados/glaze/tokens.stylex'
+import * as stylex from '@stylexjs/stylex'
+// beUI components/motion/loader.tsx (17 variants), pinned in docs/provenance.md; MIT.
+export const loaderStyles = stylex.create({
+	root: {
+		display: 'inline-flex',
+		alignItems: 'center',
+		justifyContent: 'center',
+		color: colors.foreground,
+	},
+	square: (size: number) => ({
+		position: 'relative',
+		width: size,
+		height: size,
+	}),
+	row: (gap: number, height: number | null) => ({
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'center',
+		gap,
+		height,
+	}),
+	dot: (width: number, height: number) => ({
+		borderRadius: '9999px',
+		backgroundColor: 'currentColor',
+		width,
+		height,
+	}),
+	bar: { transformOrigin: '50% 100%' },
+	grid: (gap: number, n: number, cell: number) => ({
+		display: 'grid',
+		gap,
+		gridTemplateColumns: `repeat(${n}, ${cell}px)`,
+	}),
+	cell: (size: number) => ({
+		backgroundColor: 'currentColor',
+		width: size,
+		height: size,
+	}),
+	absolute: { position: 'absolute', inset: 0 },
+	trail: (size: number, opacity: number, rotation: number, radius: number) => ({
+		position: 'absolute',
+		top: '50%',
+		left: '50%',
+		borderRadius: '9999px',
+		backgroundColor: 'currentColor',
+		width: size,
+		height: size,
+		marginLeft: -size / 2,
+		marginTop: -size / 2,
+		opacity,
+		transform: `rotate(${rotation}deg) translateY(${-radius}px)`,
+	}),
+	helix: (size: number, left: number, top: number) => ({
+		position: 'absolute',
+		borderRadius: '9999px',
+		backgroundColor: 'currentColor',
+		width: size,
+		height: size,
+		left,
+		top,
+	}),
+	mono: (size: number) => ({
+		fontFamily: font.mono,
+		lineHeight: 1,
+		fontVariantNumeric: 'tabular-nums',
+		fontSize: size,
+	}),
+	scramble: {
+		fontVariationSettings: font.normal,
+		letterSpacing: '0.2em',
+		lineHeight: 1.5,
+	},
+	percent: (size: number) => ({
+		display: 'flex',
+		flexDirection: 'column',
+		alignItems: 'center',
+		gap: size * 0.14,
+		width: size * 1.4,
+	}),
+	percentLabel: { fontVariationSettings: font.normal },
+	track: (size: number) => ({
+		width: '100%',
+		overflow: 'hidden',
+		borderRadius: '9999px',
+		backgroundColor: 'color-mix(in srgb, currentColor 15%, transparent)',
+		height: Math.max(3, size * 0.1),
+	}),
+	fill: {
+		display: 'block',
+		height: '100%',
+		borderRadius: '9999px',
+		backgroundColor: 'currentColor',
+	},
+})

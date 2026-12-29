@@ -1,0 +1,125 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/radio",
+		"docs": "components/radio.md",
+		"seam": "src/primitives/radio.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (roles, checked state, the native radios) is asserted on the real server render in tests/ssr/hydration/components/radio.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createRadioGroupController",
+		"type": "RadioGroupController",
+		"instantiations": [["'email' | 'sms'"]]
+	},
+	"exports": {
+		"RadioGroup": {
+			"props": "RadioGroup",
+			"propsType": "RadioGroupProps",
+			"own": ["variant", "size", "color", "highContrast", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["string"], ["'email' | 'sms'"]],
+				"calls": [
+					{
+						"name": "no inference source",
+						"props": "{ 'aria-label': 'Contact' }"
+					},
+					{
+						"name": "value infers T and types onValueChange",
+						"props": "{ value: 'a' as 'a' | 'b', onValueChange: (next) => exactly<'a' | 'b' | null>()(next) }"
+					}
+				]
+			}
+		},
+		"Radio": {
+			"props": "Radio",
+			"propsType": "RadioProps",
+			"own": ["label", "index", "description", "badge", "shortcut"],
+			"withheld": {
+				"children": "row structure is Glaze's (the circle, its dot and the label); free-form content uses @ui-sdk/solid/radio directly"
+			}
+		}
+	},
+	"parts": [
+		{ "from": "RadioGroup.Root", "to": "RadioGroup", "kind": "renamed" },
+		{
+			"from": "RadioGroup.Item",
+			"to": "Radio",
+			"kind": "reshaped",
+			"note": "a row: `label` and `index` props, Glaze renders the circle and the dot"
+		},
+		{
+			"from": "RadioGroup.ItemControl",
+			"to": null,
+			"kind": "dropped",
+			"note": "the radio button is the circle"
+		},
+		{
+			"from": "RadioGroup.ItemText",
+			"to": null,
+			"kind": "dropped",
+			"note": "the text comes through `label`"
+		},
+		{
+			"from": "RadioGroup.ItemHiddenInput",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK renders the native radio for forms"
+		},
+		{
+			"from": "RadioGroup.Indicator",
+			"to": null,
+			"kind": "dropped",
+			"note": "the group's selected background is Glaze's motion layer"
+		},
+		{
+			"from": "RadioGroupRootProvider",
+			"to": "RadioGroup with controller={createRadioGroupController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{ "from": "value", "to": "value", "kind": "same" },
+		{ "from": "defaultValue", "to": "defaultValue", "kind": "same" },
+		{ "from": "disabled", "to": "disabled", "kind": "same" },
+		{ "from": "readOnly", "to": "readOnly", "kind": "same" },
+		{ "from": "required", "to": "required", "kind": "same" },
+		{ "from": "name", "to": "name", "kind": "same" },
+		{ "from": "form", "to": "form", "kind": "same" },
+		{
+			"from": "orientation",
+			"to": null,
+			"kind": "dropped",
+			"note": "arrow keys on both axes move between radios; the rows are a column"
+		},
+		{ "from": null, "to": "loop", "kind": "new" },
+		{ "from": null, "to": "controller", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"radio-group\"][data-part=\"root\"]",
+			"to": "[data-slot=\"radio-group\"]"
+		},
+		{
+			"from": "[data-scope=\"radio-group\"][data-part=\"item\"]",
+			"to": "the <label> around [data-slot=\"radio\"]"
+		},
+		{ "from": "[data-state=\"checked\"]", "to": "[data-checked]" },
+		{ "from": "[data-state=\"unchecked\"]", "to": "[data-unchecked]" }
+	],
+	"hooks": [
+		{
+			"from": "useRadioGroup(props) + RadioGroupRootProvider value",
+			"to": "createRadioGroupController() passed as controller; mirror state through value / onValueChange"
+		}
+	]
+}

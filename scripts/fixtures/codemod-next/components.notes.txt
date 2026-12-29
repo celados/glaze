@@ -1,0 +1,6 @@
+5: TreeViewFolder (@celados/glaze/tree-view): removed: both are `TreeItem` (`@celados/glaze/tree`); a folder is an item with children, and a press on it selects as well as toggles
+11: Steps (@celados/glaze/steps): removed: `Timeline` with a `status` per `TimelineItem` (`@celados/glaze/timeline`); next/previous triggers and the progress bar are the app's
+12: @celados/glaze/clipboard: removed, a pattern: a `primitives/button` with `stylex/button` whose `onClick` writes `navigator.clipboard`
+13: @celados/glaze/headless/dialog: removed: `@celados/glaze/primitives/<name>`, UI SDK's parts (its page `docs/components/<name>.md`), not Ark's
+14: @celados/glaze/primitives/pending: removed: render the UI SDK root directly. UI SDK's roots take a pending controlled input in a scope of their own in the repack Glaze depends on (`@celados/ui-sdk-solid`, vercel-labs/ui#523), which an app gets through Glaze
+15: SelectRootProvider is not exported by @celados/glaze/select: a UI SDK root takes a `controller` (`create<Name>Controller()`)

@@ -1,0 +1,94 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/popover.tsx",
+	"uiSdk": {
+		"page": "popover",
+		"entry": "@ui-sdk/solid/popover"
+	},
+	"files": [
+		"src/styles/popup.stylex.ts",
+		"src/styles/popover-surface.stylex.ts",
+		"tests/storybook/popover-motion-record.spec.ts",
+		"tests/storybook/style-merge.spec.ts"
+	],
+	"composes": ["scroll-area"],
+	"parts": {
+		"PopoverTrigger": {
+			"element": "`<button type=\"button\">` (or the `render` element)",
+			"aria": "`aria-haspopup=\"dialog\"`, `aria-expanded`, `aria-controls` while open"
+		},
+		"PopoverContent": {
+			"element": "`<div popover=\"manual\">` in the top layer, rendered in place (or in `container`)",
+			"aria": "`role=\"dialog\"`, `aria-labelledby` (the title unless the app supplies an accessible name), `aria-describedby` (the description), `aria-modal=\"true\"` only for `modal={true}`, `inert` while it exits"
+		},
+		"PopoverTitle": {
+			"element": "`<h2>`"
+		},
+		"PopoverDescription": {
+			"element": "`<p>`"
+		},
+		"PopoverClose": {
+			"element": "`<button type=\"button\">`"
+		},
+		"Viewport": {
+			"element": "UI SDK's sheet viewport around a content that presents as a sheet",
+			"aria": "none"
+		}
+	},
+	"observed": [
+		{
+			"part": "PopoverContent placement",
+			"element": "the content",
+			"slot": null,
+			"attributes": {
+				"data-side": "`top`, `right`, `bottom` or `left`: the side it opened on, after flipping",
+				"data-align": "`start`, `center` or `end`"
+			},
+			"note": "Not in UI SDK's popover table; rendered by 0.1.0-beta.1 on floating content (the motion and the specs read them)."
+		},
+		{
+			"part": "PopoverTrigger slot",
+			"element": "the trigger",
+			"slot": "popover-trigger",
+			"attributes": {},
+			"note": "UI SDK's table lists no slot for the title, description and close: they render `popover-title`, `popover-description` and `popover-close`."
+		},
+		{
+			"part": "PopoverTitle slot",
+			"element": "the title",
+			"slot": "popover-title",
+			"attributes": {}
+		},
+		{
+			"part": "PopoverDescription slot",
+			"element": "the description",
+			"slot": "popover-description",
+			"attributes": {}
+		},
+		{
+			"part": "PopoverClose slot",
+			"element": "the close button",
+			"slot": "popover-close",
+			"attributes": {}
+		},
+		{
+			"part": "modality",
+			"element": "the document root while a popup is open",
+			"slot": null,
+			"attributes": {
+				"data-modality": "`keyboard` or `pointer`: how the last open was started"
+			},
+			"note": "Rendered by 0.1.0-beta.1; the popup recipe reads it to show the focus ring for keyboard opens only."
+		}
+	],
+	"glaze": [
+		{
+			"part": "body",
+			"element": "Glaze's ScrollArea (src/components/scroll-area.tsx) inside the content, around the children",
+			"slot": null,
+			"attributes": {},
+			"note": "ScrollArea's own parts and attributes (`composes`: scroll-area); tests read `data-slot=\"scroll-area-viewport\"` to check that tall content scrolls inside the panel."
+		}
+	],
+	"selectors": "`:popover-open`, `@media (prefers-reduced-motion: reduce)`, and `[data-presentation=\"popover\"]` / `[data-presentation=\"sheet\"]` to size and move each presentation. The enter transitions from `[data-starting-style]` and the exit to `[data-ending-style]`, on the generated spring tokens (`motion.<tier>SpringDuration` / `<tier>SpringEasing`) and the exit tween (`motion.<tier>Exit`). `--transform-origin` and `--available-height` / `--available-width` are read on the content; `--visual-viewport-height` on a sheet."
+}

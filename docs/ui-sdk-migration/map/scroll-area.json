@@ -1,0 +1,181 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/scroll-area",
+		"docs": "components/scroll-area.md",
+		"seam": "src/primitives/scroll-area.ts"
+	},
+	"exempt": {
+		"pendingValues": "no controlled input: the root takes no value or open",
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/scroll-area.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createScrollAreaController",
+		"type": "ScrollAreaController"
+	},
+	"exports": {
+		"ScrollArea": {
+			"props": "ScrollArea",
+			"propsType": "ScrollAreaProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ScrollAreaViewport": {
+			"props": "ScrollAreaViewport",
+			"propsType": "ScrollAreaViewportProps",
+			"own": ["fade", "styles"],
+			"withheld": {}
+		},
+		"ScrollAreaContent": {
+			"props": "ScrollAreaContent",
+			"propsType": "ScrollAreaContentProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ScrollAreaScrollbar": {
+			"props": "ScrollAreaScrollbar",
+			"propsType": "ScrollAreaScrollbarProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "Glaze renders the thumb inside the track (a decorative part); a free-form thumb uses `@ui-sdk/solid/scroll-area` directly"
+			}
+		},
+		"ScrollAreaCorner": {
+			"props": "ScrollAreaCorner",
+			"propsType": "ScrollAreaCornerProps",
+			"own": ["styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "ScrollArea (one component: root, viewport, content, scrollbars and corner from `orientation`)",
+			"to": "ScrollArea > ScrollAreaViewport > ScrollAreaContent, then a ScrollAreaScrollbar per axis and ScrollAreaCorner",
+			"kind": "reshaped",
+			"note": "call sites compose UI SDK's parts: a vertical scrollbar is `<ScrollAreaScrollbar />`, a horizontal one `orientation=\"horizontal\"`, both axes add `<ScrollAreaCorner />`"
+		},
+		{
+			"from": "ScrollAreaRootProvider + useScrollArea()",
+			"to": "ScrollArea with controller={createScrollAreaController()}",
+			"kind": "reshaped",
+			"note": "`scroll().scrollToEdge({ edge: 'bottom' })` → `controller.scrollToEnd()`; `isAtBottom` → `controller.isAtEnd()`"
+		},
+		{
+			"from": "ScrollBar",
+			"to": "ScrollAreaScrollbar",
+			"kind": "renamed",
+			"note": "the thumb is rendered inside it"
+		},
+		{
+			"from": "useScrollAreaContext()",
+			"to": null,
+			"kind": "dropped",
+			"note": "read the state through a part's render / class / children function of state"
+		},
+		{
+			"from": "touch-primary fallback (native overflow, no scrollbar parts)",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's viewport is always the native scroller, so touch scrolling is native everywhere"
+		}
+	],
+	"props": [
+		{
+			"from": "orientation",
+			"to": "ScrollAreaScrollbar orientation",
+			"kind": "reshaped",
+			"note": "one scrollbar part per axis; `both` is two scrollbars and the corner"
+		},
+		{
+			"from": "viewportStyles / viewportClass",
+			"to": "ScrollAreaViewport styles / class",
+			"kind": "reshaped"
+		},
+		{
+			"from": "contentStyles",
+			"to": "ScrollAreaContent styles",
+			"kind": "reshaped"
+		},
+		{
+			"from": "viewportRef",
+			"to": "ScrollAreaViewport ref",
+			"kind": "reshaped"
+		},
+		{
+			"from": "aria-label / aria-labelledby",
+			"to": "ScrollAreaViewport role=\"region\" aria-label / aria-labelledby",
+			"kind": "reshaped",
+			"note": "the viewport is the named region; it is no longer made a region by the name alone"
+		},
+		{
+			"from": "focusable",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK makes a viewport that scrolls and holds nothing focusable a tab stop, and one that does not, none"
+		},
+		{ "from": "styles", "to": "styles", "kind": "same" },
+		{ "from": null, "to": "type", "kind": "new" },
+		{ "from": null, "to": "scrollHideDelay", "kind": "new" },
+		{ "from": null, "to": "stickToEnd", "kind": "new" },
+		{ "from": null, "to": "controller", "kind": "new" },
+		{ "from": null, "to": "render", "kind": "new" },
+		{ "from": null, "to": "debug", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onScrollChange(details)",
+			"to": "ScrollAreaViewport onScroll, reading the controller (isAtStart / isAtEnd)",
+			"rewrite": "(details) => f(details) → () => f(controller.isAtEnd())"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"scroll-area\"][data-part=\"root\"]",
+			"to": "[data-slot=\"scroll-area\"]"
+		},
+		{
+			"from": "[data-scope=\"scroll-area\"][data-part=\"viewport\"]",
+			"to": "[data-slot=\"scroll-area-viewport\"]"
+		},
+		{
+			"from": "[data-scope=\"scroll-area\"][data-part=\"content\"]",
+			"to": "[data-slot=\"scroll-area-content\"]"
+		},
+		{
+			"from": "[data-scope=\"scroll-area\"][data-part=\"scrollbar\"]",
+			"to": "[data-slot=\"scroll-area-scrollbar\"]"
+		},
+		{
+			"from": "[data-scope=\"scroll-area\"][data-part=\"thumb\"]",
+			"to": "[data-slot=\"scroll-area-thumb\"]"
+		},
+		{
+			"from": "[data-scope=\"scroll-area\"][data-part=\"corner\"]",
+			"to": "[data-slot=\"scroll-area-corner\"]"
+		},
+		{
+			"from": "[data-visible] (Glaze's own, hover or scroll)",
+			"to": "[data-visible] (UI SDK's, by `type`)"
+		},
+		{
+			"from": "[data-overflow-x], [data-overflow-y]",
+			"to": "[data-overflow-x], [data-overflow-y]"
+		},
+		{
+			"from": "[data-state=\"hidden\"] on the corner",
+			"to": null,
+			"note": "UI SDK sizes the corner from `--scroll-area-corner-width` / `-height`, 0px unless both scrollbars show"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useScrollArea(props) + ScrollAreaRootProvider value",
+			"to": "createScrollAreaController() passed as controller (reads are not reactive; read them in onScroll)"
+		},
+		{
+			"from": "useScrollAreaContext()",
+			"to": null,
+			"note": "no context hook: read state through render(props, state) or a function class/style/children"
+		}
+	]
+}

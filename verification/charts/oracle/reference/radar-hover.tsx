@@ -1,0 +1,61 @@
+'use client'
+// Reference side of the `radar-hover` oracle case: the radar of the docs demo (components/demos/radar.tsx) with the chart managing its own hover (no `hoveredIndex`), through the migrated JSX API.
+// The demo controls the hover from React state, which commits a frame earlier or later from run to run, so its hover motion cannot be traced; this variant is where the hover parts are traced.
+// The wrapper also sets the font smoothing Glaze's reset gives every page (see radar-default).
+// The wrapper carries the oracle host attribute: a polar chart has no `data-bkm-kit` of its own. Its 4px left padding moves the chart 2px right: at 3px a label glyph pixel at the top spoke flickers
+// between two captures of the page itself, and the oracle's settle compares captures byte for byte (see solid-translation.md).
+import {
+	RadarArea,
+	RadarAxis,
+	RadarChart,
+	RadarGrid,
+	RadarLabels,
+} from '@showcase/migrated-charts'
+import { useState } from 'react'
+
+import { radarData, radarDataUpdated, radarMetrics } from '../fixtures/polar'
+
+const METRICS = radarMetrics()
+const ROWS = radarData()
+const UPDATED = radarDataUpdated()
+
+export default function RadarHover() {
+	const [updated, setUpdated] = useState(false)
+	const data = updated ? UPDATED : ROWS
+	return (
+		<>
+			<div className="oracle-box">
+				<div
+					data-bkm-kit=""
+					style={{
+						display: 'flex',
+						justifyContent: 'center',
+						width: '100%',
+						paddingLeft: 4,
+						boxSizing: 'border-box',
+						WebkitFontSmoothing: 'antialiased',
+						textRendering: 'optimizeLegibility',
+					}}
+				>
+					<RadarChart data={data} metrics={METRICS} size={400}>
+						<RadarGrid />
+						<RadarAxis />
+						<RadarLabels interactive />
+						{data.map((item, index) => (
+							<RadarArea index={index} key={item.label} />
+						))}
+					</RadarChart>
+				</div>
+			</div>
+			<div className="oracle-controls">
+				<button
+					id="oracle-update"
+					type="button"
+					onClick={() => setUpdated((u) => !u)}
+				>
+					update
+				</button>
+			</div>
+		</>
+	)
+}

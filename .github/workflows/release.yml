@@ -1,0 +1,97 @@
+name: Release
+
+# A release is a pushed tag `v<version>` (docs/publishing.md): the full CI runs
+# on the tagged commit (ci.yml), then the packed tarball is verified, published
+# to npm.celados.com under `beta` (a prerelease) or `latest`. The tag pins the
+# commit, so pushes to main meanwhile do not matter. The site is not deployed
+# here: it follows main (site.yml, nightly or dispatched), and a tag may be
+# older than main.
+# A failed run is retried with "Re-run failed jobs"; an identical, already
+# published package is verified and skipped.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  # Node and git only: the tag names package.json's version, on a commit of main.
+  plan:
+    runs-on: celados-linux
+    timeout-minutes: 10
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          package-manager-cache: false
+      - run: node --test scripts/release.test.mjs
+      - id: plan
+        run: node scripts/release.mjs plan
+
+  ci:
+    needs: plan
+    # A called workflow gets at most what its caller grants.
+    permissions:
+      contents: read
+    uses: ./.github/workflows/ci.yml
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+
+  release:
+    needs: [plan, ci]
+    runs-on: ${{ vars.RELEASE_RUNNER || 'celados-linux' }}
+    timeout-minutes: 75
+    # No concurrency group: a group keeps one pending run and cancels the
+    # rest, which would drop a tagged release. Two versions may publish at
+    # once; an older one finishing last is refused (publishDecision).
+    env:
+      CELADOS_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+      CI: 'true'
+      WRANGLER_SEND_METRICS: 'false'
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Playwright Chrome for Testing
+        uses: ./.github/actions/playwright-browser
+      # Lint, typecheck, the builds and every e2e ran in ci.yml for this
+      # commit (the `ci` job); what is left is the packed artifact.
+      - name: Prepare release output
+        run: |
+          mkdir -p .scratch/release
+          rm -f verification/results/consumers.json verification/results/consumers-published.json
+      - name: Pack the release artifact
+        # `prepare` (vp config) installs git hooks for development only.
+        run: bun pm pack --ignore-scripts --filename .scratch/release/glaze.tgz --quiet
+      - name: Verify packed public consumers
+        env:
+          GLAZE_TARBALL: ${{ github.workspace }}/.scratch/release/glaze.tgz
+        run: node scripts/verify-consumers.mjs
+      # Solid start mode SSR on workerd, from the release tarball.
+      - name: Verify packed Solid start consumer on workerd
+        env:
+          GLAZE_TARBALL: ${{ github.workspace }}/.scratch/release/glaze.tgz
+        run: node scripts/verify-start-consumer.mjs
+      - name: Check package publication
+        run: node scripts/release.mjs check
+      - name: Publish package (or verify identical existing release)
+        run: node scripts/release.mjs publish
+      - name: Verify exact registry consumers
+        # Not `bun run verify:consumers --published`: bun appends the flag to the
+        # script's last command only.
+        run: node scripts/verify-consumers.mjs --published
+      - name: Release summary
+        if: always()
+        env:
+          VERSION: ${{ needs.plan.outputs.version }}
+          STATUS: ${{ job.status }}
+        run: |
+          printf 'Version: %s\n\nCommit: %s\n\nResult: %s\n' "$VERSION" "$GITHUB_SHA" "$STATUS" >> "$GITHUB_STEP_SUMMARY"

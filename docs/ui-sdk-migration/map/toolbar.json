@@ -1,0 +1,65 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/toolbar",
+		"docs": "components/toolbar.md",
+		"seam": "src/primitives/toolbar.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/toolbar.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "Toolbar has no controlled input (its items' own state is theirs: a Toggle's pending value is Toggle's pair)"
+	},
+	"controller": {
+		"factory": "createToolbarController",
+		"type": "ToolbarController"
+	},
+	"exports": {
+		"Toolbar": {
+			"props": "Toolbar",
+			"propsType": "ToolbarProps",
+			"own": ["size", "variant", "surface", "tooltipSide", "styles"],
+			"withheld": {}
+		},
+		"ToolbarButton": {
+			"props": "ToolbarButton",
+			"propsType": "ToolbarButtonProps",
+			"own": ["label", "icon", "trailingIcon", "tooltip", "shortcut", "styles"],
+			"withheld": {
+				"children": "the button's structure is Glaze's (glyph, label, shortcut caps); free-form content uses @celados/glaze/primitives/toolbar"
+			}
+		},
+		"ToolbarLink": {
+			"props": "ToolbarLink",
+			"propsType": "ToolbarLinkProps",
+			"own": ["label", "icon", "styles"],
+			"withheld": {
+				"children": "the link's structure is Glaze's (glyph, label); free-form content uses @celados/glaze/primitives/toolbar"
+			}
+		},
+		"ToolbarInput": {
+			"props": "ToolbarInput",
+			"propsType": "ToolbarInputProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ToolbarGroup": {
+			"props": "ToolbarGroup",
+			"propsType": "ToolbarGroupProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ToolbarSeparator": {
+			"props": "ToolbarSeparator",
+			"propsType": "ToolbarSeparatorProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "a line has no content"
+			}
+		}
+	},
+	"parts": [],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

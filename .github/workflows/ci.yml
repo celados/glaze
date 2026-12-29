@@ -1,0 +1,175 @@
+name: CI
+
+# The full verification of one commit (docs/storybook.md#ci). It does not run on
+# pushes or pull requests: Release calls it for the tagged commit before
+# publishing (release.yml), and a dispatch runs it on demand. Everything runs,
+# every time, including the packed consumers. Release repeats those checks on
+# the exact tarball it publishes.
+#
+# Each job runs on its own celados-linux pod, in parallel:
+# - check: lint, format, typecheck, dead code, server render, the Storybook
+#   build, the site build and its site-check, styled hydration, packed consumers.
+# - solid: the Solid e2e on the built Storybook, in three shards.
+# - diagnostics: the Solid dev diagnostics sweep, in two shards.
+#
+# The pool is shared by the organization and capped by the host's memory
+#, so a job earns its pod only by taking time off the critical
+# path. Nothing goes to GitHub artifacts: each job's summary lists its failed
+# and flaky tests.
+on:
+  workflow_dispatch:
+  workflow_call:
+    secrets:
+      NPM_TOKEN:
+        required: true
+
+permissions:
+  contents: read
+
+# One run per commit; github.workflow is the caller's name under
+# workflow_call, so a Release-called run never shares a group with a dispatch.
+concurrency:
+  group: ${{ github.workflow }}-ci-${{ github.sha }}
+  cancel-in-progress: false
+
+env:
+  CI: 'true'
+  WRANGLER_SEND_METRICS: 'false'
+  # Wrangler's banner starts an npm update check that can hold a finished
+  # command open on a fresh runner.
+  WRANGLER_HIDE_BANNER: 'true'
+
+jobs:
+  check:
+    runs-on: celados-linux
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: bash
+    env:
+      CELADOS_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # The site's changelog is derived from git history
+          # (scripts/changelog.mjs); a shallow clone fails its build.
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      # `check` is vp check (Oxlint, Oxfmt), the generator and boundary checks,
+      # fallow dead code and architecture (.fallowrc.jsonc), typecheck via `harness typecheck`
+      # (unused locals fail it), skill:check and the script tests. Every
+      # component must also server-render in plain Node.
+      - name: Check
+        run: bunx vp run check
+      - name: Server render
+        if: ${{ !cancelled() }}
+        run: bunx vp run test:ssr
+      - name: Build Storybook
+        if: ${{ !cancelled() }}
+        timeout-minutes: 15
+        run: |
+          bun run storybook:build
+          test -f storybook-static/index.json
+      # The documentation site (docs/site.md): start mode, SSR on workerd.
+      - name: Build site
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: bun run site:build
+      # The gateway Worker in front of the pages stays under 20 KB and imports
+      # nothing from the site (docs/site.md#edge-cache).
+      - name: Site gateway
+        if: ${{ !cancelled() }}
+        timeout-minutes: 3
+        run: bun scripts/site-gateway.ts check
+      - name: Playwright Chrome for Testing
+        if: ${{ !cancelled() }}
+        uses: ./.github/actions/playwright-browser
+      - name: Verify packed consumers
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        env:
+          GLAZE_TARBALL: ${{ runner.temp }}/glaze-ci.tgz
+        run: |
+          bun pm pack --ignore-scripts --filename "$GLAZE_TARBALL" --quiet
+          node scripts/verify-consumers.mjs
+          node scripts/verify-start-consumer.mjs
+      # Every site page server-renders on workerd and hydrates without a page
+      # error, console error or hydration miss (scripts/site-check.ts), and no
+      # render fails on the server: site/src/instrument.ts logs each one as a
+      # {"solid":"render/…"} line the browser never sees, and the edge would
+      # cache that page (docs/site.md#edge-cache).
+      - name: Site check
+        if: ${{ !cancelled() }}
+        timeout-minutes: 10
+        run: |
+          bun run site:preview -- --port 6030 --strictPort > "$RUNNER_TEMP/site-preview.log" 2>&1 &
+          for _ in $(seq 60); do curl -sf -o /dev/null http://127.0.0.1:6030/ && break; sleep 1; done
+          bun scripts/site-check.ts http://127.0.0.1:6030 || { tail -50 "$RUNNER_TEMP/site-preview.log"; exit 1; }
+          if grep -F '{"solid":"render/' "$RUNNER_TEMP/site-preview.log"; then echo "server render failures above"; exit 1; fi
+      # Every styled component server-renders and hydrates in Chrome without a
+      # mismatch (tests/ssr/hydration).
+      - name: Styled hydration
+        id: hydration
+        if: ${{ !cancelled() }}
+        run: bun run test:ssr:hydration
+      - name: Hydration summary
+        if: ${{ !cancelled() && steps.hydration.outcome != 'skipped' }}
+        run: node scripts/e2e-summary.mjs test-reports/ssr-hydration.json
+
+  solid:
+    runs-on: celados-linux
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    defaults:
+      run:
+        shell: bash
+    env:
+      CELADOS_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Playwright Chrome for Testing
+        uses: ./.github/actions/playwright-browser
+      # ~12 s: each shard builds its own rather than waiting on a build job.
+      - name: Build Storybook
+        run: |
+          bun run storybook:build
+          test -f storybook-static/index.json
+      - name: Solid e2e (shard ${{ matrix.shard }}/${{ strategy.job-total }})
+        env:
+          GLAZE_STORYBOOK_STATIC: 'true'
+        run: bunx playwright test --shard ${{ matrix.shard }}/${{ strategy.job-total }}
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: node scripts/e2e-summary.mjs test-reports/solid.json
+
+  # Solid dev diagnostics (docs/contributing.md#solid-diagnostics-sweep): every
+  # story loaded and lightly driven on the Storybook dev server (the production
+  # build prints none); any STRICT_READ_UNTRACKED, EFFECT_RELAY_TEAR, ... fails.
+  diagnostics:
+    runs-on: celados-linux
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2]
+    defaults:
+      run:
+        shell: bash
+    env:
+      CELADOS_NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup
+      - name: Playwright Chrome for Testing
+        uses: ./.github/actions/playwright-browser
+      - name: Solid diagnostics sweep (shard ${{ matrix.shard }}/${{ strategy.job-total }})
+        env:
+          GLAZE_SWEEP_SHARD: ${{ matrix.shard }}/${{ strategy.job-total }}
+        run: bun run test:diagnostics
+      - name: Summary
+        if: ${{ !cancelled() }}
+        run: node scripts/e2e-summary.mjs test-reports/diagnostics.json

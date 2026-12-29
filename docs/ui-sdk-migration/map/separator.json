@@ -1,0 +1,27 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/separator",
+		"docs": "components/separator.md",
+		"seam": "src/primitives/separator.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/separator.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "Separator has no controlled input"
+	},
+	"exports": {
+		"Separator": {
+			"props": "Separator",
+			"propsType": "SeparatorProps",
+			"own": ["inset", "label", "strong", "styles"],
+			"withheld": {
+				"children": "a line has no content"
+			}
+		}
+	},
+	"parts": [],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

@@ -1,0 +1,198 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/select.tsx",
+	"uiSdk": {
+		"page": "select",
+		"entry": "@ui-sdk/solid/select"
+	},
+	"files": ["src/styles/popup.stylex.ts", "src/styles/control-frame.stylex.ts"],
+	"composes": ["scroll-area"],
+	"parts": {
+		"SelectTrigger": {
+			"element": "`<button type=\"button\">`",
+			"aria": "`role=\"combobox\"`, `aria-haspopup=\"listbox\"`, `aria-expanded`, `aria-controls` while open, `aria-readonly`, `aria-required`, `disabled`; `aria-invalid` and `aria-describedby` from Glaze's `error` or the Field"
+		},
+		"SelectValue": {
+			"element": "`<span>` in the trigger"
+		},
+		"SelectValueIcon": {
+			"element": "`<span aria-hidden=\"true\">` in the trigger: a copy of the chosen row's icon"
+		},
+		"SelectContent": {
+			"element": "`<div popover=\"manual\">` in the top layer, rendered in place (or in `container`); kept in the page, `hidden`, once it has opened",
+			"aria": "`role=\"listbox\"`, `aria-labelledby` (the trigger), `aria-multiselectable` with `multiple`; with `search` the listbox is `SelectList` and the popup has no role"
+		},
+		"SelectInput": {
+			"element": "`<input type=\"text\">` at the top of the popup, with Glaze's `search`",
+			"aria": "`role=\"combobox\"`, `aria-autocomplete=\"list\"`, `aria-expanded`, `aria-controls` (the list), named by `searchLabel`; the highlighted row is its active descendant while focus stays in it"
+		},
+		"SelectList": {
+			"element": "`<div>` around the rows, with Glaze's `search`",
+			"aria": "`role=\"listbox\"`, named by the trigger's name"
+		},
+		"SelectEmpty": {
+			"element": "`<div>` before the list, with Glaze's `search`: Glaze's `emptyText`, shown while nothing matches",
+			"aria": "`role=\"status\"`, `aria-live=\"polite\"`"
+		},
+		"SelectItem": {
+			"element": "`<div>`, takes real focus while highlighted",
+			"aria": "`role=\"option\"`, `aria-selected`, `aria-disabled`, `tabindex=\"-1\"`"
+		},
+		"SelectItemText": {
+			"element": "`<span>`, the row's label"
+		},
+		"SelectItemIndicator": {
+			"element": "`<span>`, kept mounted (`keepMounted`): the tick's slot"
+		},
+		"SelectItemIcon": {
+			"element": "`<span>` around the row's icon",
+			"aria": "hidden from the accessible name"
+		},
+		"SelectGroup": {
+			"element": "`<div>`",
+			"aria": "`role=\"group\"`, `aria-labelledby` (the group label)"
+		},
+		"SelectGroupLabel": {
+			"element": "`<div>`"
+		},
+		"SelectSeparator": {
+			"element": "`<div>`",
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		"Viewport": {
+			"element": "UI SDK's sheet viewport around a list that presents as a sheet",
+			"aria": "none"
+		}
+	},
+	"observed": [
+		{
+			"part": "SelectContent placement",
+			"element": "the content",
+			"slot": null,
+			"attributes": {
+				"data-side": "`top`, `right`, `bottom` or `left`: the side it opened on, after flipping",
+				"data-align": "`start`, `center` or `end`"
+			},
+			"note": "Not in UI SDK's select table; rendered by 0.1.0-beta.1 on floating content (the specs read them)."
+		},
+		{
+			"part": "single form input",
+			"element": "`<input type=\"text\">` after the trigger",
+			"slot": "select-form-input",
+			"attributes": {},
+			"native": "`name`, `value`, `required`, `disabled`, `form`",
+			"aria": "`aria-hidden=\"true\"`, `tabindex=\"-1\"`",
+			"note": "Not in UI SDK's docs table; rendered by 0.1.0-beta.1. Tests may read it, never click or focus it."
+		},
+		{
+			"part": "multiple form inputs",
+			"element": "`<input type=\"hidden\">`, one per chosen value",
+			"slot": "select-value-input",
+			"attributes": {},
+			"native": "`name`, `value`",
+			"note": "Not in UI SDK's docs table; rendered by 0.1.0-beta.1 with `multiple`."
+		},
+		{
+			"part": "SelectItemText slot",
+			"element": "the row's label",
+			"slot": "select-item-text",
+			"attributes": {}
+		},
+		{
+			"part": "SelectGroup slot",
+			"element": "a group",
+			"slot": "select-group",
+			"attributes": {}
+		},
+		{
+			"part": "SelectSeparator slot",
+			"element": "a separator",
+			"slot": "select-separator",
+			"attributes": {}
+		},
+		{
+			"part": "SelectValueIcon slot",
+			"element": "the trigger's icon copy",
+			"slot": "select-value-icon",
+			"attributes": {}
+		},
+		{
+			"part": "SelectItemIndicator slot",
+			"element": "the tick's slot",
+			"slot": "select-item-indicator",
+			"attributes": {
+				"data-selected": "present on the chosen row's indicator (UI SDK's table lists it on the item and the check)"
+			}
+		},
+		{
+			"part": "modality",
+			"element": "the document root while a popup is open",
+			"slot": null,
+			"attributes": {
+				"data-modality": "`keyboard` or `pointer`"
+			},
+			"note": "Also on the content (listed by UI SDK); the row ring reads the nearest."
+		}
+	],
+	"glaze": [
+		{
+			"part": "trigger column",
+			"element": "a `<div>` around the trigger and the `error` text",
+			"slot": null,
+			"attributes": {},
+			"note": "Glaze-only wrapper with no attribute of its own; the trigger is the host."
+		},
+		{
+			"part": "field frame",
+			"element": "inside a Glaze `Field`, the control frame's `<span data-slot=\"control-frame\">` (src/primitives/control-frame.tsx) between the trigger column and a bordered trigger, with the field's success tick `<svg aria-hidden>` inside the trigger before the chevron",
+			"slot": "control-frame",
+			"attributes": {},
+			"note": "The frame draws the trigger's box from the trigger's state (`:focus-visible`, `:disabled` / `data-disabled`, `aria-invalid`, `aria-expanded`) through `data-frame-control`; the trigger fills it. A `borderless` trigger keeps its own look."
+		},
+		{
+			"part": "success tick",
+			"element": "`FrameTick`: the field's success tick `<svg aria-hidden>` inside the trigger, before the chevron, rendered while the field's `success` is true",
+			"slot": "frame-tick",
+			"attributes": {},
+			"note": "Shown while the field has `data-success` and no `data-invalid`; its `<path pathLength=\"1\">` draws in over `motion.fastDuration`."
+		},
+		{
+			"part": "frame control",
+			"element": "the trigger, inside a Glaze `Field` with a bordered trigger",
+			"slot": null,
+			"attributes": {
+				"data-frame-control": "Present on the one child of the control frame whose state the frame draws (focus, disabled, invalid, expanded); absent while the frame is not drawn. Set by the control that joins the frame (docs/ui-sdk-migration/components/field.md, \"Contract for controls in a Field\")."
+			},
+			"note": "The frame reads it as `:has(> [data-frame-control]...)` in src/styles/control-frame.stylex.ts; no component's slot is named there."
+		},
+		{
+			"part": "error text",
+			"element": "`<span>` under the trigger",
+			"slot": null,
+			"attributes": {},
+			"aria": "describes the trigger (`aria-describedby`)"
+		},
+		{
+			"part": "body",
+			"element": "Glaze's ScrollArea (src/components/scroll-area.tsx) inside the content, around the rows",
+			"slot": null,
+			"attributes": {},
+			"note": "ScrollArea's own parts and attributes (`composes`: scroll-area); tests read `data-slot=\"scroll-area-viewport\"` to check that a long list scrolls inside the popup."
+		},
+		{
+			"part": "tick",
+			"element": "`<svg>` in `SelectItemIndicator`",
+			"slot": null,
+			"attributes": {},
+			"note": "Draws in through `stroke-dashoffset` under `[data-selected]`."
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the scroll content of the list, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding list highlight (decisions, \"Deferred requirements\"): it springs between rows on `fast` and lights the row with `data-highlighted` (keyboard and pointer). While it fades out after the pointer leaves, a second one can exist for a moment. Rows are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`:hover`, `:focus-visible`, `:popover-open`, `[aria-invalid=\"true\"]`, `@media (forced-colors: active)`, `@media (prefers-reduced-motion: reduce)`, `[data-presentation=\"popover\"]` / `[data-presentation=\"sheet\"]` (the list and, as an ancestor, its rows), `[data-modality=\"keyboard\"]` as an ancestor of the highlighted row. The enter and exit are `popupMotionStyles.moderate` (shared with Popover). `--anchor-width`, `--available-height` and `--available-width` are read on the content; `--visual-viewport-height` on a sheet."
+}

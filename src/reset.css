@@ -1,0 +1,64 @@
+/*
+ * Font-free on purpose: Glaze ships no font (the app loads Inter or
+ * its own family), so importing the reset never bundles a font file (an
+ * extension content script would inline it). `scripts/check-reset-font-free.mjs`
+ * keeps it that way.
+ */
+@layer reset {
+	/* Only the document reset lives in CSS; all visual recipes are StyleX. */
+	*,
+	*::before,
+	*::after {
+		box-sizing: border-box;
+		margin: 0;
+		padding: 0;
+		border: 0 solid;
+	}
+	body {
+		margin: 0;
+		-webkit-font-smoothing: antialiased;
+		text-rendering: optimizeLegibility;
+	}
+	button,
+	input,
+	textarea,
+	select {
+		font: inherit;
+		color: inherit;
+	}
+	button {
+		cursor: pointer;
+		background: transparent;
+	}
+	a {
+		color: inherit;
+		text-decoration: inherit;
+	}
+	code,
+	kbd,
+	pre,
+	samp {
+		font-family:
+			ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+			'Courier New', monospace;
+	}
+	h1,
+	h2,
+	h3,
+	p,
+	ul {
+		margin: 0;
+	}
+	ul {
+		padding: 0;
+		list-style: none;
+	}
+	button:focus-visible,
+	a:focus-visible {
+		outline: 2px solid currentColor;
+		outline-offset: 4px;
+	}
+	[hidden] {
+		display: none !important;
+	}
+}

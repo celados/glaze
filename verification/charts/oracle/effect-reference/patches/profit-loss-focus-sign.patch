@@ -1,0 +1,29 @@
+# Pinned Effect UI emits profit/loss focus CSS but never writes its data-bkm-plf input.
+# Run the pinned TypeScript engine entry so the source fix, rather than the committed bundle, executes.
+diff --git a/effect-ui/chart-core/cartesian/time-series-paint.ts b/effect-ui/chart-core/cartesian/time-series-paint.ts
+--- a/effect-ui/chart-core/cartesian/time-series-paint.ts
++++ b/effect-ui/chart-core/cartesian/time-series-paint.ts
+@@ -119,6 +119,11 @@
+   const row = focusedIndex === null ? undefined : data[focusedIndex]
+   const active = row !== undefined && state.revealReady && state.phase === 'ready'
+   const activeRow = active ? row : undefined
++  const sign = activeRow === undefined || snapshot === undefined || snapshot.hover.pl.length === 0
++    ? undefined
++    : snapshot.hover.plSigns[snapshot.rows.indexOf(activeRow)]
++  if (sign === 0 || sign === 1) element.dataset.bkmPlf = String(sign)
++  else delete element.dataset.bkmPlf
+   const x = props.x ?? ((item: Row) => toDate(item[props.xDataKey ?? 'date']))
+ 
+   overlay.focus(activeRow === undefined ? null : x(activeRow).getTime(), activeRow ?? null)
+diff --git a/effect-ui/charts/time-series.ts b/effect-ui/charts/time-series.ts
+--- a/effect-ui/charts/time-series.ts
++++ b/effect-ui/charts/time-series.ts
+@@ -2,7 +2,7 @@
+ import { Mount, UiSchema } from '@effect/ui'
+ import { Html } from '@effect/ui/html'
+ import { Effect, Queue, Schema, Stream } from 'effect'
+-import { mountTimeSeries } from './engine.js'
++import { mountTimeSeries } from './engine-entry'
+ import { TimeSeriesProps, TimeSeriesFact, TimeSeriesSelection } from './time-series-props'
+ import { TimeSeriesFallback } from './time-series-server'
+ import { timeSeriesTooltip } from './time-series-tooltip'

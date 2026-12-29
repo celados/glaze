@@ -1,0 +1,40 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/timeline.tsx",
+	"uiSdk": {
+		"page": "timeline",
+		"entry": "@ui-sdk/solid/timeline"
+	},
+	"parts": {
+		"Timeline": {
+			"element": "`<div>`",
+			"aria": "`role=\"list\"` (`feed` with `feed`), named by the app's `aria-label`"
+		},
+		"TimelineItem": {
+			"element": "`<div>`",
+			"aria": "`role=\"listitem\"`, `aria-labelledby` (its title), `aria-describedby` (time and description), `aria-current=\"step\"` when current, roving `tabindex`"
+		},
+		"TimelineMarker": {
+			"element": "`<div>`",
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		"TimelineConnector": {
+			"element": "`<div>`",
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		"TimelineTitle": { "element": "`<div>`" },
+		"TimelineTime": { "element": "`<time>`" },
+		"TimelineDescription": { "element": "`<div>`" }
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "tick",
+			"element": "`<svg>` in the marker (or the app's `icon`)",
+			"slot": null,
+			"attributes": {},
+			"note": "The tick shows through its marker's `[data-complete]`."
+		}
+	],
+	"selectors": "`:last-child` (the last connector before hydration), `:focus-visible` on an item, `@media (forced-colors: active)`, `[data-orientation=\"horizontal\"]`."
+}

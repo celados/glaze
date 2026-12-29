@@ -1,0 +1,9 @@
+// Analyzer fixture (copied to a .dart file by exhaustive_test.dart): a
+// switch on ListboxChangeReason with one branch removed and no default must
+// fail to analyze.
+import 'package:glaze/behavior.dart';
+
+String describe(ChangeDetails<String?, ListboxChangeReason> d) => switch (d.reason) {
+  ListboxChangeReason.itemPress => 'press',
+  ListboxChangeReason.listNavigation => 'keys',
+};

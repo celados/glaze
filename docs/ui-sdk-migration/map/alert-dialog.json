@@ -1,0 +1,175 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/alert-dialog",
+		"docs": "components/alert-dialog.md",
+		"seam": "src/primitives/alert-dialog.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/alert-dialog.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createAlertDialogController",
+		"type": "AlertDialogController",
+		"instantiations": [["{ name: string }", "string"]]
+	},
+	"exports": {
+		"AlertDialog": {
+			"props": "AlertDialog",
+			"propsType": "AlertDialogProps",
+			"own": [],
+			"withheld": {}
+		},
+		"AlertDialogTrigger": {
+			"props": "AlertDialogTrigger",
+			"propsType": "AlertDialogTriggerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"AlertDialogClose": {
+			"props": "AlertDialogClose",
+			"propsType": "AlertDialogCloseProps",
+			"own": [],
+			"withheld": {}
+		},
+		"AlertDialogBackdrop": {
+			"props": "AlertDialogBackdrop",
+			"propsType": "AlertDialogBackdropProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"AlertDialogContent": {
+			"props": "AlertDialogContent",
+			"propsType": "AlertDialogContentProps",
+			"own": ["contentStyles", "size", "styles", "width"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["unknown"],
+					["{ name: string; role: string }"],
+					["string"]
+				],
+				"calls": [
+					{
+						"name": "an annotated children payload types the other state functions",
+						"props": "{ children: (state: import('@ui-sdk/solid/dialog').DialogContentState<{ id: number }>) => String(state.payload?.id), class: (state) => String(exactly<{ id: number } | undefined>()(state.payload)) }"
+					}
+				]
+			}
+		},
+		"AlertDialogTitle": {
+			"props": "AlertDialogTitle",
+			"propsType": "AlertDialogTitleProps",
+			"own": [],
+			"withheld": {}
+		},
+		"AlertDialogDescription": {
+			"props": "AlertDialogDescription",
+			"propsType": "AlertDialogDescriptionProps",
+			"own": [],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Dialog.Root role=\"alertdialog\"",
+			"to": "AlertDialog",
+			"kind": "reshaped",
+			"note": "its own component: always modal, never closed by an outside press"
+		},
+		{
+			"from": "Dialog.Trigger",
+			"to": "AlertDialogTrigger",
+			"kind": "renamed"
+		},
+		{
+			"from": "Dialog.Backdrop",
+			"to": "AlertDialogBackdrop",
+			"kind": "renamed"
+		},
+		{
+			"from": "Dialog.Positioner + Dialog.Content",
+			"to": "AlertDialogContent",
+			"kind": "reshaped"
+		},
+		{
+			"from": "Dialog.Title",
+			"to": "AlertDialogTitle",
+			"kind": "renamed"
+		},
+		{
+			"from": "Dialog.Description",
+			"to": "AlertDialogDescription",
+			"kind": "renamed"
+		},
+		{
+			"from": "Dialog.CloseTrigger",
+			"to": "AlertDialogClose",
+			"kind": "renamed",
+			"note": "each answer is a Close part with a `value`; `value=\"confirm\"` is the agreeing one"
+		}
+	],
+	"props": [
+		{
+			"from": "open",
+			"to": "open",
+			"kind": "same"
+		},
+		{
+			"from": "defaultOpen",
+			"to": "defaultOpen",
+			"kind": "same"
+		},
+		{
+			"from": "closeOnInteractOutside",
+			"to": null,
+			"kind": "dropped",
+			"note": "an alert dialog never closes on an outside press"
+		},
+		{
+			"from": "closeOnEscape",
+			"to": "dismissible",
+			"kind": "reshaped",
+			"note": "dismissible={false} refuses Escape and reports it to onDismissAttempt"
+		},
+		{
+			"from": "initialFocusEl",
+			"to": "AlertDialogContent initialFocus",
+			"kind": "reshaped",
+			"note": "the first Close part by default: put Cancel first"
+		},
+		{
+			"from": null,
+			"to": "createConfirm(), confirm(), AlertDialog controller, payload, pendingAnnouncement",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"closed\"]",
+			"to": "[data-closed]",
+			"note": "style an exit on [data-ending-style]"
+		},
+		{
+			"from": "[data-scope=\"dialog\"][data-part=\"content\"][role=\"alertdialog\"]",
+			"to": "[data-slot=\"alert-dialog-content\"]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useDialog({ role: 'alertdialog' })",
+			"to": "createAlertDialogController() or createConfirm() passed as controller"
+		}
+	]
+}

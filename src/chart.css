@@ -1,0 +1,3704 @@
+/* Ported from bklit-tanstack-charts (MIT) migrated/charts/styles.css at 9bdabac. */
+/* `.ts-chart__*` classes, native-mark `data-ts-key` encodings and `data-ts-motion-role` are renderer-owned with no documented hook (UPSTREAM-GAPS #36, #50); TS builds the same selectors in kit/renderer-dom.ts.
+   Documented hooks used: `.ts-chart-host`, `.ts-chart-surface`, `svg.ts-chart`, `.ts-chart-tooltip`, scene-node `className` (`gc-*`), host `data-gc-*`. */
+/* Migrated chart presentation — makes TanStack's SVG output visually match
+   bklit-ui. Scoped under [data-gc-chart] so nothing leaks. */
+
+/* Cascade layers: every rule of this stylesheet sits in the `bklit-charts` layer, so any host rule (unlayered CSS, a utility class, an inline style) overrides it and only the chart look is ever the default.
+   The order statement below names the layers Tailwind v4 and shadcn use and puts `bklit-charts` between `components` and `utilities`: it beats the reset (`base`), loses to utilities.
+   It sets the order only when it is the first layer statement the browser reads, so in a Tailwind app import this stylesheet BEFORE the Tailwind one (or repeat the statement before `@import "tailwindcss"`). */
+@layer theme, base, components, bklit-charts, utilities;
+
+/* Registered custom properties are global (not scoped by a layer) and live outside it. Every name carries the `gc-` prefix. */
+@property --gc-hx {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-bfx {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-rp {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 1;
+}
+@property --gc-pfx {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-pill-x {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-hl0 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-hl1 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-same0 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-same1 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-same2 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-same3 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-psame0 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-psame1 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-psame2 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-psame3 {
+	syntax: '*';
+	inherits: false;
+}
+@property --gc-tt-fade {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 1;
+}
+@property --gc-p {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --gc-gi {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0;
+}
+@property --gc-st {
+	syntax: '<integer>';
+	inherits: true;
+	initial-value: 99;
+}
+@property --gc-sk-i {
+	syntax: '<number>';
+	inherits: true;
+	initial-value: 0;
+}
+@property --gc-hm-r0 {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --gc-hm-r1 {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --gc-hm-r2 {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --gc-hm-r3 {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+@property --gc-hm-rd {
+	syntax: '<number>';
+	inherits: false;
+	initial-value: 0;
+}
+
+@layer bklit-charts {
+	/* --- Colour tokens ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+   `--chart-*` and `--legend*` are the public theme variables. They are declared at zero specificity (`:where`), so any definition in the host app wins, whichever sheet comes first.
+   Light under `:root`; dark under `.dark` or `[data-theme="dark"]` (the operating-system preference is not read).
+   `--gc-*` are internal aliases of the shadcn tokens the charts read: the host's token when it defines one, this default otherwise. */
+	:where(:root) {
+		--gc-background: var(--background, oklch(0.969998 0.0000246537 112.908));
+		--gc-foreground: var(--foreground, oklch(0.147999 0.0039982 228.752));
+		--gc-border: var(--border, oklch(0.919998 0.0000232344 112.552));
+		--gc-muted: var(--muted, oklch(0.937998 0.0000237458 112.896));
+		--gc-muted-foreground: var(--muted-foreground, oklch(0.564 0 78.958));
+		--gc-popover: var(--popover, oklch(0.999998 0.0000253939 112.713));
+		--gc-popover-foreground: var(
+			--popover-foreground,
+			oklch(0.147999 0.0039982 228.752)
+		);
+		--gc-ring: var(--ring, oklch(0 0 0));
+		/* Chart palette */
+		--chart-1: oklch(37.4% 0.01 67.558);
+		--chart-2: oklch(55.3% 0.013 58.071);
+		--chart-3: oklch(70.9% 0.01 56.259);
+		--chart-4: oklch(86.9% 0.005 56.366);
+		--chart-5: oklch(97% 0.001 106.424);
+		/* Chart component semantic colours */
+		--chart-background: oklch(0.915 0 0);
+		--chart-foreground: oklch(0.474 0 285);
+		--chart-foreground-muted: oklch(0.862 0 260);
+		--chart-line-primary: var(--chart-1);
+		--chart-line-secondary: var(--chart-2);
+		--chart-crosshair: oklch(0.677 0 72.411);
+		--chart-grid: oklch(0.917 0 0);
+		--chart-brush-border: var(--chart-grid);
+		--chart-tooltip-background: var(--gc-popover);
+		--chart-tooltip-foreground: var(--gc-popover-foreground);
+		--chart-tooltip-muted: var(--gc-muted-foreground);
+		--chart-indicator-color: oklch(0.21 0.006 285);
+		--chart-indicator-secondary-color: oklch(0.913 0 0);
+		--chart-marker-background: oklch(0.833 0 260);
+		--chart-marker-border: oklch(0.85 0.01 260);
+		--chart-marker-foreground: oklch(0.3 0.01 260);
+		--chart-marker-badge-background: oklch(0 0 0);
+		--chart-marker-badge-foreground: oklch(0.84 0 0);
+		--chart-segment-background: oklch(0.756 0 0 / 0.06);
+		--chart-segment-line: oklch(0.5 0 0 / 0.25);
+		--chart-label: oklch(0.45 0.01 260);
+		--chart-date-pill-background: oklch(0.21 0.006 285.885);
+		--chart-date-pill-foreground: #fff;
+		--legend: oklch(1 0 0);
+		--legend-foreground: oklch(0.141 0.005 285.823);
+		--legend-muted: oklch(0.967 0.001 286.375);
+		--legend-muted-foreground: oklch(0.552 0.016 285.938);
+		--legend-track: oklch(0.92 0.004 286.32);
+		/* Sequential scale for heatmaps, choropleths and binned data (01 = lowest) */
+		--chart-scale-01: oklch(98.5% 0.001 106.423);
+		--chart-scale-02: oklch(92.3% 0.003 48.717);
+		--chart-scale-03: oklch(86.9% 0.005 56.366);
+		--chart-scale-04: oklch(70.9% 0.01 56.259);
+		--chart-scale-05: oklch(55.3% 0.013 58.071);
+		--chart-scale-pattern-color: oklch(97% 0.001 106.424);
+		/* Keyboard focus ring (see the focus-visible rule below) */
+		--gc-focus-ring: color-mix(in oklab, var(--gc-ring) 55%, transparent);
+	}
+	:where(.dark, [data-theme='dark']) {
+		--gc-background: var(--background, oklch(0.14 0.0047 263.79));
+		--gc-foreground: var(--foreground, oklch(0.987 0.002 197.1));
+		--gc-border: var(--border, oklch(0.56 0.0195 267.65 / 0.2));
+		--gc-muted: var(--muted, oklch(0.3 0.0182 276.35));
+		--gc-muted-foreground: var(--muted-foreground, oklch(0.62 0.0218 270.07));
+		--gc-popover: var(--popover, oklch(0.21 0.0058 285.9));
+		--gc-popover-foreground: var(
+			--popover-foreground,
+			oklch(0.987 0.002 197.1)
+		);
+		--gc-ring: var(--ring, oklch(0.56 0.021 213.5));
+		--chart-1: oklch(92% 0.004 286.32);
+		--chart-2: oklch(70.5% 0.015 286.067);
+		--chart-3: oklch(55.2% 0.016 285.938);
+		--chart-4: oklch(44.2% 0.017 285.786);
+		--chart-5: oklch(37% 0.013 285.805);
+		--chart-background: oklch(0.145 0 0);
+		--chart-foreground: oklch(0.45 0 0);
+		--chart-foreground-muted: oklch(0.65 0.01 260);
+		--chart-line-primary: var(--chart-1);
+		--chart-line-secondary: var(--chart-2);
+		--chart-crosshair: oklch(0.72 0.0158 281.84);
+		--chart-grid: oklch(0.6 0.0124 243.77 / 0.25);
+		--chart-brush-border: var(--chart-grid);
+		--chart-tooltip-background: var(--gc-popover);
+		--chart-tooltip-foreground: var(--gc-popover-foreground);
+		--chart-tooltip-muted: var(--gc-muted-foreground);
+		--chart-indicator-color: oklch(1 0 0);
+		--chart-indicator-secondary-color: oklch(0.145 0 0);
+		--chart-marker-background: oklch(0.25 0.01 260);
+		--chart-marker-border: oklch(0.4 0.01 260);
+		--chart-marker-foreground: oklch(0.9 0 0);
+		--chart-marker-badge-background: oklch(1 0 0);
+		--chart-marker-badge-foreground: oklch(0.15 0 0);
+		--chart-segment-background: oklch(0.41 0.0127 248.14 / 0.25);
+		--chart-segment-line: oklch(1 0 0 / 0.25);
+		--chart-label: oklch(0.75 0.01 260);
+		--chart-date-pill-background: oklch(0.967 0.001 286.375);
+		--chart-date-pill-foreground: oklch(0.21 0.006 285.885);
+		--legend: oklch(0.21 0.006 285.885);
+		--legend-foreground: oklch(0.985 0 0);
+		--legend-muted: oklch(0.274 0.006 286.033);
+		--legend-muted-foreground: oklch(0.705 0.015 286.067);
+		--legend-track: oklch(0.274 0.006 286.033);
+		--chart-scale-01: oklch(21% 0.006 285.885);
+		--chart-scale-02: oklch(37% 0.013 285.805);
+		--chart-scale-03: oklch(55.2% 0.016 285.938);
+		--chart-scale-04: oklch(87.1% 0.006 286.286);
+		--chart-scale-05: oklch(92% 0.004 286.32);
+		--chart-scale-pattern-color: var(--gc-background);
+		--gc-focus-ring: var(--gc-ring);
+	}
+
+	/* --- Hover host vars (the focus state the hover CSS reads, UPSTREAM-GAPS #1 / #31), written on the host per focus change; registered non-inheriting and re-inherited
+       only along the paths that read them (tick labels, mark children, pill stacks), so a write does not restyle the whole subtree. --- */
+	/* Radar dot travel progress (radar/entrance.ts), 1 once settled. */
+	:is([data-gc-chart], [data-gc-kit]) > .ts-chart-host,
+:is([data-gc-chart], [data-gc-kit]) > .ts-chart-host > .ts-chart-surface,
+:is([data-gc-chart], [data-gc-kit]) > .ts-chart-host > .ts-chart-surface > svg.ts-chart,
+:is([data-gc-chart], [data-gc-kit]) svg.ts-chart > :is(.ts-chart__marks, .ts-chart__axes, .ts-chart__focus-guide-layer),
+:is([data-gc-chart], [data-gc-kit]) .ts-chart__marks > g:is(.ts-chart__line, .ts-chart__rect, .ts-chart__bar, .ts-chart__rule),
+:is([data-gc-chart], [data-gc-kit]) .ts-chart__marks > g:is(.ts-chart__line, .ts-chart__rect, .ts-chart__bar, .ts-chart__rule) > *,
+/* Native line/area wipe (kit/cartesian/definition.ts wipeWrap): every line/area mark sits in `wipe-o > wipe-i`, two more depth levels; the
+   re-inherit chain must run through them or the pill/segment vars reset to their initial value under the wipe groups. */
+:is([data-gc-chart], [data-gc-kit]) .gc-wipe-o,
+:is([data-gc-chart], [data-gc-kit]) .gc-wipe-o > .gc-wipe-i,
+:is([data-gc-chart], [data-gc-kit]) .gc-wipe-o > .gc-wipe-i > g,
+:is([data-gc-chart], [data-gc-kit]) .gc-wipe-o > .gc-wipe-i > g > *,
+:is([data-gc-chart], [data-gc-kit]) .ts-chart__axes > text,
+:is([data-gc-chart], [data-gc-kit]) .ts-chart__focus-guide-layer > g {
+		--gc-hx: inherit;
+		--gc-bfx: inherit;
+		--gc-pfx: inherit;
+		--gc-pill-x: inherit;
+		--gc-hl0: inherit;
+		--gc-hl1: inherit;
+		--gc-same0: inherit;
+		--gc-same1: inherit;
+		--gc-same2: inherit;
+		--gc-same3: inherit;
+		--gc-psame0: inherit;
+		--gc-psame1: inherit;
+		--gc-psame2: inherit;
+		--gc-psame3: inherit;
+	}
+
+	/* Left-to-right first-mount reveal (bklit ChartRevealClip); the native path track is a scaleY grow (motion.ts:1505-1562) and keyed groups
+   get no first-paint tween (motion.ts:282-287): UPSTREAM-GAPS #61. `--gc-wipe-w` = plot width. */
+	@keyframes gc-wipe-o {
+		from {
+			transform: translateX(calc(-1 * var(--gc-wipe-w)));
+		}
+	}
+	@keyframes gc-wipe-i {
+		from {
+			transform: translateX(var(--gc-wipe-w));
+		}
+	}
+	[data-gc-wipe-in] .gc-wipe-o {
+		animation: gc-wipe-o var(--gc-enter-ms) cubic-bezier(0.85, 0, 0.15, 1)
+			backwards;
+	}
+	[data-gc-wipe-in] .gc-wipe-o > .gc-wipe-i {
+		animation: gc-wipe-i var(--gc-enter-ms) cubic-bezier(0.85, 0, 0.15, 1)
+			backwards;
+	}
+
+	/* Grid stroke is native (`gridGuide.lineStyle`); bklit's visx GridRows set shape-rendering=crispEdges and the native grid line has no channel for it,
+   so it stays here: UPSTREAM-GAPS #54. */
+	:is([data-gc-chart], [data-gc-kit]) .ts-chart__grid line {
+		shape-rendering: crispEdges;
+	}
+
+	/* --- Live line crosshair: the native rule is a zero-width line (no objectBoundingBox gradient), so bklit's 0/10/90/100% vertical fade is a CSS mask on the stroke-box;
+       matched through data-ts-key (gap #36). Other charts paint the rule as a gradient rect (kit/cartesian/hover-overlay.ts). --- */
+	[data-gc-chart='liveline'] [data-ts-key='crosshair:x-rule'] {
+		mask-image: linear-gradient(
+			to bottom,
+			transparent 0%,
+			#000 10%,
+			#000 90%,
+			transparent 100%
+		);
+		mask-origin: stroke-box;
+		mask-clip: stroke-box;
+	}
+
+	/* --- Hover indicator (kit/cartesian/hover-overlay.ts): crosshair rule, dots and date pill in an element the host owns. It shows while a row is focused (data-on) and hides where the
+       renderer's focus layers hide: before the ready flip, on a press, and over a ChartMarkers disc. Springs run on one rAF loop writing transforms (hover-overlay.ts). --- */
+	.gc-hov {
+		position: absolute;
+		inset: 0;
+		pointer-events: none;
+		visibility: hidden;
+		font-family: inherit;
+	}
+	.gc-hov[data-on] {
+		visibility: visible;
+	}
+	[data-gc-kit]:not([data-gc-ready]) .gc-hov,
+	[data-gc-press] .gc-hov,
+	[data-gc-evt]:has(.gc-evt:hover) .gc-hov {
+		visibility: hidden !important;
+	}
+	.gc-hov-x {
+		position: absolute;
+		left: 0;
+	}
+	.gc-hov-dot {
+		position: absolute;
+		left: 0;
+		will-change: transform;
+	}
+	/* The pill moves by a transform on its own layer (hover-overlay.ts rounds it to device pixels, where bklit's `left` snaps), so a move repaints nothing; the box inside centres itself with translateX(-50%) as bklit's tooltip does (chart-tooltip.tsx:422-423). */
+	.gc-hov-pill {
+		position: absolute;
+		left: 0;
+	}
+	/* Own layer only where every move already repaints the plot (the candlestick dim): there it takes the pill out of that repaint (busyPerMove 4.8 -> 3.1, 4 alternating prod rounds); on markers and segment a promoted pill measured slower (markers 6.3 -> 6.7, 8 rounds), so it stays unpromoted. */
+	[data-gc-chart='candlestick'] .gc-hov-pill {
+		will-change: transform;
+	}
+	.gc-hov-dot {
+		top: 0;
+	}
+	.gc-hov svg {
+		display: block;
+	}
+	/* bklit date-ticker.tsx: rounded-full px-4 py-1 bg-zinc-900 text-white shadow-lg (dark: zinc-100 / zinc-900), 24px rows, text-sm font-medium, 4px between the month and day columns. */
+	.gc-hov-pill {
+		height: 32px;
+		width: 0;
+	}
+	.gc-hov-pill-box {
+		position: absolute;
+		left: 0;
+		transform: translateX(-50%);
+		display: flex;
+		gap: 4px;
+		align-items: center;
+		justify-content: center;
+		box-sizing: border-box;
+		height: 32px;
+		padding: 4px 16px;
+		border-radius: 9999px;
+		overflow: hidden;
+		white-space: nowrap;
+		background: var(--chart-date-pill-background);
+		color: var(--chart-date-pill-foreground);
+		box-shadow:
+			0 10px 15px -3px rgb(0 0 0 / 0.1),
+			0 4px 6px -4px rgb(0 0 0 / 0.1);
+		font-size: 14px;
+		line-height: 20px;
+		font-weight: 500;
+	}
+	.gc-hov-pill-col {
+		height: 24px;
+		overflow: hidden;
+	}
+	.gc-hov-pill-stack {
+		display: flex;
+		flex-direction: column;
+		will-change: transform;
+	}
+	.gc-hov-pill-row {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		height: 24px;
+	}
+
+	/* --- Grid row edge fade: bklit `grid.tsx:180-201` masks the horizontal GridRows with a 0/10/90/100% left-to-right gradient; a CSS `mask-image` on the grid group (fill-box = plot width) matches it.
+       `fadeHorizontal={false}` sets data-gc-grid-nofade-h (grid-guides.ts); with native columns in the group each row carries the gradient itself and columns fade under data-gc-grid-fade-v. --- */
+	:is([data-gc-chart], [data-gc-kit]):not([data-gc-grid-nofade-h])
+		:is(
+			.ts-chart__grid:not(:has(line[data-ts-key^='x-grid'])),
+			[data-ts-key='grid-rows']
+		) {
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 10%,
+			#000 90%,
+			transparent 100%
+		);
+		/* bklit's <mask> rect is the plot (0..innerHeight): the baseline row falls outside it, a headroom top row stays inside; so the mask is unclipped
+     and the group is clipped at its fill-box bottom (the baseline) only. */
+		mask-clip: no-clip;
+		clip-path: inset(-9999px -9999px 0 -9999px) fill-box;
+	}
+	:is([data-gc-chart], [data-gc-kit]):not([data-gc-grid-nofade-h])
+		.ts-chart__grid:has(line[data-ts-key^='x-grid'])
+		line[data-ts-key^='y-grid'] {
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 10%,
+			#000 90%,
+			transparent 100%
+		);
+		mask-origin: stroke-box;
+		mask-clip: stroke-box;
+	}
+	:is([data-gc-chart], [data-gc-kit])[data-gc-grid-fade-v]
+		:is(
+			.ts-chart__grid line[data-ts-key^='x-grid'],
+			[data-ts-key='grid-columns']
+		) {
+		mask-image: linear-gradient(
+			to bottom,
+			transparent 0%,
+			#000 10%,
+			#000 90%,
+			transparent 100%
+		);
+		mask-origin: stroke-box;
+		mask-clip: stroke-box;
+	}
+	/* Rows / columns drawn as marks (grid-guides.ts) keep visx GridRows' crispEdges like the native grid lines. */
+	:is([data-gc-chart], [data-gc-kit])
+		:is([data-ts-key='grid-rows'], [data-ts-key='grid-columns'])
+		line {
+		shape-rendering: crispEdges;
+	}
+	/* Known residual: a CSS mask composites the group in its own raster pass, so a mid-pixel gridline loses ~5/255 alpha that bklit's in-SVG `<mask>` does not (area n=1000, top row #E3E3E3 vs #E8E8E8).
+   The mask stays: without it rows run at full strength to both plot edges where bklit ramps 0 to 16. */
+
+	/* --- Axes: tick labels are native (`line: false`, zero-size ticks, explicit `tickLabels` per scale on the six cartesian charts);
+       other charts suppress axes structurally (`guides: false`, per-scale `guide: false`, live-line `axis: false`). --- */
+
+	/* Focus ring: migrated charts suppress TanStack's native ring with no CSS: `focus: focusDisabled` (gauge/pie/ring/sunburst/radar) or
+   `focusRing: false` (the other charts; the ring mark is never added to the scene, scene.ts:518). */
+
+	/* Accepted divergence: bklit has no tab stop, focus ring or arrow keys; TanStack's keyboard focus stays on every chart for accessibility (user decision). */
+	/* --- Chart focus ring: the chart svg (or its layers div) also takes focus on pointerdown, which bklit never does, so only :focus-visible paints one ring (2px, rounded, shadcn ring colour)
+       drawn inside the svg box so compact charts hug it and the overflow-hidden card does not clip it. --- */
+	[aria-roledescription='chart']:focus {
+		outline: none;
+	}
+	[aria-roledescription='chart']:focus-visible {
+		outline: 2px solid var(--gc-focus-ring, currentcolor);
+		outline-offset: -2px;
+		border-radius: 6px;
+	}
+
+	/* ---------------------------------------------------------------------- */
+	/* Hover chrome (hover-chrome.ts) — exact port of bklit tooltip styling.  */
+	/* Utility values are Tailwind v4 defaults resolved to plain CSS.         */
+	/* ---------------------------------------------------------------------- */
+
+	/* Cartesian tooltip presence (bklit TooltipBox: spring 300/25 from scale .85 + x slide, 0.1s opacity exit). The native presence shares the position glide, so it is neutralised (!important beats its WAAPI)
+   and the panel look moves onto the body wrapper, which carries the sampled-spring enter on each show; leaving drops tooltip, pill and dots in ~0.1s/50ms. */
+	body .ts-chart-surface > .ts-chart-tooltip {
+		opacity: var(--gc-tt-fade) !important;
+		transform: none !important;
+		animation: gc-tt-fade 100ms ease-out;
+	}
+	/* bklit TooltipBox outer fade on every show: opacity 0 -> 1 over 0.1s, WAAPI ease-out (tooltip/tooltip-box.tsx:209-216; motion-dom 12.27.0 start-waapi-animation.mjs:5), multiplying the body spring (:218-227).
+   The pinned !important opacity beats animations, so the fade runs on a registered number; display:none between shows restarts it. Without @property it is a 50ms step. */
+	@keyframes gc-tt-fade {
+		from {
+			--gc-tt-fade: 0;
+		}
+		to {
+			--gc-tt-fade: 1;
+		}
+	}
+	body .ts-chart-surface > .ts-chart-tooltip > .ts-chart-tooltip__body {
+		--gc-tt-sp: 382ms
+			linear(
+				0,
+				0.033,
+				0.116,
+				0.226,
+				0.349,
+				0.472,
+				0.587,
+				0.69,
+				0.779,
+				0.852,
+				0.911,
+				0.956,
+				0.988,
+				1.011,
+				1.026,
+				1.034,
+				1.037,
+				1.037,
+				1.035,
+				1.031,
+				1.027,
+				1.022,
+				1.018,
+				1.013,
+				1
+			);
+		--gc-tt-dx: -20px;
+		min-width: 140px;
+		overflow: hidden;
+		border-radius: var(--radius-lg, 0.5rem);
+		/* The text colour the native tooltip body would otherwise inherit from the host page (its foreground, which only matches a light panel). */
+		color: var(--chart-tooltip-foreground);
+		background: var(--chart-tooltip-background);
+		box-shadow:
+			0 10px 15px -3px rgb(0 0 0 / 0.1),
+			0 4px 6px -4px rgb(0 0 0 / 0.1);
+		-webkit-backdrop-filter: blur(12px);
+		backdrop-filter: blur(12px);
+		transform-origin: left top;
+		animation: gc-tt-in var(--gc-tt-sp) backwards;
+		transition: opacity 100ms linear;
+	}
+	body
+		.ts-chart-surface
+		> .ts-chart-tooltip[data-placement*='left']
+		> .ts-chart-tooltip__body {
+		--gc-tt-dx: 20px;
+		transform-origin: right top;
+		animation-name: gc-tt-in-l;
+	}
+	/* bklit TooltipBox mount: the first frame sits at the 180x80 default placement, then the measured placement retargets the position spring (tooltipBoxSpring 100/20).
+   Set by bklit-tooltip-portal.ts for a show's first anchor only; later anchors use the native glide. */
+	body .ts-chart-surface > .ts-chart-tooltip[data-gc-settle] {
+		transition:
+			left 900ms
+				linear(
+					0,
+					0.026,
+					0.09,
+					0.173,
+					0.264,
+					0.355,
+					0.442,
+					0.522,
+					0.594,
+					0.657,
+					0.713,
+					0.76,
+					0.801,
+					0.835,
+					0.864,
+					0.888,
+					0.908,
+					0.925,
+					0.939,
+					0.95,
+					0.96,
+					0.967,
+					0.973,
+					0.979,
+					0.983,
+					0.986,
+					0.989,
+					0.991,
+					0.993,
+					0.994,
+					0.995,
+					0.996,
+					0.997,
+					0.998,
+					0.998,
+					0.998,
+					1
+				),
+			top 900ms
+				linear(
+					0,
+					0.026,
+					0.09,
+					0.173,
+					0.264,
+					0.355,
+					0.442,
+					0.522,
+					0.594,
+					0.657,
+					0.713,
+					0.76,
+					0.801,
+					0.835,
+					0.864,
+					0.888,
+					0.908,
+					0.925,
+					0.939,
+					0.95,
+					0.96,
+					0.967,
+					0.973,
+					0.979,
+					0.983,
+					0.986,
+					0.989,
+					0.991,
+					0.993,
+					0.994,
+					0.995,
+					0.996,
+					0.997,
+					0.998,
+					0.998,
+					0.998,
+					1
+				);
+	}
+	@keyframes gc-tt-in {
+		from {
+			transform: translateX(var(--gc-tt-dx)) scale(0.85);
+			opacity: 0;
+		}
+	}
+	@keyframes gc-tt-in-l {
+		from {
+			transform: translateX(var(--gc-tt-dx)) scale(0.85);
+			opacity: 0;
+		}
+	}
+	/* Segment charts: a press clears bklit's tooltip, crosshair, pill and dots at once (clearTooltip on mousedown), not through the
+   native ~100ms fade; the next focus lifts data-gc-press. */
+	[data-gc-press]
+		:is(
+			.ts-chart-tooltip,
+			.ts-chart__focus-layer,
+			.ts-chart__focus-guide-layer,
+			.gc-choro-hl
+		),
+	[data-gc-press] :is(.ts-chart__focus-layer, .ts-chart__focus-guide-layer) * {
+		visibility: hidden !important;
+	}
+	/* "Keyboard focus" is :focus-visible, not :focus-within: the svg also takes focus on pointerdown, which held the tooltip open after a click (~270ms).
+   The :focus-within pair stays as the fallback where :has() is unsupported. */
+	/* .ts-chart__focus-layer / __focus-guide-layer are renderer-owned containers with no documented hook (UPSTREAM-GAPS #36); the :not([data-ts-motion-role]) guard is gap #50. */
+	@media (hover: hover) {
+		body
+			.ts-chart-surface:not(:hover):not(:focus-within)
+			> .ts-chart-tooltip:not(.gc-heatmap-tooltip) {
+			opacity: 0 !important;
+			transition: opacity 100ms linear;
+		}
+		body
+			.ts-chart-surface:not(:hover):not(:focus-within)
+			:is(.ts-chart__focus-layer, .ts-chart__focus-guide-layer):not(
+				[data-ts-motion-role]
+			) {
+			opacity: 0 !important;
+		}
+		@supports selector(:has(:focus-visible)) {
+			body
+				.ts-chart-surface:not(:hover):not(:has(:focus-visible))
+				> .ts-chart-tooltip:not(.gc-heatmap-tooltip) {
+				opacity: 0 !important;
+				transition: opacity 100ms linear;
+			}
+			body
+				.ts-chart-surface:not(:hover):not(:has(:focus-visible))
+				:is(.ts-chart__focus-layer, .ts-chart__focus-guide-layer):not(
+					[data-ts-motion-role]
+				) {
+				opacity: 0 !important;
+			}
+		}
+	}
+
+	/* Choropleth tooltip: the shared presence rules above (body wrapper = panel look + sampled-spring enter) apply; the
+   card keeps bklit's panel classes and core gives custom bodies a neutral card (1.1.0), so the surface paints once. */
+	[data-gc-chart] .ts-chart-tooltip.gc-choro-tooltip {
+		font-family: inherit !important;
+	}
+	[data-gc-chart='choropleth'][data-gc-idle]
+		.ts-chart-tooltip.gc-choro-tooltip {
+		visibility: hidden !important;
+	}
+	/* Pan/zoom: the zoom layer writes --gc-zk/-zx/-zy on the host; the marks layer and the hovered-feature highlight (an svg we own, beside the renderer svg) follow with bklit's 0.18s ease-out (none while dragging). */
+	/* Group classes .ts-chart__marks / __focus-guide-layer: UPSTREAM-GAPS #36; the :not([data-ts-motion-role]) guard: #50. */
+	[data-gc-chart='choropleth']
+		:is(.ts-chart__marks, .gc-choro-hl-layer):not([data-ts-motion-role]) {
+		transform: translate(var(--gc-zx, 0px), var(--gc-zy, 0px))
+			scale(var(--gc-zk, 1));
+		transition: transform 180ms ease-out;
+	}
+	[data-gc-chart='choropleth'][data-gc-drag] {
+		cursor: grabbing !important;
+	}
+	[data-gc-chart='choropleth'][data-gc-drag]
+		:is(.ts-chart__marks, .gc-choro-hl-layer):not([data-ts-motion-role]) {
+		transition: none;
+	}
+	/* bklit's feature layer: one <g opacity=0.85> of opaque paths; hover (StaticFeatureLayer) dims it over 0.18s on enter and snaps back on leave (transition only under [data-hover]);
+   the hovered feature is the owned highlight svg (choropleth/highlight.ts). Both wait for the reveal (`data-gc-ready` = bklit's isLoaded). */
+	[data-gc-chart='choropleth'] .gc-choro-features {
+		opacity: 0.85;
+		--gc-choro-rest: 0.85;
+	}
+	/* The layers' first-paint fade (geoShape has no first-paint motion, UPSTREAM-GAPS #12): bklit's curve until its isLoaded cut, which the animation's end (no fill) reproduces by snapping to rest. */
+	[data-gc-chart='choropleth'] :is(.gc-choro-features, .gc-choro-graticule) {
+		animation: gc-choro-fade var(--gc-choro-fade-ms, 0ms)
+			var(--gc-choro-fade-ease, linear);
+	}
+	@keyframes gc-choro-fade {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: calc(var(--gc-choro-fade-end, 1) * var(--gc-choro-rest, 1));
+		}
+	}
+	[data-gc-chart='choropleth'][data-gc-ready][data-hover] .gc-choro-features {
+		opacity: var(--gc-choro-dim);
+		transition: opacity 180ms ease-out;
+	}
+	.gc-choro-hl {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: 100%;
+		overflow: visible;
+		pointer-events: none;
+	}
+	[data-gc-chart='choropleth']:not([data-gc-ready]) .gc-choro-hl {
+		display: none !important;
+	}
+
+	/* Heatmap tooltip: same as choropleth (shared presence rules paint the panel on the body wrapper and run the
+   sampled-spring enter; core's custom-body card is neutral). */
+	[data-gc-chart] .ts-chart-tooltip.gc-heatmap-tooltip {
+		font-family: inherit !important;
+		/* The body portals in a frame after the box is first placed; reserve its fixed 3-line height (definition.ts
+     TOOLTIP_BOX_HEIGHT) so the first placement already centres on the final y. */
+		min-height: 91px;
+	}
+	body
+		.ts-chart-surface
+		> .ts-chart-tooltip.gc-heatmap-tooltip
+		.gc-tooltip-panel {
+		min-width: 0;
+		border-radius: 0;
+		background-color: transparent;
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		box-shadow: none;
+	}
+
+	/* bklit's heatmap TooltipBox is `animate={false}`: it snaps between cells (the native glide is the inline `translate`
+   offset easing to the target left/top), only its enter spring runs. */
+	body .ts-chart-surface > .ts-chart-tooltip.gc-heatmap-tooltip {
+		translate: none !important;
+	}
+	/* bklit HeatmapTooltip showDelay: hidden for the host's --gc-hm-show-delay after the box first mounts (a new hover);
+   moving between cells keeps the mounted box, so it updates immediately like bklit. The body's enter spring waits too. */
+	body .ts-chart-surface > .ts-chart-tooltip.gc-heatmap-tooltip {
+		animation:
+			gc-hm-show-delay 1ms linear var(--gc-hm-show-delay, 0ms) backwards,
+			gc-tt-fade 100ms ease-out var(--gc-hm-show-delay, 0ms) backwards;
+	}
+	body .ts-chart-surface > .ts-chart-tooltip.gc-heatmap-tooltip--instant {
+		animation: gc-hm-show-delay 1ms linear var(--gc-hm-show-delay, 0ms)
+			backwards;
+	}
+	body
+		.ts-chart-surface
+		> .ts-chart-tooltip.gc-heatmap-tooltip
+		> .ts-chart-tooltip__body {
+		animation-delay: var(--gc-hm-show-delay, 0ms);
+	}
+	@keyframes gc-hm-show-delay {
+		from {
+			visibility: hidden;
+		}
+	}
+	/* `instant` (bklit HeatmapTooltip instant, TooltipBox `entrance={false}`: tooltip-box.tsx:192-206): no outer fade (above), no enter spring, no leave fade. */
+	body
+		.ts-chart-surface
+		> .ts-chart-tooltip.gc-heatmap-tooltip--instant
+		> .ts-chart-tooltip__body {
+		animation: none;
+		transition: none;
+	}
+	/* The leave runs native exit presence for the hideDelay hold: the box must not fade or shrink while held.
+   Keep instant tooltips on their positioning layer across cell moves. */
+	body .ts-chart-surface > .ts-chart-tooltip.gc-heatmap-tooltip {
+		transform: none !important;
+		will-change: transform;
+	}
+	/* Animated tooltips fade this outer wrapper; their scale spring belongs to the inner body.
+   Promote the property that actually changes. A transform layer here can give updated text runs
+   a different raster origin from unchanged text after TanStack 1.5 removes its finished WAAPI enter animation. */
+	body
+		.ts-chart-surface
+		> .ts-chart-tooltip.gc-heatmap-tooltip:not(.gc-heatmap-tooltip--instant) {
+		will-change: opacity;
+	}
+
+	[data-gc-chart] .gc-tooltip-panel {
+		/* min-w-[140px] overflow-hidden rounded-lg shadow-lg backdrop-blur-md */
+		min-width: 140px;
+		overflow: hidden;
+		border-radius: var(--radius-lg, 0.5rem);
+		color: var(--chart-tooltip-foreground);
+		background-color: var(--chart-tooltip-background);
+		backdrop-filter: blur(12px);
+		box-shadow:
+			0 10px 15px -3px rgb(0 0 0 / 0.1),
+			0 4px 6px -4px rgb(0 0 0 / 0.1);
+	}
+
+	/* TooltipContent */
+	[data-gc-chart] .gc-tooltip-content {
+		padding: 0.625rem 0.75rem; /* py-2.5 px-3 */
+	}
+
+	/* ---------------------------------------------------------------------- */
+	/* Loading label (shared by LineChart, AreaChart, Heatmap): bklit ChartLoadingLabel + ShimmeringText */
+	/* (chart-loading-label.tsx:41, shimmering-text.tsx:71-93); per-char colour keyframes live in kit/loading-label.tsx. */
+	/* ---------------------------------------------------------------------- */
+
+	.ts-gc-loading-label-wrap {
+		position: absolute;
+		inset: 0;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		pointer-events: none;
+		z-index: 1;
+	}
+
+	.ts-gc-loading-label-text {
+		--gc-label-color: var(--gc-muted-foreground);
+		--gc-shimmer-color: var(--gc-foreground);
+		display: inline-flex;
+		align-items: center;
+		user-select: none;
+		font-size: 0.875rem;
+		font-weight: 500;
+		letter-spacing: 0.025em;
+		line-height: 1.25rem;
+	}
+
+	.ts-gc-loading-label-char {
+		display: inline-block;
+		white-space: pre;
+		line-height: 1;
+		color: var(--gc-label-color);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.ts-gc-loading-label-char {
+			animation: none !important;
+		}
+	}
+
+	/* --- BarPulse wave travel (CSS keyframes, not WAAPI): the sweep group parks at the wave start and rises by its own box height (depth.ts, bklit bar-depth.tsx:996-1011) over 2.4s ease-in-out, snap-back loop (PULSE_WAVE_DURATION_S, :98);
+   the pulse group's `clip` crops it. Held paused and hidden until the host is ready (bar-depth.tsx:955-959, wave mounts on isLoaded). --- */
+	@keyframes ts-gc-bar-pulse-sweep {
+		from {
+			transform: translateY(0);
+		}
+		to {
+			transform: translateY(-100%);
+		}
+	}
+
+	[data-gc-chart] .ts-gc-bar-pulse-wave {
+		transform-box: fill-box;
+		animation: ts-gc-bar-pulse-sweep 2.4s ease-in-out infinite;
+	}
+
+	[data-gc-chart]:not([data-gc-ready]) .ts-gc-bar-pulse-wave {
+		animation-play-state: paused;
+		visibility: hidden;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		[data-gc-chart] .ts-gc-bar-pulse-wave {
+			animation: none;
+		}
+	}
+
+	/* --- Legend hover dim (bklit globals.css:126-132): UNSCOPED, Legend/ChartLegend/ProfitLossLegend render outside [data-gc-chart]. In the base layer like bklit's,
+      so a faded row's `opacity-40` wins (0.4) and only rows without it take 0.5. --- */
+	@layer base {
+		.legend-container[data-hovered-any] > *:not([data-hovered]) {
+			opacity: 0.5;
+		}
+		.legend-container > * {
+			transition: opacity 150ms ease-out;
+		}
+	}
+
+	/* Sankey links: the renderer hardcodes vector-effect="non-scaling-stroke", so on hiDPI pathLength-normalized dash reveals cover 1/dPR of the path and links paint thin; stroke width is the flow value and must scale.
+   Keyed on the native link() layer group sankey:flow via data-ts-key (gap #36: link marks document no className/id). */
+	[data-ts-key='sankey:flow'] > path {
+		vector-effect: none;
+	}
+
+	/* Native axis tick labels render through `.ts-chart__axes` with `tickLabels` presentation on the six cartesian charts (sanctioned `ts-chart__*` surface). */
+
+	/* bklit's LiveYAxis tick labels are `font-mono text-chart-label text-xs` spans (live-y-axis.tsx:215). Native y tick labels carry `dominant-baseline="middle"` (x labels none), so this selector reaches only y labels;
+   `--font-mono` (Geist Mono) first, generic mono stack as fallback. */
+	[data-gc-chart='liveline'] .ts-chart__axes text[dominant-baseline='middle'] {
+		font-family: var(
+			--font-mono,
+			'Geist Mono',
+			ui-monospace,
+			SFMono-Regular,
+			Menlo,
+			Monaco,
+			Consolas,
+			'Liberation Mono',
+			'Courier New',
+			monospace
+		);
+	}
+
+	/* --- X tick-label fade (bklit x-axis.tsx opacity 0.4s ease-in-out): a transition so a tick opacity change tweens, not while a native track runs (liveline rolls tween per frame);
+   keyed on the tick-label key prefix (gap #36: axis text has no class/id hook). --- */
+	/* :not([data-ts-motion-role]) guard: UPSTREAM-GAPS #50. */
+	text[data-ts-key^='x-tick-label:']:not([data-ts-motion-role]) {
+		transition: opacity 0.4s ease-in-out;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		text[data-ts-key^='x-tick-label:'] {
+			transition: none;
+		}
+	}
+
+	/* --- Line / Area loading (kit/cartesian/loading-css.ts, loading.ts): pulse/sweep keyframes for each series' overlay (grows from the left, exits right as a clip inset; bklit 2.2s cycle + 280ms pause, ease (.85,0,.15,1) per half);
+   shimmer is a CSS mask band on the grid group (host attribute from the Grid child). Pure CSS, no rAF. --- */
+	/* The loop is bklit's one eased progress (line-loading-pulse.tsx:99-111: 0 -> 1 over 2.2s on (.85,0,.15,1)) drawn as a clip: progress up to .5 grows the
+   window from the left, above .5 the left edge advances. --gc-p is registered so the single ease runs across both halves; the pause is the rest of the 2.48s. */
+	@keyframes gc-loading-pulse {
+		0% {
+			--gc-p: 0;
+			animation-timing-function: cubic-bezier(0.85, 0, 0.15, 1);
+		}
+		88.7%,
+		100% {
+			--gc-p: 1;
+		}
+	}
+	/* A pulse exit (loading-phase.ts writes --gc-x-* on the host): the grow half to --gc-x-mid, then the shrink to 1, each on the same ease (line-loading-pulse.tsx:112-130). */
+	@keyframes gc-loading-grow {
+		from {
+			--gc-p: var(--gc-x-from);
+		}
+		to {
+			--gc-p: var(--gc-x-mid);
+		}
+	}
+	@keyframes gc-loading-shrink {
+		from {
+			--gc-p: var(--gc-x-mid);
+		}
+		to {
+			--gc-p: 1;
+		}
+	}
+	@keyframes gc-loading-enter {
+		from {
+			clip-path: inset(-10px 100% -10px 0);
+		}
+		to {
+			clip-path: inset(-10px 0 -10px 0);
+		}
+	}
+	@keyframes gc-loading-exit {
+		from {
+			clip-path: inset(-10px 0 -10px 0);
+		}
+		to {
+			clip-path: inset(-10px 0 -10px 100%);
+		}
+	}
+	@keyframes gc-loading-shimmer {
+		from {
+			mask-position: 100% 0;
+			-webkit-mask-position: 100% 0;
+		}
+		to {
+			mask-position: 0 0;
+			-webkit-mask-position: 0 0;
+		}
+	}
+	[data-gc-loading-shimmer] .ts-chart__grid {
+		mask-image: linear-gradient(
+			90deg,
+			rgba(0, 0, 0, 0.3) 0 38%,
+			#000 50%,
+			rgba(0, 0, 0, 0.3) 62% 100%
+		);
+		-webkit-mask-image: linear-gradient(
+			90deg,
+			rgba(0, 0, 0, 0.3) 0 38%,
+			#000 50%,
+			rgba(0, 0, 0, 0.3) 62% 100%
+		);
+		mask-size: 300% 100%;
+		-webkit-mask-size: 300% 100%;
+		mask-repeat: no-repeat;
+		animation: gc-loading-shimmer var(--gc-loading-shimmer-duration, 2.48s)
+			linear infinite;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		[data-gc-loading-shimmer] .ts-chart__grid {
+			animation: none;
+			mask-image: none;
+			-webkit-mask-image: none;
+			clip-path: none;
+		}
+	}
+
+	/* Standalone loading parts (kit/loading): sweep band travel + fades, clip reveal / conceal. */
+	@keyframes gc-sweep-travel {
+		from {
+			transform: translateX(calc(var(--gc-sweep-w) * -1));
+		}
+		to {
+			transform: translateX(calc(var(--gc-sweep-w) * 2));
+		}
+	}
+	@keyframes gc-sweep-fade-exit {
+		from {
+			opacity: 1;
+		}
+		to {
+			opacity: 0;
+		}
+	}
+	@keyframes gc-sweep-fade-enter {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+	@keyframes gc-clip-reveal {
+		from {
+			x: var(--gc-clip-x0);
+			width: 0;
+		}
+		to {
+			x: var(--gc-clip-x0);
+			width: var(--gc-clip-w);
+		}
+	}
+	@keyframes gc-clip-conceal {
+		from {
+			x: var(--gc-clip-x0);
+			width: var(--gc-clip-w);
+		}
+		to {
+			x: var(--gc-clip-x1);
+			width: 0;
+		}
+	}
+
+	/* PatternArea: solid area masked into bklit's 6px / 1px hatch (chart gradients have no <pattern>) by a 6x6 SVG tile (visx PatternLines "diagonal"), since a 4.25px repeating-linear-gradient aliased into moire.
+   Matched through data-ts-key (gap #36: line/area marks have no class/id option). */
+	.ts-chart__area[data-ts-key^='pattern-'] {
+		-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M 0,6 l 6,-6 M -1.5,1.5 l 3,-3 M 4.5,7.5 l 3,-3' stroke='black' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6' shape-rendering='crispEdges'%3E%3Cpath d='M 0,6 l 6,-6 M -1.5,1.5 l 3,-3 M 4.5,7.5 l 3,-3' stroke='black' stroke-width='1' fill='none'/%3E%3C/svg%3E");
+		-webkit-mask-size: 6px 6px;
+		mask-size: 6px 6px;
+		-webkit-mask-repeat: repeat;
+		mask-repeat: repeat;
+		/* bklit's <pattern> tiles in the plot's user space (origin = the 40px margins), crisp 1px; the tile is
+     crispEdges and anchored to the svg viewBox + the default 40px margin so every pixel lands where bklit's does. */
+		mask-origin: view-box;
+		mask-position: 40px 40px;
+	}
+	.ts-chart__area[data-ts-key^='pattern-horizontal'] {
+		-webkit-mask-image: repeating-linear-gradient(
+			0deg,
+			#000 0 1px,
+			transparent 1px 6px
+		);
+		mask-image: repeating-linear-gradient(
+			0deg,
+			#000 0 1px,
+			transparent 1px 6px
+		);
+	}
+	.ts-chart__area[data-ts-key^='pattern-vertical'] {
+		-webkit-mask-image: repeating-linear-gradient(
+			90deg,
+			#000 0 1px,
+			transparent 1px 6px
+		);
+		mask-image: repeating-linear-gradient(
+			90deg,
+			#000 0 1px,
+			transparent 1px 6px
+		);
+	}
+
+	/* ChartBrush selection: bklit's 6px / 1px diagonal hatch is a CSS mask on the native brush rect (d3 `.selection` or static fallback, colour as `fill`), like PatternArea; the mask clips the stroke, so bklit's 1px grid-colour stroke is a 2px 50% outline at offset -1px.
+   The fallback selector (gap #40) covers the static brushX render, which has no hook until the live brush decorates it. */
+	[data-chart-brush-selection],
+	.ts-chart__brush-x-fallback .selection {
+		fill-opacity: 1 !important;
+		stroke: none !important;
+		outline: 2px solid
+			color-mix(in srgb, var(--chart-brush-border) 50%, transparent);
+		outline-offset: -1px;
+		-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M 0,6 l 6,-6 M -1.5,1.5 l 3,-3 M 4.5,7.5 l 3,-3' stroke='black' stroke-width='1' stroke-linecap='square' fill='none'/%3E%3C/svg%3E");
+		mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='6'%3E%3Cpath d='M 0,6 l 6,-6 M -1.5,1.5 l 3,-3 M 4.5,7.5 l 3,-3' stroke='black' stroke-width='1' stroke-linecap='square' fill='none'/%3E%3C/svg%3E");
+		-webkit-mask-size: 6px 6px;
+		mask-size: 6px 6px;
+		-webkit-mask-repeat: repeat;
+		mask-repeat: repeat;
+		/* bklit's <pattern> tiles from the strip svg's origin (not the selection rect's). */
+		mask-origin: view-box;
+		mask-position: 0 0;
+	}
+	/* Handles: bklit draws a 4x24 rounded pill in the border colour (shadcn ResizableHandle). The native handle is a
+   full-height 6px rect, scaled about its centre to the pill size. */
+	[data-chart-brush-handle] {
+		fill: var(--chart-brush-border) !important;
+		fill-opacity: 1 !important;
+		transform-box: fill-box;
+		transform-origin: center;
+		transform: scale(0.667, 0.343);
+	}
+
+	/* ChartBrush track overlay (bklit chart-brush-track-overlay): the strip outside the selection is blurred (blurPx, default 1.5) and fades over the outer 15% toward the track ends;
+   panes are positioned from host CSS vars set from the brush range, static and pointer-transparent. */
+	.gc-brush-pane {
+		position: absolute;
+		top: var(--gc-brush-mt);
+		height: var(--gc-brush-h);
+		pointer-events: none;
+		-webkit-backdrop-filter: blur(var(--gc-brush-blur));
+		backdrop-filter: blur(var(--gc-brush-blur));
+	}
+	.gc-brush-pane[data-edge='left'] {
+		left: var(--gc-brush-ml);
+		width: var(--gc-brush-x0);
+	}
+	.gc-brush-pane[data-edge='right'] {
+		left: calc(var(--gc-brush-ml) + var(--gc-brush-x1));
+		width: calc(var(--gc-brush-w) - var(--gc-brush-x1));
+	}
+	.gc-brush-pane[data-edge='left'][data-fade] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			black 15%,
+			black 100%
+		);
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			black 15%,
+			black 100%
+		);
+	}
+	.gc-brush-pane[data-edge='right'][data-fade] {
+		-webkit-mask-image: linear-gradient(
+			to left,
+			transparent 0%,
+			black 15%,
+			black 100%
+		);
+		mask-image: linear-gradient(to left, transparent 0%, black 15%, black 100%);
+	}
+
+	/* Zoomed charts (xDomain set): series paths are clipped to the plot rect here rather than by the chart's
+   `clip: true`, which would also cut the date pill that hangs below the plot. */
+	[data-gc-clip] .ts-chart__line,
+	[data-gc-clip] .ts-chart__area {
+		clip-path: var(--gc-clip) view-box;
+	}
+
+	/* Line point markers: bklit's Line group sits inside the chart's plot-rect clipPath (data-ts-key: gap #36). */
+	.ts-chart__dot[data-ts-key^='line:'] {
+		clip-path: var(--gc-plot-clip) view-box;
+	}
+
+	/* ChartMarkers (kit/cartesian/overlays.ts `eventMarkers`, bklit MarkerGroup): --gc-gi on `.gc-evt` comes from sibling-index(); hover is :hover on the group (its hit rect is the only target); static rules hold the hot values,
+   kit/motion/marker-springs.ts draws the hover springs (body 300/25, badge + core 400/20, items 400/22); the enter spring (300/25) is sampled once as a `<duration> linear()` property. */
+	/* Browser support: sibling-index() is Chromium 138+. Without it --gc-gi stays 0 (explicit base value,
+   indexed value under @supports), so every group enters on the first group's delay; hover, fan-out and the rule lift are unchanged. */
+	.gc-evt {
+		--gc-gi: 0;
+		--gc-lag: calc(var(--gc-enter-ms, 1100ms) + var(--gc-gi) * 100ms);
+		--gc-sp-enter: 506ms
+			linear(
+				0,
+				0.037,
+				0.128,
+				0.248,
+				0.378,
+				0.507,
+				0.626,
+				0.729,
+				0.816,
+				0.885,
+				0.939,
+				0.978,
+				1.006,
+				1.023,
+				1.033,
+				1.037,
+				1.037,
+				1.035,
+				1.031,
+				1.026,
+				1.021,
+				1.016,
+				1.012,
+				1.009,
+				1.006,
+				1.003,
+				1.002,
+				1,
+				0.999,
+				0.999,
+				1
+			);
+		pointer-events: none;
+	}
+	.gc-evt-hit {
+		pointer-events: all;
+		cursor: pointer;
+	}
+	.gc-evt-cluster:hover .gc-evt-hit {
+		x: -64px;
+		y: -64px;
+		width: 128px;
+		height: 128px;
+		cursor: auto;
+	} /* the fan area (bklit: the fan portal over the marker has the default cursor) */
+	/* :not([data-ts-motion-role]) guard: UPSTREAM-GAPS #50 (the rule's gc-evt-rule class is our own). */
+	.gc-evt-rule:not([data-ts-motion-role]) {
+		transition: stroke-opacity 200ms ease-out;
+	}
+	.gc-evt:hover .gc-evt-rule {
+		stroke-opacity: 1;
+	}
+	.gc-evt-body,
+	.gc-evt-badge,
+	.gc-evt-core {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+	/* bklit marker-group: the count text is dominantBaseline="central" (the native label node only offers middle, 1.1px off at 11px). */
+	.gc-evt-badge text {
+		dominant-baseline: central;
+	}
+	/* The body glyphs (icon, count) scale with the entrance spring: without geometricPrecision Chrome snaps the SVG text metrics to whole pixels per scale step, a sawtooth in the emoji y. */
+	.gc-evt-body text {
+		text-rendering: geometricPrecision;
+	}
+	/* Enter (scale .85, blur 2px, opacity 0). bklit's transition delay also holds the fanned/unfanned switch. */
+	.gc-evt-body {
+		animation:
+			gc-evt-in var(--gc-sp-enter) backwards,
+			gc-evt-fade var(--gc-sp-enter) backwards;
+		/* bklit: animationDuration + groupIndex * 100ms (--gc-gi); the hover spring (kit/motion/marker-springs.ts) reads it as its delay too */
+		animation-delay: var(--gc-lag);
+	}
+	/* bklit MarkerGroup: the scale spring is JS-driven (motion origin), the opacity and blur springs are WAAPI (frame origin), so they are two animations. */
+	@keyframes gc-evt-in {
+		from {
+			transform: scale(0.85);
+		}
+	}
+	@keyframes gc-evt-fade {
+		from {
+			opacity: 0;
+			filter: blur(2px);
+		}
+	}
+	:is(.gc-evt-cluster:hover, .gc-evt-open) .gc-evt-body {
+		transform: scale(0.6);
+		opacity: 0;
+		filter: blur(2px);
+	}
+	:is(.gc-evt-cluster:hover, .gc-evt-open) .gc-evt-badge {
+		transform: scale(0);
+		opacity: 0;
+	}
+	.gc-evt-core {
+		transform: scale(0);
+		opacity: 0;
+	}
+	:is(.gc-evt:hover, .gc-evt-open) .gc-evt-core {
+		transform: scale(1);
+		opacity: 0.5;
+	}
+	/* `forceOpen` (marker-group.tsx:146) holds the fan open: `.gc-evt-open` takes the :hover rules above, without the springs. */
+	/* Fan items fly from the marker centre (the container scales about the local origin, the item sits at its arc offset). */
+	.gc-evt-item {
+		transform: scale(0);
+		opacity: 0;
+	}
+	@supports (z-index: sibling-index()) {
+		.gc-evt {
+			--gc-gi: calc(sibling-index() - 1);
+		}
+	}
+	:is(.gc-evt:hover, .gc-evt-open) .gc-evt-item {
+		transform: scale(1);
+		opacity: 1;
+	}
+	/* Fan disc shadow = tailwind shadow-lg on the disc circle (the radius attribute holds the rest radius, disc r - 3 / - 4; the hot radius is the `:hover` rule below): layer 1 0 10px 15px -3px, layer 2 0 4px 6px -4px, rgb 0 0 0 / .1 (blur radius B = stdDeviation B / 2). Two shrunk, blurred circles
+   (a CSS drop-shadow has no negative spread). Hover: 0 4px 20px rgb 0 0 0 / .25 (layer 2 off), see kit/motion/marker-springs.ts. */
+	.gc-evt-sh {
+		pointer-events: none;
+	}
+	.gc-evt-sh1 {
+		cy: 10px;
+		filter: blur(7.5px);
+		fill-opacity: 0.1;
+	}
+	.gc-evt-sh2 {
+		cy: 4px;
+		filter: blur(3px);
+		fill-opacity: 0.1;
+	}
+	/* Actionable fan discs (onClick / href; bklit MarkerCircleHTML `hasAction`): the only pointer target of the fan, pointer cursor, hover scale 1.15 + lifted
+   shadow, press 0.95 (press wins). kit/motion/marker-springs.ts draws the 400/17 springs from these resting / hot values. */
+	.gc-evt-act {
+		pointer-events: all;
+		cursor: pointer;
+		transform-box: view-box;
+		transform-origin: 0 0;
+	} /* the disc centre (the shadow circles make the fill box asymmetric) */
+	.gc-evt-act:hover {
+		transform: scale(1.15);
+	}
+	.gc-evt-act:active {
+		transform: scale(0.95);
+	}
+	.gc-evt-act:hover .gc-evt-sh1 {
+		cy: 4px;
+		filter: blur(10px);
+		fill-opacity: 0.25;
+	}
+	.gc-evt-act:hover .gc-evt-sh2 {
+		cy: 0;
+		filter: blur(0px);
+		fill-opacity: 0;
+	}
+	/* Hot radius = rest radius minus the rest spread (-3 / -4), i.e. the disc radius (gaps #48, #20: no SceneStyle radius, reconcile strips inline style). Typed attr() is Chromium-only. */
+	@supports (opacity: attr(opacity type(<number>), 1)) {
+		.gc-evt-act:hover .gc-evt-sh1 {
+			r: calc(attr(r type(<number>)) * 1px + 3px);
+		}
+		.gc-evt-act:hover .gc-evt-sh2 {
+			r: calc(attr(r type(<number>)) * 1px + 4px);
+		}
+	}
+	/* Hovering a marker hides crosshair, pills and tooltip (bklit setTooltipData(null), markers/chart-markers.tsx:107); display:none restarts the CSS enters (gc-tt-fade / gc-tt-in) as bklit's remount does.
+   The :has() sits on a host with `data-gc-evt` (cartesian-chart.tsx), so a :hover change in any other chart never evaluates it. */
+	[data-gc-evt]:has(.gc-evt:hover)
+		:is(
+			.ts-chart__focus-layer,
+			.ts-chart__focus-guide-layer,
+			[data-ts-key$=':hl']
+		) {
+		opacity: 0 !important;
+	}
+	[data-gc-evt]:has(.gc-evt:hover) .ts-chart-surface > .ts-chart-tooltip {
+		display: none !important;
+	}
+	/* ReferenceArea (kit/cartesian/overlays.ts): band and dashed edges fade over the left/right 10% (bklit's 0/10/90/100% mask) and the overlay fades in over 420ms;
+   `refarea*` ids are matched through data-ts-key (gap #36). */
+	.ts-chart__marks > [data-ts-key^='refarea'],
+	.ts-chart__marks > [data-ts-key^='refarea-marker'] {
+		animation: gc-refarea-in 420ms ease-out both;
+	}
+	.ts-chart__marks > [data-ts-key^='refarea:'] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 10%,
+			#000 90%,
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 10%,
+			#000 90%,
+			transparent 100%
+		);
+		/* The mask box defaults to the element's bbox (a pixel-snapped sliver for a zero-height edge line, clipping the stroke's antialiased rows) while bklit's mask covers the plot,
+     so one tile far taller than any chart, centred and unclipped, covers it (repeated tiles are still clipped to the bbox by Chromium). */
+		-webkit-mask-size: 100% 10000px;
+		mask-size: 100% 10000px;
+		-webkit-mask-position: center;
+		mask-position: center;
+		-webkit-mask-repeat: no-repeat;
+		mask-repeat: no-repeat;
+		-webkit-mask-clip: no-clip;
+		mask-clip: no-clip;
+	}
+	@keyframes gc-refarea-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+
+	/* Area fill edge fade (kit/cartesian/definition.ts ids `*:fill:fade[-left|-right]`): bklit masks the area layer with a 0/15/85/100% horizontal gradient; the native fill is vertical only, so a CSS mask-image on the fill group does it.
+   Matched by id suffix through data-ts-key (gap #36). */
+	.ts-chart__area[data-ts-key$=':fill:fade'] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 15%,
+			#000 85%,
+			transparent 100%
+		);
+		mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 15%,
+			#000 85%,
+			transparent 100%
+		);
+	}
+	.ts-chart__area[data-ts-key$=':fill:fade-left'] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			transparent 0%,
+			#000 15%,
+			#000 100%
+		);
+		mask-image: linear-gradient(to right, transparent 0%, #000 15%, #000 100%);
+	}
+	.ts-chart__area[data-ts-key$=':fill:fade-right'] {
+		-webkit-mask-image: linear-gradient(
+			to right,
+			#000 0%,
+			#000 85%,
+			transparent 100%
+		);
+		mask-image: linear-gradient(to right, #000 0%, #000 85%, transparent 100%);
+	}
+
+	/* Projection lines, terminal markers (revealed after the sweep, ~60% of the entrance) and line series markers (bucket i of 12 at i/12) stagger as a CSS animation on the mark group, since native motion delay is not honoured for them;
+   matched by mark id through data-ts-key (gap #36). */
+	/* Terminal ring: bklit tweens opacity (WAAPI) and scale (JS) 0.28s [0.22,1,0.36,1] when chartPhase turns ready (line-series-terminal-marker.tsx:51-74),
+   so it is hidden until `data-gc-ready` and both tweens start at that flip (reveal-arm.tsx READY_ORIGINS). */
+	@keyframes gc-terminal-fade {
+		from {
+			opacity: 0;
+		}
+	}
+	@keyframes gc-terminal-grow {
+		from {
+			scale: 0.55;
+		}
+	}
+	[data-gc-kit]:not([data-gc-ready])
+		.ts-chart__marks
+		> [data-ts-key^='terminal:'] {
+		opacity: 0;
+	}
+	[data-gc-kit][data-gc-ready] .ts-chart__marks > [data-ts-key^='terminal:'] {
+		transform-box: fill-box;
+		transform-origin: 50% 50%;
+		animation:
+			gc-terminal-fade 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards,
+			gc-terminal-grow 280ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+	}
+	.ts-chart__marks > [data-ts-key*=':marker:'],
+	.ts-chart__marks > [data-ts-key*=':marker-ring:'],
+	.ts-chart__marks > [data-ts-key*=':marker-out:'] {
+		/* bklit SeriesPointMarker: 0.5s fade, delay = x fraction of the reveal (revealDelay), ease [0.85, 0, 0.15, 1]; bklit swaps markers for static twins when the reveal timer fires (isLoaded),
+        so gc-mk-snap holds the final state from then on. */
+		animation:
+			gc-mk-in 500ms cubic-bezier(0.85, 0, 0.15, 1)
+				calc(var(--gc-enter-ms, 1100ms) * var(--gc-mk, 0)) backwards,
+			gc-mk-snap 500ms linear var(--gc-enter-ms, 1100ms);
+	}
+	/* Marker nodes: .ts-chart__marks group class and data-ts-key (UPSTREAM-GAPS #36); the :not([data-ts-motion-role]) guard is gap #50. */
+	.ts-chart__marks
+		> :is(
+			[data-ts-key*=':marker:'],
+			[data-ts-key*=':marker-ring:'],
+			[data-ts-key*=':marker-out:']
+		):not([data-ts-motion-role]) {
+		transition:
+			opacity 150ms ease-in-out,
+			filter 150ms ease-in-out;
+	}
+	/* bklit blurs one wrapper group; here each of the 24 bucket groups carries its own blur, and without its own layer every plot repaint under them (highlight clip-path glide)
+   re-rasterised all 24 blurs and dropped a frame per move. */
+	.ts-chart__marks
+		> :is(
+			[data-ts-key*=':marker:'],
+			[data-ts-key*=':marker-ring:'],
+			[data-ts-key*=':marker-out:']
+		) {
+		will-change: filter;
+	}
+	@keyframes gc-mk-in {
+		from {
+			opacity: 0;
+			filter: blur(2px);
+		}
+	}
+	@keyframes gc-mk-snap {
+		from,
+		to {
+			opacity: 1;
+			filter: blur(0px);
+		}
+	}
+
+	/* Brush reset (bklit: a click outside shows the full extent): the native range is collapsed at the click point only so the next
+   drag starts a new brush; the strip draws the full extent (selection and both handles at the plot edges, inert). */
+	[data-gc-brushreset] [data-chart-brush-handle] {
+		pointer-events: none;
+	}
+	[data-gc-brushreset] [data-chart-brush-handle='start'] {
+		x: calc(var(--gc-brush-ml) - 3px) !important;
+	}
+	[data-gc-brushreset] [data-chart-brush-handle='end'] {
+		x: calc(var(--gc-brush-ml) + var(--gc-brush-w) - 3px) !important;
+	}
+	[data-gc-brushreset] [data-chart-brush-selection] {
+		x: var(--gc-brush-ml) !important;
+		width: var(--gc-brush-w) !important;
+		pointer-events: none;
+	}
+
+	/* Kit hosts (scatter, candlestick, composed, cartesian) feed touch focus through useTouchFocus: touch-action none keeps pointermoves coming. */
+	[data-gc-kit] {
+		touch-action: none;
+	}
+
+	/* Background fade (kit/cartesian/background.ts, bklit background.tsx fadeMaskStops): the pattern rect is masked by two edge gradients, `--gc-bg-h` / `--gc-bg-v` = % per edge. */
+	@keyframes gc-bg-in {
+		from {
+			opacity: 0;
+		}
+	}
+	[data-gc-ready] .gc-bg rect {
+		animation: gc-bg-in 420ms ease-out;
+	}
+	.gc-bg {
+		mask-image:
+			linear-gradient(
+				to right,
+				transparent 0%,
+				#000 var(--gc-bg-h, 10%),
+				#000 calc(100% - var(--gc-bg-h, 10%)),
+				transparent 100%
+			),
+			linear-gradient(
+				to bottom,
+				transparent 0%,
+				#000 var(--gc-bg-v, 10%),
+				#000 calc(100% - var(--gc-bg-v, 10%)),
+				transparent 100%
+			);
+		mask-origin: fill-box;
+		mask-size: 100% 100%;
+		mask-repeat: no-repeat;
+		mask-composite: intersect;
+	}
+
+	/* Server markup reserves layout but stays invisible until the client takes over and the entrance replays (see kit/use-hydrating.ts). */
+	[data-gc-hydrating] {
+		visibility: hidden;
+	}
+
+	/* ===== merged from live-line/liveline.css ===== */
+	/* LiveLineChart (native): tip pulse ring, badge font, hover dimming.
+   Scoped under [data-gc-chart] like the shared stylesheet. Renderer selectors repeat kit/renderer-dom.ts (UPSTREAM-GAPS #36, #50). */
+	/* The pulse ring is HTML over the chart (live-pulse.tsx): the wrapper sits on the tip and takes its motion (live-css.ts); the slices scale and fade on the compositor. */
+	[data-gc-chart] .gc-live-pulse-ov {
+		position: absolute;
+		width: 0;
+		height: 0;
+		transition: opacity 300ms ease-in-out;
+	}
+	[data-gc-chart][data-gc-live-scrubbing] .gc-live-pulse-ov {
+		opacity: 0.25;
+	}
+	[data-gc-chart] .gc-pr-mask {
+		position: absolute;
+		left: 0;
+		top: 0;
+	}
+	[data-gc-chart] .gc-pr {
+		position: absolute;
+		left: 50%;
+		top: 50%;
+		box-sizing: border-box;
+		border: 1.5px solid currentColor;
+		border-radius: 50%;
+		opacity: 0;
+		will-change: scale, opacity;
+	}
+	[data-gc-chart] .gc-live-badge-text {
+		fill: var(--gc-popover-foreground);
+		font-family: 'SF Mono', Menlo, Monaco, monospace;
+	}
+	[data-gc-chart] .gc-live-indicator {
+		transition: opacity 300ms ease-in-out;
+	}
+	[data-gc-chart][data-gc-live-scrubbing] .gc-live-indicator {
+		opacity: 0.25;
+	}
+	/* Labels under the hover pill fade by pointer distance (bklit LiveXAxis labelFadeOpacity): the rule lives in
+   live-line-chart.tsx (TICK_FADE_CSS), because the CSS pipeline rewrites the typed attr() into invalid syntax. */
+	/* Selectors on `data-ts-key` below (live:line:, live:area:) have no documented hook: line/area marks take no className and
+   the key encoding is undocumented (upstream gap #36). */
+	/* Path cut: the left pad rows are hidden by clipping the path to start at the first real sample (inset in the path's own fill-box, so it follows the rolling transform;
+   room for the stroke). The path ends at sample N-1, so nothing is cut on the right. */
+	[data-gc-chart='liveline'] path[data-ts-key^='live:area:'] {
+		clip-path: fill-box inset(0 0 0 var(--gc-live-pad, 0px));
+	}
+	[data-gc-chart='liveline'] path[data-ts-key^='live:line:'] {
+		clip-path: fill-box inset(-4px 0 -4px var(--gc-live-pad, 0px));
+	}
+	/* The tail (N-1 -> N -> dot) is laid out at the end-of-roll state and moved by CSS: the group's parity class flips each tick, restarting the animations. A rides in from the path's end (--gc-live-ax right of rest) on the roll's clock;
+   B grows from the dot (scaleX) while its height decays with the head easing (scaleY; sampled `linear()` in live-css.ts); the block under B rides the same easing. */
+	/* The keyframes and animation rules are generated per parity class (live-css.ts): the group's class flips each tick, which
+   restarts them on the persistent nodes. */
+	[data-gc-chart='liveline'] .gc-live-tail-b,
+	[data-gc-chart='liveline'] .gc-live-tail-k,
+	[data-gc-chart='liveline'] .gc-live-tail-x {
+		transform-box: fill-box;
+	}
+	[data-gc-chart='liveline'] .gc-live-tail-k {
+		transform-origin: 100% 100%;
+	}
+	[data-gc-chart='liveline'] .gc-live-tail-x {
+		transform-origin: 100% 50%;
+	}
+	[data-gc-chart='liveline'] .gc-live-tail-b {
+		vector-effect: non-scaling-stroke;
+		transform-origin: 100% 0%;
+	}
+	[data-gc-chart='liveline'] .gc-live-tail-b--up {
+		transform-origin: 100% 100%;
+	}
+	/* A tick that jumps the y domain (bklit's expanding edge or a nice() step) cannot ride the rolling transform, which reprojects y over the whole roll: the path snaps,
+   and the host's parity attribute restarts this slide from the roll's x start (--gc-live-ax: the x domain's shift) at the roll's own speed. */
+	@keyframes gc-slide0 {
+		from {
+			translate: var(--gc-live-ax, 0px) 0;
+		}
+		to {
+			translate: 0 0;
+		}
+	}
+	@keyframes gc-slide1 {
+		from {
+			translate: var(--gc-live-ax, 0px) 0;
+		}
+		to {
+			translate: 0 0;
+		}
+	}
+	[data-gc-chart='liveline'][data-gc-jump='0']
+		:is(path[data-ts-key^='live:line:'], path[data-ts-key^='live:area:']) {
+		animation: gc-slide0 var(--gc-live-roll, 600ms) linear both;
+	}
+	[data-gc-chart='liveline'][data-gc-jump='1']
+		:is(path[data-ts-key^='live:line:'], path[data-ts-key^='live:area:']) {
+		animation: gc-slide1 var(--gc-live-roll, 600ms) linear both;
+	}
+	/* A keyboard-held focus is a row at its resting x: on a rolling tick the renderer carries it with the path's transform, on a jump the path snaps and slides by the rule above. The guide, pill and marker take that slide from the host's --gc-fxr
+   (the x labels' clock, live-line-chart.tsx TICK_FADE_CSS), as an inherited value rather than an animation, since the renderer re-appends the focus guide layer each commit (charts-core svg-focus-guide-layer.ts:79) and restarts animations. Pointer focus does not ride. Part classes: UPSTREAM-GAPS #36. */
+	[data-gc-chart='liveline'][data-gc-kfx][data-gc-jump] {
+		--gc-kslide: calc(var(--gc-fxr) * 1px);
+	}
+	/* .ts-chart__crosshair-* classes below are core's focus-guide nodes (UPSTREAM-GAPS #36); .gc-live-rule is our own. */
+	[data-gc-chart='liveline'][data-gc-kfx][data-gc-jump]
+		:is(
+			.gc-live-rule,
+			.ts-chart__crosshair-label--x,
+			.ts-chart__crosshair-marker
+		) {
+		translate: var(--gc-kslide, 0px) 0;
+	}
+	/* A held row at the plot's left edge on a jump tick: the guide holds at max(edge, the row's slid x) and the marker on the
+   sliding line there, offsets the host writes per frame from the slide's own clock (live-line-chart.tsx holdEdge). */
+	[data-gc-chart='liveline'][data-gc-kfx][data-gc-jump][data-gc-kedge]
+		:is(.gc-live-rule, .ts-chart__crosshair-label--x) {
+		translate: calc(var(--gc-kex, 0) * 1px) 0;
+	}
+	[data-gc-chart='liveline'][data-gc-kfx][data-gc-jump][data-gc-kedge]
+		.ts-chart__crosshair-marker {
+		translate: calc(var(--gc-kex, 0) * 1px) calc(var(--gc-key, 0) * 1px);
+	}
+	/* A pointer focus: the renderer places the guide, pill and marker at the pointer; bklit's follow on a 300/30 spring (live-line-chart.tsx CROSSHAIR_SPRING), the host writes the lag (UPSTREAM-GAPS #43).
+   Never set with a keyboard-held focus, so it does not meet --gc-kslide above. */
+	[data-gc-chart='liveline'][data-gc-pglide]
+		:is(.gc-live-rule, .ts-chart__crosshair-label--x) {
+		translate: calc(var(--gc-pgx, 0) * 1px) 0;
+	}
+	[data-gc-chart='liveline'][data-gc-pglide] .ts-chart__crosshair-marker {
+		translate: calc(var(--gc-pgx, 0) * 1px) calc(var(--gc-pgy, 0) * 1px);
+	}
+	/* Pooled labels (badge stack, x labels): shown from commit step --gc-s until --gc-e. The tip and x-label groups run one stepped animation of --gc-st per tick (live-css.ts);
+   a node without a window is scaled to nothing. At rest --gc-st is past every window, so the final nodes show. */
+	[data-gc-chart='liveline'] :where(.gc-lbl) {
+		--gc-s: 99999;
+		--gc-e: 99999;
+	}
+	[data-gc-chart='liveline'] .gc-lbl {
+		scale: calc(
+			clamp(0, var(--gc-st) - var(--gc-s) + 1, 1) *
+				clamp(0, var(--gc-e) - var(--gc-st), 1)
+		);
+	}
+	/* Left-edge fade (bklit's 0%->4% white mask, live-line.tsx:173-175): an alpha ramp in view-box space from the plot's left edge
+   (--gc-live-fade-x0), since the group's own box moves with the rolling path. */
+	[data-gc-chart='liveline'] g[data-ts-key^='live:line:'] {
+		mask-image: linear-gradient(
+			to right,
+			transparent var(--gc-live-fade-x0, 0px),
+			#000 calc(var(--gc-live-fade-x0, 0px) + var(--gc-live-fade, 0px))
+		);
+		mask-origin: view-box;
+		mask-clip: no-clip;
+		mask-repeat: no-repeat;
+		mask-size: 100% 100%;
+	}
+	/* The area fill: bklit's AreaClosed gradient (0.1 at the peak, 0 at the plot bottom) as an alpha ramp in the svg viewport (mask-origin view-box), set per tick by the host (--gc-live-fill-top / -bottom); the rolling area and the tail fill layer (live-tail.ts) sit under it.
+   They meet at the rolling path's resting end (--gc-live-cut, floored to a whole px: clip-path edges are not antialiased), independent of the renderer's roll and the tail's CSS slide. The area keeps the left-edge fade. */
+	[data-gc-chart='liveline'] g[data-ts-key='live:area'] {
+		mask-image:
+			linear-gradient(
+				to right,
+				transparent var(--gc-live-fade-x0, 0px),
+				#000 calc(var(--gc-live-fade-x0, 0px) + var(--gc-live-fade, 0px))
+			),
+			linear-gradient(
+				to bottom,
+				#000 var(--gc-live-fill-top, 0px),
+				transparent var(--gc-live-fill-bottom, 100%)
+			);
+		mask-origin: view-box, view-box;
+		mask-clip: no-clip, no-clip;
+		mask-repeat: no-repeat;
+		mask-size: 100% 100%;
+		mask-composite: intersect;
+		clip-path: inset(0 calc(100% - var(--gc-live-cut, 100%)) 0 0) view-box;
+	}
+	[data-gc-chart='liveline'] g.gc-live-fill {
+		mask-image: linear-gradient(
+			to bottom,
+			#000 var(--gc-live-fill-top, 0px),
+			transparent var(--gc-live-fill-bottom, 100%)
+		);
+		mask-origin: view-box;
+		mask-clip: no-clip;
+		mask-repeat: no-repeat;
+		mask-size: 100% 100%;
+		clip-path: inset(0 0 0 var(--gc-live-cut, 0px)) view-box;
+	}
+	[data-gc-chart='liveline'] g.gc-live-fill :is(path, polygon, polyline, rect) {
+		vector-effect: non-scaling-stroke;
+	}
+	/* Hover time pill: one clean capsule instead of the per-glyph stroke halo. The halo text is closed horizontally
+   (fills the dips around short glyphs such as colons), then blurred and thresholded to round the outline. */
+	[data-gc-chart='liveline'] text.ts-chart__crosshair-label-halo {
+		filter: url(#gc-live-pill);
+	}
+	/* Tooltip panel = bklit TooltipBox (min-w-[140px] rounded-lg backdrop-blur-md); the radius follows the site's --radius. */
+	[data-gc-chart='liveline'] .gc-live-tooltip .ts-chart-tooltip__body {
+		min-width: 140px;
+		border-radius: var(--radius, 0.5rem) !important;
+		backdrop-filter: blur(12px);
+	}
+	/* The tip (dot, halo, badge) may overlap a right-hand axis and the margin beyond it, as in bklit. */
+	[data-gc-chart='liveline'] svg {
+		overflow: visible;
+	}
+	/* Decorative nodes take no pointer: the renderer resolves focus from the pointer position, and nodes crossing under a still pointer each tick would fire pointerover/out and re-run hit testing;
+   bklit's overlays are pointer-events-none the same way (live-y-axis.tsx:188-191). Part classes: gap #36 precedent. */
+	[data-gc-chart='liveline']
+		:is(
+			.ts-chart__focus-guide-layer,
+			.ts-chart__crosshair,
+			.ts-chart__crosshair-plot,
+			.ts-chart__crosshair-rule--x,
+			.gc-live-rule,
+			.ts-chart__crosshair-label--x,
+			.ts-chart__crosshair-marker,
+			.gc-live-tail,
+			.gc-live-indicator,
+			.gc-live-badge-text,
+			.gc-lbl,
+			.gc-live-xlabels,
+			.gc-live-xlabel
+		) {
+		pointer-events: none;
+	}
+
+	/* ===== merged from sankey/sankey.css ===== */
+	/* Mark ids are matched through data-ts-key (UPSTREAM-GAPS #36); the TS twin of these selectors is kit/renderer-dom.ts. */
+	/* Native tooltip chrome for SankeyChart (the panel surface, radius and shadow are painted once on the shared body wrapper in
+   styles.css; the custom body already drops the stock card, charts-core tooltip.ts customTooltipCardStyle). */
+	[data-gc-chart='sankey'] .ts-chart-tooltip.gc-sankey-tooltip {
+		font: inherit !important;
+		font-size: 16px !important;
+		line-height: 24px !important; /* bklit's tooltip root inherits the page's 16/24; the rows below are 14/20 */
+		white-space: nowrap !important;
+		/* The body portals a frame after the box is first placed; reserve its fixed title + 1-row height (64px) so the
+     first placement already centres on the final y (no 22px jump on the first frames). */
+		min-height: 64px;
+	}
+	/* Panel look (surface, radius, blur, shadow, enter spring) is the shared body wrapper; the 10px 12px padding lives on it. */
+	[data-gc-chart='sankey'] .gc-sankey-tooltip > .ts-chart-tooltip__body {
+		padding: 10px 12px;
+	}
+	[data-gc-chart='sankey'] .gc-sankey-tooltip .ts-chart-tooltip__title {
+		font-size: 12px;
+		line-height: 16px;
+		font-weight: 500 !important; /* the default body sets 650 inline */
+		margin-bottom: 8px !important;
+	}
+	[data-gc-chart='sankey'] .gc-sankey-tooltip .ts-chart-tooltip__rows {
+		font-size: 14px;
+		line-height: 20px;
+	}
+	[data-gc-chart='sankey'] .gc-sankey-tooltip .ts-chart-tooltip__row {
+		grid-template-columns: 10px minmax(0, 1fr) auto !important;
+		column-gap: 8px !important;
+	}
+	[data-gc-chart='sankey']
+		.gc-sankey-tooltip
+		.ts-chart-tooltip__row
+		> span:nth-child(3) {
+		font-weight: 500;
+	}
+	[data-gc-chart='sankey']
+		.gc-sankey-tooltip
+		.ts-chart-tooltip__row
+		> span:nth-child(2) {
+		color: var(--chart-tooltip-muted, var(--gc-muted-foreground));
+		font-weight: 400;
+		margin-right: 8px;
+	}
+	[data-gc-chart='sankey'] .gc-sankey-tooltip .ts-chart-tooltip__swatch {
+		width: 10px !important;
+		height: 10px !important;
+		border-radius: 50% !important;
+		box-shadow: none !important;
+	}
+
+	/* Entrance fades + label dim on bklit's schedule from static rules: scene rects, text and flow slivers have no native opacity motion. Wrapper vars --gc-sankey-dur / -ease / -n (node count).
+   Node i delay = i/N * 0.24 * dur; names + 0.108 * dur; values + 60ms more; flow i draws from dur * (0.2 + i/L * 0.32). */
+	@keyframes gc-sankey-label-in {
+		from {
+			opacity: 0;
+		}
+	}
+	/* bklit grows each node with scaleY 0 -> 1 about its middle (sankey-node.tsx:267-270); rect marks have no native scale-about-centre
+   enter (UPSTREAM-GAPS #47), so it is CSS on the first, full-height scene. */
+	@keyframes gc-sankey-node-grow {
+		from {
+			scale: 1 0;
+		}
+	}
+	/* bklit slides each label from its node's inner edge (node edge -/+ 8px) out to the label position (edge +/- 12px): 20px toward
+   the node on the node's left side, away from it on the right, in screen space (also for the rotated vertical labels). */
+	@keyframes gc-sankey-label-in-left {
+		from {
+			translate: 20px 0;
+		}
+	}
+	@keyframes gc-sankey-label-in-right {
+		from {
+			translate: -20px 0;
+		}
+	}
+
+	/* Browser support: the stagger needs sibling-index() / sibling-count() (Chromium 138+); each staggered value has a stagger-free base rule and the indexed value under @supports,
+   so other browsers play the entrance on the first node's delay and lose no hover emphasis (the dim reads --gc-sk-i, base 0). */
+	/* marks group children: [flow, node-0 .. node-(N-1), nlabel, vlabel]; the node's index is its sibling-index minus 2. */
+	[data-gc-chart='sankey'] g[data-ts-key^='sankey:sankey-node-'] {
+		--gc-sk-i: 0;
+	}
+	@supports (z-index: sibling-index()) {
+		[data-gc-chart='sankey'] g[data-ts-key^='sankey:sankey-node-'] {
+			--gc-sk-i: calc(sibling-index() - 2);
+		}
+	}
+	[data-gc-chart='sankey'] g[data-ts-key^='sankey:sankey-node-'] > rect {
+		transform-box: fill-box;
+		transform-origin: 50% 50%;
+		animation:
+			gc-sankey-label-in var(--gc-sankey-dur, 1100ms)
+				var(--gc-sankey-ease, cubic-bezier(0.85, 0, 0.15, 1))
+				calc(
+					var(--gc-sk-i) / var(--gc-sankey-n, 1) * 0.24 *
+						var(--gc-sankey-dur, 1100ms)
+				)
+				backwards,
+			gc-sankey-node-grow var(--gc-sankey-dur, 1100ms)
+				var(--gc-sankey-ease, cubic-bezier(0.85, 0, 0.15, 1))
+				calc(
+					var(--gc-sk-i) / var(--gc-sankey-n, 1) * 0.24 *
+						var(--gc-sankey-dur, 1100ms)
+				)
+				backwards;
+	}
+	/* Flows are laid out at full geometry and drawn left to right by a clip reveal on bklit's schedule (starts at 0.2 * dur, staggered 0.32 * dur across flows, same duration and ease as the nodes). The flows' tween starts on mount, but bklit's node/label element animations
+   only start two frames after commit, so node and label fades are held (data-gc-sk-hold, released two frames after render by the kit's HoldArm) while flows run from the render. */
+	@keyframes gc-sankey-flow-draw {
+		from {
+			clip-path: inset(0 100% 0 0) stroke-box;
+		}
+		to {
+			clip-path: inset(0) stroke-box;
+		}
+	}
+	@keyframes gc-sankey-flow-draw-rtl {
+		from {
+			clip-path: inset(0 0 0 100%) stroke-box;
+		}
+		to {
+			clip-path: inset(0) stroke-box;
+		}
+	}
+	/* Columns run right to left on narrow hosts (data-gc-reversed): the source end is on the right, so the draw runs that way. */
+	[data-gc-chart='sankey'][data-gc-reversed]
+		g[data-ts-key='sankey:flow']
+		> path {
+		animation-name: gc-sankey-flow-draw-rtl;
+	}
+	[data-gc-chart='sankey'] g[data-ts-key='sankey:flow'] > path {
+		animation: gc-sankey-flow-draw var(--gc-sankey-dur, 1100ms)
+			var(--gc-sankey-ease, cubic-bezier(0.85, 0, 0.15, 1))
+			calc(0.2 * var(--gc-sankey-dur, 1100ms)) backwards;
+	}
+	@supports (z-index: sibling-index()) {
+		[data-gc-chart='sankey'] g[data-ts-key='sankey:flow'] > path {
+			animation-delay: calc(
+				(0.2 + (sibling-index() - 1) / sibling-count() * 0.32) *
+					var(--gc-sankey-dur, 1100ms)
+			);
+		}
+	}
+
+	/* Label dim: scene text bypasses native motion, so its state fill is a CSS transition on the same staggered enter
+   transition (duration/ease from the wrapper vars). */
+	[data-gc-chart='sankey']
+		g[data-ts-key='sankey:nlabel']
+		> text:not([data-ts-motion-role]),
+	[data-gc-chart='sankey']
+		g[data-ts-key='sankey:vlabel']
+		> text:not([data-ts-motion-role]) {
+		--gc-sankey-stagger: 0ms;
+		--gc-sankey-label-delay: calc(
+			var(--gc-sankey-stagger) + 0.108 * var(--gc-sankey-dur, 1100ms)
+		);
+		transition: fill var(--gc-sankey-dur, 1100ms)
+			var(--gc-sankey-ease, cubic-bezier(0.85, 0, 0.15, 1))
+			var(--gc-sankey-label-delay);
+		animation: gc-sankey-label-in var(--gc-sankey-dur, 1100ms)
+			var(--gc-sankey-ease, cubic-bezier(0.85, 0, 0.15, 1))
+			var(--gc-sankey-label-delay) backwards;
+	}
+	@supports (z-index: sibling-index()) {
+		[data-gc-chart='sankey']
+			g[data-ts-key='sankey:nlabel']
+			> text:not([data-ts-motion-role]),
+		[data-gc-chart='sankey']
+			g[data-ts-key='sankey:vlabel']
+			> text:not([data-ts-motion-role]) {
+			--gc-sankey-stagger: calc(
+				(sibling-index() - 1) / sibling-count() * 0.24 *
+					var(--gc-sankey-dur, 1100ms)
+			);
+		}
+	}
+	[data-gc-chart='sankey']
+		g[data-ts-key='sankey:vlabel']
+		> text:not([data-ts-motion-role]) {
+		--gc-sankey-label-delay: calc(
+			var(--gc-sankey-stagger) + 0.108 * var(--gc-sankey-dur, 1100ms) + 60ms
+		);
+	}
+	[data-gc-chart='sankey']
+		:is(g[data-ts-key='sankey:nlabel'], g[data-ts-key='sankey:vlabel'])
+		> text:not([data-ts-motion-role]):is(
+			[text-anchor='end'],
+			[transform^='rotate(-90']
+		) {
+		animation-name: gc-sankey-label-in, gc-sankey-label-in-left;
+	}
+	[data-gc-chart='sankey']
+		:is(g[data-ts-key='sankey:nlabel'], g[data-ts-key='sankey:vlabel'])
+		> text:not([data-ts-motion-role]):is(
+			[text-anchor='start'],
+			[transform^='rotate(90']
+		) {
+		animation-name: gc-sankey-label-in, gc-sankey-label-in-right;
+	}
+
+	/* Held entrance (see the flow note above): last in the file so the animation shorthands above cannot reset the play state. */
+	[data-gc-chart='sankey'][data-gc-sk-hold]
+		:is(
+			g[data-ts-key^='sankey:sankey-node-'] > rect,
+			g[data-ts-key='sankey:nlabel'] > text,
+			g[data-ts-key='sankey:vlabel'] > text
+		) {
+		animation-play-state: paused !important;
+	}
+
+	/* bklit shows the pointer over nodes (sankey-node.tsx:264) and flows (sankey-link.tsx:164); host-scoped rules, no renderer-DOM writes; addressed through data-ts-key (gap #36: no className option on these marks). */
+	[data-gc-chart='sankey']
+		:is(
+			g[data-ts-key^='sankey:sankey-node-'] > rect,
+			g[data-ts-key='sankey:flow'] > path
+		) {
+		cursor: pointer;
+	}
+
+	/* ===== merged from polar.css ===== */
+	/* --- Pie/ring pointer cursor: the arc marks are the pointer targets (no hitbox twins). --- */
+	:is([data-gc-chart='pie'], [data-gc-chart='ring'])
+		:is(.gc-pie-arc, .gc-rg-arc) {
+		cursor: pointer;
+	}
+
+	/* --- Ring hover / dim / entrance: hover is data-hover="<i>" on the host from the focus callback; the pop is a transform on each arc <g>, travel drawn by ring/ring-springs.ts (400/25); dim 0.15s at 0.35;
+       scales 1.03 / 1.02 match RING_HOVER_SCALE / RING_PUSHED_SCALE (kit/polar/polar-dim.ts). Rules repeat per ring index up to 32; track entrance vars: ring/entrance-css.ts ringEntranceVars. --- */
+	/* Mid-tween guard `:not([data-ts-motion-role])` on these rules: UPSTREAM-GAPS #50 (no documented hook). The arc groups are our own gc-rg-arc classes. */
+	[data-gc-chart='ring'] g.gc-rg-arc:not([data-ts-motion-role]) {
+		transition: opacity 150ms cubic-bezier(0, 0, 0.58, 1);
+	}
+	[data-gc-chart='ring'][data-hover] g.gc-rg-arc {
+		opacity: calc(1 - 0.65 * (1 - var(--gc-h, 0)));
+	}
+	[data-gc-chart='ring'] g.gc-rg-arc {
+		transform-origin: 0 0;
+	}
+	[data-gc-chart='ring'][data-hover] g.gc-rg-arc {
+		transform: scale(calc(1 + 0.03 * var(--gc-h, 0) + 0.02 * var(--gc-p, 0)));
+	}
+	[data-gc-chart='ring'][data-hover='0'] g.gc-rg-0 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='0'] g.gc-rg-0 ~ g.gc-rg-arc:not(.gc-rg-0) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='1'] g.gc-rg-1 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='1'] g.gc-rg-1 ~ g.gc-rg-arc:not(.gc-rg-1) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='2'] g.gc-rg-2 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='2'] g.gc-rg-2 ~ g.gc-rg-arc:not(.gc-rg-2) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='3'] g.gc-rg-3 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='3'] g.gc-rg-3 ~ g.gc-rg-arc:not(.gc-rg-3) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='4'] g.gc-rg-4 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='4'] g.gc-rg-4 ~ g.gc-rg-arc:not(.gc-rg-4) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='5'] g.gc-rg-5 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='5'] g.gc-rg-5 ~ g.gc-rg-arc:not(.gc-rg-5) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='6'] g.gc-rg-6 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='6'] g.gc-rg-6 ~ g.gc-rg-arc:not(.gc-rg-6) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='7'] g.gc-rg-7 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='7'] g.gc-rg-7 ~ g.gc-rg-arc:not(.gc-rg-7) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='8'] g.gc-rg-8 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='8'] g.gc-rg-8 ~ g.gc-rg-arc:not(.gc-rg-8) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='9'] g.gc-rg-9 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='9'] g.gc-rg-9 ~ g.gc-rg-arc:not(.gc-rg-9) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='10'] g.gc-rg-10 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='10']
+		g.gc-rg-10
+		~ g.gc-rg-arc:not(.gc-rg-10) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='11'] g.gc-rg-11 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='11']
+		g.gc-rg-11
+		~ g.gc-rg-arc:not(.gc-rg-11) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='12'] g.gc-rg-12 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='12']
+		g.gc-rg-12
+		~ g.gc-rg-arc:not(.gc-rg-12) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='13'] g.gc-rg-13 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='13']
+		g.gc-rg-13
+		~ g.gc-rg-arc:not(.gc-rg-13) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='14'] g.gc-rg-14 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='14']
+		g.gc-rg-14
+		~ g.gc-rg-arc:not(.gc-rg-14) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='15'] g.gc-rg-15 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='15']
+		g.gc-rg-15
+		~ g.gc-rg-arc:not(.gc-rg-15) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='16'] g.gc-rg-16 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='16']
+		g.gc-rg-16
+		~ g.gc-rg-arc:not(.gc-rg-16) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='17'] g.gc-rg-17 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='17']
+		g.gc-rg-17
+		~ g.gc-rg-arc:not(.gc-rg-17) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='18'] g.gc-rg-18 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='18']
+		g.gc-rg-18
+		~ g.gc-rg-arc:not(.gc-rg-18) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='19'] g.gc-rg-19 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='19']
+		g.gc-rg-19
+		~ g.gc-rg-arc:not(.gc-rg-19) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='20'] g.gc-rg-20 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='20']
+		g.gc-rg-20
+		~ g.gc-rg-arc:not(.gc-rg-20) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='21'] g.gc-rg-21 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='21']
+		g.gc-rg-21
+		~ g.gc-rg-arc:not(.gc-rg-21) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='22'] g.gc-rg-22 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='22']
+		g.gc-rg-22
+		~ g.gc-rg-arc:not(.gc-rg-22) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='23'] g.gc-rg-23 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='23']
+		g.gc-rg-23
+		~ g.gc-rg-arc:not(.gc-rg-23) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='24'] g.gc-rg-24 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='24']
+		g.gc-rg-24
+		~ g.gc-rg-arc:not(.gc-rg-24) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='25'] g.gc-rg-25 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='25']
+		g.gc-rg-25
+		~ g.gc-rg-arc:not(.gc-rg-25) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='26'] g.gc-rg-26 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='26']
+		g.gc-rg-26
+		~ g.gc-rg-arc:not(.gc-rg-26) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='27'] g.gc-rg-27 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='27']
+		g.gc-rg-27
+		~ g.gc-rg-arc:not(.gc-rg-27) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='28'] g.gc-rg-28 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='28']
+		g.gc-rg-28
+		~ g.gc-rg-arc:not(.gc-rg-28) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='29'] g.gc-rg-29 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='29']
+		g.gc-rg-29
+		~ g.gc-rg-arc:not(.gc-rg-29) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='30'] g.gc-rg-30 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='30']
+		g.gc-rg-30
+		~ g.gc-rg-arc:not(.gc-rg-30) {
+		--gc-p: 1;
+	}
+	[data-gc-chart='ring'][data-hover='31'] g.gc-rg-31 {
+		--gc-h: 1;
+	}
+	[data-gc-chart='ring'][data-hover='31']
+		g.gc-rg-31
+		~ g.gc-rg-arc:not(.gc-rg-31) {
+		--gc-p: 1;
+	}
+	@keyframes gc-ring-in {
+		from {
+			scale: 0.001;
+		}
+		to {
+			scale: 1;
+		}
+	}
+	[data-gc-chart='ring'] g.gc-rg-0.gc-rg-track {
+		animation: var(--gc-ra0, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 0) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-1.gc-rg-track {
+		animation: var(--gc-ra1, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 1) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-2.gc-rg-track {
+		animation: var(--gc-ra2, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 2) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-3.gc-rg-track {
+		animation: var(--gc-ra3, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 3) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-4.gc-rg-track {
+		animation: var(--gc-ra4, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 4) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-5.gc-rg-track {
+		animation: var(--gc-ra5, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 5) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-6.gc-rg-track {
+		animation: var(--gc-ra6, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 6) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-7.gc-rg-track {
+		animation: var(--gc-ra7, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 7) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-8.gc-rg-track {
+		animation: var(--gc-ra8, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 8) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-9.gc-rg-track {
+		animation: var(--gc-ra9, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 9) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-10.gc-rg-track {
+		animation: var(--gc-ra10, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 10) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-11.gc-rg-track {
+		animation: var(--gc-ra11, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 11) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-12.gc-rg-track {
+		animation: var(--gc-ra12, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 12) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-13.gc-rg-track {
+		animation: var(--gc-ra13, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 13) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-14.gc-rg-track {
+		animation: var(--gc-ra14, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 14) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-15.gc-rg-track {
+		animation: var(--gc-ra15, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 15) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-16.gc-rg-track {
+		animation: var(--gc-ra16, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 16) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-17.gc-rg-track {
+		animation: var(--gc-ra17, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 17) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-18.gc-rg-track {
+		animation: var(--gc-ra18, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 18) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-19.gc-rg-track {
+		animation: var(--gc-ra19, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 19) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-20.gc-rg-track {
+		animation: var(--gc-ra20, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 20) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-21.gc-rg-track {
+		animation: var(--gc-ra21, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 21) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-22.gc-rg-track {
+		animation: var(--gc-ra22, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 22) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-23.gc-rg-track {
+		animation: var(--gc-ra23, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 23) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-24.gc-rg-track {
+		animation: var(--gc-ra24, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 24) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-25.gc-rg-track {
+		animation: var(--gc-ra25, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 25) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-26.gc-rg-track {
+		animation: var(--gc-ra26, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 26) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-27.gc-rg-track {
+		animation: var(--gc-ra27, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 27) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-28.gc-rg-track {
+		animation: var(--gc-ra28, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 28) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-29.gc-rg-track {
+		animation: var(--gc-ra29, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 29) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-30.gc-rg-track {
+		animation: var(--gc-ra30, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 30) backwards;
+	}
+	[data-gc-chart='ring'] g.gc-rg-31.gc-rg-track {
+		animation: var(--gc-ra31, none) var(--gc-re-dur) var(--gc-re-ease)
+			calc(var(--gc-re-stagger) * 31) backwards;
+	}
+
+	/* --- Center stat typography (pie/center.tsx, gauge/label.tsx): bklit chart-center-typography.ts + chart-stat-flow.tsx span classes as RingCenter renders them (value clamp(0.75rem,22cqw,1.875rem) bold tabular-nums,
+       label clamp(0.625rem,9cqw,0.75rem) mt-0.5); written out because migrated/charts is outside the Tailwind `@source` scan. --- */
+	[data-gc-chart] .ts-gc-center-stat {
+		container-type: inline-size;
+		container-name: gc-center-stat;
+		/* `size-full` from bklit's chartCenterContainerClassName: the centers inline `width: centerSize`, which goes negative at high ring counts (no <= 0 guard) and is dropped by the parser,
+     so the class width applies; without 100% the container collapsed to 0px, clipping the label and flooring the cqw value size (12px vs 30px, ring n=1000). Do not drop it. */
+		width: 100%;
+		height: 100%;
+		min-width: 0;
+	}
+
+	[data-gc-chart] .ts-gc-center-stat-value {
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		font-size: clamp(0.75rem, 22cqw, 1.875rem);
+		color: var(--gc-foreground);
+	}
+
+	/* The arc gauge's value span: bklit's `leading-none` is deleted by tailwind-merge there too (font-size utility after it), so the span keeps
+   the inherited 1.5 line box (29.04px at 19.36px) and the label sits 0.85px lower than with line-height 1. */
+	[data-gc-chart] .ts-gc-gauge-arc-value {
+		line-height: 1.5;
+	}
+
+	[data-gc-chart] .ts-gc-center-stat-label {
+		margin-top: 0.125rem;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		/* NOT 1.25: bklit's `leading-tight` is dead at runtime (tailwind-merge deletes it, the font-size utility follows it in chartCenterLabelClassName); observed 1.5 inherited.
+     If bklit reorders the class string the value becomes `line-height: 1.25`. */
+		line-height: 1.5;
+		font-size: clamp(0.625rem, 9cqw, 0.75rem);
+		color: var(--chart-label);
+	}
+
+	/* --- Linear gauge label stat: bklit's GaugeLabelShell (gauge-label-layout.tsx:53-67) appends `text-[length:var(--chart-foreground)]`, an invalid oklch() font-size that tailwind-merge keeps over the clamp()/leading utilities,
+   so font-size/line-height inherit (16px/24px). Port the observed pixels: inherit, keep the surviving declarations. --- */
+	[data-gc-chart] .ts-gc-gauge-linear-stat-value {
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		color: var(--gc-foreground);
+	}
+
+	[data-gc-chart] .ts-gc-gauge-linear-stat-label {
+		margin-top: 0.125rem;
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		color: var(--chart-label);
+	}
+
+	/* ===== merged from funnel/funnel.css ===== */
+	/* Funnel rules, all static: a stage is `g.gc-fs` (rings `g.gc-fr`, labels `g.gc-fl`), its index is `--gc-fi` (nth-child, entrance stagger only), the hovered stage is host `data-hover`. */
+	/* The per-layer ring numbers (`--gc-hot<layer>`) and the entrance numbers (`--gc-e-*`) are host vars (host-vars.ts). */
+	[data-gc-chart='funnel'] {
+		cursor: pointer;
+	}
+	@keyframes gc-funnel-grow {
+		from {
+			scale: 0;
+		}
+	}
+	@keyframes gc-funnel-label-in {
+		from {
+			opacity: 0;
+		}
+	}
+
+	/* No native uniform group scale on first paint: UPSTREAM-GAPS #62. */
+	/* Entrance (bklit funnel-chart.tsx:319-327 rings, :653-655 / :722-724 labels): a uniform grow about the stage's left (top) centre, then the label layer fades in 0.25 s later. */
+	/* Fill is `backwards`, not `both`: a forwards fill holds a composited layer at scale(1) and re-rasters it at the end. */
+	.gc-fr {
+		transform-box: fill-box;
+		transform-origin: var(--gc-e-origin);
+		animation: gc-funnel-grow var(--gc-e-dur) var(--gc-e-ease)
+			calc(var(--gc-fi, 0) * var(--gc-e-stagger)) backwards;
+	}
+	.gc-fl {
+		animation: gc-funnel-label-in 350ms ease-out
+			calc(var(--gc-fi, 0) * var(--gc-e-stagger) + 250ms) backwards;
+	}
+	.gc-pill {
+		filter: drop-shadow(0 1px 1.5px rgb(0 0 0 / 0.1))
+			drop-shadow(0 1px 1px rgb(0 0 0 / 0.1));
+	}
+
+	/* Rings: the origin is shared with the entrance; the hot stage's resting pop (the spring's target, pop-spring.ts draws the travel) is `--gc-hot<layer>`, a precomputed scale on the host (host-vars.ts), applied by the hot-stage rules below. */
+	.gc-ring {
+		transform-box: fill-box;
+		transform-origin: var(--gc-e-origin);
+	}
+	/* Hover: every stage's ring group takes bklit's 0.4 group opacity; one 150 ms fade per stage group, its rings keep their own alpha (the group composites them, as bklit's motion.div does). */
+	/* Plain rules on the elements whose value changes, no inherited variable changes with the hovered stage: a custom property written on a stage group restyles all its descendants (rings, labels, pill, text). */
+	[data-gc-chart='funnel'][data-hover] .gc-fr {
+		opacity: 0.4;
+		transition: opacity 150ms cubic-bezier(0, 0, 0.58, 1);
+	}
+	[data-gc-chart='funnel'][data-hover] .gc-fl {
+		opacity: 0.4;
+	}
+	/* Stage index and hot stage (the host carries the hovered index). */
+	.gc-fs:nth-child(1) {
+		--gc-fi: 0;
+	}
+	.gc-fs:nth-child(2) {
+		--gc-fi: 1;
+	}
+	.gc-fs:nth-child(3) {
+		--gc-fi: 2;
+	}
+	.gc-fs:nth-child(4) {
+		--gc-fi: 3;
+	}
+	.gc-fs:nth-child(5) {
+		--gc-fi: 4;
+	}
+	.gc-fs:nth-child(6) {
+		--gc-fi: 5;
+	}
+	.gc-fs:nth-child(7) {
+		--gc-fi: 6;
+	}
+	.gc-fs:nth-child(8) {
+		--gc-fi: 7;
+	}
+	.gc-fs:nth-child(9) {
+		--gc-fi: 8;
+	}
+	.gc-fs:nth-child(10) {
+		--gc-fi: 9;
+	}
+	.gc-fs:nth-child(11) {
+		--gc-fi: 10;
+	}
+	.gc-fs:nth-child(12) {
+		--gc-fi: 11;
+	}
+	.gc-fs:nth-child(13) {
+		--gc-fi: 12;
+	}
+	.gc-fs:nth-child(14) {
+		--gc-fi: 13;
+	}
+	.gc-fs:nth-child(15) {
+		--gc-fi: 14;
+	}
+	.gc-fs:nth-child(16) {
+		--gc-fi: 15;
+	}
+	.gc-fs:nth-child(17) {
+		--gc-fi: 16;
+	}
+	.gc-fs:nth-child(18) {
+		--gc-fi: 17;
+	}
+	.gc-fs:nth-child(19) {
+		--gc-fi: 18;
+	}
+	.gc-fs:nth-child(20) {
+		--gc-fi: 19;
+	}
+	.gc-fs:nth-child(21) {
+		--gc-fi: 20;
+	}
+	.gc-fs:nth-child(22) {
+		--gc-fi: 21;
+	}
+	.gc-fs:nth-child(23) {
+		--gc-fi: 22;
+	}
+	.gc-fs:nth-child(24) {
+		--gc-fi: 23;
+	}
+	/* The hot stage (the host carries the hovered index) is undimmed and its rings rest at the pop. */
+	[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23) > .gc-fl {
+		opacity: 1;
+	}
+	[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24) > .gc-fr,
+	[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24) > .gc-fl {
+		opacity: 1;
+	}
+	:is(
+			[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1),
+			[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2),
+			[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3),
+			[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4),
+			[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5),
+			[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6),
+			[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7),
+			[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8),
+			[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9),
+			[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10),
+			[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11),
+			[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12),
+			[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13),
+			[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14),
+			[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15),
+			[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16),
+			[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17),
+			[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18),
+			[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19),
+			[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20),
+			[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21),
+			[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22),
+			[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23),
+			[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24)
+		)
+		.gc-l0 {
+		transform: var(--gc-hot0);
+	}
+	:is(
+			[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1),
+			[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2),
+			[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3),
+			[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4),
+			[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5),
+			[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6),
+			[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7),
+			[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8),
+			[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9),
+			[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10),
+			[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11),
+			[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12),
+			[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13),
+			[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14),
+			[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15),
+			[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16),
+			[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17),
+			[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18),
+			[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19),
+			[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20),
+			[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21),
+			[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22),
+			[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23),
+			[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24)
+		)
+		.gc-l1 {
+		transform: var(--gc-hot1);
+	}
+	:is(
+			[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1),
+			[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2),
+			[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3),
+			[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4),
+			[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5),
+			[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6),
+			[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7),
+			[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8),
+			[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9),
+			[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10),
+			[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11),
+			[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12),
+			[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13),
+			[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14),
+			[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15),
+			[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16),
+			[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17),
+			[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18),
+			[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19),
+			[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20),
+			[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21),
+			[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22),
+			[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23),
+			[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24)
+		)
+		.gc-l2 {
+		transform: var(--gc-hot2);
+	}
+	:is(
+			[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1),
+			[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2),
+			[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3),
+			[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4),
+			[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5),
+			[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6),
+			[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7),
+			[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8),
+			[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9),
+			[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10),
+			[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11),
+			[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12),
+			[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13),
+			[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14),
+			[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15),
+			[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16),
+			[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17),
+			[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18),
+			[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19),
+			[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20),
+			[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21),
+			[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22),
+			[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23),
+			[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24)
+		)
+		.gc-l3 {
+		transform: var(--gc-hot3);
+	}
+	:is(
+			[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1),
+			[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2),
+			[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3),
+			[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4),
+			[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5),
+			[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6),
+			[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7),
+			[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8),
+			[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9),
+			[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10),
+			[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11),
+			[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12),
+			[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13),
+			[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14),
+			[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15),
+			[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16),
+			[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17),
+			[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18),
+			[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19),
+			[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20),
+			[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21),
+			[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22),
+			[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23),
+			[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24)
+		)
+		.gc-l4 {
+		transform: var(--gc-hot4);
+	}
+	:is(
+			[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1),
+			[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2),
+			[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3),
+			[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4),
+			[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5),
+			[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6),
+			[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7),
+			[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8),
+			[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9),
+			[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10),
+			[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11),
+			[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12),
+			[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13),
+			[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14),
+			[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15),
+			[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16),
+			[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17),
+			[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18),
+			[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19),
+			[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20),
+			[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21),
+			[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22),
+			[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23),
+			[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24)
+		)
+		.gc-l5 {
+		transform: var(--gc-hot5);
+	}
+	:is(
+			[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1),
+			[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2),
+			[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3),
+			[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4),
+			[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5),
+			[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6),
+			[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7),
+			[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8),
+			[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9),
+			[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10),
+			[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11),
+			[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12),
+			[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13),
+			[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14),
+			[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15),
+			[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16),
+			[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17),
+			[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18),
+			[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19),
+			[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20),
+			[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21),
+			[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22),
+			[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23),
+			[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24)
+		)
+		.gc-l6 {
+		transform: var(--gc-hot6);
+	}
+	:is(
+			[data-gc-chart='funnel'][data-hover='0'] .gc-fs:nth-child(1),
+			[data-gc-chart='funnel'][data-hover='1'] .gc-fs:nth-child(2),
+			[data-gc-chart='funnel'][data-hover='2'] .gc-fs:nth-child(3),
+			[data-gc-chart='funnel'][data-hover='3'] .gc-fs:nth-child(4),
+			[data-gc-chart='funnel'][data-hover='4'] .gc-fs:nth-child(5),
+			[data-gc-chart='funnel'][data-hover='5'] .gc-fs:nth-child(6),
+			[data-gc-chart='funnel'][data-hover='6'] .gc-fs:nth-child(7),
+			[data-gc-chart='funnel'][data-hover='7'] .gc-fs:nth-child(8),
+			[data-gc-chart='funnel'][data-hover='8'] .gc-fs:nth-child(9),
+			[data-gc-chart='funnel'][data-hover='9'] .gc-fs:nth-child(10),
+			[data-gc-chart='funnel'][data-hover='10'] .gc-fs:nth-child(11),
+			[data-gc-chart='funnel'][data-hover='11'] .gc-fs:nth-child(12),
+			[data-gc-chart='funnel'][data-hover='12'] .gc-fs:nth-child(13),
+			[data-gc-chart='funnel'][data-hover='13'] .gc-fs:nth-child(14),
+			[data-gc-chart='funnel'][data-hover='14'] .gc-fs:nth-child(15),
+			[data-gc-chart='funnel'][data-hover='15'] .gc-fs:nth-child(16),
+			[data-gc-chart='funnel'][data-hover='16'] .gc-fs:nth-child(17),
+			[data-gc-chart='funnel'][data-hover='17'] .gc-fs:nth-child(18),
+			[data-gc-chart='funnel'][data-hover='18'] .gc-fs:nth-child(19),
+			[data-gc-chart='funnel'][data-hover='19'] .gc-fs:nth-child(20),
+			[data-gc-chart='funnel'][data-hover='20'] .gc-fs:nth-child(21),
+			[data-gc-chart='funnel'][data-hover='21'] .gc-fs:nth-child(22),
+			[data-gc-chart='funnel'][data-hover='22'] .gc-fs:nth-child(23),
+			[data-gc-chart='funnel'][data-hover='23'] .gc-fs:nth-child(24)
+		)
+		.gc-l7 {
+		transform: var(--gc-hot7);
+	}
+
+	/* ===== merged from heatmap.css ===== */
+	/* --- Heatmap ---------------------------------------------------------- */
+	/* TanStack Chart surface inside the heatmap: block, full width, no overflow. */
+	[data-gc-chart='heatmap'] .ts-gc-heatmap-svg {
+		display: block;
+		width: 100%;
+	}
+
+	/* Heatmap hover emphasis: fixed rules keyed on the host attribute data-hm-hover=cell|level, whose hovered rules the hover leaf's scoped <style> emits; the enter tween owns opacity while data-ts-motion-role is set.
+   Cell/level/loading/tick marks are matched through data-ts-key (gap #36: rect/text marks document no className/id hook). */
+	[data-gc-chart='heatmap'] rect[data-ts-key^='heatmap-cells-'] {
+		transform-box: fill-box;
+		transform-origin: center;
+	}
+	/* :not([data-ts-motion-role]) guard: UPSTREAM-GAPS #50. The [data-hm-touched] gate (raised with the first hover) keeps the entrance end from starting this transition: the tween's last
+   written frame can sit just under the final opacity on a late frame, and the role attribute's removal would then ease the remainder over 220 ms, which the probe reads as a late settle. */
+	[data-gc-chart='heatmap'][data-hm-touched]
+		rect[data-ts-key^='heatmap-cells-']:not([data-ts-motion-role]) {
+		transition:
+			opacity var(--gc-hm-hover-ms, 220ms) cubic-bezier(0.4, 0, 0.2, 1),
+			transform var(--gc-hm-hover-ms, 220ms) cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	[data-gc-chart='heatmap'][data-hm-hover='cell']
+		rect[data-ts-key^='heatmap-cells-'] {
+		opacity: var(--gc-hm-inactive-o);
+		transform: scale(var(--gc-hm-inactive-s));
+	}
+
+	/* Loading shimmer, per cell like bklit heatmap-cells.tsx:313-348 (defaults heatmap-animation.ts:22-25): sibling-index() hashes into per-cell randoms for the cycle (four pulses of 0.43-1.7s) and peaks; ramp:pause 0.775:0.29 (range midpoints), ease [0.45,0,0.55,1]. Rects: gap #36.
+   Without sibling-index() the cells rest at the base opacity. */
+	@keyframes gc-hm-pulse {
+		0% {
+			opacity: calc(var(--gc-hm-load-max, 0.85) * var(--gc-hm-r0));
+		}
+		18.2%,
+		25% {
+			opacity: calc(var(--gc-hm-load-max, 0.85) * var(--gc-hm-r1));
+		}
+		43.2%,
+		50% {
+			opacity: calc(var(--gc-hm-load-max, 0.85) * var(--gc-hm-r2));
+		}
+		68.2%,
+		75% {
+			opacity: calc(var(--gc-hm-load-max, 0.85) * var(--gc-hm-r3));
+		}
+		93.2%,
+		100% {
+			opacity: calc(var(--gc-hm-load-max, 0.85) * var(--gc-hm-r0));
+		}
+	}
+	[data-gc-chart='heatmap'] g[data-ts-key='heatmap-loading-shimmer'] > rect {
+		opacity: 0.2;
+	}
+	@supports (width: calc(sibling-index() * 1px)) {
+		[data-gc-chart='heatmap'] g[data-ts-key='heatmap-loading-shimmer'] > rect {
+			--gc-hm-r0: mod(sin(sibling-index() * 12.9898) * 43758.5453, 1);
+			--gc-hm-r1: mod(sin(sibling-index() * 78.233) * 43758.5453, 1);
+			--gc-hm-r2: mod(sin(sibling-index() * 39.346) * 43758.5453, 1);
+			--gc-hm-r3: mod(sin(sibling-index() * 11.135) * 43758.5453, 1);
+			--gc-hm-rd: mod(sin(sibling-index() * 93.989) * 43758.5453, 1);
+			animation: gc-hm-pulse calc(4 * (0.43s + 1.27s * var(--gc-hm-rd)))
+				cubic-bezier(0.45, 0, 0.55, 1) infinite;
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		[data-gc-chart='heatmap'] g[data-ts-key='heatmap-loading-shimmer'] > rect {
+			animation: none;
+			opacity: 0.2;
+		}
+	}
+
+	/* Tooltip body text: the panel/content classes (.gc-tooltip-panel/-content) are shared with the other charts' hover chrome (internal/hover-chrome.ts); only these heatmap text rows are new. */
+	/* bklit's cell svg keeps the default `overflow: hidden`: a popped (activeScale) cell clips at the svg bounds. */
+	[data-gc-chart='heatmap'] svg.ts-chart {
+		overflow: hidden !important;
+	}
+	/* bklit's heatmap axis labels are `text-chart-label`; the native tick labels paint currentColor (the page foreground). */
+	[data-gc-chart='heatmap']
+		:is(
+			text[data-ts-key^='x-tick-label:'],
+			text[data-ts-key^='y-tick-label:']
+		) {
+		fill: var(--chart-label);
+	}
+	[data-gc-chart='heatmap'] .ts-gc-heatmap-tooltip-date {
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 500;
+		color: var(--chart-tooltip-foreground);
+	}
+
+	[data-gc-chart='heatmap'] .ts-gc-heatmap-tooltip-weekday {
+		margin-top: 0.125rem;
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-weight: 400;
+		color: var(--chart-tooltip-muted);
+	}
+
+	[data-gc-chart='heatmap'] .ts-gc-heatmap-tooltip-divider {
+		margin: 0.5rem 0;
+		border-top: 1px solid
+			color-mix(in srgb, var(--chart-tooltip-muted) 30%, transparent);
+	}
+
+	[data-gc-chart='heatmap'] .ts-gc-heatmap-tooltip-value {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+		font-weight: 400;
+		color: var(--chart-tooltip-foreground);
+	}
+
+	/* NOTE: HeatmapLegend* are plain SIBLINGS of <HeatmapChart> (heatmap-chart.tsx family header), not under [data-gc-chart="heatmap"], so they are unscoped; the `ts-gc-heatmap-legend*` prefix namespaces them.
+   align, swatch size/radius and gradient size come from HeatmapLegend's inline style, which wins; the flex-end/10px/2px values are only a layout fallback. */
+	.ts-gc-heatmap-legend {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 0.25rem;
+	}
+
+	.ts-gc-heatmap-legend-label {
+		font-size: 0.6875rem;
+		line-height: 1rem;
+		color: var(--chart-label);
+	}
+
+	.ts-gc-heatmap-legend-swatches {
+		display: flex;
+		align-items: center;
+	}
+
+	/* Hover-target wrapper (bklit's `<motion.span>`): the opacity/scale transition is set inline on hover change; this class sets layout only, no transform/opacity default. */
+	.ts-gc-heatmap-legend-swatch-wrap {
+		display: inline-block;
+		line-height: 0;
+	}
+
+	.ts-gc-heatmap-legend-swatch {
+		display: inline-block;
+		width: 10px;
+		height: 10px;
+		border-radius: 2px;
+	}
+
+	.ts-gc-heatmap-legend-gradient {
+		position: relative;
+		display: block;
+		flex-shrink: 0;
+		border-radius: 2px;
+	}
+
+	.ts-gc-heatmap-legend-gradient-bar {
+		position: absolute;
+		inset: 0;
+	}
+
+	.ts-gc-heatmap-legend-gradient-segment {
+		position: absolute;
+		top: 0;
+	}
+
+	/* ===== merged from sunburst/sunburst.css ===== */
+	/* Sunburst rules, all static: per-arc state is a flag or a var on the element itself (push.ts), never a rule per arc. */
+	/* Dim and push curves are bklit's HOVER_DIM_TRANSITION (0.16s easeOut) and growControls (0.42s, [0.22, 1, 0.36, 1]). */
+	g.bk-sb-pops path,
+	g.bk-sb-mark path {
+		transition:
+			opacity 160ms ease-out,
+			translate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+	.bk-sunburst-branch {
+		cursor: pointer;
+		pointer-events: auto;
+	}
+	.bk-sunburst-hub,
+	.bk-sunburst-hub path {
+		cursor: pointer;
+		pointer-events: auto;
+	}
+
+	/* Labels: pushed by `translate` only (their `transform` is the rotation the zoom tween writes every frame). Unrelated labels drop while one sector is hovered. */
+	.bk-sunburst-label {
+		transition: translate 420ms cubic-bezier(0.22, 1, 0.36, 1);
+		translate: var(--gc-sb-t, 0 0);
+		paint-order: stroke;
+		stroke-linejoin: round;
+		pointer-events: none;
+	}
+	/* Reduced motion: no entrance; the sectors and labels are at rest from the first frame (the layer skips its sweep too). */
+	@media (prefers-reduced-motion: no-preference) {
+		[data-bk-intro] .bk-sunburst-label {
+			animation: bk-sb-label-in var(--gc-sb-label-dur, 1100ms)
+				cubic-bezier(0.85, 0, 0.15, 1) var(--gc-sb-label-delay, 0ms) backwards;
+		}
+	}
+	@keyframes bk-sb-label-in {
+		from {
+			opacity: 0;
+		}
+	}
+	[data-bk-hov] .bk-sunburst-label {
+		visibility: hidden;
+	}
+	[data-bk-hov] .bk-sunburst-label[data-bk-r] {
+		visibility: visible;
+	}
+
+	/* Dim everything but the hovered sector's descendants (`data-bk-d`); the sectors on its path (`data-bk-p`) step aside for their overlay. */
+	[data-bk-pop] g.bk-sb-mark path {
+		opacity: 0.25;
+	}
+	[data-bk-pop] g.bk-sb-mark path[data-bk-d] {
+		opacity: 1;
+	}
+	[data-bk-path] g.bk-sb-mark path[data-bk-p] {
+		opacity: 0;
+		transition: none;
+	}
+
+	/* Entrance grow about each sector's own box on the sweep curve; the layer sets each sector's `animation-delay` inline. */
+	@keyframes bk-sb-grow {
+		from,
+		to {
+			transform-box: fill-box;
+			transform-origin: 50% 50%;
+		}
+		from {
+			scale: 0;
+		}
+		to {
+			scale: 1;
+		}
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		[data-bk-intro] g.bk-sb-mark path {
+			animation: bk-sb-grow var(--gc-sb-label-dur, 1100ms)
+				cubic-bezier(0.85, 0, 0.15, 1) backwards;
+		}
+	}
+
+	/* Hover push: sectors and their overlays read the vars the hover pass writes on them. */
+	g.bk-sb-mark path,
+	g.bk-sb-pops path {
+		translate: var(--gc-sb-t, 0 0);
+		transform: var(--gc-sb-m, none);
+	}
+	[data-bk-path] g.bk-sb-pops path[data-bk-p] {
+		opacity: 1;
+		transition:
+			translate 420ms cubic-bezier(0.22, 1, 0.36, 1),
+			transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+	}
+
+	/* A zoom drops the hover at once: only the dim eases, and the dropped path (`data-bk-s`) snaps back. */
+	[data-bk-snap] g.bk-sb-pops path,
+	[data-bk-snap] .bk-sunburst-label {
+		transition: none;
+	}
+	[data-bk-snap] g.bk-sb-mark path {
+		transition: opacity 160ms ease-out;
+	}
+	[data-bk-snap] g.bk-sb-mark path[data-bk-s] {
+		transition: none;
+	}
+
+	/* A keyboard-focused hub (host `data-bk-hub` while a chart svg is `:focus-visible`) takes the chart's focus ring (--gc-focus-ring, the `:focus-visible` rule above). */
+	[data-bk-hub]:has(svg:focus-visible) .bk-sunburst-hub path {
+		stroke: var(--gc-focus-ring, currentcolor);
+		stroke-width: 2;
+	}
+
+	/* --- Component classes: the Tailwind utilities bklit's legend, stat, brush and layout markup carries, as plain CSS with the values Tailwind 4 resolves them to (spacing unit 0.25rem), so the package needs no Tailwind.
+       They sit in the `bklit-charts` layer: a host utility class or className prop overrides them without merging. --- */
+	.bk-legend {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+	}
+	.bk-legend-inline {
+		flex-direction: row;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+	.bk-legend-title {
+		margin: 0 0 0.25rem;
+		font-size: inherit;
+		font-weight: inherit;
+		color: var(--legend-foreground);
+	}
+	/* A <button> row: the transparent background and border-box sizing are what Tailwind's reset gives it; border, margin and font are inline (legend default row). */
+	.bk-legend-item {
+		box-sizing: border-box;
+		cursor: pointer;
+		border-radius: var(--radius, 0.5rem);
+		padding-block: 0.375rem;
+		padding-inline: 0.5rem;
+		background-color: transparent;
+		transition-property: all;
+		transition-timing-function: cubic-bezier(0, 0, 0.2, 1);
+		transition-duration: 150ms;
+	}
+	.bk-legend-item-hovered {
+		background-color: var(--legend-muted);
+	}
+	.bk-legend-item-flex {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+	.bk-faded {
+		opacity: 0.4;
+	}
+	.bk-legend-marker {
+		flex-shrink: 0;
+		border-radius: calc(infinity * 1px);
+	}
+	.bk-marker-size {
+		height: 0.625rem;
+		width: 0.625rem;
+	}
+	.bk-legend-row {
+		display: flex;
+		align-items: center;
+		gap: 0.75rem;
+	}
+	.bk-legend-grow {
+		flex: 1;
+	}
+	.bk-legend-fg {
+		color: var(--legend-foreground);
+	}
+	.bk-legend-muted-fg {
+		color: var(--legend-muted-foreground);
+	}
+	.bk-legend-value {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+		color: var(--legend-muted-foreground);
+	}
+	.bk-legend-track {
+		box-sizing: border-box;
+		width: 100%;
+		overflow: hidden;
+		border-radius: calc(infinity * 1px);
+		background-color: var(--legend-track);
+	}
+	.bk-legend-indicator {
+		height: 100%;
+		border-radius: calc(infinity * 1px);
+		transition-property: all;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+		transition-duration: 500ms;
+	}
+	.bk-h-1-5 {
+		height: 0.375rem;
+	}
+	.bk-legend-progress {
+		display: grid;
+		width: 100%;
+		grid-template-columns: auto 1fr auto;
+		align-items: center;
+		column-gap: 0.75rem;
+		row-gap: 0.25rem;
+	}
+	.bk-legend-progress-track {
+		grid-column: 1 / -1;
+		height: 0.375rem;
+		overflow: hidden;
+		border-radius: calc(infinity * 1px);
+		background-color: var(--legend-track);
+	}
+	.bk-legend-progress-percent {
+		grid-column-start: 3;
+		color: var(--legend-muted-foreground);
+		font-size: 0.75rem;
+		line-height: 1rem;
+		font-variant-numeric: tabular-nums;
+	}
+	.bk-pl-legend {
+		box-sizing: border-box;
+		display: flex;
+		width: 100%;
+		flex-shrink: 0;
+		padding-block: 0.5rem;
+		padding-inline: 0.25rem;
+	}
+	.bk-justify-start {
+		justify-content: flex-start;
+	}
+	.bk-justify-center {
+		justify-content: center;
+	}
+	.bk-justify-end {
+		justify-content: flex-end;
+	}
+
+	.bk-stat-icon {
+		box-sizing: border-box;
+		margin-bottom: 0.5rem;
+		display: flex;
+		height: 3rem;
+		width: 3rem;
+		align-items: center;
+		justify-content: center;
+		border-radius: calc(infinity * 1px);
+		background-color: var(--gc-muted);
+	}
+	@supports (color: color-mix(in lab, red, red)) {
+		.bk-stat-icon {
+			background-color: color-mix(in oklab, var(--gc-muted) 50%, transparent);
+		}
+	}
+	.bk-stat-value {
+		color: var(--gc-foreground);
+		font-variant-numeric: tabular-nums;
+	}
+	.bk-stat-label {
+		margin-top: 0.125rem;
+		color: var(--chart-label);
+	}
+	.bk-center {
+		container-type: inline-size;
+		container-name: chart-center;
+		width: 100%;
+		height: 100%;
+		min-width: 0;
+	}
+	.bk-center-value {
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+		line-height: 1;
+		font-size: clamp(0.75rem, 22cqw, 1.875rem);
+	}
+	.bk-center-label {
+		max-width: 100%;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+		line-height: 1.25;
+		font-size: clamp(0.625rem, 9cqw, 0.75rem);
+	}
+
+	.bk-brush {
+		box-sizing: border-box;
+		display: flex;
+		flex-direction: column;
+		width: 100%;
+		height: 100%;
+		min-height: 0;
+		min-width: 0;
+		gap: 0.75rem;
+	}
+	.bk-brush-fit {
+		justify-content: flex-start;
+		gap: 0.25rem;
+	}
+	.bk-brush-main {
+		min-height: 0;
+		min-width: 0;
+		flex: 1;
+	}
+	.bk-brush-main-fit {
+		flex: none;
+	}
+	.bk-brush-strip {
+		min-height: 0;
+		flex-shrink: 0;
+	}
+
+	.bk-sb-hint {
+		margin-top: 0.75rem;
+		min-height: 1.25rem;
+		text-align: center;
+		color: var(--gc-muted-foreground);
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+	}
+	.bk-sb-crumbs {
+		margin-bottom: 1rem;
+	}
+	.bk-sb-stage {
+		margin-inline: auto;
+		width: 100%;
+	}
+	.bk-radar {
+		position: relative;
+	}
+	.bk-radar-fixed {
+		display: flex;
+		align-items: center;
+		justify-content: center;
+	}
+	.bk-radar-fluid {
+		aspect-ratio: 1 / 1;
+		width: 100%;
+	}
+	.bk-gauge {
+		position: relative;
+		width: 100%;
+		max-width: 100%;
+	}
+	.bk-gauge-fixed {
+		display: inline-flex;
+	}
+	.bk-gauge-flow {
+		position: relative;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+	}
+	.bk-gauge-clip {
+		width: 100%;
+		min-width: 0;
+	}
+	.bk-gauge-clip-box {
+		position: relative;
+		width: 100%;
+		height: 100%;
+	}
+	.bk-gauge-clip-inner {
+		position: absolute;
+		inset: 0;
+		overflow: hidden;
+	}
+	.bk-gauge-host {
+		position: relative;
+	}
+	.bk-gauge-host-fluid {
+		margin-inline: auto;
+		aspect-ratio: 21 / 16;
+		width: 100%;
+	}
+
+	/* Text atoms: the defaults of the label, value and title class props (a prop value replaces them, as in bklit). */
+	/* Tailwind's text-* line-heights are `calc(h / fs)` ratios; the CSS pipeline folds them to 1.33333 / 1.42857, which lays out 15.99 / 19.99px lines.
+   The same heights in rem stay exact (1rem / 1.25rem / 2rem). */
+	.bk-text-xs {
+		font-size: 0.75rem;
+		line-height: 1rem;
+	}
+	.bk-text-sm {
+		font-size: 0.875rem;
+		line-height: 1.25rem;
+	}
+	.bk-text-2xl {
+		font-size: 1.5rem;
+		line-height: 2rem;
+	}
+	.bk-font-medium {
+		font-weight: 500;
+	}
+	.bk-font-semibold {
+		font-weight: 600;
+	}
+	.bk-font-bold {
+		font-weight: 700;
+	}
+	.bk-tabular-nums {
+		font-variant-numeric: tabular-nums;
+	}
+
+	/* --- Sparkline (`[data-gc-sparkline]`, ported from Poggen/fluid-effect-ui at faa9e205) --- */
+	[data-gc-sparkline] {
+		position: relative;
+		width: 100%;
+		min-width: 0;
+		max-width: 100%;
+	}
+	[data-gc-sparkline] > svg {
+		display: block;
+		touch-action: pan-y;
+		overflow: visible;
+	}
+	[data-gc-sparkline] > svg:focus-visible {
+		outline-style: solid;
+		outline-width: 1px;
+		outline-offset: 2px;
+	}
+	[data-gc-sparkline] [data-sparkline-entrance] > g {
+		transition-property: opacity;
+		transition-duration: 400ms;
+		transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+	}
+	@media (prefers-reduced-motion: reduce) {
+		[data-gc-sparkline] [data-sparkline-entrance] > g {
+			transition: none;
+		}
+	}
+	[data-gc-sparkline] [data-sparkline-guide] {
+		pointer-events: none;
+	}
+	[data-gc-sparkline] .gc-sparkline-hidden {
+		display: none;
+	}
+}
+
+@layer bklit-charts {
+	.gc-guide-range-table {
+		position: absolute;
+		width: 1px;
+		height: 1px;
+		overflow: hidden;
+		clip-path: inset(50%);
+	}
+
+	.gc-guide {
+		pointer-events: none;
+	}
+
+	[data-gc-status='loading'] .gc-guide {
+		visibility: hidden;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		[data-gc-guide-motion]:not([data-gc-status='loading'])
+			.gc-guide:not(.gc-guide-band, .gc-guide-static) {
+			animation: gc-guide-in 420ms ease-out both;
+		}
+
+		[data-gc-bar][data-gc-guide-motion]:not([data-gc-status='loading'])
+			.gc-guide-trendLine:not(.gc-guide-static) {
+			animation-delay: var(--gc-guide-delay, 0ms);
+		}
+	}
+
+	@keyframes gc-guide-in {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
+}
+
+@layer bklit-charts {
+	.gc-stat-flow {
+		display: flex;
+		flex-direction: column;
+	}
+
+	.gc-stat-value {
+		color: var(--gc-foreground);
+		font-size: 1.5rem;
+		line-height: 2rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+
+	.gc-stat-label {
+		margin-top: 0.125rem;
+		color: var(--chart-label);
+		font-size: 0.75rem;
+		line-height: 1rem;
+	}
+}
+
+.gc-radial {
+	margin-inline: auto;
+	min-width: 0;
+	width: 100%;
+}
+.gc-radial-plot {
+	position: relative;
+	width: 100%;
+}
+.gc-radial-svg {
+	display: block;
+	height: auto;
+	width: 100%;
+	touch-action: pan-y;
+	user-select: none;
+	overflow: visible;
+}
+.gc-radial-svg:focus-visible {
+	outline-width: 1px;
+}
+.gc-radial-center {
+	pointer-events: none;
+	position: absolute;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	container-type: inline-size;
+}
+.gc-radial-stat {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+}
+.gc-radial-value {
+	font-weight: 700;
+	line-height: 1;
+	letter-spacing: -0.025em;
+	font-size: clamp(0.875rem, 19cqw, 3rem);
+}
+.gc-radial-label {
+	margin-top: 4px;
+	color: var(--muted-foreground);
+	font-size: clamp(0.5rem, 7cqw, 1rem);
+}
+.gc-radial-detail {
+	font-size: clamp(0.5rem, 6cqw, 0.8rem);
+}
+.gc-radial-legend {
+	margin-inline: auto;
+	display: flex;
+	width: 100%;
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 16px;
+}
+.gc-radial-ping {
+	transform-origin: center;
+	transform-box: fill-box;
+}
+@media (prefers-reduced-motion: no-preference) {
+	.gc-radial-ping {
+		animation: gc-radial-ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+	}
+}
+@keyframes gc-radial-ping {
+	75%,
+	100% {
+		transform: scale(2);
+		opacity: 0;
+	}
+}
+
+.gc-radial {
+	--foreground: var(--gc-foreground);
+	--muted: var(--gc-muted);
+	--muted-foreground: var(--gc-muted-foreground);
+}
+.gc-radial .gc-radial-legend {
+	--chart-1: inherit;
+	--chart-2: inherit;
+	--chart-3: inherit;
+	--chart-4: inherit;
+	--chart-5: inherit;
+}

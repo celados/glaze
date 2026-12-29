@@ -1,0 +1,43 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/waterfall",
+		"docs": "components/waterfall.md",
+		"seam": "src/primitives/waterfall.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "no pending-value case: `value` and `expanded` go straight through to the UI SDK root; the spec drives both controlled",
+		"contract": "the keyboard, ARIA and selection scenarios are tests/storybook/waterfall.spec.ts, against UI SDK's page"
+	},
+	"controller": {
+		"factory": "createWaterfallController",
+		"type": "WaterfallController"
+	},
+	"exports": {
+		"Waterfall": {
+			"props": "Waterfall",
+			"propsType": "WaterfallProps",
+			"own": [
+				"nameLabel",
+				"nameWidth",
+				"timelineLabel",
+				"columns",
+				"marks",
+				"maxTicks",
+				"header",
+				"getTone",
+				"size",
+				"styles"
+			],
+			"withheld": {
+				"children": "Glaze renders the structure (header row, a row per visible span with its indicator, cells and bar); free-form rows use @celados/glaze/primitives/waterfall"
+			}
+		}
+	},
+	"parts": [],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

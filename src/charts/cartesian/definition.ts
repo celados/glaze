@@ -1,0 +1,525 @@
+import type { ChartDefinition, ChartTooltipInput } from '@tanstack/charts'
+import type { BrushXChange } from '@tanstack/charts/interaction/brush'
+
+// Ported from bklit-tanstack-charts (MIT) migrated/charts/kit/cartesian/definition.ts at 9bdabac.
+// Builds the `defineChart` definition for LineChart / AreaChart from config-carrier children, all native features (marks, axis and grid options, gradients, focus guides, `motion`); the only effect is the `onBuilt` hand-off.
+// It only orchestrates, calling each concern's module in paint order: grid guides, series marks, overlays, Segment* marks, hover guides.
+import { defineChart } from '@tanstack/charts'
+
+import type { HoverOverlayModel } from '../../motion/chart/hover-overlay'
+import type { AnyMark } from '../erased-types'
+import type { BrushXFactory } from './brush-factory'
+import type { BuildState } from './build-state'
+import type { GridGuideProps as GridProps } from './grid-guides'
+import type { GuideLayer } from './guide-options'
+import type { GuideResources } from './guide-resources'
+import type { HoverVisuals } from './hover-css'
+import type { TooltipProps } from './hover-guides'
+import type { CartesianInput, CartesianSpec } from './input'
+import type { PlotSize, PlotSnapshot } from './plot-size'
+import type { Row } from './series'
+import type { WipeSpec } from './wipe'
+import type { XAxisProps } from './x-axis'
+import type { YAxisProps } from './y-axis'
+
+import { REVEAL_EASING } from '../../motion/chart/easing'
+import { tooltipBoxMotion } from '../../motion/chart/tooltip/box-motion'
+import { BKLIT_TOOLTIP_PLACEMENT } from '../../motion/chart/tooltip/defaults'
+import { bklitTooltip } from '../../motion/chart/tooltip/tooltip-presence'
+import { erase } from '../erased-types'
+import { shortDateFmt } from '../format'
+import { scaleLinear, scaleTime } from '../scales'
+import { propsFor } from '../table'
+import { bklitTheme } from '../theme'
+import { mergeTooltipCarriers } from '../tooltip/tooltip-carriers'
+import { getBrushX } from './brush-factory'
+import { pillLayout } from './date-pill'
+import { rowSets } from './decimate'
+import { dataExtent, resolveYDomains } from './domains'
+import { backgroundCssFor, backgroundMarksFor, overlaysFor } from './features'
+import {
+	gridColumnGuides,
+	gridHostAttrs,
+	gridRowGuides,
+	loadingGridProps,
+} from './grid-guides'
+import { bandFocusMarks, bandOverlayDots } from './guide-band-interaction'
+import { guideBandValues, guideMarks } from './guide-marks'
+import { buildHoverOverlayModel } from './hover-guides'
+import { cartesianFocus } from './plot-focus'
+import { plotSizeOf, ZERO_SIZE } from './plot-size'
+import {
+	pushSegmentMarks,
+	hasSegments,
+	readSegmentProps,
+} from './segment-marks'
+import { DEFAULT_Y_AXIS_ID, toDate } from './series'
+import { drawsHighlight, pushSeriesMarks } from './series-marks'
+import {
+	isBarRect,
+	WIPE_KEY,
+	wipeAt,
+	wipedMarkFactories,
+	wipeMotion,
+	wipeWrap,
+} from './wipe'
+import { buildXScale } from './x-axis'
+import { buildYScales, primaryYAxis } from './y-axis'
+
+export type { CartesianInput } from './input'
+export { hoverStaticCss } from './hover-css'
+export { bklitYDomain, niced, SINGLE_TIME_SPAN_MS } from './domains'
+export { navigationPrimary } from './plot-focus'
+
+const ENTER_INSTANT = { transition: { type: 'tween', duration: 0 } } as const
+/** bklit useAnimatedYDomains: 500ms on LINE_LOADING_PULSE_EASE, applied to everything drawn with the y scale. */
+export const Y_DOMAIN_GLIDE = {
+	transition: { type: 'tween', duration: 500, easing: REVEAL_EASING },
+} as const
+const UPDATE_MOTION = {
+	transition: { type: 'tween', duration: 200, easing: 'ease-in-out' },
+} as const
+
+export interface CartesianBuild {
+	readonly guideResources: GuideResources
+	tooltipEnabled: boolean
+	tooltipProps: TooltipProps
+	/** Resolved data domains, for the public chart-context hooks (scales are rebuilt from these). */
+	domains: {
+		readonly x: readonly [Date, Date]
+		readonly y: Readonly<Record<string, readonly [number, number]>>
+	}
+	readonly targetY: Readonly<Record<string, readonly [number, number]>>
+	/** x tick values (ms) and the pill reach (px), for the date pill's scoped tick-blanking CSS. */
+	pillTicks: {
+		readonly times: readonly number[]
+		readonly reachPx: number
+		readonly active: boolean
+	}
+	/** Hover visuals as scoped CSS inputs (see `hoverStaticCss`). */
+	hover: HoverVisuals
+	/** The hover indicator (crosshair, dots, date pill) the host's HoverOverlay draws; null without a ChartTooltip. */
+	overlay: HoverOverlayModel | null
+	/** Host attributes for the static grid edge-fade rules (styles.css). */
+	gridAttrs: Record<string, string | undefined>
+	/** Mask rules for the Background child (background.ts); empty without one. */
+	backgroundCss: (scope: string) => string
+}
+
+function updateMotion(
+	step: CartesianInput['updateStep'],
+): typeof Y_DOMAIN_GLIDE | typeof UPDATE_MOTION | false {
+	if (step === 'snap') {
+		return false
+	}
+	return step === 'glide' ? Y_DOMAIN_GLIDE : UPDATE_MOTION
+}
+
+/** Marks that follow the y scale only (grid rows); everything else positioned by the x scale snaps in a window step. */
+const Y_ONLY_MARKS = new Set(['grid-rows', 'grid-highlight-rows'])
+
+/** bklit on a brushed xDomain change: x scale, axis and grid snap (time-series-chart-shell.tsx:284-300); series paths and y domain tween 500ms
+ * (use-animated-series-path.ts:54-65, use-animated-y-domains.ts:88). Context fields: reference/motion.md. */
+function windowMotion(context: {
+	phase: string
+	role?: string
+	axis?: string
+	markId?: string
+}): typeof Y_DOMAIN_GLIDE | false {
+	if (context.phase !== 'update') {
+		return false
+	}
+	if (context.axis !== undefined) {
+		return context.axis === 'y' ? Y_DOMAIN_GLIDE : false
+	}
+	const onlyY = context.markId !== undefined && Y_ONLY_MARKS.has(context.markId)
+	return context.role === 'line' || context.role === 'area' || onlyY
+		? Y_DOMAIN_GLIDE
+		: false
+}
+
+/** Entrance keeps the renderer's long tween; every later update or exit is snappy. Line / area / projection (and composed bar) reveal is the native `wipe-` tween
+ * (wipeWrap); the rest of a cartesian entrance paints instantly under it. Composed bars carry their own per-mark `motion`, which overrides this. */
+function chartMotion(
+	spec: CartesianSpec,
+): (context: {
+	phase: string
+	key?: string
+	role?: string
+	axis?: string
+	markId?: string
+}) => unknown {
+	return (context) => {
+		if (context.key?.startsWith(WIPE_KEY)) {
+			return wipeMotion(
+				spec.wipe?.ms ?? spec.animationDuration,
+				spec.wipe?.armedAt,
+			)
+		}
+		if (spec.updateStep === 'window') {
+			return windowMotion(context)
+		}
+		return context.phase === 'enter'
+			? ENTER_INSTANT
+			: updateMotion(spec.updateStep)
+	}
+}
+
+function brushControls(
+	input: Pick<CartesianSpec, 'brush'>,
+): ReturnType<BrushXFactory>[] | undefined {
+	const { brush } = input
+	const brushX = getBrushX()
+	if (!(brush && brushX)) {
+		return undefined
+	}
+	return [
+		brushX(
+			erase({
+				range: {
+					value: brush.range,
+					onChange: (
+						value: { start: Date; end: Date },
+						context: { readonly reason: BrushXChange<Date> },
+					) => brush.onChange(value, context.reason.type),
+				},
+				keyboard: false,
+				handleSize: 6,
+				handleStyle: { fill: 'var(--chart-1)', fillOpacity: 0.6 },
+				// styles.css masks this rect into bklit's diagonal hatch (no <pattern> resources in 1.0).
+				selectionStyle: {
+					fill: brush.color ?? 'var(--chart-1)',
+					fillOpacity: 0.12,
+					stroke: 'var(--chart-brush-border)',
+				},
+			}),
+		),
+	]
+}
+
+/** Composed bar rects sit under bklit's one shared reveal clip, so they are wrapped like the line / area marks. */
+function extraMarksOf(input: CartesianInput): readonly AnyMark[] {
+	const { wipe } = input
+	if (!wipe) {
+		return input.extraMarks
+	}
+	// SAFETY: a mark's `id` option is not in the mark type; composed bars set it as a string.
+	return input.extraMarks.map((m, i) =>
+		isBarRect((m as { id?: string }).id)
+			? wipeWrap(erase(m), `b${i}`, wipe, input.margin)
+			: m,
+	)
+}
+
+const cartesianTooltip = (
+	tooltipProps: TooltipProps,
+): ChartTooltipInput<Row, Date, number, 'dom'> =>
+	erase({
+		use: bklitTooltip,
+		...BKLIT_TOOLTIP_PLACEMENT,
+		sticky: false,
+		motion: tooltipBoxMotion(tooltipProps),
+	})
+
+/** The mark state of one cartesian build at one size: everything `chart()` returns, plus the metadata React reads. */
+interface SizedBuild {
+	readonly marks: AnyMark[]
+	readonly scales: unknown
+	readonly gradients: BuildState['gradients']
+	readonly built: CartesianBuild
+}
+
+/** Host attributes of the static grid edge-fade rules: from the grid carrier alone, so React has them before the draw. */
+export function gridAttrsOf(
+	table: CartesianInput['table'],
+	chartLoading: boolean,
+): CartesianBuild['gridAttrs'] {
+	const carrier = propsFor<GridProps>(table, 'grid')[0]
+	return gridHostAttrs(chartLoading ? loadingGridProps(carrier) : carrier)
+}
+
+/** Whether the series draw a hover highlight path (the owned band clipPath is only mounted then). */
+export function hasHighlight(
+	table: CartesianInput['table'],
+	series: CartesianInput['series'],
+): boolean {
+	return (
+		mergeTooltipCarriers(propsFor<TooltipProps>(table, 'tooltip')[0], table) !==
+			undefined && series.some(drawsHighlight)
+	)
+}
+
+function buildSized(input: CartesianInput): SizedBuild {
+	const { data, xKey, table, series, uid } = input
+	const { lineY, areaY } = wipedMarkFactories(input.wipe, input.margin)
+	const tooltipProps = mergeTooltipCarriers(
+		propsFor<TooltipProps>(table, 'tooltip')[0],
+		table,
+	)
+	const tooltipEnabled = tooltipProps !== undefined
+	const gridCarrier = propsFor<GridProps>(table, 'grid')[0]
+	const grid =
+		input.chartLoading === true ? loadingGridProps(gridCarrier) : gridCarrier
+	const xAxis = propsFor<XAxisProps>(table, 'xAxis')[0]
+	const yAxes = propsFor<YAxisProps>(table, 'yAxis')
+
+	// Rows visible in the (optional) brushed window, plus one neighbour each side so paths reach the edge.
+	const { rows, drawRows, pathRows } = rowSets(input)
+	const xAccessor = (d: Row): Date => toDate(d[xKey])
+	const keyOf = (d: Row): number => xAccessor(d).getTime()
+
+	// bklit's ChartRevealClip also covers the projection lines (projection-line.tsx is a plain clipped child). The terminal marker is a
+	// post-overlay outside the clip (line-series-terminal-marker.tsx:91), so it is not wrapped: styles.css `gc-terminal-fade|grow` enter it at the ready flip.
+	const { wipe } = input
+	const wipeOverlay = <M>(mark: M, tag: string): M =>
+		wipe ? wipeWrap(erase(mark), tag, wipe, input.margin) : mark
+	const overlays = overlaysFor(
+		table,
+		rows,
+		xKey,
+		uid,
+		wipe ? wipeOverlay : undefined,
+	)
+	// The data extent widened by the overlays and the extra marks, unless the chart is windowed.
+	const xDomain: [Date, Date] | undefined = input.xDomain
+		? [input.xDomain[0], input.xDomain[1]]
+		: dataExtent(data, xKey, [...input.extraXValues, ...overlays.xValues])
+	const overlayExtent = dataExtent(data, xKey, overlays.xValues)
+
+	const guides = propsFor<GuideLayer>(table, 'guide')
+	const { yDomains, targetY } = resolveYDomains({
+		bandYValues: guideBandValues(guides, rows),
+		series,
+		rows,
+		extraYValues: input.extraYValues,
+		overlayYValues: overlays.yValues,
+		projectionYValues: overlays.projectionYValues,
+		yDomainFrom: input.yDomainFrom,
+	})
+
+	// Hover dim + highlight are fixed host-attribute CSS (`hoverStaticCss`), NOT mark `states`: any mark state re-resolves, re-renders and reconciles the scene on every pointermove
+	// (resolveMarkStateScene always returns a fresh one), ~4ms of main thread per move.
+	const state: BuildState = {
+		marks: [],
+		gradients: [...input.extraGradients],
+		hoverDim: [],
+		hoverHighlights: [],
+		plRules: [],
+	}
+	// bklit's Grid ticks are independent of the axis labels' and can drop edge lines: those rows / columns are marks under the series.
+	const primaryAxis = primaryYAxis(yAxes)
+	const primaryDomain = yDomains.get(DEFAULT_Y_AXIS_ID) ?? [0, 100]
+	const rowGuides = gridRowGuides(
+		grid,
+		scaleLinear().domain(primaryDomain),
+		primaryAxis !== undefined,
+		primaryAxis?.numTicks,
+	)
+	const columnMarks = gridColumnGuides(
+		grid,
+		scaleTime().domain(
+			input.xDomain ?? overlayExtent ?? [new Date(0), new Date(1)],
+		),
+	)
+	state.marks.push(
+		...backgroundMarksFor(table, uid),
+		...rowGuides.marks,
+		...columnMarks,
+	)
+	const guideResources: GuideResources = { nodes: [], css: [] }
+	const guideContext = {
+		id: uid,
+		data,
+		x: xAccessor,
+		xDomain: xDomain ?? ([new Date(0), new Date(1)] as const),
+		yDomains,
+		left: input.margin.left,
+		top: input.margin.top,
+		width: input.plotWidth ?? 0,
+		height: Math.max(0, input.plotHeight ?? 0),
+		resources: guideResources,
+		hasColumns: propsFor(table, 'seriesBar').length > 0,
+	}
+	state.marks.push(...guideMarks(guides, guideContext, 'under'))
+	const seriesStart = state.marks.length
+	pushSeriesMarks({
+		input,
+		rows: pathRows,
+		markerRows: drawRows,
+		focusRows: drawRows === rows ? undefined : rows,
+		yDomains,
+		fadeDomain: xDomain,
+		xAccessor,
+		keyOf,
+		lineY,
+		areaY,
+		tooltipEnabled,
+		state,
+	})
+
+	const overlayX: [Date, Date] = input.xDomain
+		? [input.xDomain[0], input.xDomain[1]]
+		: (overlayExtent ?? [new Date(0), new Date(1)])
+	const underMarks: AnyMark[] = []
+	const overMarks = overlays.marks(
+		primaryDomain,
+		overlayX,
+		input.plotWidth ?? 0,
+		underMarks,
+	)
+	state.marks.splice(seriesStart, 0, ...underMarks)
+	state.marks.push(
+		...overMarks,
+		...extraMarksOf(input),
+		...guideMarks(guides, guideContext, 'over'),
+	)
+	state.gradients.push(...overlays.gradients)
+
+	const segmentProps = readSegmentProps(table)
+	const segments = xDomain !== undefined && hasSegments(segmentProps)
+	if (xDomain && segments) {
+		pushSegmentMarks(
+			state,
+			segmentProps,
+			uid,
+			xDomain,
+			primaryDomain,
+			input.plotWidth ?? 0,
+		)
+	}
+
+	// Hover indicator: crosshair rule + date pill, then one dot per series.
+	const bandDots = tooltipEnabled ? bandOverlayDots(guides) : []
+	if (bandDots.length > 0)
+		state.marks.push(...bandFocusMarks(guides, rows, xAccessor))
+	const pillActive = tooltipEnabled && tooltipProps.showDatePill !== false
+	const pill = pillActive
+		? pillLayout(rows.map((row) => shortDateFmt.format(toDate(row[xKey]))))
+		: null
+	const overlay = tooltipEnabled
+		? buildHoverOverlayModel({
+				input,
+				bandDots,
+				rows,
+				keyOf,
+				tooltipProps,
+				pill,
+				pillActive,
+			})
+		: null
+
+	const x = buildXScale({
+		input,
+		rows,
+		xAxis,
+		xDomain,
+		overlaysWidenX: overlays.xValues.length > 0,
+		pillActive,
+	})
+
+	const yScales = buildYScales({ yDomains, yAxes, rowGuides, grid })
+	const scales = erase({ x: x.scale, ...yScales })
+
+	const plSeries = series.find((s) => s.profitLoss)
+	const plSigns = rows.map((row): 0 | 1 | null => {
+		const v = plSeries ? row[plSeries.dataKey] : undefined
+		if (typeof v !== 'number') {
+			return null
+		}
+		return v >= 0 ? 0 : 1
+	})
+	const built: CartesianBuild = {
+		guideResources,
+		tooltipEnabled,
+		tooltipProps: tooltipProps ?? {},
+		domains: {
+			x: xDomain ?? [new Date(0), new Date(1)],
+			y: Object.fromEntries(yDomains),
+		},
+		/** The y domains the data resolves to (differs from `domains.y` only in the "snap" step). */
+		targetY,
+		pillTicks: {
+			times: x.tickTimes,
+			reachPx: (xAxis?.tickerHalfWidth ?? 50) + 12,
+			active: pillActive,
+		},
+		overlay,
+		gridAttrs: gridHostAttrs(grid),
+		backgroundCss: (scope) => backgroundCssFor(scope, table),
+		hover: {
+			dim: state.hoverDim,
+			highlights: state.hoverHighlights,
+			pl: state.plRules,
+			times: rows.map(keyOf),
+			plSigns,
+			segmentLeft: segments ? input.margin.left : null,
+			bandClip: `${uid}-hlband`,
+		},
+	}
+	return { marks: state.marks, scales, gradients: state.gradients, built }
+}
+
+const resolveExtraMarks = (
+	extra: CartesianSpec['extraMarks'],
+	size: PlotSize,
+): readonly AnyMark[] => (typeof extra === 'function' ? extra(size) : extra)
+
+/** The responsive definition: TanStack calls `chart({ width, height })` in its draw (and on every resize), which builds the size-dependent marks, scales and gradients, and hands the
+ * result to `onBuilt` (host writes and the lazy readers). No React state, measure or rebuild sits on the path to the first draw. */
+export function buildCartesianDefinition(
+	spec: CartesianSpec,
+	onBuilt: (snapshot: PlotSnapshot) => void,
+): ChartDefinition<Row, Date, number> {
+	const tooltipProps = mergeTooltipCarriers(
+		propsFor<TooltipProps>(spec.table, 'tooltip')[0],
+		spec.table,
+	)
+	const tooltipEnabled = tooltipProps !== undefined
+	let live: PlotSize = ZERO_SIZE
+	const size = (): PlotSize => live
+	const focus = tooltipEnabled
+		? spec.focusOf
+			? spec.focusOf(size)
+			: cartesianFocus(spec.margin, size)
+		: undefined
+	const wipe: WipeSpec | undefined = spec.wipe
+	return erase(
+		defineChart(
+			erase({
+				chart: ({ width, height }: { width: number; height: number }) => {
+					live = plotSizeOf(width, height, spec.margin)
+					const sized: CartesianInput = {
+						...spec,
+						plotWidth: live.innerWidth,
+						innerWidth: live.innerWidth,
+						plotHeight: live.innerHeight,
+						wipe: wipe ? wipeAt(wipe, live) : undefined,
+						extraMarks: resolveExtraMarks(spec.extraMarks, live),
+						extraDots:
+							typeof spec.extraDots === 'function'
+								? spec.extraDots(live)
+								: spec.extraDots,
+					}
+					const { marks, scales, gradients, built } = buildSized(sized)
+					onBuilt({ built, size: live })
+					return {
+						marks: spec.orderMarks ? spec.orderMarks(marks) : marks,
+						scales,
+						margin: spec.margin,
+						theme: bklitTheme,
+						gradients,
+						// Not `clip: true`: that would also cut the date pill (it hangs below the plot). styles.css clips the series
+						// paths to the plot instead ([data-gc-clip]).
+						clip: false,
+					}
+				},
+				motion: chartMotion(spec),
+				focus,
+				maxFocusDistance: Number.POSITIVE_INFINITY,
+				focusRing: false,
+				controls: brushControls(spec),
+				tooltip: tooltipEnabled ? cartesianTooltip(tooltipProps) : false,
+			}),
+		),
+	)
+}

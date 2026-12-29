@@ -1,0 +1,339 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/field",
+		"docs": "components/field.md",
+		"seam": "src/primitives/field.ts"
+	},
+	"exports": {
+		"Field": {
+			"props": "Field",
+			"propsType": "FieldProps",
+			"own": [
+				"size",
+				"orientation",
+				"reserveMessage",
+				"success",
+				"variant",
+				"styles"
+			],
+			"withheld": {}
+		},
+		"FieldLabel": {
+			"props": "FieldLabel",
+			"propsType": "FieldLabelProps",
+			"own": ["action", "visuallyHidden", "styles"],
+			"withheld": {}
+		},
+		"FieldControl": {
+			"props": "FieldControl",
+			"propsType": "FieldControlProps",
+			"own": ["icon", "trailingIcon", "suffix", "action", "variant", "styles"],
+			"withheld": {}
+		},
+		"FieldDescription": {
+			"props": "FieldDescription",
+			"propsType": "FieldDescriptionProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"FieldError": {
+			"props": "FieldError",
+			"propsType": "FieldErrorProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"FieldGroup": {
+			"props": "FieldGroup",
+			"propsType": "FieldGroupProps",
+			"own": ["size", "styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Field (all-in-one: label, box, icons, message as data props)",
+			"to": "Field with FieldLabel, FieldControl, FieldDescription and FieldError as children",
+			"kind": "manual",
+			"note": "label → <FieldLabel>; the other input props → <FieldControl>; description → <FieldDescription>; error → `invalid` on Field and <FieldError match={!!error}> (a bare `match` or `match={true}` shows always: an always-visible empty row); icon, trailingIcon → FieldControl (the `ControlDecoration` data); trailing → FieldControl `suffix` (text) or `action` (data: label, icon, onClick, pressed, render); labelAction → FieldLabel `action`; labelHidden → FieldLabel `visuallyHidden` (or aria-label on the control); success, reserveMessage → Field; index → none (the shared group hover is deferred, see components/field.md)"
+		},
+		{
+			"from": "FieldRoot",
+			"to": "Field",
+			"kind": "renamed",
+			"note": "a <div> with no role; `readOnly` and `required` move to the control; `orientation` stays on Field (vertical, horizontal, responsive), no longer inferred from a child"
+		},
+		{
+			"from": "FieldRootProvider + useField()",
+			"to": "Field with `invalid` / `disabled`",
+			"kind": "reshaped",
+			"note": "UI SDK's Field has no controller: drive `invalid` and `disabled` from the app's state"
+		},
+		{
+			"from": "FieldLabel",
+			"to": "FieldLabel",
+			"kind": "same",
+			"note": "outside a Field it is a plain <label> (no choice-card look until Checkbox is rebuilt)"
+		},
+		{
+			"from": "FieldInput",
+			"to": "FieldControl",
+			"kind": "renamed",
+			"note": "type=\"number\" no longer gets step buttons (use NumberInput), type=\"file\" no file glyph"
+		},
+		{
+			"from": "FieldTextarea",
+			"to": "FieldControl render={(props) => <textarea {...props} />}",
+			"kind": "reshaped"
+		},
+		{
+			"from": "FieldSelect",
+			"to": "FieldControl render={(props) => <select {...props} />}",
+			"kind": "reshaped"
+		},
+		{
+			"from": "FieldHelperText",
+			"to": "FieldDescription",
+			"kind": "renamed"
+		},
+		{
+			"from": "FieldErrorText",
+			"to": "FieldError",
+			"kind": "reshaped",
+			"note": "shows once a submit finds the control invalid or while Field's `invalid` is set; `match` picks the problem: an app error is `match={!!error}` beside `invalid` (otherwise an always-visible empty row); the `errors` array is gone: one FieldError per message, the app dedupes (accepted: the description and the error now show together, both describing the control, where the old Field swapped the description for the error)"
+		},
+		{
+			"from": "FieldRequiredIndicator",
+			"to": null,
+			"kind": "dropped",
+			"note": "was opt-in, now automatic: a required control marks its FieldLabel with an asterisk through CSS (not part of the accessible name)"
+		},
+		{
+			"from": "FieldGroup",
+			"to": "FieldGroup",
+			"kind": "reshaped",
+			"note": "UI SDK's FieldGroup, 12px apart and the `field-group` size container a responsive field reads; the shared hover scope (the nearest field lights across the gaps) is deferred to the shared list-highlight module (components/field.md, Deferred)"
+		},
+		{
+			"from": "FieldContent",
+			"to": "Field orientation=\"horizontal\" | \"responsive\"",
+			"kind": "reshaped",
+			"note": "a row field stacks its label, description and errors in one text column beside the control; no wrapper"
+		},
+		{
+			"from": "FieldTitle",
+			"to": "FieldLabel in a horizontal Field",
+			"kind": "reshaped",
+			"note": "beside its control the label takes FieldTitle's look (the control's own text color); choice cards return with Checkbox's rebuild"
+		},
+		{
+			"from": "FieldSeparator",
+			"to": null,
+			"kind": "dropped",
+			"note": "no styled Separator exists yet: the plain rule and the labelled \"or\" rule wait for one (components/field.md, Gaps)"
+		},
+		{
+			"from": "FieldContext, useFieldContext()",
+			"to": "useFieldControl() from @ui-sdk/solid/field",
+			"kind": "reshaped",
+			"note": "for a custom control joining the field; no styled export"
+		}
+	],
+	"props": [
+		{
+			"from": "label",
+			"to": "FieldLabel children",
+			"kind": "reshaped"
+		},
+		{
+			"from": "description",
+			"to": "FieldDescription children",
+			"kind": "reshaped"
+		},
+		{
+			"from": "error",
+			"to": "invalid + FieldError match children",
+			"kind": "reshaped"
+		},
+		{
+			"from": "labelHidden",
+			"to": "visuallyHidden",
+			"kind": "reshaped",
+			"note": "on FieldLabel; or aria-label on the control without a FieldLabel"
+		},
+		{
+			"from": "icon",
+			"to": "icon",
+			"kind": "reshaped",
+			"note": "on FieldControl"
+		},
+		{
+			"from": "index",
+			"to": null,
+			"kind": "dropped",
+			"note": "no shared hover scope yet: deferred to the shared list-highlight module (components/field.md, Deferred)"
+		},
+		{
+			"from": "success",
+			"to": "success",
+			"kind": "reshaped",
+			"note": "on Field; decoration only, hidden while the field shows as invalid; `false` is the same as absent (the control's box is drawn only while there is something to draw)"
+		},
+		{
+			"from": "reserveMessage",
+			"to": "reserveMessage",
+			"kind": "reshaped",
+			"note": "on Field: `true` keeps one caption line for the first error while none shows, a number that many lines; the error only fades in; an error taller than the reserved lines grows the field (origin/next kept one line only)"
+		},
+		{
+			"from": "trailing",
+			"to": "suffix | action",
+			"kind": "reshaped",
+			"note": "on FieldControl: text after the value, or an action described by data ({ label, icon, onClick, pressed, disabled, render }); no JSX slot; the action is disabled while the control is disabled or read-only"
+		},
+		{
+			"from": "trailingIcon",
+			"to": "trailingIcon",
+			"kind": "reshaped",
+			"note": "on FieldControl; the success tick replaces it"
+		},
+		{
+			"from": "labelAction",
+			"to": "action",
+			"kind": "reshaped",
+			"note": "on FieldLabel: { label, icon, onClick, disabled, render } (render for a link); outside the <label>; disabled while the field is (a link: aria-disabled, out of the tab order, no navigation)"
+		},
+		{
+			"from": "disabled",
+			"to": "disabled",
+			"kind": "same",
+			"note": "on Field"
+		},
+		{
+			"from": "invalid",
+			"to": "invalid",
+			"kind": "reshaped",
+			"note": "on Field; `true` shows errors now, `false` none, omitted the browser's validation"
+		},
+		{
+			"from": "required",
+			"to": "required",
+			"kind": "reshaped",
+			"note": "on the control"
+		},
+		{
+			"from": "readOnly",
+			"to": "readonly",
+			"kind": "reshaped",
+			"note": "on the control"
+		},
+		{
+			"from": "ids",
+			"to": "id",
+			"kind": "reshaped",
+			"note": "`id` on each part"
+		},
+		{
+			"from": "orientation",
+			"to": "orientation",
+			"kind": "same",
+			"note": "on Field: vertical (default), horizontal, responsive (28rem FieldGroup)"
+		},
+		{
+			"from": null,
+			"to": "name",
+			"kind": "new",
+			"note": "on Field: what the control submits under when it has no name"
+		},
+		{
+			"from": null,
+			"to": "match",
+			"kind": "new",
+			"note": "on FieldError"
+		},
+		{
+			"from": null,
+			"to": "render",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "debug",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onChange(value: string)",
+			"to": "onInput(event) on FieldControl",
+			"rewrite": "onChange={set} → onInput={(event) => set(event.currentTarget.value)}"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-field-root], [data-scope=\"field\"][data-part=\"root\"]",
+			"to": "[data-slot=\"field\"]"
+		},
+		{
+			"from": "[data-scope=\"field\"][data-part=\"label\"], [data-field-label]",
+			"to": "[data-slot=\"field-label\"]"
+		},
+		{
+			"from": "[data-field-box] input, [data-scope=\"field\"][data-part=\"input\"]",
+			"to": "[data-slot=\"field-control\"]"
+		},
+		{
+			"from": "[data-scope=\"field\"][data-part=\"helper-text\"], [data-field-message=\"description\"]",
+			"to": "[data-slot=\"field-description\"]"
+		},
+		{
+			"from": "[data-scope=\"field\"][data-part=\"error-text\"], [data-field-message=\"error\"]",
+			"to": "[data-slot=\"field-error\"]"
+		},
+		{
+			"from": "[data-invalid]",
+			"to": "[data-invalid]"
+		},
+		{
+			"from": "[data-disabled]",
+			"to": "[data-disabled]"
+		},
+		{
+			"from": "[data-required]",
+			"to": "[data-required]",
+			"note": "every part while the control is required"
+		},
+		{
+			"from": "[data-fluid-hover-index], [data-fluid-hover-active-index]",
+			"to": null,
+			"note": "no shared hover scope"
+		},
+		{
+			"from": "[data-field-success]",
+			"to": "[data-success]",
+			"note": "on Field's root while `success` is true; the tick shows while `data-invalid` is absent"
+		},
+		{
+			"from": "[data-orientation]",
+			"to": "[data-orientation]",
+			"note": "on Field's root: vertical (default), horizontal, responsive"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useField(props) + FieldRootProvider value",
+			"to": "Field `invalid` / `disabled` from the app's state",
+			"note": "no controller"
+		},
+		{
+			"from": "useFieldContext()",
+			"to": "useFieldControl() from @ui-sdk/solid/field",
+			"note": "for a control of the app's own"
+		},
+		{
+			"from": "@celados/glaze/motion/field attachFieldGroup",
+			"to": null,
+			"note": "the hover scope is gone; message motion is CSS"
+		}
+	]
+}

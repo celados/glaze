@@ -1,0 +1,138 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/command",
+		"docs": "components/command.md",
+		"seam": "src/primitives/command.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/command.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createCommandController",
+		"type": "CommandController"
+	},
+	"exports": {
+		"Command": {
+			"props": "Command",
+			"propsType": "CommandProps",
+			"own": ["size", "styles"],
+			"withheld": {}
+		},
+		"CommandInput": {
+			"props": "CommandInput",
+			"propsType": "CommandInputProps",
+			"own": ["icon", "styles"],
+			"withheld": {}
+		},
+		"CommandEmpty": {
+			"props": "CommandEmpty",
+			"propsType": "CommandEmptyProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"CommandList": {
+			"props": "CommandList",
+			"propsType": "CommandListProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"CommandItem": {
+			"props": "CommandItem",
+			"propsType": "CommandItemProps",
+			"own": [
+				"action",
+				"description",
+				"destructive",
+				"icon",
+				"opensPage",
+				"styles"
+			],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@celados/glaze/primitives/*` directly"
+			}
+		},
+		"CommandGroup": {
+			"props": "CommandGroup",
+			"propsType": "CommandGroupProps",
+			"own": [],
+			"withheld": {}
+		},
+		"CommandGroupLabel": {
+			"props": "CommandGroupLabel",
+			"propsType": "CommandGroupLabelProps",
+			"own": [],
+			"withheld": {}
+		},
+		"CommandSeparator": {
+			"props": "CommandSeparator",
+			"propsType": "CommandSeparatorProps",
+			"own": [],
+			"withheld": {
+				"children": "a line has no content of its own"
+			}
+		}
+	},
+	"glaze": {
+		"CommandTabs": {
+			"propsType": "CommandTabsProps",
+			"reason": "FF's tab row under the field (CommandMenuTabs): Glaze's compact Tabs filtering the list, switched by ← and → in the field; UI SDK's Command has no tab part"
+		},
+		"CommandFilters": {
+			"propsType": "CommandFiltersProps",
+			"reason": "FF's bar of compact filter controls under the field (CommandMenuFilters); UI SDK's Command has no such part"
+		},
+		"CommandFooter": {
+			"propsType": "CommandFooterProps",
+			"reason": "FF's hint strip under the list (CommandMenuFooter), naming what Enter does to the highlighted row; UI SDK's Command has no such part"
+		}
+	},
+	"parts": [
+		{
+			"from": "CommandMenu",
+			"to": "Command > CommandInput + CommandEmpty + CommandList",
+			"kind": "renamed",
+			"note": "rows from `items` on the root (Glaze rows) or composed CommandItems"
+		},
+		{
+			"from": "CommandMenuDialog (Mod+K)",
+			"to": null,
+			"kind": "manual",
+			"note": "a composition: put Command in a Dialog whose trigger has shortcut=\"mod+k\" (a pattern, not a library component)"
+		},
+		{
+			"from": "CommandMenuTabs",
+			"to": "CommandTabs",
+			"kind": "same",
+			"note": "`tabs`, `value`, `onValueChange`, trailing `children`"
+		},
+		{
+			"from": "CommandMenuFilters",
+			"to": "CommandFilters",
+			"kind": "same"
+		},
+		{
+			"from": "CommandMenuFooter",
+			"to": "CommandFooter",
+			"kind": "reshaped",
+			"note": "`hints` as before; custom `children` are not taken (the strip's structure is Glaze's)"
+		}
+	],
+	"props": [],
+	"callbacks": [
+		{
+			"from": "onSelect(value)",
+			"to": "onAction(value, details)",
+			"kind": "renamed",
+			"note": "a returned Promise marks the command pending"
+		}
+	],
+	"attributes": [],
+	"hooks": [
+		{
+			"from": "useCommandMenu()",
+			"to": "createCommandController()",
+			"kind": "reshaped"
+		}
+	]
+}

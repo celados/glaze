@@ -1,0 +1,2 @@
+68: buttonSpinner() is removed and this one is not inside a button(): use a <Spinner /> (@celados/glaze/spinner) (docs/ui-sdk-migration/downstream-migration.md#button-component-and-stylexbutton)
+71: an icon-only DialogClose: DialogContent draws FF's close ✕ now (closeLabel names it); remove this one, or pass closeButton={false} on its DialogContent where the dialog owns its way out (docs/ui-sdk-migration/downstream-migration.md#dialog-built-in-close-button)

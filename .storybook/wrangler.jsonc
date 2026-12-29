@@ -1,0 +1,16 @@
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	// Serves the built `storybook-static/` locally for the e2e on the static
+	// build (GLAZE_STORYBOOK_STATIC=true, playwright.config.ts: `wrangler dev`).
+	// Never deployed: ui.celados.com is the site's Worker (site/wrangler.jsonc),
+	// which carries Storybook under /storybook/.
+	"name": "glaze-storybook-static",
+	"compatibility_date": "2026-09-20",
+	"assets": {
+		"directory": "../storybook-static",
+		"html_handling": "auto-trailing-slash",
+		"not_found_handling": "404-page",
+	},
+	"workers_dev": false,
+	"preview_urls": false,
+}

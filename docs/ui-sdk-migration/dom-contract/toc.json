@@ -1,0 +1,97 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/toc.tsx",
+	"uiSdk": null,
+	"files": ["tests/storybook/toc-diagnostics.spec.ts"],
+	"composes": ["scroll-area", "tooltip"],
+	"parts": {},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "rail",
+			"element": "`<nav>` (or the `render` element), named \"Table of contents\" unless `aria-label` or `aria-labelledby` is passed",
+			"slot": "toc",
+			"attributes": {
+				"data-side": "`left` or `right`: the margin the rail sits in; bars line up on that edge and the list opens toward the other.",
+				"data-open": "Present while the list is open (a resting mouse, a tap, keyboard focus).",
+				"data-cut": "Present while the rail is cut to its view (more headings than the view has room for); its bars then scroll as a window and fade at an edge with more past it."
+			},
+			"variables": {
+				"--toc-count": "The number of bars: the closed rail's height is that many pitches.",
+				"--toc-spread": "The magnification, 0 closed to 1 open (one spring every part reads).",
+				"--toc-zoom": "The scale the list is drawn at (pitch / (row + gap), up to 1).",
+				"--toc-shown": "The list's and surface's opacity.",
+				"--toc-bars": "The bars' opacity.",
+				"--toc-anchor": "Where the list opened, for the rows' and bars' places.",
+				"--toc-rail-scroll": "How far the cut rail's window has scrolled.",
+				"--toc-y": "The list's offset from the rail once brought back inside the view.",
+				"--toc-head": "The mark's head, as a row index.",
+				"--toc-tail": "The mark's tail, as a row index.",
+				"--toc-lit-y": "The hover highlight's ride.",
+				"--toc-lit-origin": "The hover highlight's pivot.",
+				"--toc-cut": "The open list's height cap: the view less 8px a side."
+			},
+			"aria": "a navigation landmark",
+			"note": "The motion (`attachToc`, `@celados/glaze/motion/toc`) writes the variables on the rail; every part reads its place, scale and opacity from them in CSS, so the server's HTML draws the closed rail. Its `::before` is the 8px hit area past each side."
+		},
+		{
+			"part": "panel",
+			"element": "`<div>` holding the surface and the list, absolutely placed on the rail",
+			"slot": "toc-panel",
+			"attributes": {},
+			"note": "Takes no pointer until the rail is `[data-open]`."
+		},
+		{
+			"part": "surface",
+			"element": "`aria-hidden` `<div>` behind the list: the menus' Elevated surface",
+			"slot": "toc-surface",
+			"attributes": {},
+			"note": "Scales with the rows from the bars' starting line."
+		},
+		{
+			"part": "list",
+			"element": "`<ul>` inside a ScrollArea viewport (`scrollbarWidth: none`, the vertical scroll fade)",
+			"slot": "toc-list",
+			"attributes": {},
+			"note": "One fluid hover scope; the highlight is `fluid-hover-highlight` inside the viewport."
+		},
+		{
+			"part": "link",
+			"element": "`<a href=\"#id\">` in an `<li>`, one per item: the bar and the label are the same link",
+			"slot": "toc-link",
+			"attributes": {
+				"data-fluid-hover-index": "The row's index: the fluid hover and the motion find the rows by it.",
+				"data-fluid-hover-active": "On the row the hover highlight lights (pointer, or keyboard focus in the open list)."
+			},
+			"variables": {
+				"--toc-i": "The row's index, set by its style function.",
+				"--toc-bar-ink": "The bar's color while the link has keyboard focus (the focus ring color)."
+			},
+			"aria": "`aria-current=\"location\"` on the current section's link"
+		},
+		{
+			"part": "bar",
+			"element": "`aria-hidden` `<span>` in each link: 2px high, 16/12/6px long by level",
+			"slot": "toc-bar",
+			"attributes": {},
+			"variables": {
+				"--toc-fade": "The bar's fade at the cut rail's edges."
+			}
+		},
+		{
+			"part": "label",
+			"element": "`<span>` (grid) in each link: the visible text over an `aria-hidden` semibold ghost that holds its width",
+			"slot": "toc-label",
+			"attributes": {},
+			"note": "Clipped to the view while a cut list scales."
+		},
+		{
+			"part": "label text",
+			"element": "`<span>` with the item's label, cut with an ellipsis past 280px",
+			"slot": "toc-text",
+			"attributes": {},
+			"note": "A cut label shows whole in the shared Tooltip (`tooltip-content`, no pointer), on the text side."
+		}
+	],
+	"selectors": "`:focus-visible` on a link, `:is([data-open] > *)` on the panel, `@media (forced-colors: active)`, `@media (prefers-reduced-motion: reduce)` through the motion."
+}

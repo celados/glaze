@@ -1,0 +1,96 @@
+import { colors, shape, size } from '@celados/glaze/tokens.stylex'
+import { danger, success, warning } from '@celados/glaze/tokens/status.stylex'
+import * as stylex from '@stylexjs/stylex'
+
+export const signUpStyles = stylex.create({
+	root: {
+		display: 'flex',
+		width: '100%',
+		maxWidth: 384,
+		flexDirection: 'column',
+		gap: 20,
+		borderRadius: shape.sheet,
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: colors.border,
+		padding: 24,
+	},
+	header: { display: 'flex', flexDirection: 'column', gap: 4 },
+	title: {
+		margin: 0,
+		fontSize: size.heading,
+		lineHeight: '28px',
+		fontWeight: 600,
+		letterSpacing: '-.025em',
+		color: colors.foreground,
+	},
+	description: {
+		margin: 0,
+		fontSize: size.subtitle,
+		lineHeight: '20px',
+		color: colors.mutedForeground,
+	},
+	fields: { display: 'flex', flexDirection: 'column', gap: 4 },
+	password: { display: 'flex', flexDirection: 'column', gap: 8 },
+	strength: {
+		display: 'flex',
+		flexDirection: 'column',
+		gap: 6,
+		paddingInline: 4,
+	},
+	barRow: { display: 'flex', gap: 6 },
+	track: {
+		height: 4,
+		flex: 1,
+		overflow: 'hidden',
+		borderRadius: 9999,
+		backgroundColor: `color-mix(in oklch, ${colors.mutedForeground} 20%, transparent)`,
+	},
+	fill: {
+		display: 'block',
+		height: '100%',
+		width: '100%',
+		transformOrigin: 'left',
+		borderRadius: 9999,
+	},
+	weak: { backgroundColor: danger.primary },
+	fair: { backgroundColor: warning.primary },
+	// Art: the step between warning and success on the strength scale has no
+	// status role (Tailwind yellow-400).
+	good: { backgroundColor: 'oklch(82.8% .189 84.429)' },
+	strong: { backgroundColor: success.primary },
+	strengthLabel: {
+		margin: 0,
+		fontSize: size.caption,
+		lineHeight: '16px',
+		color: colors.mutedForeground,
+	},
+	terms: { display: 'flex', flexDirection: 'column', gap: 6 },
+	termsError: {
+		margin: 0,
+		paddingInline: 4,
+		fontSize: size.caption,
+		lineHeight: '16px',
+		color: danger.text,
+	},
+	formError: {
+		margin: 0,
+		borderRadius: shape.panel,
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: danger.border,
+		backgroundColor: danger.soft,
+		paddingInline: 12,
+		paddingBlock: 8,
+		fontSize: size.caption,
+		lineHeight: '16px',
+		color: danger.text,
+	},
+	submit: { width: '100%' },
+	footer: {
+		textAlign: 'center',
+		fontSize: size.subtitle,
+		lineHeight: '20px',
+		color: colors.mutedForeground,
+	},
+})

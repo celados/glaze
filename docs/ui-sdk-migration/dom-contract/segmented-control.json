@@ -1,0 +1,33 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/segmented-control.tsx",
+	"uiSdk": {
+		"page": "segmented-control",
+		"entry": "@ui-sdk/solid/segmented-control"
+	},
+	"parts": {
+		"SegmentedControl": {
+			"element": "`<div>`, the track",
+			"aria": "`role=\"radiogroup\"`, `aria-orientation`, named by the app's `aria-label`"
+		},
+		"SegmentedControlIndicator": {
+			"element": "`<span>`, the first child of the root (rendered by Glaze)",
+			"aria": "presentational"
+		},
+		"SegmentedControlItem": {
+			"element": "`<button type=\"button\">`",
+			"aria": "`role=\"radio\"`, `aria-checked`, roving `tabindex`"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "label",
+			"element": "`<span>` (inline grid) in each item: an `aria-hidden` semibold copy and the visible text, stacked",
+			"slot": null,
+			"attributes": {},
+			"aria": "the visible text names the radio"
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible` (an outline), `[data-slot=\"segmented-control-item\"]` ancestors for the label and glyph, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`, `[data-orientation=\"vertical\"]`."
+}

@@ -1,0 +1,78 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/collapsible.tsx",
+	"uiSdk": {
+		"page": "collapsible",
+		"entry": "@ui-sdk/solid/collapsible"
+	},
+	"parts": {
+		"Collapsible": {
+			"element": "`<div>`, a column around the trigger and the panel",
+			"aria": "none"
+		},
+		"CollapsibleTrigger": {
+			"element": "`<button type=\"button\">`, the row",
+			"aria": "`aria-expanded`, `aria-controls` (while the panel is mounted), `aria-disabled=\"true\"` when disabled (it stays focusable); named by its label"
+		},
+		"CollapsiblePanel": {
+			"element": "`<div>` (or the `render` element)",
+			"aria": "`hidden` while kept mounted and closed, `hidden=\"until-found\"` with `hiddenUntilFound`"
+		}
+	},
+	"observed": [
+		{
+			"part": "CollapsiblePanel height",
+			"element": "the panel",
+			"slot": "collapsible-panel",
+			"attributes": {},
+			"note": "UI SDK writes `--collapsible-panel-height` inline as a whole-pixel value while the panel animates (`75px` for a 74.5px box), so an enter ends up to a pixel taller and settles to the content height when the variable becomes `auto` (0.1.0-beta.1, measured on the production build). When the panel closes mid-enter, the variable is the height reached (`64.4531px`), and the exit starts there."
+		},
+		{
+			"part": "CollapsibleTrigger on the server",
+			"element": "the trigger of a collapsible open by default",
+			"slot": "collapsible-trigger",
+			"attributes": {},
+			"aria": "no `aria-controls` in the server HTML; the client adds it at hydration",
+			"note": "Reproduced on raw `@ui-sdk/solid/collapsible` (docs/ui-sdk-migration/upstream/collapsible-server-aria-controls.issue.md)."
+		}
+	],
+	"glaze": [
+		{
+			"part": "label",
+			"element": "`<span>` in the trigger",
+			"slot": null,
+			"attributes": {},
+			"aria": "its text names the trigger",
+			"note": "Lit through the trigger's `[data-open]` and `:hover` (a StyleX marker on the trigger)."
+		},
+		{
+			"part": "chevron",
+			"element": "`<svg aria-hidden=\"true\">` after the label",
+			"slot": null,
+			"attributes": {},
+			"note": "Turns 90° on the trigger's `[data-open]`; mirrored under an ancestor `[dir=\"rtl\"]`."
+		},
+		{
+			"part": "hover fill and open tints",
+			"element": "the trigger's `::after` (hover) and `::before` (`highlight=\"trigger\"`), the root's `::before` (`highlight=\"item\"`)",
+			"slot": null,
+			"attributes": {},
+			"note": "Fade on `:hover` and `[data-open]`; no element of their own."
+		},
+		{
+			"part": "ThinkingSteps disclosure",
+			"element": "ThinkingSteps' header and nested details (`src/components/thinking-steps.tsx`): UI SDK's three parts composed directly, the panel `keepMounted`",
+			"slot": null,
+			"attributes": {},
+			"note": "Its own look on the same attributes: the label's weight and color, the chevron's turn and the hover fill on the trigger's `[data-open]` and `:hover` (a StyleX marker of its own), the panel's height on `--collapsible-panel-height` and `[data-starting-style]` / `[data-ending-style]` on the `moderate` spring. Its recipes are `thinkingDisclosureStyles` in `src/styles/collapsible.stylex.ts` (this component's style module), so they are held to this vocabulary."
+		},
+		{
+			"part": "padded box",
+			"element": "`<div>` inside the panel, around the app's children",
+			"slot": null,
+			"attributes": {},
+			"note": "Carries the padding, so the panel's height can reach 0."
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible` (a box-shadow ring; an outline in forced colors), `[data-starting-style]` / `[data-ending-style]` and `var(--collapsible-panel-height)` on the panel, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`, and an ancestor `[dir=\"rtl\"]` (not `:dir()`)."
+}

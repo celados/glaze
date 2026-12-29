@@ -1,0 +1,74 @@
+import { Show } from 'solid-js'
+
+import { Spinner } from '@celados/glaze/spinner'
+import { DialogClose } from '@celados/glaze/dialog'
+import { IconPlus, IconX } from '@celados/glaze/icons'
+import {
+	button,
+	buttonIcon,
+	buttonSpinner,
+	buttonIconStyleList,
+	buttonStyleList,
+	type ButtonOptions,
+} from '@celados/glaze/stylex/button'
+import { layer } from '@celados/glaze/tokens.stylex'
+import { brandDefault, lightColors, themes } from '@celados/glaze/tokens/themes.stylex'
+
+type Look = Pick<ButtonOptions, 'variant'>
+const theme = [...themes.system, brandDefault, lightColors]
+const shadow = { boxShadow: layer.indicatorShadow }
+const glyph = buttonIconStyleList()
+const close = buttonStyleList({ variant: 'ghost', row: true }, [s.close])
+const plain = buttonStyleList({ iconOnly: true })
+
+export const Save = (props: { saving: boolean; look: Look }) => (
+	<button
+		type="button"
+		{...button({ row: true, leadingIcon: true, variant: props.look.variant })}
+	>
+		<Show when={props.saving}>
+			<span {...buttonSpinner()}>
+				<Spinner />
+			</span>
+		</Show>
+		<IconPlus {...buttonIcon(s.icon)} />
+		Save
+	</button>
+)
+
+export const Social = (props: { busy: string | null }) => (
+	<button type="button" {...button({ leadingIcon: true, row: true })}>
+		<Show when={props.busy !== 'google'} fallback={<span {...buttonSpinner()} />}>
+			<IconPlus {...buttonIcon()} />
+		</Show>
+		Google
+	</button>
+)
+
+export const Busy = (props: { saving: boolean }) => (
+	<button type="button" aria-busy={props.saving ? 'true' : undefined} {...button({ row: true })}>
+		<Show when={props.saving}>
+			<span {...buttonSpinner()} />
+		</Show>
+		Go
+	</button>
+)
+
+export const Undo = (props: { busy: boolean }) => (
+	<button type="button" aria-busy={props.busy ? 'true' : undefined} {...button({ leadingIcon: true })}>
+		<Show when={props.busy} fallback={<IconPlus {...buttonIcon()} />}>
+			<span {...buttonSpinner()}>
+				<Spinner />
+			</span>
+		</Show>
+		Undo
+	</button>
+)
+
+export const Loose = () => <span aria-busy="true" {...buttonSpinner()} />
+
+export const Dismiss = (props: { label: string }) => (
+	<DialogClose aria-label={props.label} {...button({ iconOnly: true })}>
+		<IconX {...buttonIcon()} />
+	</DialogClose>
+)

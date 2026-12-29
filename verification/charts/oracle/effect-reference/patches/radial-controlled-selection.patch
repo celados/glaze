@@ -1,0 +1,28 @@
+diff --git a/effect-ui/charts/radial-host.ts b/effect-ui/charts/radial-host.ts
+index 4b3eefe..aef31d3 100644
+--- a/effect-ui/charts/radial-host.ts
++++ b/effect-ui/charts/radial-host.ts
+@@ -141,6 +141,7 @@ export function mountRadialHost(
+   function update(next: RadialFrame) {
+     const previous = frame
+     frame = next
++    pointerIndex = frame.hover
+     cursors = readCursors()
+     if (
+       lastHover !== frame.hover ||
+@@ -167,6 +168,7 @@ export function mountRadialHost(
+       : nextAngle
+     if (preference.matches || !frame.animate) angle.jump(around)
+     else angle.set(around)
++    scrubber?.setAttribute('transform', `rotate(${(angle.get() * 180) / Math.PI})`)
+     paintCursor(angle.get())
+   }
+ 
+@@ -201,6 +203,7 @@ export function mountRadialHost(
+   svg.addEventListener('pointerleave', clear)
+   svg.addEventListener('focusout', clear)
+   svg.addEventListener('keydown', keyboard)
++  update(initial)
+   return {
+     update,
+     destroy() {

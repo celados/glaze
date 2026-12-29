@@ -1,0 +1,22 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/resizable.tsx",
+	"uiSdk": {
+		"page": "resizable",
+		"entry": "@ui-sdk/solid/resizable"
+	},
+	"parts": {
+		"Resizable": { "element": "`<div>`, the split layout", "aria": "none" },
+		"ResizablePanel": {
+			"element": "`<div>`, one panel",
+			"aria": "a zero-size collapsed panel leaves the accessibility tree"
+		},
+		"ResizableHandle": {
+			"element": "`<div>`, the handle between panels",
+			"aria": "focusable separator with the app's accessible name and UI SDK's orientation and value attributes"
+		}
+	},
+	"observed": [],
+	"glaze": [],
+	"selectors": "UI SDK's orientation, hovering and dragging attributes, and the handle's `:focus-visible`."
+}

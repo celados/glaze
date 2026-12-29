@@ -1,0 +1,53 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/alert-dialog.tsx",
+	"uiSdk": {
+		"page": "alert-dialog",
+		"entry": "@ui-sdk/solid/alert-dialog"
+	},
+	"files": ["src/styles/dialog.stylex.ts"],
+	"composes": ["scroll-area"],
+	"parts": {
+		"AlertDialogTrigger": {
+			"element": "`<button type=\"button\">` (or the `render` element)",
+			"aria": "`aria-haspopup=\"dialog\"`, `aria-controls`"
+		},
+		"AlertDialogBackdrop": {
+			"element": "`<div popover=\"manual\">`: Glaze covers the viewport",
+			"aria": "`role=\"presentation\"`"
+		},
+		"AlertDialogContent": {
+			"element": "`<div popover=\"manual\">` in the top layer: Glaze centers it (Dialog's look)",
+			"aria": "`role=\"alertdialog\"`, `aria-labelledby`, `aria-describedby`, `aria-modal=\"true\"`"
+		},
+		"AlertDialogClose": {
+			"element": "`<button type=\"button\">`",
+			"aria": "`aria-busy`, `aria-disabled` while its action is pending"
+		}
+	},
+	"observed": [
+		{
+			"part": "AlertDialogTitle slot",
+			"element": "the title (`<h2>`)",
+			"slot": "alert-dialog-title",
+			"attributes": {},
+			"note": "Not in UI SDK's table; rendered by 0.1.0-beta.2. The body names its region from it."
+		},
+		{
+			"part": "AlertDialogDescription slot",
+			"element": "the description (`<p>`)",
+			"slot": "alert-dialog-description",
+			"attributes": {}
+		}
+	],
+	"glaze": [
+		{
+			"part": "body",
+			"element": "Glaze's ScrollArea inside the content, around the children",
+			"slot": null,
+			"attributes": {},
+			"note": "As Dialog's (`composes`: scroll-area)."
+		}
+	],
+	"selectors": "Dialog's (src/styles/dialog.stylex.ts): `[data-starting-style]` / `[data-ending-style]` for the enter and exit, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`."
+}

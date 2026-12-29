@@ -1,0 +1,90 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/avatar",
+		"docs": "components/avatar.md",
+		"seam": "src/primitives/avatar.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the img and the fallback) is asserted on the real server render in tests/ssr/hydration/components/avatar.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "Avatar has no controlled input (UI SDK's Avatar takes no value, open or checked)"
+	},
+	"exports": {
+		"Avatar": {
+			"props": "Avatar",
+			"propsType": "AvatarProps",
+			"own": [
+				"name",
+				"src",
+				"initials",
+				"size",
+				"color",
+				"highContrast",
+				"stacked",
+				"styles"
+			],
+			"withheld": {
+				"children": "Glaze renders the image and the fallback from `src`, `name` and `initials`; other image attributes and free-form fallbacks use @ui-sdk/solid/avatar directly"
+			}
+		}
+	},
+	"parts": [
+		{ "from": "Avatar.Root", "to": "Avatar", "kind": "renamed" },
+		{
+			"from": "Avatar.Image",
+			"to": "src",
+			"kind": "reshaped",
+			"note": "the image comes through `src`, named by `name`"
+		},
+		{
+			"from": "Avatar.Fallback",
+			"to": "initials",
+			"kind": "reshaped",
+			"note": "derived from `name` when omitted; the name stays readable beside it"
+		},
+		{
+			"from": "AvatarRootProvider",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's Avatar has no controller; the loading state is reported through onLoadingStatusChange"
+		}
+	],
+	"props": [
+		{ "from": "src", "to": "src", "kind": "same" },
+		{ "from": "name", "to": "name", "kind": "same" },
+		{ "from": "size", "to": "size", "kind": "same" },
+		{ "from": "color", "to": "color", "kind": "same" },
+		{
+			"from": null,
+			"to": "fallbackDelay",
+			"kind": "new",
+			"note": "UI SDK's root option; Glaze passes it to the fallback's delay"
+		},
+		{ "from": null, "to": "stacked", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onStatusChange(details: { status })",
+			"to": "onLoadingStatusChange(status, details)",
+			"rewrite": "(details) => f(details.status) → (status) => f(status)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"avatar\"][data-part=\"root\"]",
+			"to": "[data-slot=\"avatar\"]"
+		},
+		{
+			"from": "[data-state=\"hidden\"]",
+			"to": "[data-loading-status]",
+			"note": "UI SDK hides the image itself and mounts the fallback only while needed"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useAvatar() + Avatar.RootProvider (setError)",
+			"to": null,
+			"note": "no controller: the image's status follows the image; render the fallback by changing `src`"
+		}
+	]
+}

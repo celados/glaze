@@ -1,0 +1,25 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/label",
+		"docs": "components/label.md",
+		"seam": "src/primitives/label.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/label.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "Label has no controlled input"
+	},
+	"exports": {
+		"Label": {
+			"props": "Label",
+			"propsType": "LabelProps",
+			"own": ["muted", "styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

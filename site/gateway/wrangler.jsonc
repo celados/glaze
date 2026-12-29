@@ -1,0 +1,29 @@
+{
+	"$schema": "../../node_modules/wrangler/config-schema.json",
+	// The gateway in front of the site's pages (docs/site.md#edge-cache): keys a
+	// read with the target site Worker version (`SITE_VERSION`, passed at deploy
+	// time via `--var`) and calls `Pages` over a service binding, so a hit never
+	// runs the site Worker. Deployed between `versions upload` and `versions deploy`
+	// by `scripts/site-deploy.ts` (or standalone via `bun scripts/site-gateway.ts deploy`).
+	"name": "glaze-site-gateway",
+	"account_id": "929e895c7aaff5f545db857d25dffda2",
+	"main": "./src/index.ts",
+	"compatibility_date": "2026-09-20",
+	// The page paths only. The custom domain stays on the site Worker, so static
+	// assets (assets/, storybook/, favicon.svg) answer without any Worker; none
+	// lives under these paths. A pattern matches the query string too: `/?…`
+	// and `/llms.txt?…` reach the site Worker, uncached.
+	"routes": [
+		{ "pattern": "ui.celados.com/", "zone_name": "celados.com" },
+		{ "pattern": "ui.celados.com/docs*", "zone_name": "celados.com" },
+		{ "pattern": "ui.celados.com/sink*", "zone_name": "celados.com" },
+		{ "pattern": "ui.celados.com/llms.txt", "zone_name": "celados.com" },
+	],
+	"workers_dev": false,
+	"preview_urls": false,
+	"observability": { "enabled": true },
+	"services": [
+		{ "binding": "PAGES", "service": "glaze-explorer", "entrypoint": "Pages" },
+		{ "binding": "SITE", "service": "glaze-explorer" },
+	],
+}

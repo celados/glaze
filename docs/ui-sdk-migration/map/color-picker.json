@@ -1,0 +1,191 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/color-picker",
+		"docs": "components/color-picker.md",
+		"seam": "src/primitives/color-picker.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the color in the field, the sliders, the form input) is asserted on the real server render in tests/ssr/hydration/components/color-picker.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createColorPickerController",
+		"type": "ColorPickerController"
+	},
+	"exports": {
+		"ColorPicker": {
+			"props": "ColorPicker",
+			"propsType": "ColorPickerProps",
+			"own": [
+				"size",
+				"alpha",
+				"formats",
+				"defaultFormat",
+				"onFormatChange",
+				"swatches",
+				"swatchesLabel",
+				"inputLabel",
+				"alphaLabel",
+				"formatLabel",
+				"formatOpen",
+				"defaultFormatOpen",
+				"onFormatOpenChange",
+				"eyeDropperLabel",
+				"styles"
+			],
+			"withheld": {
+				"children": "Glaze renders Fluid Functionalism's panel (the square, the rails, the format menu and the eyedropper, the field and the alpha percent, the presets); another structure (channel inputs, a vertical rail, other area channels) uses @celados/glaze/primitives/color-picker with stylex/color-picker"
+			}
+		},
+		"ColorPickerPopover": {
+			"props": "ColorPicker",
+			"propsType": "ColorPickerPopoverProps",
+			"own": [
+				"size",
+				"alpha",
+				"formats",
+				"defaultFormat",
+				"onFormatChange",
+				"swatches",
+				"swatchesLabel",
+				"inputLabel",
+				"alphaLabel",
+				"formatLabel",
+				"formatOpen",
+				"defaultFormatOpen",
+				"onFormatOpenChange",
+				"eyeDropperLabel",
+				"trigger",
+				"triggerLabel",
+				"triggerShowValue",
+				"triggerSelected",
+				"onRemove",
+				"removeLabel",
+				"open",
+				"defaultOpen",
+				"onOpenChange",
+				"presentation",
+				"side",
+				"align",
+				"styles"
+			],
+			"withheld": {
+				"children": "Glaze renders the trigger (the swatch or FF's field) and the panel in the popover",
+				"render": "the root is an inline group around the trigger; the trigger's look is `trigger` and `styles`, another trigger composes the primitives with Glaze's Popover"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "ColorPicker (Fluid panel)",
+			"to": "ColorPicker",
+			"kind": "same"
+		},
+		{
+			"from": "ColorPickerPopover",
+			"to": "ColorPickerPopover",
+			"kind": "reshaped",
+			"note": "UI SDK's recipe (a Popover inside the picker's root); `trigger` picks FF's field or a bare swatch, `presentation` defaults to `auto` (a sheet on small touch screens)"
+		},
+		{
+			"from": "ColorSwatch",
+			"to": "colorSwatch() (stylex/color-picker)",
+			"kind": "reshaped",
+			"note": "a style function painting any `<button>` as a swatch; `aria-pressed` rings the chosen one"
+		},
+		{
+			"from": "format menu",
+			"to": "format menu (formats, defaultFormat, onFormatChange)",
+			"kind": "same",
+			"note": "Glaze's Menu with radio rows; choosing re-emits the color in the new format"
+		}
+	],
+	"props": [
+		{
+			"from": "value / defaultValue (string)",
+			"to": "value / defaultValue (any CSS color)",
+			"kind": "same"
+		},
+		{
+			"from": "format / defaultFormat / onFormatChange",
+			"to": "format / defaultFormat / onFormatChange",
+			"kind": "same",
+			"note": "`format` is UI SDK's (how the value is written) and controls the menu; formats are UI SDK's ColorFormat (`srgb` writes rgb())"
+		},
+		{
+			"from": null,
+			"to": "formats",
+			"kind": "new",
+			"note": "the menu's formats; one or none hides it"
+		},
+		{
+			"from": "swatches",
+			"to": "swatches",
+			"kind": "reshaped",
+			"note": "CSS colors; UI SDK names each preset by its color"
+		},
+		{
+			"from": "hideEyedropper",
+			"to": null,
+			"kind": "dropped",
+			"note": "the eyedropper hides itself where the browser cannot pick (`data-unsupported`)"
+		},
+		{
+			"from": "formatOpen / defaultFormatOpen",
+			"to": null,
+			"kind": "dropped",
+			"note": "the format menu's open state is the menu's own"
+		},
+		{
+			"from": null,
+			"to": "alpha",
+			"kind": "new",
+			"note": "Glaze's: the alpha rail and percent, default on"
+		},
+		{
+			"from": "triggerLabel / triggerShowValue",
+			"to": "triggerLabel / triggerShowValue",
+			"kind": "same"
+		},
+		{
+			"from": "triggerShowRemove / onTriggerRemove / triggerLabelPosition",
+			"to": null,
+			"kind": "dropped",
+			"note": "a remove control is the app's, beside the trigger"
+		},
+		{
+			"from": null,
+			"to": "trigger / triggerSelected",
+			"kind": "new",
+			"note": "the bare swatch trigger for a row of presets"
+		},
+		{
+			"from": null,
+			"to": "onValueCommit",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(value: string)",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(value) => f(value) stays; `details.reason` and `details.color` are new"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-slot=\"color-picker\"]",
+			"to": "[data-slot=\"color-picker\"]"
+		},
+		{
+			"from": "[aria-disabled=\"true\"] (panel)",
+			"to": "[data-disabled]"
+		}
+	],
+	"hooks": []
+}

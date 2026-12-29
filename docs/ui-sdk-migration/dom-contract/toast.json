@@ -1,0 +1,72 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/toast.tsx",
+	"uiSdk": {
+		"page": "toast",
+		"entry": "@ui-sdk/solid/toast"
+	},
+	"parts": {
+		"ToastRegion": {
+			"element": "`<section popover=\"manual\">` in the top layer: Glaze pins it to its side and alignment",
+			"aria": "`role=\"region\"` named Notifications (or `aria-label`), `aria-keyshortcuts` (F6); not a live region: UI SDK announces through its own"
+		},
+		"Toast": {
+			"element": "`<li tabindex=\"0\">`",
+			"aria": "`aria-labelledby` (the title), `aria-describedby` (the description)"
+		},
+		"ToastAction": {
+			"element": "`<button type=\"button\">` (an `<a>` with the action's `href`)"
+		}
+	},
+	"observed": [
+		{
+			"part": "ToastList slot",
+			"element": "UI SDK's `<ol>` between the region and the toasts",
+			"slot": "toast-list",
+			"attributes": {},
+			"note": "Not in UI SDK's docs; rendered by 0.1.0-beta.2. Unstyled: the toasts are positioned against the region."
+		},
+		{
+			"part": "ToastTitle slot",
+			"element": "the title (`<div>`)",
+			"slot": "toast-title",
+			"attributes": {}
+		},
+		{
+			"part": "ToastDescription slot",
+			"element": "the description (`<div>`)",
+			"slot": "toast-description",
+			"attributes": {}
+		},
+		{
+			"part": "ToastClose slot",
+			"element": "a close button (`<button>`)",
+			"slot": "toast-close",
+			"attributes": {}
+		},
+		{
+			"part": "Toast swipe",
+			"element": "a toast",
+			"slot": null,
+			"attributes": {
+				"data-swiping": "Present while a finger, mouse or pen drags it (UI SDK's Styling section; not in its table)"
+			}
+		}
+	],
+	"glaze": [
+		{
+			"part": "glyph",
+			"element": "Glaze's StatusGlyph `<svg>` (success, info, warning, error) or Spinner (loading) at the toast's start",
+			"slot": null,
+			"attributes": {},
+			"note": "Colored through `:is([data-type=\"…\"] *)`."
+		},
+		{
+			"part": "text and actions",
+			"element": "`<div>` columns around the title and description, and around the action and cancel buttons",
+			"slot": null,
+			"attributes": {}
+		}
+	],
+	"selectors": "`[data-side]` / `[data-align]` and `[data-expanded]` on the region, `[data-front]`, `[data-expanded]`, `[data-swiping]`, `[data-starting-style]` / `[data-ending-style]` and `[data-type]` on a toast, `:focus-visible`, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`. Read: `--toast-front-height`, `--toast-stack-height`, `--toast-count`, `--keyboard-inset` on the region; `--toast-index`, `--toast-offset`, `--toast-height`, `--toast-swipe-x`, `--toast-swipe-y` on a toast."
+}

@@ -1,0 +1,187 @@
+{
+	"$comment": "The review router (docs/review-router.md). scripts/review-plan.mjs maps a change to these routes; --check (in lint) holds every path to exist and every covered file to have a route. `rules` are cross-cutting: they apply to a file by kind (globs plus an optional `contains` pattern on its text), on top of its route.",
+	"covers": [
+		"src",
+		"stories",
+		"tests",
+		"patterns",
+		"scripts",
+		"docs",
+		"design",
+		"patches",
+		"skills",
+		".claude/skills",
+		".storybook"
+	],
+	"routes": [
+		{
+			"id": "charts",
+			"paths": [
+				"src/charts/**",
+				"src/motion/chart/**",
+				"src/components/*-chart.tsx",
+				"src/chart.css",
+				"stories/charts/**"
+			],
+			"read": ["docs/charts/README.md", "docs/architecture.md"],
+			"check": "Glaze's own charts: a change is judged by its stories (`bun run sb:shot`), the chart e2e specs and SSR tests, not by the porting oracle. motion/chart stays framework-neutral; Solid 2 code follows the Solid guide. Run `bun run chart:oracle` only when the change is a port or explicitly re-checks parity with the bklit reference."
+		},
+		{
+			"id": "chart-port",
+			"paths": [
+				"verification/charts/**",
+				"stories/oracle/**",
+				"scripts/chart-oracle/**",
+				"scripts/chart-port/**"
+			],
+			"read": ["docs/charts/port-plan.md", "docs/charts/solid-translation.md"],
+			"check": "Porting a bklit-tanstack-charts family: parity is the oracle (`bun run chart:oracle <case>`), green in light and dark, with no tolerance loosened and no accepted divergence added without a recorded reason. A whole run is green twice in a row (sharded or serial). Tool changes run `bun run test:chart-oracle`."
+		},
+		{
+			"id": "primitives",
+			"paths": ["src/primitives/**"],
+			"read": [
+				"docs/primitives.md",
+				"docs/ui-sdk-migration/upgrade.md",
+				"node_modules/@ui-sdk/core/skills/ui-sdk/SKILL.md"
+			],
+			"check": "Re-export only, or a Glaze primitive in UI SDK's model. No StyleX, styles or motion. A replaced UI SDK primitive has a measured defect and an upstream draft."
+		},
+		{
+			"id": "lightbox",
+			"paths": [
+				"src/lightbox/**",
+				"src/primitives/lightbox.tsx",
+				"stories/previews/lightbox-landing*",
+				"stories/components/lightbox.stories.tsx",
+				"tests/storybook/lightbox.spec.ts"
+			],
+			"read": [
+				"docs/provenance.md",
+				"docs/primitives.md",
+				"node_modules/solid-js/skills/solid-2.0/SKILL.md"
+			],
+			"check": "Ported from ramka, not re-designed: the engines (gesture-math, pull-math, pose-controller, zoom-session, vt-*) stay as ramka wrote them, and a rewritten part keeps its ramka source's logic, thresholds and timing; a divergence names its reason. Solid 2: no cleanup in ref callbacks, no reactive reads in imperative paths without a peek. The landing story still feels like ramka.dev (open/close morph, swipe, zoom, pull), checked in a browser."
+		},
+		{
+			"id": "styled-components",
+			"paths": ["src/components/**"],
+			"read": [
+				"docs/ui-sdk-migration/conventions.md",
+				"docs/ui-sdk-migration/decisions.md",
+				"docs/ui-sdk-migration/pitfalls.md",
+				"node_modules/@ui-sdk/solid/docs/llms.txt",
+				".claude/skills/glaze-build-batch/SKILL.md"
+			],
+			"check": "Review per kind (simple control, popup, composite with indicator, list, form control), one representative in depth and the rest for deviation from it. Anatomy and props are UI SDK's page for that component. A file still on Ark/Zag is a remain: any change to it other than deletion or rebuild is a finding. A difference from the old build is never a finding."
+		},
+		{
+			"id": "style-functions",
+			"paths": ["src/stylex/**"],
+			"read": [
+				"docs/ui-sdk-migration/utilisation-layer.md",
+				"docs/ui-sdk-migration/conventions.md",
+				"node_modules/@ui-sdk/solid/docs/styling-and-animation.md"
+			],
+			"check": "One module per component: `<name>(options?, ...styles)` or `<name>Style(options?)` returning one `(...styles) => { class, style }` per part, plus the exported style lists. Every function goes through `stylex.props` (never `stylex.attrs`), the app's styles last. The header comment states the structure the selectors assume (parts, data-slots, :has() relations) and matches them. No JSX, no UI SDK, no motion."
+		},
+		{
+			"id": "styles-and-tokens",
+			"paths": [
+				"src/styles/**",
+				"src/palette/**",
+				"src/tokens.ts",
+				"src/reset.css",
+				"src/reveal.css",
+				"src/chart.css",
+				"src/markdown.css",
+				"src/reveal/**",
+				"src/lint/**",
+				"src/utils/**",
+				"src/vite.js",
+				"src/vite.d.ts"
+			],
+			"read": [
+				"docs/architecture.md",
+				"docs/ui-sdk-migration/conventions.md",
+				"node_modules/@ui-sdk/solid/docs/styling-and-animation.md"
+			],
+			"check": "State is styled on UI SDK's boolean attributes (data-open, data-starting-style, data-ending-style), never on Ark's. Values are tokens. Design tokens regenerated."
+		},
+		{
+			"id": "motion",
+			"paths": ["src/motion/**"],
+			"read": [
+				"docs/architecture.md",
+				"docs/ui-sdk-migration/conventions.md",
+				"docs/ui-sdk-migration/spikes/S1-presence.md",
+				"node_modules/@ui-sdk/solid/docs/styling-and-animation.md"
+			],
+			"check": "What CSS can express is CSS on the starting and ending style attributes. JavaScript motion only for what CSS cannot do, and it never owns presence."
+		},
+		{
+			"id": "stories-and-tests",
+			"paths": ["stories/**", "tests/**", ".storybook/**"],
+			"read": [
+				"docs/storybook.md",
+				"docs/ui-sdk-migration/conventions.md",
+				"node_modules/@ui-sdk/core/skills/ui-sdk/references/testing.md"
+			],
+			"check": "Every state is a story. Tests assert behavior and UI SDK's contract through roles and names, with one mutation per claim. No test compares with the old build or selects on Ark attributes. A deleted scenario is replaced or listed as dropped with its reason."
+		},
+		{
+			"id": "patterns",
+			"paths": ["patterns/**"],
+			"read": ["docs/architecture.md"],
+			"check": "Imports the library only through @celados/glaze/*. Free-form content uses primitives, not a children slot on a styled component."
+		},
+		{
+			"id": "harness",
+			"paths": [
+				"scripts/**",
+				"docs/ui-sdk-migration/map/**",
+				"docs/ui-sdk-migration/dom-contract/**",
+				"docs/ui-sdk-migration/*.json"
+			],
+			"read": [
+				"docs/ui-sdk-migration/conventions.md",
+				"docs/ui-sdk-migration/dom-contract.md",
+				"docs/contributing.md"
+			],
+			"check": "A gate change has a self-test that fails without it and names no real component. A waiver carries its reason. Generated files are regenerated (bun run migration:regen), never edited."
+		},
+		{
+			"id": "upstream",
+			"paths": [
+				"patches/**",
+				"docs/ui-sdk-migration/upstream/**",
+				"docs/ui-sdk-migration/upgrade.md"
+			],
+			"read": ["docs/ui-sdk-migration/upgrade.md", "docs/primitives.md"],
+			"check": "A local patch is small, marked UPSTREAM-<slug>, listed in upgrade.md and has a draft that names no project. The defect is shown on raw UI SDK, not only through Glaze."
+		},
+		{
+			"id": "agent-context",
+			"paths": ["docs/**", "skills/**", ".claude/skills/**"],
+			"read": [
+				"AGENTS.md",
+				"docs/review-router.md",
+				"docs/ui-sdk-migration/decisions.md"
+			],
+			"check": "Nothing weakens the principle (adopt UI SDK, never align with the Ark/Zag build). A rule is stated once and linked. A conclusion carries its evidence. A new rule set has a route here."
+		}
+	],
+	"rules": [
+		{
+			"id": "solid",
+			"always": ["**/*.tsx"],
+			"paths": ["**/*.ts"],
+			"contains": "from '(solid-js|@solidjs/)",
+			"read": [
+				"node_modules/solid-js/skills/solid-2.0/SKILL.md",
+				"node_modules/solid-js/CHEATSHEET.md"
+			],
+			"check": "Reviewed against the Solid 2 guide, not memory. Typical findings: effects with one argument or an apply that returns a value, reactive reads at the top of a component body or in an imperative path, signal writes in a memo or compute, onCleanup in a ref callback, a cleanup that relies on a ref called with null, React or Solid 1 idioms (destructured props, onMount, classList, JSX from solid-js). A finding cites the guide's file and heading."
+		}
+	]
+}

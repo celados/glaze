@@ -1,0 +1,126 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/segmented-control",
+		"docs": "components/segmented-control.md",
+		"seam": "src/primitives/segmented-control.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (roles, checked item, the native radios) is asserted on the real server render in tests/ssr/hydration/components/segmented-control.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createSegmentedControlController",
+		"type": "SegmentedControlController",
+		"instantiations": [["'list' | 'grid'"]]
+	},
+	"exports": {
+		"SegmentedControl": {
+			"props": "SegmentedControl",
+			"propsType": "SegmentedControlProps",
+			"own": ["size", "overflow", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["string"], ["'list' | 'grid'"]],
+				"calls": [
+					{
+						"name": "no inference source",
+						"props": "{ 'aria-label': 'View' }"
+					},
+					{
+						"name": "value infers T and types onValueChange",
+						"props": "{ value: 'a' as 'a' | 'b', onValueChange: (next) => exactly<'a' | 'b' | null>()(next) }"
+					}
+				]
+			}
+		},
+		"SegmentedControlItem": {
+			"props": "SegmentedControlItem",
+			"propsType": "SegmentedControlItemProps",
+			"own": ["label", "icon"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "SegmentGroup.Root",
+			"to": "SegmentedControl",
+			"kind": "renamed"
+		},
+		{
+			"from": "SegmentGroup.Item",
+			"to": "SegmentedControlItem",
+			"kind": "reshaped",
+			"note": "`label` and `icon` props; Glaze renders the content"
+		},
+		{
+			"from": "SegmentGroup.ItemText",
+			"to": null,
+			"kind": "dropped",
+			"note": "the text comes through `label`"
+		},
+		{
+			"from": "SegmentGroup.ItemControl",
+			"to": null,
+			"kind": "dropped"
+		},
+		{
+			"from": "SegmentGroup.ItemHiddenInput",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK renders the native radio"
+		},
+		{
+			"from": "SegmentGroup.Indicator",
+			"to": "SegmentedControlIndicator (rendered by Glaze)",
+			"kind": "reshaped",
+			"note": "a decorative part inside the root; not exported by the styled module"
+		},
+		{
+			"from": "SegmentGroupRootProvider",
+			"to": "SegmentedControl with controller={createSegmentedControlController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{ "from": "value", "to": "value", "kind": "same" },
+		{ "from": "defaultValue", "to": "defaultValue", "kind": "same" },
+		{ "from": "disabled", "to": "disabled", "kind": "same" },
+		{ "from": "readOnly", "to": "readOnly", "kind": "same" },
+		{ "from": "name", "to": "name", "kind": "same" },
+		{ "from": "form", "to": "form", "kind": "same" },
+		{ "from": "orientation", "to": "orientation", "kind": "same" },
+		{ "from": null, "to": "required", "kind": "new" },
+		{ "from": null, "to": "loop", "kind": "new" },
+		{ "from": null, "to": "controller", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"segment-group\"][data-part=\"root\"]",
+			"to": "[data-slot=\"segmented-control\"]"
+		},
+		{
+			"from": "[data-scope=\"segment-group\"][data-part=\"item\"]",
+			"to": "[data-slot=\"segmented-control-item\"]"
+		},
+		{ "from": "[data-state=\"checked\"]", "to": "[data-checked]" },
+		{
+			"from": "[data-scope=\"segment-group\"][data-part=\"indicator\"]",
+			"to": "[data-slot=\"segmented-control-indicator\"]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useSegmentGroup(props) + SegmentGroupRootProvider value",
+			"to": "createSegmentedControlController() passed as controller; mirror state through value / onValueChange"
+		}
+	]
+}

@@ -1,0 +1,475 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/select",
+		"docs": "components/select.md",
+		"seam": "src/primitives/select.ts"
+	},
+	"controller": {
+		"factory": "createSelectController",
+		"type": "SelectController",
+		"instantiations": [
+			["{ id: number; name: string }", "true"],
+			["number", "false"],
+			["'a' | 'b'", "boolean"]
+		]
+	},
+	"exports": {
+		"Select": {
+			"props": "Select",
+			"propsType": "SelectProps",
+			"own": ["size"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["string", "false"],
+					["{ id: number; name: string }", "false"],
+					["'a' | 'b'", "true"],
+					["number", "boolean"]
+				],
+				"calls": [
+					{
+						"name": "no inference source (no items, value or defaultValue): T and Multiple take their defaults",
+						"props": "{ onValueChange: (value) => exactly<string | null>()(value) }"
+					},
+					{
+						"name": "a single value is T | null",
+						"props": "{ defaultValue: 'a', onValueChange: (value) => exactly<string | null>()(value) }"
+					},
+					{
+						"name": "multiple switches the value to T[]",
+						"props": "{ multiple: true, defaultValue: ['a'], onValueChange: (value) => exactly<string[]>()(value) }"
+					},
+					{
+						"name": "T is inferred from items",
+						"props": "{ items: [{ value: 1, label: 'One' }], onValueChange: (value) => exactly<number | null>()(value) }"
+					},
+					{
+						"name": "object values keep their type through itemToValue",
+						"props": "{ value: { id: 1 }, itemToValue: (m) => String(exactly<{ id: number }>()(m)), onValueChange: (value) => exactly<{ id: number } | null>()(value) }"
+					},
+					{
+						"name": "multiple with object values infers T as one item (vercel-labs/ui#528, fixed in 0.1.0-beta.8)",
+						"props": "{ multiple: true, value: [{ id: 1 }], itemToValue: (m) => String(exactly<{ id: number }>()(m)), onValueChange: (value) => exactly<{ id: number }[]>()(value) }"
+					}
+				]
+			}
+		},
+		"SelectTrigger": {
+			"props": "SelectTrigger",
+			"propsType": "SelectTriggerProps",
+			"own": ["variant", "icon", "iconOnly", "error", "size", "styles"],
+			"withheld": {
+				"children": "trigger structure is Glaze's (icon, value, chevron); free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"SelectContent": {
+			"props": "SelectContent",
+			"propsType": "SelectContentProps",
+			"own": [
+				"emptyText",
+				"search",
+				"searchLabel",
+				"searchPlaceholder",
+				"size",
+				"styles"
+			],
+			"withheld": {}
+		},
+		"SelectItem": {
+			"props": "SelectItem",
+			"propsType": "SelectItemProps",
+			"own": ["icon", "styles"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			},
+			"generic": {
+				"instantiations": [["string"], ["{ id: number }"], ["number"]],
+				"calls": [
+					{
+						"name": "an object value is accepted as T without a type argument",
+						"props": "{ value: { id: 1 }, label: 'One', disabled: false }"
+					}
+				]
+			}
+		},
+		"SelectGroup": {
+			"props": "SelectGroup",
+			"propsType": "SelectGroupProps",
+			"own": [],
+			"withheld": {}
+		},
+		"SelectGroupLabel": {
+			"props": "SelectGroupLabel",
+			"propsType": "SelectGroupLabelProps",
+			"own": [],
+			"withheld": {}
+		},
+		"SelectSeparator": {
+			"props": "SelectSeparator",
+			"propsType": "SelectSeparatorProps",
+			"own": [],
+			"withheld": {
+				"children": "a line has no content of its own"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Select (Ark Root, rendered a display: contents <div> holding native attributes)",
+			"to": "Select (UI SDK root: no element of its own)",
+			"kind": "reshaped",
+			"note": "native attributes on the old root have no host; put them on SelectTrigger or SelectContent"
+		},
+		{
+			"from": "SelectTrigger (a <div> around the <button> and the error text; native attributes on the button)",
+			"to": "SelectTrigger (UI SDK's <button role=\"combobox\">, host of native attributes)",
+			"kind": "same",
+			"note": "Glaze still wraps it in a <div> column with the `error` text"
+		},
+		{
+			"from": "SelectContent (Portal > positioner > content > surface > ScrollArea > list; native attributes on the list)",
+			"to": "SelectContent (UI SDK's content: the listbox in the top layer, host of native attributes)",
+			"kind": "reshaped",
+			"note": "no Positioner or Portal; the rows sit in a ScrollArea inside the listbox"
+		},
+		{
+			"from": "SelectItem",
+			"to": "SelectItem",
+			"kind": "reshaped",
+			"note": "children → label (data prop); see props"
+		},
+		{
+			"from": "SelectGroup",
+			"to": "SelectGroup",
+			"kind": "same"
+		},
+		{
+			"from": "SelectLabel (the group's caption)",
+			"to": "SelectGroupLabel",
+			"kind": "renamed",
+			"note": "UI SDK's own SelectLabel is the select's label; Glaze has no styled part for it (FieldLabel, an outside <label for>, or aria-label on SelectTrigger)"
+		},
+		{
+			"from": "SelectSeparator",
+			"to": "SelectSeparator",
+			"kind": "same"
+		},
+		{
+			"from": "SelectOptionData",
+			"to": "ListItem",
+			"kind": "reshaped",
+			"note": "items as data: { value, label, disabled?, keywords? }; groups { type: 'group', label, items }, { type: 'separator' }"
+		},
+		{
+			"from": "useSelect / SelectRootProvider (via headless)",
+			"to": "Select controller={createSelectController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "value (string[])",
+			"to": "value (T | null; T[] with multiple)",
+			"kind": "reshaped",
+			"rewrite": "value={x ? [x] : []} → value={x || null}; multiple keeps the array"
+		},
+		{
+			"from": "defaultValue (string[])",
+			"to": "defaultValue (T | null; T[] with multiple)",
+			"kind": "reshaped",
+			"rewrite": "defaultValue={['a']} → defaultValue=\"a\""
+		},
+		{
+			"from": "multiple",
+			"to": "multiple",
+			"kind": "same",
+			"note": "the value becomes T[]"
+		},
+		{
+			"from": "open",
+			"to": "open",
+			"kind": "same"
+		},
+		{
+			"from": "defaultOpen",
+			"to": "defaultOpen",
+			"kind": "same"
+		},
+		{
+			"from": "disabled",
+			"to": "disabled",
+			"kind": "same"
+		},
+		{
+			"from": "readOnly",
+			"to": "readOnly",
+			"kind": "same"
+		},
+		{
+			"from": "required",
+			"to": "required",
+			"kind": "same"
+		},
+		{
+			"from": "name",
+			"to": "name",
+			"kind": "same"
+		},
+		{
+			"from": "form",
+			"to": "form",
+			"kind": "same"
+		},
+		{
+			"from": "autoComplete",
+			"to": "autoComplete",
+			"kind": "same"
+		},
+		{
+			"from": "invalid",
+			"to": null,
+			"kind": "dropped",
+			"note": "SelectTrigger `error`, aria-invalid on SelectTrigger, or the Field's invalid"
+		},
+		{
+			"from": "closeOnSelect",
+			"to": null,
+			"kind": "dropped",
+			"note": "single closes on a choice, multiple stays open; cancel a close in onOpenChange(open, details) with details.reason === 'item-press'"
+		},
+		{
+			"from": "deselectable",
+			"to": null,
+			"kind": "dropped",
+			"note": "use SelectClear (UI SDK) or a controller's clear()"
+		},
+		{
+			"from": "loopFocus",
+			"to": "loop",
+			"kind": "renamed"
+		},
+		{
+			"from": "positioning",
+			"to": "SelectContent side / align / sideOffset / alignOffset / collisionPadding",
+			"kind": "reshaped",
+			"note": "placement '<side>-<align>' → side, align ('start'|'end'; none → 'center'); gutter → sideOffset (Glaze default 6); strategy dropped (top layer). UI SDK's SelectContent defaults align to 'start'"
+		},
+		{
+			"from": "highlightedValue|defaultHighlightedValue|onHighlightChange",
+			"to": "onHighlight(value, { index, event })",
+			"kind": "reshaped",
+			"note": "the highlight is not controllable; it follows real focus"
+		},
+		{
+			"from": "scrollToIndexFn",
+			"to": null,
+			"kind": "dropped",
+			"note": "the highlighted item scrolls into view; virtualized lists use onHighlight's index"
+		},
+		{
+			"from": "collection|items (Ark ListCollection)",
+			"to": "items (ListData<T>)",
+			"kind": "reshaped",
+			"note": "keep items on Select so labels show before the list opens and in server HTML"
+		},
+		{
+			"from": "ids|id",
+			"to": null,
+			"kind": "dropped",
+			"note": "ids come from createUniqueId; id on SelectTrigger names it"
+		},
+		{
+			"from": "translations|dir|getRootNode|popupType",
+			"to": null,
+			"kind": "dropped",
+			"note": "direction comes from the DOM; no UI SDK equivalent"
+		},
+		{
+			"from": "onFocusOutside|onInteractOutside|onPointerDownOutside",
+			"to": "onOpenChange(open, details): details.reason ('outside-press', 'focus-out'), details.event; onDismissAttempt",
+			"kind": "reshaped"
+		},
+		{
+			"from": "onEnterComplete|onExitComplete",
+			"to": "onOpenChangeComplete(open)",
+			"kind": "reshaped"
+		},
+		{
+			"from": "lazyMount|unmountOnExit|present|immediate",
+			"to": null,
+			"kind": "dropped",
+			"note": "core owns presence; Select keeps the list mounted (hidden) once it has opened"
+		},
+		{
+			"from": "alignItemWithTrigger",
+			"to": "SelectContent alignItemWithTrigger",
+			"kind": "reshaped",
+			"note": "moved to the content; styled (the chosen row lies over the trigger)"
+		},
+		{
+			"from": "initialFocusEl",
+			"to": null,
+			"kind": "dropped",
+			"note": "opening focuses the chosen row, or the first enabled one"
+		},
+		{
+			"from": "size",
+			"to": "size",
+			"kind": "same"
+		},
+		{
+			"from": "SelectTrigger placeholder",
+			"to": "Select placeholder",
+			"kind": "reshaped",
+			"note": "the placeholder is the root's (SelectValue reads it); Glaze default 'Select…'"
+		},
+		{
+			"from": "SelectTrigger variant|icon|iconOnly|error|size|styles|class",
+			"to": "same keys",
+			"kind": "same",
+			"note": "icon omitted now shows the chosen row's icon (UI SDK's SelectValueIcon)"
+		},
+		{
+			"from": "SelectContent portal",
+			"to": "SelectContent container",
+			"kind": "renamed",
+			"note": "top layer, rendered in place; container moves the DOM"
+		},
+		{
+			"from": "SelectContent styles|class",
+			"to": "SelectContent styles|class",
+			"kind": "same",
+			"note": "on the listbox popup, not the inner list"
+		},
+		{
+			"from": "SelectItem children",
+			"to": "SelectItem label",
+			"kind": "reshaped",
+			"rewrite": "<SelectItem value=\"a\">Alpha</SelectItem> → <SelectItem value=\"a\" label=\"Alpha\" />"
+		},
+		{
+			"from": "SelectItem textValue",
+			"to": "SelectItem label",
+			"kind": "renamed"
+		},
+		{
+			"from": "SelectItem index",
+			"to": null,
+			"kind": "dropped",
+			"note": "FF row numbering for the old fluid highlight; UI SDK's `index` means the position in a virtualized list (aria-posinset), so drop it"
+		},
+		{
+			"from": "SelectItem persistFocus",
+			"to": null,
+			"kind": "dropped",
+			"note": "the highlight follows real focus; it stays while the pointer leaves the list"
+		},
+		{
+			"from": "SelectItem icon|disabled|styles",
+			"to": "same keys",
+			"kind": "same"
+		},
+		{
+			"from": null,
+			"to": "items, emptyItems, query, defaultQuery, onQueryChange, filter, status, onLoadMore, announcement, itemToValue, itemToLabel, isItemEqualToValue, onHighlight, loop, modal, presentation, controller, dismissible, onDismissAttempt, onOpenChangeComplete, debug",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "SelectContent side, align, sideOffset, alignOffset, collisionPadding, arrowPadding, anchor, container, alignItemWithTrigger, keepMounted, render, children as (state) => JSX",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value: string[], items })",
+			"to": "onValueChange(value: T | null (T[] with multiple), details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.value[0] ?? '') → (value) => f(value ?? ''); (details) => f(details.value) with multiple → (value) => f(value)"
+		},
+		{
+			"from": "onSelect(details: { value })",
+			"to": "onValueChange(value, details) with details.reason === 'item-press'",
+			"kind": "reshaped",
+			"note": "onSelect also fired on re-picking the chosen row; that pick closes the list: onOpenChange(false, details) with details.reason === 'item-press'"
+		},
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		},
+		{
+			"from": "onHighlightChange(details: { highlightedValue })",
+			"to": "onHighlight(value, { index, event })"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-state=\"open\"] on the trigger or content",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"closed\"]",
+			"to": "[data-closed]",
+			"kind": "same",
+			"note": "style an exit on [data-ending-style]"
+		},
+		{
+			"from": "[data-scope=\"select\"][data-part=\"trigger\"]",
+			"to": "[data-slot=\"select-trigger\"]"
+		},
+		{
+			"from": "[data-scope=\"select\"][data-part=\"content\"], [data-fluid-menu-content], [role=\"listbox\"] inside the positioner",
+			"to": "[data-slot=\"select-content\"] (the listbox itself)"
+		},
+		{
+			"from": "[data-scope=\"select\"][data-part=\"item\"]",
+			"to": "[data-slot=\"select-item\"]"
+		},
+		{
+			"from": "[data-state=\"checked\"] on an item, aria-selected",
+			"to": "[data-selected], aria-selected"
+		},
+		{
+			"from": "[data-highlighted] (virtual focus), [data-fluid-hover-active]",
+			"to": "[data-highlighted] (real focus); keyboard: [data-modality=\"keyboard\"] on the content"
+		},
+		{
+			"from": "[data-fluid-focus-ring], [data-fluid-selection], data-fluid-hover-index",
+			"to": null,
+			"kind": "dropped",
+			"note": "the highlight, the chosen background and the keyboard ring are per-row CSS"
+		},
+		{
+			"from": "[data-placeholder] on the value span",
+			"to": "[data-placeholder] on [data-slot=\"select-value\"] and the trigger"
+		},
+		{
+			"from": "[data-pointer-focus] on the trigger",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK hands focus back without :focus-visible after a pointer pick"
+		},
+		{
+			"from": "select (native, hidden) for forms",
+			"to": "input[data-slot=\"select-form-input\"] (single) / input[data-slot=\"select-value-input\"] (multiple, one per value)",
+			"kind": "reshaped",
+			"note": "tests may read them, never click or focus them"
+		},
+		{
+			"from": "--reference-width, --zag-available-height, --zag-available-width",
+			"to": "--anchor-width, --available-height, --available-width (on the content)"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useSelect(props) + Select.RootProvider (headless)",
+			"to": "createSelectController() passed as controller (reads are not reactive)"
+		},
+		{
+			"from": "useSelectContext()",
+			"to": null,
+			"note": "read state through SelectContent children / class / style functions, or controller reads"
+		}
+	]
+}

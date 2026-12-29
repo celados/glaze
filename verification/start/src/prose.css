@@ -1,0 +1,6 @@
+/* Ranked below StyleX by `layersBefore` (vite.config.ts); the check reads the cascade order. */
+@layer prose {
+	.prose p {
+		letter-spacing: 0.5px;
+	}
+}

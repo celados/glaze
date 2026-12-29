@@ -1,0 +1,55 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/button",
+		"docs": "components/button.md",
+		"seam": "src/primitives/button.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (button, type, disabled, loading, render-to-<a>) is asserted on the real server render in tests/ssr/hydration/components/button.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "Button has no controlled input"
+	},
+	"exports": {
+		"Button": {
+			"props": "Button",
+			"propsType": "ButtonProps",
+			"own": [
+				"variant",
+				"size",
+				"shape",
+				"color",
+				"highContrast",
+				"active",
+				"wrap",
+				"label",
+				"leadingIcon",
+				"trailingIcon",
+				"shortcut",
+				"loading",
+				"styles"
+			],
+			"withheld": {
+				"children": "the button's structure is Glaze's (label, leadingIcon, trailingIcon, shortcut); free-form content or custom busyContent uses @ui-sdk/solid/button with buttonStyle() / button() directly"
+			}
+		}
+	},
+	"parts": [],
+	"props": [
+		{
+			"from": "button({ row: true })",
+			"to": "dropped",
+			"kind": "dropped",
+			"note": "button() / buttonStyle().root() is always a centered inline-flex row with size.buttonGap"
+		},
+		{ "from": "buttonIcon()", "to": "buttonStyle().icon()", "kind": "renamed" },
+		{
+			"from": "buttonIconStyleList()",
+			"to": "buttonStyleList().icon",
+			"kind": "renamed"
+		},
+		{ "from": "ButtonOptions", "to": "ButtonStyleOptions", "kind": "renamed" }
+	],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

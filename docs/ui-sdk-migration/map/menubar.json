@@ -1,0 +1,29 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/menubar",
+		"docs": "components/menubar.md",
+		"seam": "src/primitives/menubar.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the named bar, its closed triggers) is asserted on the real server render in tests/ssr/hydration/components/menubar.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "Menubar has no controlled input (UI SDK's Menubar takes no value or open state; each Menu inside owns its own `open`, covered by stories/previews/pending-values/menu.tsx)"
+	},
+	"controller": {
+		"factory": "createMenubarController",
+		"type": "MenubarController"
+	},
+	"exports": {
+		"Menubar": {
+			"props": "Menubar",
+			"propsType": "MenubarProps",
+			"own": ["size", "styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

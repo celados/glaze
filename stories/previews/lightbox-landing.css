@@ -1,0 +1,729 @@
+/*
+ * The ramka.dev landing demo skin, ported from ramka's docs app
+ * (apps/docs/app/lightbox-demo/*.css and lightbox-chrome.tsx, MIT). The
+ * primitive ships no look; everything here is the demo's own. Tailwind
+ * utilities became plain rules; colors follow the page's color-scheme
+ * through light-dark().
+ */
+
+.lb-demo {
+	--ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* ── Landing wall ──────────────────────────────────────────────────────── */
+
+.lb-landing {
+	/* The tiles' z-indexed overlays stay inside the page, under the viewer. */
+	isolation: isolate;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 64rem;
+	margin-inline: auto;
+	padding: 1rem 0 2rem;
+	font-family: Inter, system-ui, sans-serif;
+	color: light-dark(#0a0a0a, #fafafa);
+}
+
+.lb-landing-hint {
+	margin: 0 0 1.5rem;
+	text-align: center;
+	font-size: 0.875rem;
+	color: light-dark(#a3a3a3, #525252);
+}
+
+.lb-wall {
+	columns: 3;
+	column-gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+	.lb-wall {
+		columns: 4;
+		column-gap: 0.75rem;
+	}
+}
+
+.lb-tile {
+	display: block;
+	width: 100%;
+	margin: 0 0 0.5rem;
+	padding: 0;
+	border: 0;
+	break-inside: avoid;
+	scroll-margin-block: 3rem;
+	overflow: hidden;
+	border-radius: 0.5rem;
+	background: light-dark(#f5f5f5, #171717);
+	cursor: zoom-in;
+	font: inherit;
+}
+
+@media (min-width: 768px) {
+	.lb-tile {
+		margin-bottom: 0.75rem;
+		border-radius: 0.75rem;
+	}
+}
+
+.lb-tile:focus-visible {
+	outline: 2px solid #3b82f6;
+	outline-offset: 2px;
+}
+
+/* Overlays stack through grid cells, not position:absolute (Safari multicol). */
+.lb-tile-frame {
+	display: grid;
+	border-radius: inherit;
+}
+
+.lb-tile-frame::after {
+	content: '';
+	grid-area: 1 / 1;
+	z-index: 2;
+	pointer-events: none;
+	border-radius: inherit;
+	box-shadow: inset 0 0 0 0.5px
+		light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12));
+}
+
+.lb-tile-image {
+	grid-area: 1 / 1;
+	aspect-ratio: var(--lb-aspect);
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+.lb-tile-stack {
+	grid-area: 1 / 1;
+	z-index: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background: rgb(0 0 0 / 0.35);
+	color: #fff;
+	font-size: 1.875rem;
+	font-weight: 600;
+	letter-spacing: -0.025em;
+	text-shadow: 0 1px 12px rgb(0 0 0 / 0.45);
+}
+
+@media (min-width: 768px) {
+	.lb-tile-image {
+		aspect-ratio: var(--lb-aspect-md);
+	}
+
+	.lb-tile-stack {
+		font-size: 2.25rem;
+	}
+}
+
+/* Column split forced per breakpoint (Safari balances multicol unevenly). */
+.lb-break-sm {
+	break-before: column;
+}
+
+@media (min-width: 768px) {
+	.lb-break-sm {
+		break-before: auto;
+	}
+
+	.lb-break-md {
+		break-before: column;
+	}
+}
+
+/* ── Open / close ──────────────────────────────────────────────────────── */
+
+.lb-backdrop {
+	position: fixed;
+	inset: 0;
+	opacity: 0;
+	transition: opacity
+		var(--lightbox-pull-snap-duration, var(--lightbox-vt-duration, 360ms))
+		var(--lightbox-pull-snap-easing, var(--ease-out-expo));
+}
+
+.lb-backdrop-solid {
+	background: light-dark(#fff, #000);
+}
+
+@starting-style {
+	.lb-backdrop[data-open] {
+		opacity: 0;
+	}
+}
+
+.lb-backdrop[data-open] {
+	opacity: calc(1 - var(--lightbox-pull-progress, 0) * 0.6);
+}
+
+.lb-backdrop[data-pulling] {
+	transition: none;
+}
+
+.lb-content {
+	position: fixed;
+	inset: 0;
+	display: flex;
+	flex-direction: column;
+	overscroll-behavior: contain;
+	outline: none;
+	opacity: 0;
+	font-family: Inter, system-ui, sans-serif;
+	color: light-dark(#171717, #fafafa);
+	transition: opacity var(--lightbox-vt-duration, 360ms) var(--ease-out-expo);
+
+	/* Chrome insets: one source of truth for slide padding and snug width. */
+	--lightbox-inset-top: calc(4rem + env(safe-area-inset-top, 0px));
+	--lightbox-inset-bottom: calc(8.625rem + env(safe-area-inset-bottom, 0px));
+	--lightbox-inset-inline: 0px;
+}
+
+.lb-content[data-open] {
+	opacity: 1;
+}
+
+@starting-style {
+	.lb-content[data-open] {
+		opacity: 0;
+	}
+}
+
+@media (min-width: 768px) {
+	.lb-content {
+		--lightbox-inset-top: calc(4.5rem + env(safe-area-inset-top, 0px));
+		--lightbox-inset-inline: 3rem;
+	}
+}
+
+.lb-content-snug {
+	--lightbox-inset-inline: 0px;
+}
+
+@media (min-width: 768px) {
+	.lb-content-snug {
+		--lightbox-inset-inline: 2rem;
+	}
+}
+
+/* ── Slides ────────────────────────────────────────────────────────────── */
+
+.lb-slides {
+	flex: 1;
+	gap: 1.25rem;
+	scrollbar-width: none;
+}
+
+.lb-slides::-webkit-scrollbar {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.lb-slides:not(.lb-slides-snug) {
+		gap: 0;
+	}
+}
+
+.lb-slides [data-ramka-slide] {
+	flex: 0 0 100%;
+	min-width: 100%;
+}
+
+.lb-slide {
+	box-sizing: border-box;
+	height: 100%;
+	padding-top: var(--lightbox-inset-top);
+	padding-bottom: var(--lightbox-inset-bottom);
+	padding-inline: var(--lightbox-inset-inline);
+	flex: 0 0 100%;
+	min-width: 100%;
+}
+
+.lb-content-snug .lb-slide {
+	padding-inline: 0;
+}
+
+/* Snug ("Peek"): card width from the media aspect, neighbours peek. */
+.lb-slides-snug {
+	--lightbox-snug-gap: 1.25rem;
+	--lightbox-snug-slide-width-start: min(
+		calc(100cqw - 2 * var(--lightbox-inset-inline)),
+		calc(
+			(100cqh - var(--lightbox-inset-top) - var(--lightbox-inset-bottom)) *
+				var(--lightbox-snug-ratio-start, 1)
+		)
+	);
+	--lightbox-snug-slide-width-end: min(
+		calc(100cqw - 2 * var(--lightbox-inset-inline)),
+		calc(
+			(100cqh - var(--lightbox-inset-top) - var(--lightbox-inset-bottom)) *
+				var(--lightbox-snug-ratio-end, 1)
+		)
+	);
+	gap: var(--lightbox-snug-gap);
+}
+
+.lb-content-snug .lb-slide-snug {
+	--lightbox-snug-slide-width: min(
+		calc(100cqw - 2 * var(--lightbox-inset-inline)),
+		calc(
+			(100cqh - var(--lightbox-inset-top) - var(--lightbox-inset-bottom)) *
+				var(--lightbox-snug-ratio)
+		)
+	);
+	z-index: 0;
+}
+
+@media (min-width: 768px) {
+	.lb-content-snug .lb-slides-snug .lb-slide-snug {
+		flex: 0 0 auto;
+		min-width: 0;
+		width: var(--lightbox-snug-slide-width);
+	}
+
+	.lb-slides-snug::before,
+	.lb-slides-snug::after {
+		content: '';
+		pointer-events: none;
+	}
+
+	.lb-slides-snug::before {
+		flex: 0 0
+			calc(
+				(100cqw - var(--lightbox-snug-slide-width-start)) / 2 -
+					var(--lightbox-snug-gap)
+			);
+	}
+
+	.lb-slides-snug::after {
+		flex: 0 0
+			calc(
+				(100cqw - var(--lightbox-snug-slide-width-end)) / 2 -
+					var(--lightbox-snug-gap)
+			);
+	}
+
+	/* Inactive cards dim and blur with pull and zoom progress. */
+	.lb-slide-snug [data-ramka-item] {
+		transition: opacity var(--lightbox-pull-snap-duration, 500ms)
+			var(--lightbox-pull-snap-easing, var(--ease-out-expo));
+	}
+
+	.lb-slide-snug [data-ramka-item]:not([data-active]) {
+		--lb-snug-dim: max(
+			var(--lightbox-pull-progress, 0),
+			var(--lightbox-zoom-progress, 0)
+		);
+		opacity: calc(1 - var(--lightbox-pull-progress, 0) * 0.85);
+		filter: opacity(calc(1 - var(--lb-snug-dim)))
+			blur(calc(var(--lb-snug-dim) * 6px));
+	}
+
+	.lb-content:is([data-pulling], [data-pull-dismissing])
+		.lb-slide-snug
+		[data-ramka-item] {
+		transition: none;
+	}
+}
+
+.lb-content[data-zoomed] .lb-slide-snug:has([data-ramka-item][data-active]) {
+	z-index: 1;
+}
+
+.lb-media {
+	overflow: hidden;
+	border-radius: 0;
+}
+
+.lb-media::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 10;
+	pointer-events: none;
+	border-radius: inherit;
+}
+
+@media (min-width: 768px) {
+	.lb-media {
+		border-radius: 0.5rem;
+	}
+
+	.lb-media::after {
+		box-shadow: inset 0 0 0 0.5px
+			light-dark(rgb(0 0 0 / 0.1), rgb(255 255 255 / 0.12));
+	}
+}
+
+.lb-media img {
+	user-select: none;
+	-webkit-user-select: none;
+}
+
+/* ── Chrome visibility ─────────────────────────────────────────────────── */
+
+.lb-chrome-hide {
+	opacity: 1;
+	visibility: visible;
+	transition:
+		opacity 200ms,
+		visibility 0s linear 0s;
+}
+
+@starting-style {
+	.lb-chrome-hide {
+		opacity: 0;
+	}
+}
+
+.lb-content:is([data-pulling], [data-pull-dismissing]) .lb-chrome-hide,
+.lb-content[data-zoomed] .lb-chrome-bottom.lb-chrome-hide,
+.lb-content[data-zoomed] .lb-zoom-hide {
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 200ms,
+		visibility 0s linear 200ms;
+}
+
+.lb-content[data-pull-dismissing] .lb-chrome-hide {
+	transition: none;
+}
+
+.lb-content[data-zoomed] .lb-slides {
+	z-index: 10;
+}
+
+.lb-content[data-zoomed] .lb-chrome-bottom,
+.lb-content[data-zoomed] .lb-strip-dock {
+	z-index: 0;
+}
+
+@media (max-width: 767px) {
+	.lb-content[data-zoomed] .lb-chrome-top.lb-chrome-hide {
+		opacity: 0;
+		visibility: hidden;
+		transition:
+			opacity 200ms,
+			visibility 0s linear 200ms;
+	}
+}
+
+/* ── Top chrome: glass controls ────────────────────────────────────────── */
+
+.lb-chrome-top {
+	position: absolute;
+	inset-inline-end: 0.75rem;
+	top: calc(0.75rem + env(safe-area-inset-top, 0px));
+	z-index: 30;
+	display: flex;
+	gap: 0.5rem;
+}
+
+.lb-glass {
+	pointer-events: auto;
+	display: inline-flex;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	border: 1px solid light-dark(rgb(0 0 0 / 0.2), rgb(255 255 255 / 0.25));
+	border-radius: 9999px;
+	background-color: light-dark(rgb(255 255 255 / 0.55), rgb(23 23 23 / 0.45));
+	color: light-dark(#171717, #fff);
+	box-shadow: light-dark(0 0.5px 1px rgb(0 0 0 / 0.12), 0 0 0 0.5px #000);
+	-webkit-backdrop-filter: blur(40px) saturate(1.5);
+	backdrop-filter: blur(40px) saturate(1.5);
+}
+
+/* light-dark() takes colors only, so the layered shadow switches per scheme. */
+@supports (color: light-dark(#000, #fff)) {
+	.lb-glass {
+		box-shadow:
+			0 0.5px 1px rgb(0 0 0 / 0.12),
+			0 1px 2px rgb(0 0 0 / 0.08),
+			inset 0 0.5px 0 rgb(255 255 255 / 0.65);
+	}
+}
+
+@media (prefers-color-scheme: dark) {
+	.lb-glass {
+		box-shadow:
+			0 0 0 0.5px #000,
+			0 0.5px 1px rgb(0 0 0 / 0.45),
+			0 1px 2px rgb(0 0 0 / 0.35),
+			inset 0 0.5px 0 rgb(255 255 255 / 0.14);
+	}
+}
+
+.lb-button {
+	width: 2.25rem;
+	height: 2.25rem;
+	padding: 0;
+	cursor: pointer;
+	transition:
+		background-color 150ms ease-out,
+		box-shadow 150ms ease-out,
+		transform 150ms ease-out,
+		opacity 150ms ease-out,
+		color 150ms ease-out;
+}
+
+.lb-button-md,
+.lb-capsule {
+	display: none;
+}
+
+@media (min-width: 768px) {
+	.lb-button-md {
+		display: inline-flex;
+	}
+
+	.lb-capsule {
+		display: inline-flex;
+	}
+}
+
+.lb-capsule {
+	height: 2.25rem;
+	align-items: stretch;
+	overflow: hidden;
+}
+
+.lb-segment {
+	position: relative;
+	display: inline-flex;
+	width: 2.25rem;
+	flex-shrink: 0;
+	align-items: center;
+	justify-content: center;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+	transition: opacity 150ms ease-out;
+}
+
+.lb-segment + .lb-segment::before {
+	content: '';
+	position: absolute;
+	inset-block: 22%;
+	inset-inline-start: 0;
+	width: 1px;
+	background: light-dark(rgb(0 0 0 / 0.15), rgb(255 255 255 / 0.2));
+}
+
+.lb-button:hover,
+.lb-segment:hover {
+	background-image: linear-gradient(
+		light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08)),
+		light-dark(rgb(0 0 0 / 0.05), rgb(255 255 255 / 0.08))
+	);
+}
+
+.lb-button:active,
+.lb-segment:active {
+	background-image: linear-gradient(
+		light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.12)),
+		light-dark(rgb(0 0 0 / 0.09), rgb(255 255 255 / 0.12))
+	);
+}
+
+.lb-button:active {
+	transform: scale(0.96);
+}
+
+.lb-button:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 2px light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.4));
+}
+
+.lb-segment:focus-visible {
+	outline: none;
+	box-shadow: inset 0 0 0 2px
+		light-dark(rgb(0 0 0 / 0.25), rgb(255 255 255 / 0.4));
+}
+
+.lb-button:disabled,
+.lb-segment:disabled {
+	pointer-events: none;
+	opacity: 0.3;
+}
+
+.lb-icon {
+	width: 1rem;
+	height: 1rem;
+	stroke-width: 2.25;
+}
+
+.lb-icon-close {
+	width: 1.125rem;
+	height: 1.125rem;
+	stroke-width: 2.25;
+}
+
+/* ── Bottom chrome: caption placard + strip ────────────────────────────── */
+
+.lb-chrome-bottom {
+	pointer-events: none;
+	position: absolute;
+	inset-inline: 0;
+	bottom: 0;
+	z-index: 30;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	padding-inline: 0.75rem;
+	/* The docked strip overlays the band, which only reserves its row. */
+	padding-bottom: calc(6.875rem + env(safe-area-inset-bottom, 0px));
+}
+
+.lb-placard {
+	display: flex;
+	max-width: 100%;
+	flex-direction: column;
+	align-items: center;
+	text-align: center;
+}
+
+.lb-caption {
+	display: block;
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: 13px;
+	font-weight: 500;
+	line-height: 1.25;
+	color: light-dark(#171717, #fafafa);
+}
+
+.lb-sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border-width: 0;
+}
+
+/* Strip docked inside Slides: a sticky child scrolls with wheel/trackpad over it. */
+.lb-strip-dock {
+	box-sizing: border-box;
+	order: -1;
+	position: sticky;
+	inset-inline: 0;
+	z-index: 2;
+	flex: none;
+	align-self: flex-end;
+	width: 100cqw;
+	margin-inline-end: calc(-100cqw - var(--lightbox-snug-gap, 1.25rem));
+	padding-inline: 0.75rem;
+	padding-bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+	pointer-events: none;
+}
+
+@media (min-width: 768px) {
+	.lb-slides:not(.lb-slides-snug) .lb-strip-dock {
+		margin-inline-end: -100cqw;
+	}
+}
+
+.lb-strip {
+	--lb-thumb: 4.5rem;
+	--lb-strip-fade: 40px;
+	pointer-events: auto;
+	align-self: stretch;
+	width: 100%;
+	min-width: 0;
+	padding-block: 0.3125rem;
+	-webkit-mask-image: linear-gradient(
+		to right,
+		rgb(0 0 0 / 0) 0,
+		rgb(0 0 0 / 0.156) calc(var(--lb-strip-fade) * 0.25),
+		rgb(0 0 0 / 0.5) calc(var(--lb-strip-fade) * 0.5),
+		rgb(0 0 0 / 0.844) calc(var(--lb-strip-fade) * 0.75),
+		#000 var(--lb-strip-fade),
+		#000 calc(100% - var(--lb-strip-fade)),
+		rgb(0 0 0 / 0.844) calc(100% - var(--lb-strip-fade) * 0.75),
+		rgb(0 0 0 / 0.5) calc(100% - var(--lb-strip-fade) * 0.5),
+		rgb(0 0 0 / 0.156) calc(100% - var(--lb-strip-fade) * 0.25),
+		rgb(0 0 0 / 0) 100%
+	);
+	mask-image: linear-gradient(
+		to right,
+		rgb(0 0 0 / 0) 0,
+		rgb(0 0 0 / 0.156) calc(var(--lb-strip-fade) * 0.25),
+		rgb(0 0 0 / 0.5) calc(var(--lb-strip-fade) * 0.5),
+		rgb(0 0 0 / 0.844) calc(var(--lb-strip-fade) * 0.75),
+		#000 var(--lb-strip-fade),
+		#000 calc(100% - var(--lb-strip-fade)),
+		rgb(0 0 0 / 0.844) calc(100% - var(--lb-strip-fade) * 0.75),
+		rgb(0 0 0 / 0.5) calc(100% - var(--lb-strip-fade) * 0.5),
+		rgb(0 0 0 / 0.156) calc(100% - var(--lb-strip-fade) * 0.25),
+		rgb(0 0 0 / 0) 100%
+	);
+}
+
+.lb-strip:not([data-positioned]) {
+	opacity: 0;
+}
+
+.lb-strip[data-positioned] {
+	opacity: 1;
+	transition: opacity 200ms ease-out;
+}
+
+.lb-strip [data-ramka-thumbnail-strip-track] {
+	display: flex;
+	width: max-content;
+	gap: 0.625rem;
+	align-items: center;
+}
+
+.lb-strip [role='tab'] {
+	box-sizing: border-box;
+	position: relative;
+	display: block;
+	width: var(--lb-thumb);
+	height: var(--lb-thumb);
+	flex-shrink: 0;
+	overflow: hidden;
+	margin: 0;
+	border: 0;
+	border-radius: 0.5rem;
+	padding: 0;
+	appearance: none;
+	background: transparent;
+	cursor: pointer;
+}
+
+.lb-strip [role='tab'] img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	pointer-events: none;
+}
+
+/* Stationary midline square: a thumb + 3px gap + 2px stroke. */
+.lb-strip-indicator {
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	box-sizing: border-box;
+	width: calc(var(--lb-thumb) + 10px);
+	height: calc(var(--lb-thumb) + 10px);
+	border-radius: calc(0.5rem + 3px);
+	border: 2px solid light-dark(#000, #fff);
+	pointer-events: none;
+	transform: translate(-50%, -50%);
+}

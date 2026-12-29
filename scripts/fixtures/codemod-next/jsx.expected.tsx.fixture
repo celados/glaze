@@ -1,0 +1,117 @@
+// Component props and parts from 0.33: the JSX rows of the table.
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogBackdrop } from '@celados/glaze/dialog'
+import { Drawer, DrawerHandle, DrawerBackdrop, DrawerContent } from '@celados/glaze/drawer'
+import { Field, FieldLabel, FieldControl, FieldDescription, FieldError } from '@celados/glaze/field'
+import { Menu, MenuContent, MenuItem, MenuRadioGroup, MenuGroup, MenuGroupLabel } from '@celados/glaze/menu'
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@celados/glaze/select'
+import { Popover, PopoverContent } from '@celados/glaze/popover'
+import { createToaster, ToastRegion } from '@celados/glaze/toast'
+import { Collapsible, CollapsibleTrigger, CollapsiblePanel } from '@celados/glaze/collapsible'
+import { SegmentedControl, SegmentedControlItem } from '@celados/glaze/segmented-control'
+import { Avatar } from '@celados/glaze/avatar'
+import { Checkbox } from '@celados/glaze/checkbox'
+import { TabsTab, Tabs } from '@celados/glaze/tabs'
+import { toSolid } from '@celados/glaze/stylex/compose'
+import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogBackdrop } from '@celados/glaze/alert-dialog'
+import * as stylex from '@stylexjs/stylex'
+
+export const stack = createToaster({ duration: 4200 })
+
+export function Screen(props: { open: boolean; onClose: () => void }) {
+	const [name, setName] = createSignal('')
+	let trigger: HTMLElement | undefined
+	return (
+		<>
+			<Dialog
+				open={props.open}
+				onOpenChange={(open) => {
+					if (!open) props.onClose()
+				}}
+				onOpenChangeComplete={(open) => { if (!open) props.onClose() }}
+				dismissible={false}
+			>
+				<DialogBackdrop />
+				<DialogContent width="lg" finalFocus={() => trigger ?? null}>
+					<DialogHeader>
+						<DialogTitle>Rename</DialogTitle>
+					</DialogHeader>
+					<Field invalid={!!problem()} styles={s.field}>
+						<FieldLabel>Name</FieldLabel>
+						<FieldControl value={name()} onInput={(event) => setName(event.currentTarget.value)} placeholder="Untitled" readonly />
+						{hint() && <FieldDescription>{hint()}</FieldDescription>}
+						<FieldError match={!!problem()}>{problem()}</FieldError>
+					</Field>
+					<DialogFooter />
+				</DialogContent>
+			</Dialog>
+			<AlertDialog open={props.open}>
+				<AlertDialogBackdrop />
+				<AlertDialogContent>
+					<AlertDialogTitle>Delete?</AlertDialogTitle>
+				</AlertDialogContent>
+			</AlertDialog>
+			<Drawer open={props.open} side="bottom">
+				<DrawerBackdrop />
+				<DrawerContent aria-label="Sheet">
+				<DrawerHandle />
+				<p>Body</p>
+			</DrawerContent>
+			</Drawer>
+			<Menu>
+				<MenuContent checkedIndex={0} side="bottom" align="start" sideOffset={8}>
+					<MenuGroup><MenuGroupLabel>Account</MenuGroupLabel></MenuGroup>
+					<MenuItem label="Plan" description="Pro" destructive />
+				</MenuContent>
+			</Menu>
+			<Popover>
+				<PopoverContent side="top">Hi</PopoverContent>
+			</Popover>
+			<Select value={'en'} onSelect={() => {}} placeholder="Language">
+				<SelectTrigger />
+				<SelectContent>
+					<SelectItem value="en" label="English" />
+				</SelectContent>
+			</Select>
+			<ToastRegion toaster={stack} side="bottom" align="center" />
+			<Collapsible>
+				<CollapsibleTrigger label={props.title} />
+				<CollapsiblePanel>Body</CollapsiblePanel>
+			</Collapsible>
+			<SegmentedControl value="a">
+				<SegmentedControlItem value="a" label="A" />
+			</SegmentedControl>
+			<Avatar size="sm" src={user.image} name={user.name} initials={initials(user)} />
+			<Checkbox onCheckedChange={(checked) => setOn(checked === true)} />
+			<Tabs>
+				<TabsTab value="a" label="A" />
+			</Tabs>
+			<div {...toSolid(stylex.props(s.row))} />
+			<MenuRadioGroup />
+		</>
+	)
+}
+
+toaster.success('Moved', { action: { label: 'Undo', onAction: () => undo() } })
+
+export function Language(props: { up: boolean }) {
+	return (
+		<Menu>
+			<MenuContent side={props.up ? 'top' : 'bottom'} align="end" />
+		</Menu>
+	)
+}
+
+export function Profile(props: { name: string; save: (s: string) => void }) {
+	return (
+		<>
+			<Field>
+				<FieldLabel>Name</FieldLabel>
+				<FieldControl value={props.name} onInput={({ currentTarget: { value: next } }) => props.save(next)} />
+			</Field>
+			<Field>
+				<FieldLabel visuallyHidden>Bio</FieldLabel>
+				<FieldControl onInput={(event) => props.save(event.currentTarget.value)} />
+			</Field>
+		</>
+	)
+}

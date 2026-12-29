@@ -1,0 +1,342 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/menu",
+		"docs": "components/menu.md",
+		"seam": "src/primitives/menu.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/menu.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createMenuController",
+		"type": "MenuController",
+		"instantiations": [["{ name: string }", "string"]]
+	},
+	"exports": {
+		"Menu": {
+			"props": "Menu",
+			"propsType": "MenuProps",
+			"own": ["size"],
+			"withheld": {}
+		},
+		"MenuTrigger": {
+			"props": "MenuTrigger",
+			"propsType": "MenuTriggerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"MenuContextTrigger": {
+			"props": "MenuContextTrigger",
+			"propsType": "MenuContextTriggerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"MenuContent": {
+			"props": "MenuContent",
+			"propsType": "MenuContentProps",
+			"own": ["size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["unknown"],
+					["{ name: string; role: string }"],
+					["string"]
+				],
+				"calls": [
+					{
+						"name": "an annotated children payload types the other state functions",
+						"props": "{ children: (state: import('@ui-sdk/solid/menu').MenuContentState<{ id: number }>) => String(state.payload?.id), class: (state) => String(exactly<{ id: number } | undefined>()(state.payload)) }"
+					}
+				]
+			}
+		},
+		"MenuSubContent": {
+			"props": "MenuSubContent",
+			"propsType": "MenuSubContentProps",
+			"own": ["size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["unknown"],
+					["{ name: string; role: string }"],
+					["string"]
+				],
+				"calls": [
+					{
+						"name": "an annotated children payload types the other state functions",
+						"props": "{ children: (state: import('@ui-sdk/solid/menu').MenuContentState<{ id: number }>) => String(state.payload?.id), class: (state) => String(exactly<{ id: number } | undefined>()(state.payload)) }"
+					}
+				]
+			}
+		},
+		"MenuItem": {
+			"props": "MenuItem",
+			"propsType": "MenuItemProps",
+			"own": ["description", "hint", "icon", "styles"],
+			"withheld": {
+				"children": "Glaze designs the row from data props (label, icon, description, UI SDK's shortcut hint); a free-form row uses `@celados/glaze/primitives/menu`"
+			}
+		},
+		"MenuCheckboxItem": {
+			"props": "MenuCheckboxItem",
+			"propsType": "MenuCheckboxItemProps",
+			"own": ["description", "hint", "icon", "shortcut", "styles"],
+			"withheld": {
+				"children": "Glaze designs the row from data props (label, icon, description, UI SDK's shortcut hint); a free-form row uses `@celados/glaze/primitives/menu`"
+			}
+		},
+		"MenuRadioGroup": {
+			"props": "MenuRadioGroup",
+			"propsType": "MenuRadioGroupProps",
+			"own": [],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["'name' | 'date'"]],
+				"calls": [
+					{
+						"name": "a string union value",
+						"props": "{ value: 'name' as 'name' | 'date' }"
+					}
+				]
+			}
+		},
+		"MenuRadioItem": {
+			"props": "MenuRadioItem",
+			"propsType": "MenuRadioItemProps",
+			"own": ["description", "hint", "icon", "shortcut", "styles"],
+			"withheld": {
+				"children": "Glaze designs the row from data props (label, icon, description, UI SDK's shortcut hint); a free-form row uses `@celados/glaze/primitives/menu`"
+			}
+		},
+		"MenuSub": {
+			"props": "MenuSub",
+			"propsType": "MenuSubProps",
+			"own": [],
+			"withheld": {}
+		},
+		"MenuSubTrigger": {
+			"props": "MenuSubTrigger",
+			"propsType": "MenuSubTriggerProps",
+			"own": ["description", "hint", "icon", "label", "styles"],
+			"withheld": {
+				"children": "Glaze designs the row from data props (label, icon, description, UI SDK's shortcut hint); a free-form row uses `@celados/glaze/primitives/menu`"
+			}
+		},
+		"MenuGroup": {
+			"props": "MenuGroup",
+			"propsType": "MenuGroupProps",
+			"own": [],
+			"withheld": {}
+		},
+		"MenuGroupLabel": {
+			"props": "MenuGroupLabel",
+			"propsType": "MenuGroupLabelProps",
+			"own": [],
+			"withheld": {}
+		},
+		"MenuSeparator": {
+			"props": "MenuSeparator",
+			"propsType": "MenuSeparatorProps",
+			"own": [],
+			"withheld": {
+				"children": "a line has no content"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Menu.Root",
+			"to": "Menu",
+			"kind": "renamed"
+		},
+		{
+			"from": "Menu.Trigger",
+			"to": "MenuTrigger",
+			"kind": "renamed"
+		},
+		{
+			"from": "Menu.ContextTrigger",
+			"to": "MenuContextTrigger",
+			"kind": "renamed",
+			"note": "give the area tabindex={0} for Shift+F10"
+		},
+		{
+			"from": "Menu.Positioner + Menu.Content",
+			"to": "MenuContent",
+			"kind": "reshaped",
+			"note": "placement is flat props on the content"
+		},
+		{
+			"from": "Menu.Item",
+			"to": "MenuItem",
+			"kind": "renamed",
+			"note": "its text is `label`; a description and a glyph are data props"
+		},
+		{
+			"from": "Menu.ItemText | Menu.ItemIndicator (in Glaze rows)",
+			"to": null,
+			"kind": "dropped",
+			"note": "Glaze renders them inside the row"
+		},
+		{
+			"from": "Menu.CheckboxItem",
+			"to": "MenuCheckboxItem",
+			"kind": "renamed"
+		},
+		{
+			"from": "Menu.RadioItemGroup",
+			"to": "MenuRadioGroup",
+			"kind": "renamed"
+		},
+		{
+			"from": "Menu.RadioItem",
+			"to": "MenuRadioItem",
+			"kind": "renamed"
+		},
+		{
+			"from": "Menu.ItemGroup",
+			"to": "MenuGroup",
+			"kind": "renamed"
+		},
+		{
+			"from": "Menu.ItemGroupLabel",
+			"to": "MenuGroupLabel",
+			"kind": "renamed"
+		},
+		{
+			"from": "Menu.Separator",
+			"to": "MenuSeparator",
+			"kind": "renamed"
+		},
+		{
+			"from": "Menu.TriggerItem (nested Menu.Root)",
+			"to": "MenuSub > MenuSubTrigger + MenuSubContent",
+			"kind": "reshaped"
+		},
+		{
+			"from": "MenuRootProvider",
+			"to": "Menu with controller={createMenuController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "open",
+			"to": "open",
+			"kind": "same"
+		},
+		{
+			"from": "defaultOpen",
+			"to": "defaultOpen",
+			"kind": "same"
+		},
+		{
+			"from": "closeOnSelect",
+			"to": "MenuItem closeOnSelect",
+			"kind": "reshaped",
+			"note": "per row; plain rows close, checkbox and radio rows stay open"
+		},
+		{
+			"from": "onSelect(details: { value })",
+			"to": "Menu onAction(value, details)",
+			"kind": "reshaped",
+			"note": "or a row's onSelect(event)"
+		},
+		{
+			"from": "loopFocus",
+			"to": "loop",
+			"kind": "renamed"
+		},
+		{
+			"from": "typeahead",
+			"to": null,
+			"kind": "dropped",
+			"note": "always on; a row's `label` is what it matches"
+		},
+		{
+			"from": "positioning",
+			"to": "MenuContent side / align / sideOffset / alignOffset / collisionPadding / anchor",
+			"kind": "reshaped"
+		},
+		{
+			"from": "value (item)",
+			"to": "value",
+			"kind": "same"
+		},
+		{
+			"from": "valueText",
+			"to": "label",
+			"kind": "renamed"
+		},
+		{
+			"from": null,
+			"to": "Menu items (MenuData), onCheckedChange, onValueChange, modal ('pointer' default), delay, presentation, dismissible, pendingAnnouncement, controller",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "MenuItem destructive, shortcut, icon, description",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onSelect(details: { value })",
+			"to": "onAction(value, details)",
+			"rewrite": "onSelect={(d) => f(d.value)} → onAction={(value) => f(value)}"
+		},
+		{
+			"from": "onCheckedChange(checked)",
+			"to": "onCheckedChange(checked, details)"
+		},
+		{
+			"from": "onValueChange(details: { value })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(d) => f(d.value) → (value) => f(value)"
+		},
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"checked\"]",
+			"to": "[data-checked]"
+		},
+		{
+			"from": "[data-highlighted]",
+			"to": "[data-highlighted]"
+		},
+		{
+			"from": "[data-scope=\"menu\"][data-part=\"item\"]",
+			"to": "[data-slot=\"menu-item\"]"
+		},
+		{
+			"from": "[data-scope=\"menu\"][data-part=\"content\"]",
+			"to": "[data-slot=\"menu-content\"]"
+		},
+		{
+			"from": "[data-scope=\"menu\"][data-part=\"trigger-item\"]",
+			"to": "[data-slot=\"menu-trigger\"][role=\"menuitem\"]",
+			"note": "a submenu trigger carries the trigger's slot"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useMenu(props) + MenuRootProvider value",
+			"to": "createMenuController() passed as controller"
+		},
+		{
+			"from": "useMenuContext() / useMenuItemContext()",
+			"to": null,
+			"note": "read state through a part's class / style / render function of state"
+		}
+	]
+}

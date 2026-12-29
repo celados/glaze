@@ -1,0 +1,118 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/color-picker.tsx",
+	"uiSdk": {
+		"page": "color-picker",
+		"entry": "@ui-sdk/solid/color-picker"
+	},
+	"files": ["src/styles/color-picker.stylex.ts"],
+	"composes": ["popover", "menu"],
+	"parts": {
+		"ColorPicker": {
+			"element": "`<div>`: the panel's column on the card (`ColorPicker`), or an inline group around the trigger (`ColorPickerPopover`); sets `--color-picker-color` for everything inside",
+			"aria": "`role=\"group\"` named by `aria-label` or a Field's label"
+		},
+		"ColorPickerArea": {
+			"element": "`<div>` painting `--color-area-background`, rounded on its own (no clip); its thumb grows while it is pressed"
+		},
+		"ColorPickerAreaThumb": {
+			"element": "`<div>` rounded square in the live color over a checkerboard, positioned by UI SDK, centered by Glaze",
+			"aria": "`role=\"slider\"` named by both channels"
+		},
+		"ColorPickerSlider": {
+			"element": "`<div>`: the thumb's travel, 8px in from the visible rail, which is its `::before` painting `--color-slider-spectrum` for hue (falling back to `--color-slider-background`) and `--color-slider-background` over a checkerboard for alpha"
+		},
+		"ColorPickerSliderThumb": {
+			"element": "`<div>` rounded square in the live color on the rail's middle",
+			"aria": "`role=\"slider\"` named by the channel"
+		},
+		"ColorPickerInput": {
+			"element": "`<input>` in Glaze's ghost field, in capitals for hex",
+			"aria": "a text box named by `inputLabel` (default the format's name: \"Hex\", \"RGB\", \"HSL\", \"OKLCH\")"
+		},
+		"ColorPickerChannelInput": {
+			"element": "`<input type=\"number\">` for `channel=\"alpha\"`, without spin buttons, a `%` after it",
+			"aria": "a spin button named by `alphaLabel` (default \"Alpha\")"
+		},
+		"ColorPickerSwatch": {
+			"element": "`<div>`: the swatch trigger's tile, or the field trigger's tile and hex",
+			"aria": "`role=\"img\"` named by the color (UI SDK)"
+		},
+		"ColorPickerEyeDropper": {
+			"element": "`<button>` holding Glaze's pipette, hidden on `data-unsupported`",
+			"aria": "named by `eyeDropperLabel` (default \"Pick from screen\")"
+		},
+		"ColorPickerSwatches": {
+			"element": "`<div>` strip of 36px cells under one fluid hover",
+			"aria": "`role=\"listbox\"` named by `swatchesLabel` (default \"Presets\")"
+		},
+		"ColorPickerSwatchItem": {
+			"element": "`<div>` cell holding a tile in its own color; selected, a foreground band 2px in",
+			"aria": "`role=\"option\"` named by its color; `aria-selected`"
+		}
+	},
+	"observed": [
+		{
+			"part": "ColorPickerAreaCanvas",
+			"element": "`<canvas>` in the square, rendered for `space=\"oklch\"` and `\"srgb\"`",
+			"slot": "color-picker-area-canvas",
+			"attributes": {},
+			"aria": "decorative",
+			"note": "No state attributes in UI SDK's docs (0.1.0-beta.2)."
+		},
+		{
+			"part": "ColorPickerSliderThumb place",
+			"element": "the thumb's inline style",
+			"slot": null,
+			"attributes": {},
+			"variables": {
+				"--color-slider-thumb-position": "the thumb's place along the rail, a percentage (also written as `inset-inline-start`)"
+			},
+			"note": "Listed in UI SDK's styling section; the thumb is placed relative to the slider element, which Glaze insets."
+		}
+	],
+	"glaze": [
+		{
+			"part": "rails",
+			"element": "a `<div>` column around the hue and alpha rails",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "fields and rows",
+			"element": "`<div>`s: the format menu's trigger beside the eyedropper, the field beside the alpha percent (one row with the eyedropper first when there is no menu)",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "field",
+			"element": "a `<span>` ghost box around an input (hover and pressed fills, the focus ring through `:has(> :focus-visible)`)",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "format menu",
+			"element": "Glaze's Menu: a `MenuTrigger` rendering a `<button>` (the format and a chevron that turns over on `aria-expanded`) and radio rows",
+			"slot": null,
+			"attributes": {},
+			"aria": "the trigger named \"Format HEX\" (`formatLabel` and the format)"
+		},
+		{
+			"part": "popover trigger",
+			"element": "Glaze's `PopoverTrigger` rendering a `<button>`: the swatch (the color's tile, ringed on hover, on `aria-expanded` and while chosen) or FF's field (label, tile, hex)",
+			"slot": "popover-trigger",
+			"attributes": {
+				"data-selected": "on the swatch trigger, from `triggerSelected`: the custom color is the value (the accent ring)"
+			},
+			"aria": "the swatch trigger named by `triggerLabel`, else by its color"
+		},
+		{
+			"part": "colorSwatch() button",
+			"element": "the app's `<button>` painted by `colorSwatch(color)` (`--color-picker-color` inline)",
+			"slot": null,
+			"attributes": {},
+			"aria": "`aria-pressed=\"true\"` rings the chosen preset"
+		}
+	],
+	"selectors": "`:focus-visible` on the thumbs, presets, triggers and inputs (through `:has(> :focus-visible)` on a field); `:hover` and `:active` on the square and the rails (their thumbs read them through a marker), the presets and the triggers; `::before` on the rails and presets; `[aria-expanded=\"true\"]` on the triggers; `[aria-pressed=\"true\"]` on a `colorSwatch()` button; `::-webkit-inner-spin-button`; `@media (forced-colors: active)`."
+}

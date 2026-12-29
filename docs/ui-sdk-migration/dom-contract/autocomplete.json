@@ -1,0 +1,92 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/autocomplete.tsx",
+	"uiSdk": {
+		"page": "autocomplete",
+		"entry": "@ui-sdk/solid/autocomplete"
+	},
+	"composes": ["scroll-area", "select", "combobox"],
+	"parts": {
+		"AutocompleteInput": {
+			"element": "`<input>`",
+			"aria": "`role=\"combobox\"`, `aria-expanded`, `aria-activedescendant`; named by `aria-label` or a Field label"
+		},
+		"AutocompleteClear": {
+			"element": "`<button>`",
+			"aria": "named by `clearLabel` (default \"Clear\")"
+		},
+		"AutocompleteTrigger": {
+			"element": "`<button>`",
+			"aria": "named by `triggerLabel`; rendered only with it"
+		},
+		"AutocompleteContent": {
+			"element": "`<div>` in the top layer"
+		},
+		"AutocompleteItem": {
+			"element": "`<div>`",
+			"aria": "`role=\"option\"`"
+		},
+		"AutocompleteEmpty": {
+			"element": "`<div>`"
+		}
+	},
+	"observed": [
+		{
+			"part": "AutocompleteList",
+			"element": "`<div>`",
+			"slot": null,
+			"attributes": {},
+			"aria": "`role=\"listbox\"`",
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		}
+	],
+	"glaze": [
+		{
+			"part": "field box",
+			"element": "a `<span data-slot=\"control-frame\">` (primitives/control-frame) around the input and its buttons",
+			"slot": "control-frame",
+			"attributes": {},
+			"note": "The list lines up with it and matches its width (`anchor`)."
+		},
+		{
+			"part": "frame control",
+			"element": "the input, the field box's direct child",
+			"slot": null,
+			"attributes": {
+				"data-frame-control": "On the input: the control the control frame (stylex/control-frame) draws the state of (focus ring, invalid, disabled, no hover fill while expanded)."
+			},
+			"aria": "the input's own"
+		},
+		{
+			"part": "match mark",
+			"element": "a `<mark>` per matched segment of a row's text (UI SDK's `segments` state, drawn by Glaze)",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts in the popup's scroll content, around the listbox, absolutely positioned on the lit item's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {
+				"data-fluid-hover-active": "On the row the fill lights (the pointer's, else the highlighted row)."
+			},
+			"note": "FF's one gliding hover fill (craft.md#autocomplete: it follows the pointer and the highlighted row, `data-highlighted`). Items are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		},
+		{
+			"part": "key hints",
+			"element": "an `<span aria-hidden=\"true\">` with an ↓ glyph after the input (shown while the list is open and nothing is highlighted) and one with a ↵ glyph at each row's end (shown on the highlighted row)",
+			"slot": null,
+			"attributes": {},
+			"note": "FF's key hints; decoration, hidden from assistive technology."
+		},
+		{
+			"part": "loading glyph",
+			"element": "a `<span data-spinner aria-hidden=\"true\">` (Spinner): in the leading glyph's slot, crossfading with the glyph after a beat, or trailing the input when there is no glyph, mounted after 150ms",
+			"slot": null,
+			"attributes": {
+				"data-spinner": "On the loading glyph (Spinner's root), while the root's `status` is `\"loading\"`; the input then carries `aria-busy=\"true\"`."
+			}
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible`, `:has(> [data-frame-control]…)` (the control frame), the Select's row selectors (`[data-highlighted]`, `[data-selected]`, `[data-modality=\"keyboard\"]` on the popup, `[data-presentation]`), `@media (forced-colors: active)`."
+}

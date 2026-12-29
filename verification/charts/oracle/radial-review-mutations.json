@@ -1,0 +1,422 @@
+{
+  "reviewedBase": "75bf0c06f28f635255234c0f52123f1c6b2004de",
+  "execution": "Each replacement was applied once and reverted after the listed command. Failures are from the named assertions, type checks or oracle comparisons.",
+  "count": 18,
+  "mutations": [
+    {
+      "feature": "hover-node-identity",
+      "file": "src/charts/radial/radial-shell.tsx",
+      "before": "renderRadialLayers(scene(), props.layers, props.id, initialAngle),",
+      "after": "renderRadialLayers(scene(), props.layers, props.id, hover() === null ? initialAngle : scene().binAngle(hover()!)),",
+      "command": [
+        "bun",
+        "run",
+        "test:ssr:hydration",
+        "components/radial-chart.spec.ts",
+        "--workers=1",
+        "-g",
+        "preserves the selected SVG"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "Expected: true",
+        "Received: false"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "overlay-owner",
+      "file": "src/charts/radial/radial-shell.tsx",
+      "before": "<Show when={props.overlay} keyed>\n\t\t\t\t\t{(render) => render(state)}\n\t\t\t\t</Show>",
+      "after": "{props.overlay?.({ ...state, hoveredIndex: (() => { const current = hover(); return () => current })() })}",
+      "command": [
+        "bun",
+        "run",
+        "test:ssr:hydration",
+        "components/radial-chart.spec.ts",
+        "--workers=1",
+        "-g",
+        "preserves the selected SVG"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "Error: expect(locator).toHaveAttribute(expected) failed",
+        "Expected: \"1\"",
+        "Received: \"0\"",
+        "- unexpected value \"0\"",
+        "64 | \tawait expect(overlay).toHaveText('0')",
+        "> 65 | \tawait expect(overlay).toHaveAttribute('data-overlay-initial', '1')"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "styled-component-state-export",
+      "file": "src/components/radial-chart.tsx",
+      "before": "\tRadialChartProps,\n",
+      "after": "\tRadialChartProps,\n\tRadialChartState,\n",
+      "command": [
+        "bunx",
+        "vp",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL   2.0s  tsconfig.json",
+        "tests/ssr/layers/radial-chart.test.tsx(18,2): error TS2578: Unused '@ts-expect-error' directive."
+      ],
+      "restored": true
+    },
+    {
+      "feature": "layer-rebind",
+      "file": "src/charts/radial/radial-shell.tsx",
+      "before": "controller?.update(next.frame, next.artwork !== previous.artwork)",
+      "after": "controller?.update(next.frame, false)",
+      "command": [
+        "bun",
+        "run",
+        "test:ssr:hydration",
+        "components/radial-chart.spec.ts",
+        "--workers=1",
+        "-g",
+        "rebinds rebuilt artwork"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "Error: expect(locator).toHaveAttribute(expected) failed",
+        "Expected: \"1\"",
+        "Received: \"0\"",
+        "- unexpected value \"0\"",
+        "> 112 | \t\tawait expect(cursor).toHaveAttribute('opacity', '1')",
+        "113 | \t\tawait expect(cursor).toHaveAttribute('cx', cursorBefore!)",
+        "114 | \t\tawait expect(scrubber).toHaveAttribute('transform', 'rotate(45)')",
+        "115 | \t\tawait expect(mark(1, 0)).toHaveAttribute('opacity', '0.35')"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "hover-bounds",
+      "file": "src/charts/radial/radial-shell.tsx",
+      "before": "index >= 0 &&\n\t\t\tindex < props.data.length",
+      "after": "index >= 0",
+      "command": [
+        "bun",
+        "run",
+        "test:ssr:hydration",
+        "components/radial-chart.spec.ts",
+        "--workers=1",
+        "-g",
+        "clears derived bin selection"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "Error: expect(locator).not.toHaveAttribute() failed",
+        "Expected: not have attribute",
+        "Received: have attribute",
+        "- unexpected value \"attribute present\"",
+        "142 | \tawait expect(cursor).toHaveAttribute('opacity', '1')",
+        "> 144 | \tawait expect(host).not.toHaveAttribute('data-radial-hover')",
+        "145 | \tawait expect(cursor).toHaveAttribute('opacity', '0')"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "styled-component-props",
+      "file": "src/charts/radial/radial-props.ts",
+      "before": "readonly onHoverChange?: (index: number | null) => void",
+      "after": "readonly onHoverChange?: (index: number | null) => void\n\t\treadonly overlay?: (state: import('./radial-shell').RadialChartState) => JSX.Element",
+      "command": [
+        "bunx",
+        "vp",
+        "run",
+        "typecheck"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL   2.0s  tsconfig.json",
+        "tests/ssr/layers/radial-chart.test.tsx(13,55): error TS2554: Expected 2 arguments, but got 1."
+      ],
+      "restored": true
+    },
+    {
+      "feature": "mount-single-update",
+      "file": "src/motion/chart/radial-host.ts",
+      "before": "\n\tupdate(initial, true)\n",
+      "after": "\n\tupdate(initial, true)\n\tupdate(initial, true)\n",
+      "command": [
+        "bun",
+        "run",
+        "test:ssr:hydration",
+        "components/radial-chart.spec.ts",
+        "--workers=1",
+        "-g",
+        "preserves the selected SVG"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "Expected: 1",
+        "Received: 2"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "series-bounds",
+      "file": "src/charts/radial/radial-shell.tsx",
+      "before": "return index !== null && index < props.series.length ? index : null",
+      "after": "return index",
+      "command": [
+        "bun",
+        "run",
+        "test:ssr:hydration",
+        "components/radial-chart.spec.ts",
+        "--workers=1",
+        "-g",
+        "clears derived bin selection"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "Error: expect(locator).toHaveAttribute(expected) failed",
+        "Expected: \"1\"",
+        "Received: \"0.35\"",
+        "- unexpected value \"0.35\"",
+        "159 | \tawait expect(mark).toHaveAttribute('opacity', '0.35')",
+        "> 161 | \tawait expect(mark).toHaveAttribute('opacity', '1')",
+        "162 | \tawait expect(legend).not.toHaveAttribute('data-hovered-any')"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "legend-presence",
+      "file": "src/charts/radial/radial-shell.tsx",
+      "before": "if (props.legend === undefined) return null\n\t\tconst index = localSeries()",
+      "after": "const index = localSeries()",
+      "command": [
+        "bun",
+        "run",
+        "test:ssr:hydration",
+        "components/radial-chart.spec.ts",
+        "--workers=1",
+        "-g",
+        "clears derived bin selection"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "Error: expect(locator).toHaveAttribute(expected) failed",
+        "Expected: \"1\"",
+        "Received: \"0.35\"",
+        "- unexpected value \"0.35\"",
+        "> 173 | \tawait expect(mark).toHaveAttribute('opacity', '1')"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "controlled-motion-oracle",
+      "file": "src/charts/radial/radial-shell.tsx",
+      "before": "hover: hover(),",
+      "after": "hover: untrack(hover),",
+      "command": [
+        "bun",
+        "run",
+        "chart:oracle",
+        "radial-controlled"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL radial-controlled light (.scratch/chart-oracle/radial-controlled/light)",
+        "- shot controlled-updated: 0.06% pixels",
+        "- trace controlled-change: scrubber rms 162.2 max 198.7 op 0.00 vis 0; cursor[0] rms 122.6 max 150.8 op 0.00 vis 0; cursor[1] rms 120.7 max 148.2 op 0.00 vis 0",
+        "FAIL radial-controlled dark (.scratch/chart-oracle/radial-controlled/dark)",
+        "- shot controlled-updated: 0.05% pixels",
+        "- trace controlled-change: scrubber rms 162.2 max 198.7 op 0.00 vis 0; cursor[0] rms 122.6 max 150.8 op 0.00 vis 0; cursor[1] rms 120.7 max 148.2 op 0.00 vis 0"
+      ],
+      "oracle": {
+        "light": {
+          "errors": {
+            "ref": [],
+            "glaze": []
+          },
+          "unsettled": {
+            "ref": [],
+            "glaze": []
+          },
+          "updatedPixels": 1432,
+          "motion": "scrubber rms 162.2 max 198.7 op 0.00 vis 0; cursor[0] rms 122.6 max 150.8 op 0.00 vis 0; cursor[1] rms 120.7 max 148.2 op 0.00 vis 0"
+        },
+        "dark": {
+          "errors": {
+            "ref": [],
+            "glaze": []
+          },
+          "unsettled": {
+            "ref": [],
+            "glaze": []
+          },
+          "updatedPixels": 1326,
+          "motion": "scrubber rms 162.2 max 198.7 op 0.00 vis 0; cursor[0] rms 122.6 max 150.8 op 0.00 vis 0; cursor[1] rms 120.7 max 148.2 op 0.00 vis 0"
+        }
+      },
+      "restored": true
+    },
+    {
+      "feature": "id-rebuild",
+      "file": "src/charts/radial/radial-shell.tsx",
+      "before": "renderRadialLayers(scene(), props.layers, props.id, initialAngle)",
+      "after": "renderRadialLayers(scene(), props.layers, untrack(() => props.id), initialAngle)",
+      "command": [
+        "bun",
+        "run",
+        "test:ssr:hydration",
+        "components/radial-chart.spec.ts",
+        "--workers=1",
+        "-g",
+        "rebinds rebuilt artwork"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "Expected: false",
+        "Received: true"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "chart-hydration-dom-lint",
+      "file": "scripts/dom-contract.mjs",
+      "before": " ||\n\t/^tests\\/ssr\\/hydration\\/components\\/[\\w-]+-chart\\.spec\\.ts$/.test(file)",
+      "after": "",
+      "command": [
+        "node",
+        "--test",
+        "--test-name-pattern=chart hydration specs",
+        "scripts/migration-lints.test.mjs"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:",
+        "2 !== 1",
+        "actual: 2,"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "target-cancel",
+      "file": "src/motion/chart/radial-host.ts",
+      "before": "const targetDue = pendingTarget !== undefined && pendingTarget.time !== time\n\t\tcancelTarget()",
+      "after": "const targetDue = pendingTarget !== undefined && pendingTarget.time !== time",
+      "command": [
+        "bunx",
+        "vitest",
+        "run",
+        "--config",
+        "tooling/ssr/solid.config.ts",
+        "tests/ssr/layers/radial-host.test.tsx"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL  tests/ssr/layers/radial-host.test.tsx > radial keeps one pending spring target and cancels it for jumps, preference changes and disposal",
+        "AssertionError: expected 2 to be 1 // Object.is equality"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "jump-cancels-target",
+      "file": "src/motion/chart/radial-host.ts",
+      "before": "cancelTarget()\n\t\tif (preference.matches || !frame.animate) {\n\t\t\tangle.jump(springTarget())\n\t\t\treturn\n\t\t}",
+      "after": "if (preference.matches || !frame.animate) {\n\t\t\tangle.jump(springTarget())\n\t\t\treturn\n\t\t}\n\t\tcancelTarget()",
+      "command": [
+        "bunx",
+        "vitest",
+        "run",
+        "--config",
+        "tooling/ssr/solid.config.ts",
+        "tests/ssr/layers/radial-host.test.tsx"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL  tests/ssr/layers/radial-host.test.tsx > radial keeps one pending spring target and cancels it for jumps, preference changes and disposal",
+        "AssertionError: expected 1 to be +0 // Object.is equality"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "preference-cancels-target",
+      "file": "src/motion/chart/radial-host.ts",
+      "before": "if (preference.matches) for (const animation of entrance) animation.cancel()\n\t\tsyncTarget()",
+      "after": "if (preference.matches) {\n\t\t\tfor (const animation of entrance) animation.cancel()\n\t\t\tangle.jump(springTarget())\n\t\t\treturn\n\t\t}\n\t\tsyncTarget()",
+      "command": [
+        "bunx",
+        "vitest",
+        "run",
+        "--config",
+        "tooling/ssr/solid.config.ts",
+        "tests/ssr/layers/radial-host.test.tsx"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL  tests/ssr/layers/radial-host.test.tsx > radial keeps one pending spring target and cancels it for jumps, preference changes and disposal",
+        "AssertionError: expected 1 to be +0 // Object.is equality"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "continuous-hover-target",
+      "file": "src/motion/chart/radial-host.ts",
+      "before": "if (targetDue) {\n\t\t\tangle.set(springTarget())\n\t\t\treturn\n\t\t}",
+      "after": "",
+      "command": [
+        "bunx",
+        "vitest",
+        "run",
+        "--config",
+        "tooling/ssr/solid.config.ts",
+        "tests/ssr/layers/radial-host.test.tsx"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL  tests/ssr/layers/radial-host.test.tsx > radial keeps one pending spring target and cancels it for jumps, preference changes and disposal",
+        "AssertionError: expected 1 to be +0 // Object.is equality"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "target-uses-latest-angle",
+      "file": "src/motion/chart/radial-host.ts",
+      "before": "const id = window.requestAnimationFrame(() => {\n\t\t\tpendingTarget = undefined\n\t\t\tangle.set(springTarget())",
+      "after": "const target = springTarget()\n\t\tconst id = window.requestAnimationFrame(() => {\n\t\t\tpendingTarget = undefined\n\t\t\tangle.set(target)",
+      "command": [
+        "bunx",
+        "vitest",
+        "run",
+        "--config",
+        "tooling/ssr/solid.config.ts",
+        "tests/ssr/layers/radial-host.test.tsx"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL  tests/ssr/layers/radial-host.test.tsx > radial keeps one pending spring target and cancels it for jumps, preference changes and disposal",
+        "AssertionError: expected \"vi.fn()\" to be called once with arguments: [ 3.9269908169872414 ]",
+        "Received:"
+      ],
+      "restored": true
+    },
+    {
+      "feature": "dispose-cancels-target",
+      "file": "src/motion/chart/radial-host.ts",
+      "before": "window.cancelAnimationFrame(first)\n\t\t\tcancelTarget()",
+      "after": "window.cancelAnimationFrame(first)",
+      "command": [
+        "bunx",
+        "vitest",
+        "run",
+        "--config",
+        "tooling/ssr/solid.config.ts",
+        "tests/ssr/layers/radial-host.test.tsx"
+      ],
+      "exitCode": 1,
+      "diagnostics": [
+        "FAIL  tests/ssr/layers/radial-host.test.tsx > radial keeps one pending spring target and cancels it for jumps, preference changes and disposal",
+        "AssertionError: expected 1 to be +0 // Object.is equality"
+      ],
+      "restored": true
+    }
+  ]
+}

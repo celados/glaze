@@ -1,0 +1,25 @@
+{
+	"$schema": "../node_modules/wrangler/config-schema.json",
+	// The Glaze site at ui.celados.com (docs/site.md): Solid's request handler,
+	// with the client build as static assets that answer before it. The Worker
+	// keeps the Explorer's name: the deploy token (secret CLOUDFLARE_API_TOKEN,
+	// docs/publishing.md#credentials-and-account) may edit only this script, and
+	// the custom domain stays attached to it.
+	"name": "glaze-explorer",
+	"account_id": "929e895c7aaff5f545db857d25dffda2",
+	"main": "./src/worker.ts",
+	"compatibility_date": "2026-09-20",
+	"compatibility_flags": ["nodejs_compat"],
+	"routes": [{ "pattern": "ui.celados.com", "custom_domain": true }],
+	"workers_dev": false,
+	"preview_urls": false,
+	"observability": { "enabled": true },
+	// Exposed as `this.env.CF_VERSION_METADATA.id` in `Pages`: compared against
+	// the gateway's `x-glaze-expect-version` header so a lagging isolate never
+	// caches into a newer version's slot during propagation.
+	"version_metadata": { "binding": "CF_VERSION_METADATA" },
+	// Workers Caching on the `Pages` entrypoint only (src/worker.ts,
+	// docs/site.md#edge-cache): the gateway Worker (gateway/wrangler.jsonc) calls
+	// it over a service binding with the version-prefixed cache key.
+	"exports": { "Pages": { "type": "worker", "cache": { "enabled": true } } },
+}

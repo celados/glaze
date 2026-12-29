@@ -1,0 +1,128 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/carousel",
+		"docs": "components/carousel.md",
+		"seam": "src/primitives/carousel.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/carousel.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createCarouselController",
+		"type": "CarouselController"
+	},
+	"exports": {
+		"Carousel": {
+			"props": "Carousel",
+			"propsType": "CarouselProps",
+			"own": ["slidesPerView", "size", "styles"],
+			"withheld": {}
+		},
+		"CarouselViewport": {
+			"props": "CarouselViewport",
+			"propsType": "CarouselViewportProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"CarouselContent": {
+			"props": "CarouselContent",
+			"propsType": "CarouselContentProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"CarouselItem": {
+			"props": "CarouselItem",
+			"propsType": "CarouselItemProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"CarouselPrevious": {
+			"props": "CarouselPrevious",
+			"propsType": "CarouselPreviousProps",
+			"own": ["label", "styles"],
+			"withheld": {
+				"children": "Glaze draws the chevron; free-form content uses `@celados/glaze/primitives/carousel`"
+			}
+		},
+		"CarouselNext": {
+			"props": "CarouselNext",
+			"propsType": "CarouselNextProps",
+			"own": ["label", "styles"],
+			"withheld": {
+				"children": "Glaze draws the chevron; free-form content uses `@celados/glaze/primitives/carousel`"
+			}
+		},
+		"CarouselIndicatorGroup": {
+			"props": "CarouselIndicatorGroup",
+			"propsType": "CarouselIndicatorGroupProps",
+			"own": ["count", "label", "styles"],
+			"withheld": {
+				"children": "Glaze writes `count` dots; free-form indicators use `@celados/glaze/primitives/carousel`"
+			}
+		},
+		"CarouselPlayToggle": {
+			"props": "CarouselPlayToggle",
+			"propsType": "CarouselPlayToggleProps",
+			"own": ["playLabel", "pauseLabel", "styles"],
+			"withheld": {
+				"children": "Glaze draws the play or pause glyph and names the button from the rotation"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Carousel.ItemGroup",
+			"to": "CarouselViewport > CarouselContent",
+			"kind": "reshaped"
+		},
+		{
+			"from": "Carousel.PrevTrigger | NextTrigger",
+			"to": "CarouselPrevious | CarouselNext",
+			"kind": "renamed"
+		},
+		{
+			"from": "Carousel.IndicatorGroup > Carousel.Indicator",
+			"to": "CarouselIndicatorGroup count={slides}",
+			"kind": "reshaped"
+		},
+		{
+			"from": "Carousel.AutoplayTrigger",
+			"to": "CarouselPlayToggle",
+			"kind": "renamed"
+		},
+		{
+			"from": "Carousel.RootProvider value={useCarousel()}",
+			"to": "Carousel controller={createCarouselController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "slidesPerPage",
+			"to": "slidesPerPage (the step) + slidesPerView (Glaze: the slide width)",
+			"kind": "manual",
+			"note": "UI SDK's slidesPerPage is how far a step moves; how wide a slide is, is Glaze's slidesPerView"
+		},
+		{
+			"from": "autoplay",
+			"to": "defaultPlaying + interval",
+			"kind": "reshaped"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onPageChange(details)",
+			"to": "onPageChange(page, details)",
+			"rewrite": "(details) => f(details.page) → (page) => f(page)"
+		}
+	],
+	"attributes": [],
+	"hooks": [
+		{
+			"from": "useCarousel()",
+			"to": "createCarouselController()",
+			"kind": "reshaped"
+		}
+	]
+}

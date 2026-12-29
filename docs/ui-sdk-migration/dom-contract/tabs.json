@@ -1,0 +1,76 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/tabs.tsx",
+	"uiSdk": {
+		"page": "tabs",
+		"entry": "@ui-sdk/solid/tabs"
+	},
+	"parts": {
+		"Tabs": {
+			"element": "`<div>` (subtle and horizontal: `display: contents`)",
+			"aria": "none"
+		},
+		"TabsList": {
+			"element": "`<div>`",
+			"aria": "`role=\"tablist\"`, `aria-orientation=\"vertical\"` when vertical, named by the app's `aria-label`"
+		},
+		"TabsTab": {
+			"element": "`<button type=\"button\">` (or the `render` element, a link for route tabs)",
+			"aria": "`role=\"tab\"`, `aria-selected`, `aria-controls` (while its panel is mounted), roving `tabindex`"
+		},
+		"TabsTabIcon": {
+			"element": "`<span>` around the icon",
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		"TabsIndicator": {
+			"element": "`<span>`, the last child of the list (rendered by Glaze's `TabsList`)",
+			"aria": "`role=\"presentation\"`"
+		},
+		"TabsPanel": {
+			"element": "`<div>`",
+			"aria": "`role=\"tabpanel\"`, `aria-labelledby` (its tab), `hidden` while kept mounted and not selected"
+		}
+	},
+	"observed": [
+		{
+			"part": "TabsIndicator geometry",
+			"element": "the indicator",
+			"slot": "tabs-indicator",
+			"attributes": {},
+			"note": "UI SDK writes the documented `--active-tab-*` variables inline on the indicator. On the first selection after mount (0.1.0-beta.1), it writes them one task before `data-activation-direction` leaves `none`, so the docs' `[data-activation-direction=\"none\"] { transition: none }` skips the first move; Glaze does not key on `none` (docs/ui-sdk-migration/upstream/tabs-indicator-first-move.issue.md)."
+		}
+	],
+	"glaze": [
+		{
+			"part": "label",
+			"element": "`<span>` (inline grid) in each tab: an `aria-hidden` semibold copy and the visible text, stacked",
+			"slot": null,
+			"attributes": {},
+			"aria": "the visible text names the tab",
+			"note": "The copy reserves the bold width; styled through `[data-slot=\"tabs-tab\"][data-selected]` / `:hover` / `:focus-visible` ancestors."
+		},
+		{
+			"part": "collapsing label (activeLabel)",
+			"element": "`<span>` grid around the label of an icon tab",
+			"slot": null,
+			"attributes": {},
+			"aria": "the collapsed text stays in the accessibility tree and names the tab",
+			"note": "Opens on `[data-slot=\"tabs-tab\"][data-selected]` (a `0fr` → `1fr` grid track)."
+		},
+		{
+			"part": "hover pill",
+			"element": "each tab's `::before`",
+			"slot": null,
+			"attributes": {},
+			"note": "Shown on `:hover` of a tab that is not `[data-selected]`."
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the tablist, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding list highlight (decisions, \"Deferred requirements\"): it springs between rows on `fast` and lights the tab under the pointer or with DOM focus, never the selected tab. While it fades out after the pointer leaves, a second one can exist for a moment. Rows are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible` (the ring is an outline), `:has(> [data-slot=\"tabs-tab\"]:not([data-selected]):hover)` on the list (the indicator dims while another tab previews), `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`, an ancestor `[dir=\"rtl\"]` (not `:dir()`), and `[data-orientation=\"vertical\"]`."
+}

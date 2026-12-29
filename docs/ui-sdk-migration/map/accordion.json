@@ -1,0 +1,306 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/accordion",
+		"docs": "components/accordion.md",
+		"seam": "src/primitives/accordion.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (roles, open state, the hidden closed panels, ids) is asserted on the real server render in tests/ssr/hydration/components/accordion.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createAccordionController",
+		"type": "AccordionController",
+		"instantiations": [["'faq' | 'billing'"], ["`week-${number}`"]]
+	},
+	"exports": {
+		"Accordion": {
+			"props": "Accordion",
+			"propsType": "AccordionProps",
+			"own": ["highlight", "size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["string", "unknown"],
+					["'a' | 'b' | 'c'", "unknown"],
+					["`week-${number}`", "{ id: number }"]
+				],
+				"calls": [
+					{
+						"name": "no inference source (no value, defaultValue or controller): A takes its default",
+						"props": "{ onValueChange: (value) => exactly<string[]>()(value) }"
+					},
+					{
+						"name": "value infers A and types onValueChange",
+						"props": "{ value: ['a'] as ('a' | 'b')[], onValueChange: (next) => exactly<('a' | 'b')[]>()(next) }"
+					},
+					{
+						"name": "a typed controller infers A",
+						"props": "{ controller: undefined as unknown as import('@ui-sdk/solid/accordion').AccordionController<'x' | 'y'>, onValueChange: (next) => exactly<('x' | 'y')[]>()(next) }"
+					}
+				]
+			}
+		},
+		"AccordionItem": {
+			"props": "AccordionItem",
+			"propsType": "AccordionItemProps",
+			"own": [],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["string"], ["'a' | 'b'"], ["`week-${number}`"]],
+				"calls": [
+					{
+						"name": "no inference source: the value type takes its default",
+						"props": "{ disabled: true }"
+					},
+					{
+						"name": "a literal value is accepted without a type argument",
+						"props": "{ value: 'shipping' }"
+					}
+				]
+			}
+		},
+		"AccordionHeader": {
+			"props": "AccordionHeader",
+			"propsType": "AccordionHeaderProps",
+			"own": [],
+			"withheld": {}
+		},
+		"AccordionTrigger": {
+			"props": "AccordionTrigger",
+			"propsType": "AccordionTriggerProps",
+			"own": ["label", "icon"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"AccordionPanel": {
+			"props": "AccordionPanel",
+			"propsType": "AccordionPanelProps",
+			"own": [],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Accordion (Ark Root: the plain accordion, each item with its own hover fill and tint)",
+			"to": "Accordion (UI SDK Accordion)",
+			"kind": "reshaped",
+			"note": "generic over the value type A (inferred from value, defaultValue, onValueChange or controller); `highlight` moved from the items to the root"
+		},
+		{
+			"from": "AccordionGroup (the FF group: one hover highlight travelling between rows, one focus ring springing between rows)",
+			"to": "Accordion (UI SDK Accordion)",
+			"kind": "reshaped",
+			"rewrite": "<AccordionGroup …> → <Accordion …>",
+			"note": "the group's travelling design is deferred to the shared list-highlight module (decisions.md, Deferred requirements; hand-over in components/accordion.md, Gaps): the hover fill travelling between rows, the open tints dimming to 0.7 while a closed row is hovered, and the focus ring springing between rows. Until it exists each row fades its own hover fill in place and keyboard focus rings each row with a static outline. Behaviour change: Arrow keys, Home and End no longer move focus between triggers (UI SDK follows the current APG, which removed them): Tab moves between them"
+		},
+		{
+			"from": "AccordionRootProvider / AccordionGroupRootProvider",
+			"to": "Accordion with controller={createAccordionController()}",
+			"kind": "reshaped",
+			"note": "mirror the open items with value / onValueChange; the controller writes (open, close, toggle, setValue, openAll, closeAll, focus) and reads getValue() / isOpen() (not reactive)"
+		},
+		{
+			"from": "AccordionItem",
+			"to": "AccordionItem",
+			"kind": "same",
+			"note": "generic over the value type; `index` and `highlight` are gone (see props)"
+		},
+		{
+			"from": null,
+			"to": "AccordionHeader",
+			"kind": "new",
+			"note": "UI SDK's heading around the trigger (an h3; choose the level with render). The old trigger rendered no heading"
+		},
+		{
+			"from": "AccordionTrigger (children: the label)",
+			"to": "AccordionHeader + AccordionTrigger (label)",
+			"kind": "reshaped",
+			"rewrite": "<AccordionTrigger icon={i}>{text}</AccordionTrigger> → <AccordionHeader><AccordionTrigger label={text} icon={i} /></AccordionHeader>",
+			"note": "the row's structure is Glaze's: the text comes through label (a string); free-form content uses @ui-sdk/solid/accordion directly"
+		},
+		{
+			"from": "AccordionContent",
+			"to": "AccordionPanel",
+			"kind": "renamed",
+			"note": "children, a value or a function of the panel's state. Behaviour change: a closed panel is unmounted by default, so it is not in the server HTML and browser find-in-page cannot match its text (the old panel was rendered hidden). An app that needs closed content present uses hiddenUntilFound (rendered hidden=\"until-found\": findable, and a match or a link into it opens the item) or keepMounted (rendered hidden, kept for state such as a draft)"
+		},
+		{
+			"from": "the Glaze motion layers ([data-fluid-layer]: the group highlight, the open-row tints, the ring; the panel's JavaScript spring)",
+			"to": "each trigger's ::after hover fill and ::before row tint, each item's ::before tint, the trigger's :focus-visible outline, and a CSS height transition on --accordion-panel-height",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "value",
+			"to": "value",
+			"kind": "same",
+			"note": "A[] (always an array)"
+		},
+		{
+			"from": "defaultValue",
+			"to": "defaultValue",
+			"kind": "same"
+		},
+		{
+			"from": "multiple",
+			"to": "multiple",
+			"kind": "same"
+		},
+		{
+			"from": "collapsible",
+			"to": "collapsible",
+			"kind": "same",
+			"note": "default true in both; with false the open trigger reports aria-disabled"
+		},
+		{
+			"from": "disabled",
+			"to": "disabled",
+			"kind": "same",
+			"note": "on the root, an item or a trigger. Behaviour change: a disabled trigger is a focusable button with aria-disabled=\"true\" (UI SDK's model), where it was a disabled button out of the tab order: each disabled item adds one Tab stop, and a screen reader announces it dimmed instead of skipping it"
+		},
+		{
+			"from": "orientation | loopFocus",
+			"to": null,
+			"kind": "dropped",
+			"note": "behaviour change: Arrow keys, Home and End no longer move focus between triggers (UI SDK follows the current APG, which removed that navigation); Tab and Shift+Tab move between them"
+		},
+		{
+			"from": "onFocusChange",
+			"to": null,
+			"kind": "dropped",
+			"note": "listen to onFocus on the triggers (native handlers reach each trigger)"
+		},
+		{
+			"from": "ids | id (machine id) | lazyMount | unmountOnExit | dir | getRootNode",
+			"to": null,
+			"kind": "dropped",
+			"note": "ids are generated (an author id on a part wins); closed panels unmount by default (keepMounted keeps them); direction comes from the DOM"
+		},
+		{
+			"from": "highlight (AccordionGroup, or each standalone AccordionItem)",
+			"to": "highlight (Accordion)",
+			"kind": "reshaped",
+			"note": "'item' (default) | 'trigger', on the root"
+		},
+		{
+			"from": "AccordionItem index",
+			"to": null,
+			"kind": "dropped",
+			"note": "it keyed the group's travelling hover; UI SDK knows each item's index (state.index)"
+		},
+		{
+			"from": "size | styles",
+			"to": "size | styles",
+			"kind": "same",
+			"note": "on the root"
+		},
+		{
+			"from": "AccordionItem styles | AccordionTrigger styles | AccordionContent styles",
+			"to": "class | style",
+			"kind": "reshaped",
+			"note": "the parts take class and style (a value or a function of the part's state); styles is on the root only"
+		},
+		{
+			"from": "AccordionTrigger icon",
+			"to": "AccordionTrigger icon",
+			"kind": "same"
+		},
+		{
+			"from": "AccordionTrigger children",
+			"to": "AccordionTrigger label",
+			"kind": "reshaped",
+			"note": "a string"
+		},
+		{
+			"from": "class",
+			"to": "class",
+			"kind": "reshaped",
+			"note": "on each part; may be a function of the part's state"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "keepMounted | hiddenUntilFound",
+			"kind": "new",
+			"note": "on the root or a panel"
+		},
+		{
+			"from": null,
+			"to": "AccordionItem onOpenChange | onOpenChangeComplete",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "render",
+			"kind": "new",
+			"note": "on every part"
+		},
+		{
+			"from": null,
+			"to": "debug",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value })",
+			"to": "onValueChange(value: A[], details: { reason, event, cancel(), canceled })",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		},
+		{
+			"from": "onFocusChange(details: { value })",
+			"to": null,
+			"kind": "dropped"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"accordion\"][data-part=\"root\" | \"item\" | \"item-trigger\" | \"item-content\"]",
+			"to": "[data-slot=\"accordion\" | \"accordion-item\" | \"accordion-trigger\" | \"accordion-panel\"]",
+			"kind": "renamed"
+		},
+		{
+			"from": "[data-state=\"open\" | \"closed\"] on the item, trigger and content",
+			"to": "[data-open] / [data-closed] on the item, header, trigger and panel",
+			"kind": "reshaped",
+			"note": "data-closed is present while a panel animates out"
+		},
+		{
+			"from": "[data-disabled]",
+			"to": "[data-disabled]",
+			"kind": "same"
+		},
+		{
+			"from": "[data-fluid-accordion-group], [data-fluid-accordion-item], [data-fluid-hover-index], [data-fluid-highlight], [data-fluid-accordion-row], [data-fluid-accordion-chevron], [data-fluid-accordion-content], [data-fluid-accordion-inner]",
+			"to": null,
+			"kind": "dropped",
+			"note": "the parts are found by data-slot; the look reads UI SDK's state attributes"
+		},
+		{
+			"from": "[data-slot=\"fluid-accordion-expanded\"], [data-slot=\"fluid-accordion-ring\"], [data-slot=\"fluid-hover-fill\"] (motion layers)",
+			"to": null,
+			"kind": "dropped",
+			"note": "pseudo-elements of the item and trigger, and the trigger's outline"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useAccordion()",
+			"to": "createAccordionController()",
+			"kind": "reshaped"
+		},
+		{
+			"from": "useAccordionContext()",
+			"to": null,
+			"kind": "dropped",
+			"note": "read the state through value / onValueChange, or a part's render / class function of state"
+		}
+	]
+}

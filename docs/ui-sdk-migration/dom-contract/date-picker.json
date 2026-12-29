@@ -1,0 +1,65 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/date-picker.tsx",
+	"uiSdk": {
+		"page": "date-picker",
+		"entry": "@ui-sdk/solid/date-picker"
+	},
+	"files": ["src/styles/date-picker.stylex.ts"],
+	"parts": {
+		"DatePicker": {
+			"element": "`<div>`: the control frame's box, then the panel"
+		},
+		"DatePickerInput": {
+			"element": "`<input>`, the frame's control (`data-frame-control`); a range has one per end",
+			"aria": "a text box named by the Field's label or `label` / `endLabel`; `aria-invalid` while its text is not a date"
+		},
+		"DatePickerTrigger": {
+			"element": "`<button>` holding Glaze's calendar glyph",
+			"aria": "named by the chosen date (UI SDK) or `triggerLabel`; `aria-haspopup=\"dialog\"`, `aria-expanded`"
+		},
+		"DatePickerContent": {
+			"element": "`<div>` in the top layer: the header, the months, the presets",
+			"aria": "`role=\"dialog\"` named \"Choose date\" (UI SDK)"
+		},
+		"DatePickerClear": {
+			"element": "`<button>` holding Glaze's cross, hidden on `data-empty`",
+			"aria": "named by `clearLabel` (default \"Clear date\")"
+		},
+		"DatePickerPreset": {
+			"element": "`<button>` per preset",
+			"aria": "`aria-pressed` while its value is the selection"
+		}
+	},
+	"observed": [
+		{
+			"part": "calendar parts",
+			"element": "Previous, the heading, Next, a grid per month and its days, as the Calendar's",
+			"slot": "calendar-day",
+			"attributes": {},
+			"aria": "as the Calendar's (docs/ui-sdk-migration/dom-contract/calendar.json)",
+			"note": "The Calendar's contract states their attributes; the styles are src/styles/calendar.stylex.ts."
+		}
+	],
+	"glaze": [
+		{
+			"part": "frame",
+			"element": "the control frame's `<span>` around the inputs, Clear, the tick and the trigger; the panel's anchor",
+			"slot": "control-frame",
+			"attributes": {}
+		},
+		{
+			"part": "dash",
+			"element": "a `<span aria-hidden>` between a range's inputs",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "presets",
+			"element": "a `<div>` around the presets under the months",
+			"slot": null,
+			"attributes": {}
+		}
+	],
+	"selectors": "`[data-presentation=\"popover\"]` with `data-starting-style` / `data-ending-style` and `data-side` (the popup motion), the control frame's `:has(> [data-frame-control])`, `@media (forced-colors: active)`."
+}

@@ -1,0 +1,58 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/scroll-area.tsx",
+	"uiSdk": {
+		"page": "scroll-area",
+		"entry": "@ui-sdk/solid/scroll-area"
+	},
+	"files": [
+		"stories/fluid/scroll-area-cases.tsx",
+		"stories/fluid/scroll-area-docs.tsx"
+	],
+	"parts": {
+		"ScrollArea": {
+			"element": "`<div>`, the frame; the app gives it a size",
+			"aria": "none"
+		},
+		"ScrollAreaViewport": {
+			"element": "`<div>`, the native scroller",
+			"aria": "`tabindex=\"0\"` while it scrolls and holds nothing focusable; a landmark with the app's `role=\"region\"` and name"
+		},
+		"ScrollAreaContent": {
+			"element": "`<div>` around the app's content",
+			"aria": "none"
+		},
+		"ScrollAreaScrollbar": {
+			"element": "`<div aria-hidden=\"true\">`, the track, with Glaze's thumb inside",
+			"aria": "hidden from assistive technology"
+		},
+		"ScrollAreaThumb": {
+			"element": "`<div>` inside the track, rendered by `ScrollAreaScrollbar`",
+			"aria": "hidden with its track"
+		},
+		"ScrollAreaCorner": {
+			"element": "`<div>` between two scrollbars",
+			"aria": "none"
+		}
+	},
+	"observed": [
+		{
+			"part": "ScrollAreaCorner",
+			"element": "the corner",
+			"slot": "scroll-area-corner",
+			"attributes": {},
+			"note": "Rendered by 0.1.0-beta.2 but missing from UI SDK's docs tables."
+		},
+		{
+			"part": "ScrollAreaScrollbar overflow",
+			"element": "each scrollbar, the viewport and the content",
+			"slot": "scroll-area-scrollbar",
+			"attributes": {
+				"data-overflow-x": "Present while the content is wider than the viewport."
+			},
+			"note": "Rendered by 0.1.0-beta.2 on the scrollbars, the viewport and the content beside `data-overflow-y`; the docs list it on the root only."
+		}
+	],
+	"glaze": [],
+	"selectors": "`[data-visible]` (the track's fade and its pointer events), `[data-orientation=\"horizontal\"]` (the track's axis), `[data-dragging]` (the pressed thumb), `:hover` on the track through a StyleX marker (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible` on the viewport (a box-shadow ring; an outline in forced colors), `@media (forced-colors: active)`."
+}

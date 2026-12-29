@@ -1,0 +1,83 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/carousel.tsx",
+	"uiSdk": {
+		"page": "carousel",
+		"entry": "@ui-sdk/solid/carousel"
+	},
+	"parts": {
+		"Carousel": {
+			"element": "`<div>`",
+			"aria": "`role=\"region\"`, `aria-roledescription=\"carousel\"`; named by `aria-label`"
+		},
+		"CarouselViewport": {
+			"element": "`<div>` that scrolls, focusable"
+		},
+		"CarouselContent": {
+			"element": "`<div>`",
+			"aria": "`aria-live=\"polite\"` while not rotating"
+		},
+		"CarouselItem": {
+			"element": "`<div>`",
+			"aria": "`role=\"group\"`, `aria-roledescription=\"slide\"`, named \"1 of 5\"; inert out of view"
+		},
+		"CarouselPrevious": {
+			"element": "`<button>`",
+			"aria": "`aria-disabled=\"true\"` at its end; named by `label` (default \"Previous slide\")"
+		},
+		"CarouselIndicator": {
+			"element": "`<button>`",
+			"aria": "`role=\"tab\"`, `aria-selected`, `aria-controls` its slides; named by Glaze's `label` (default `Page ${page}`); `hidden` past the page count"
+		},
+		"CarouselPlayToggle": {
+			"element": "`<button>`",
+			"aria": "named by visually hidden text from the rotation (\"Start rotation\" / \"Stop rotation\")"
+		}
+	},
+	"observed": [
+		{
+			"part": "CarouselNext",
+			"element": "`<button>`",
+			"slot": null,
+			"attributes": {},
+			"aria": "as Previous (default \"Next slide\")",
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		},
+		{
+			"part": "CarouselIndicatorGroup",
+			"element": "`<div>`",
+			"slot": null,
+			"attributes": {},
+			"aria": "`role=\"tablist\"`, one tab stop",
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		}
+	],
+	"glaze": [
+		{
+			"part": "indicator dot",
+			"element": "a `<span>` inside each indicator, which is its 18px hit area: a 6px dot, a 24px pill on the current one",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "indicator fill",
+			"element": "a `<span>` inside each indicator's dot: slides in on the current one, over `--carousel-interval` while rotating",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "controls row",
+			"element": "the app's `<div>` styled by `carouselStyle().controls()`",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the indicator group, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding list highlight (decisions, \"Deferred requirements\"): it springs between rows on `fast` and lights the dot under the pointer or with DOM focus. While it fades out after the pointer leaves, a second one can exist for a moment. Rows are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`[hidden]` on an indicator, `:focus-visible`, `:hover`, an ancestor `[dir=\"rtl\"]`, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`."
+}

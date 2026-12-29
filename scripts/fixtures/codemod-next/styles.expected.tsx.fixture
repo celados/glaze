@@ -1,0 +1,36 @@
+// Style functions and motion: the utilisation layer's module paths.
+import type { IconComponent } from '@celados/glaze/primitives/icon'
+import { button, buttonIcon } from '@celados/glaze/stylex/button'
+import { input } from '@celados/glaze/stylex/input'
+import { kbd, kbdGroup } from '@celados/glaze/stylex/kbd'
+import { skeleton } from '@celados/glaze/stylex/skeleton'
+import { text } from '@celados/glaze/stylex/text'
+import { dropIndicator } from '@celados/glaze/stylex/dnd'
+import { flashMoved, type FlashOptions } from '@celados/glaze/motion/dnd'
+import { aspectRatio } from '@celados/glaze/stylex/aspect-ratio'
+import { fluidHoverItem } from '@celados/glaze/stylex/fluid-hover'
+import { avatarStyle } from '@celados/glaze/stylex/avatar'
+import { badge } from '@celados/glaze/stylex/badge'
+import { banner } from '@celados/glaze/stylex/banner'
+import { card } from '@celados/glaze/stylex/card'
+import { surface } from '@celados/glaze/stylex/surface'
+import { table } from '@celados/glaze/stylex/table'
+import { surfaceLevel, surfaceScopeTheme } from '@celados/glaze/stylex/surface'
+import { Surface } from '@celados/glaze/surface'
+import { attachFluidHover } from '@celados/glaze/motion/fluid-hover'
+import { resolveSpring } from '@celados/glaze/springs'
+import { attachFluidTable, type FluidTableOptions } from '@celados/glaze/motion/table'
+import { motion } from '@celados/glaze/motion'
+import { Switch } from '@celados/glaze/switch'
+import '@celados/glaze/reset.css'
+
+export function Row(props: { icon: IconComponent; options: FluidTableOptions }) {
+	const t = table()
+	return (
+		<div ref={motion((el) => attachFluidTable(el, { highlight: t.highlight().class }))}>
+			<div ref={motion((el) => attachFluidHover(el, {}))} />
+			<Surface level={surfaceLevel(2)} />
+			<Switch label="Wi-Fi" />
+		</div>
+	)
+}

@@ -1,0 +1,44 @@
+// Component modules renamed from 0.33, removed modules and the checks.
+import { RadioGroup, Radio } from '@celados/glaze/radio'
+import { Rating, type RatingProps } from '@celados/glaze/rating'
+import { SegmentedControl } from '@celados/glaze/segmented-control'
+import { Tree, TreeViewFolder } from '@celados/glaze/tree'
+import { TokenInput } from '@celados/glaze/token-input'
+import { OTPInput as Pin } from '@celados/glaze/otp-input'
+import { Command, CommandItem } from '@celados/glaze/command'
+import { FileInput } from '@celados/glaze/file-input'
+import { ToggleGroup } from '@celados/glaze/toggle'
+import { Steps } from '@celados/glaze/timeline'
+import { Clipboard } from '@celados/glaze/clipboard'
+import { Dialog } from '@celados/glaze/headless/dialog'
+import { oncePending } from '@celados/glaze/primitives/pending'
+import { SelectRootProvider } from '@celados/glaze/select'
+
+const parts = { RatingGroup: Rating }
+
+export function Form(props: RatingProps) {
+	return (
+		<>
+			<RadioGroup label="Plan">
+				<Radio value="a" label="A" />
+			</RadioGroup>
+			<Rating {...props} />
+			<SegmentedControl />
+			<Tree>
+				<TreeViewFolder />
+			</Tree>
+			<TokenInput />
+			<Pin />
+			<Command>
+				<CommandItem />
+			</Command>
+			<FileInput />
+			<ToggleGroup />
+			<Steps />
+			<Clipboard />
+			<Dialog.Root />
+			<SelectRootProvider />
+			{String(parts.RatingGroup) + String(oncePending)}
+		</>
+	)
+}

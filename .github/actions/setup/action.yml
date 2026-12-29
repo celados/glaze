@@ -1,0 +1,75 @@
+name: Set up Glaze
+description: >
+  Node, the Bun of package.json's packageManager, the Celados npm registry and
+  the dependencies, on a checkout. Every job that installs runs this.
+
+runs:
+  using: composite
+  steps:
+    # Storybook, Playwright and the release scripts run on Node. On
+    # celados-linux the runner's tool cache is shared by every pod
+    # so a version is
+    # downloaded once for the pool. A major, not `lts/*`: the alias is resolved
+    # over the network even when the version is cached, and that fetch has held
+    # a job for 16 minutes.
+    - uses: actions/setup-node@v7
+      with:
+        node-version: '26'
+        package-manager-cache: false
+
+    # setup-bun installs into ~/.bun, one version per machine. A copy per
+    # version in the runner's tool cache is safe to share across the pool's
+    # pods and repositories; a hit skips the download (~15 s through the proxy).
+    - name: Bun from the runner's tool cache
+      id: bun
+      shell: bash
+      run: |
+        version=$(node -p "require('./package.json').packageManager.replace(/^bun@/, '')")
+        echo "version=$version" >> "$GITHUB_OUTPUT"
+        dir="${RUNNER_TOOL_CACHE:-}/bun/$version/x64"
+        if [ -n "${RUNNER_TOOL_CACHE:-}" ] && [ -x "$dir/bun" ]; then
+          echo "$dir" >> "$GITHUB_PATH"
+          echo hit=true >> "$GITHUB_OUTPUT"
+        fi
+
+    - if: steps.bun.outputs.hit != 'true'
+      uses: oven-sh/setup-bun@v2
+      with:
+        bun-version: ${{ steps.bun.outputs.version }}
+
+    # Published by rename, so a job reading the cache never sees half a copy;
+    # a job that loses the race to another publishing the same version drops
+    # its own.
+    - name: Keep Bun in the runner's tool cache
+      if: steps.bun.outputs.hit != 'true'
+      shell: bash
+      env:
+        BUN_VERSION: ${{ steps.bun.outputs.version }}
+      run: |
+        [ -n "${RUNNER_TOOL_CACHE:-}" ] || exit 0
+        dir="$RUNNER_TOOL_CACHE/bun/$BUN_VERSION/x64"
+        tmp="$dir.tmp-$GITHUB_RUN_ID-$GITHUB_JOB-$$"
+        mkdir -p "$tmp"
+        cp "$(command -v bun)" "$tmp/bun"
+        ln -s bun "$tmp/bunx"
+        mv -T "$tmp" "$dir" 2>/dev/null || rm -rf "$tmp"
+
+    - uses: celados/.github/actions/setup-celados-npm@setup-celados-npm-v1
+    # celados-linux mounts a host-wide Bun cache (BUN_INSTALL_CACHE_DIR); elsewhere the Actions cache stands in for it.
+    - name: Where Bun caches packages
+      id: bun-cache
+      shell: bash
+      run: |
+        if [ -z "${BUN_INSTALL_CACHE_DIR:-}" ]; then
+          echo "dir=$HOME/.bun/install/cache" >> "$GITHUB_OUTPUT"
+        fi
+    - if: steps.bun-cache.outputs.dir
+      uses: actions/cache@v6
+      with:
+        path: ${{ steps.bun-cache.outputs.dir }}
+        key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+        restore-keys: bun-${{ runner.os }}-
+
+    - name: Install dependencies
+      shell: bash
+      run: bun install --frozen-lockfile

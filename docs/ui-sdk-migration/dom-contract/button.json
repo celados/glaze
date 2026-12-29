@@ -1,0 +1,43 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/button.tsx",
+	"uiSdk": {
+		"page": "button",
+		"entry": "@ui-sdk/solid/button"
+	},
+	"files": [
+		"tests/storybook/button-held.spec.ts",
+		"tests/storybook/button-pending.spec.ts"
+	],
+	"parts": {
+		"Button": {
+			"element": "`<button type=\"button\">` (or custom element via `render`, e.g. `<a>`)",
+			"aria": "`aria-busy=\"true\"` and `aria-disabled=\"true\"` while pending or `loading`; native `disabled` unless `focusableWhenDisabled` is set; icon-only buttons take `aria-label` or `aria-labelledby`"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "label",
+			"element": "`<span>` inside the flex root",
+			"slot": null,
+			"attributes": {},
+			"aria": "its text names the button"
+		},
+		{
+			"part": "icon",
+			"element": "leading or trailing `<svg>` glyph",
+			"slot": null,
+			"attributes": {},
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		{
+			"part": "shortcut",
+			"element": "`<kbd>` group rendered by `KeyCaps`",
+			"slot": null,
+			"attributes": {},
+			"aria": "`aria-hidden=\"true\"` (display-only hint)"
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:active`, `[aria-expanded=true][aria-haspopup]:not([aria-haspopup=dialog],[aria-haspopup=false])`, `:focus-visible`, `:disabled`, `[aria-disabled=\"true\"]`, `[aria-busy=\"true\"]`, `@media (pointer: coarse)`, `@media (forced-colors: active)`, `@media (prefers-reduced-motion: reduce)`."
+}

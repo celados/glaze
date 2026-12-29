@@ -1,0 +1,28 @@
+{
+	"compilerOptions": {
+		"target": "ESNext",
+		"module": "ESNext",
+		"moduleResolution": "Bundler",
+		"jsx": "preserve",
+		"jsxImportSource": "@solidjs/web",
+		"strict": true,
+		"noEmit": true,
+		"allowImportingTsExtensions": true,
+		"isolatedModules": true,
+		"resolveJsonModule": true,
+		"skipLibCheck": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"noFallthroughCasesInSwitch": true,
+		"noUncheckedSideEffectImports": true,
+		"types": ["vite/client", "node"],
+		"paths": { "~/patterns/*": ["../patterns/*"] }
+	},
+	"include": [
+		"src/**/*.ts",
+		"src/**/*.tsx",
+		"oracle/**/*.ts",
+		"vite.config.ts",
+		"file-routes.d.ts"
+	]
+}

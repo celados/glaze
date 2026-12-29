@@ -1,0 +1,247 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/switch",
+		"docs": "components/switch.md",
+		"seam": "src/primitives/switch.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (roles, state, ids) is asserted on the real server render in tests/ssr/hydration/components/switch.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createSwitchController",
+		"type": "SwitchController"
+	},
+	"exports": {
+		"Switch": {
+			"props": "Switch",
+			"propsType": "SwitchProps",
+			"own": ["label", "size", "color", "highContrast", "styles"],
+			"withheld": {
+				"children": "Glaze renders the switch's content (the thumb); the label comes through `label`, and free-form content uses @ui-sdk/solid/switch directly"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Switch (Ark Root: the <label> row, host of native attributes)",
+			"to": "Switch (UI SDK Switch: the <button role=\"switch\">, host of native attributes; with `label`, Glaze wraps it in a <label> row)",
+			"kind": "reshaped",
+			"note": "id, data-*, aria-*, style, class, handlers and render now land on the switch button, not on the row"
+		},
+		{
+			"from": "Switch.Control",
+			"to": "Switch",
+			"kind": "renamed"
+		},
+		{
+			"from": "Switch.Thumb",
+			"to": "SwitchThumb",
+			"kind": "renamed"
+		},
+		{
+			"from": "Switch.Label",
+			"to": null,
+			"kind": "dropped",
+			"note": "the row is a native <label>; its text is a plain span"
+		},
+		{
+			"from": "Switch.HiddenInput (role=\"switch\", the focus target)",
+			"to": null,
+			"kind": "dropped",
+			"note": "the button carries role=\"switch\" and focus; UI SDK renders its own hidden input[data-slot=\"switch-input\"] for forms"
+		},
+		{
+			"from": "SwitchRootProvider",
+			"to": "Switch with controller={createSwitchController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "checked",
+			"to": "checked",
+			"kind": "same"
+		},
+		{
+			"from": "defaultChecked",
+			"to": "defaultChecked",
+			"kind": "same"
+		},
+		{
+			"from": "disabled",
+			"to": "disabled",
+			"kind": "same"
+		},
+		{
+			"from": "readOnly",
+			"to": "readOnly",
+			"kind": "same"
+		},
+		{
+			"from": "required",
+			"to": "required",
+			"kind": "same"
+		},
+		{
+			"from": "name",
+			"to": "name",
+			"kind": "same"
+		},
+		{
+			"from": "form",
+			"to": "form",
+			"kind": "same"
+		},
+		{
+			"from": "value",
+			"to": "value",
+			"kind": "reshaped",
+			"note": "string only (Ark took string | number); what the hidden input submits while on, default \"on\""
+		},
+		{
+			"from": "ariaLabel",
+			"to": "aria-label",
+			"kind": "renamed",
+			"note": "a native attribute of the switch button"
+		},
+		{
+			"from": "ids",
+			"to": "id",
+			"kind": "reshaped",
+			"note": "`id` names the switch button; the hidden input takes no id"
+		},
+		{
+			"from": "invalid",
+			"to": null,
+			"kind": "dropped",
+			"note": "a UI SDK Field around the switch sets data-invalid / aria-invalid"
+		},
+		{
+			"from": "dir",
+			"to": null,
+			"kind": "dropped",
+			"note": "direction comes from the DOM (dir attribute or CSS)"
+		},
+		{
+			"from": "getRootNode",
+			"to": null,
+			"kind": "dropped"
+		},
+		{
+			"from": "label",
+			"to": "label",
+			"kind": "same"
+		},
+		{
+			"from": "size",
+			"to": "size",
+			"kind": "same"
+		},
+		{
+			"from": "color",
+			"to": "color",
+			"kind": "same"
+		},
+		{
+			"from": "highContrast",
+			"to": "highContrast",
+			"kind": "same"
+		},
+		{
+			"from": "styles",
+			"to": "styles",
+			"kind": "reshaped",
+			"note": "composed on the switch (the track), no longer on the row"
+		},
+		{
+			"from": "class",
+			"to": "class",
+			"kind": "reshaped",
+			"note": "on the switch (the track); may be a function of SwitchState"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "render",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "debug",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onCheckedChange(details: { checked })",
+			"to": "onCheckedChange(checked, details: { reason, event, source, cancel(), canceled })",
+			"rewrite": "(details) => f(details.checked) → (checked) => f(checked)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"switch\"][data-part=\"root\"], [data-switch-root]",
+			"to": "the <label> around [data-slot=\"switch\"]",
+			"note": "no attribute: select the switch"
+		},
+		{
+			"from": "[data-scope=\"switch\"][data-part=\"control\"], [data-fluid-switch-track]",
+			"to": "[data-slot=\"switch\"]"
+		},
+		{
+			"from": "[data-scope=\"switch\"][data-part=\"thumb\"], [data-fluid-switch-thumb]",
+			"to": "[data-slot=\"switch-thumb\"]"
+		},
+		{
+			"from": "[data-state=\"checked\"]",
+			"to": "[data-checked]"
+		},
+		{
+			"from": "[data-state=\"unchecked\"]",
+			"to": "[data-unchecked]"
+		},
+		{
+			"from": "[data-disabled]",
+			"to": "[data-disabled]"
+		},
+		{
+			"from": "[data-readonly]",
+			"to": "[data-readonly]"
+		},
+		{
+			"from": "[data-invalid]",
+			"to": "[data-invalid]"
+		},
+		{
+			"from": "[data-focus-visible]",
+			"to": ":focus-visible",
+			"note": "the switch button is the focus target"
+		},
+		{
+			"from": "input[role=\"switch\"]",
+			"to": "[role=\"switch\"] (the button)",
+			"note": "query the switch by role; the hidden input is input[data-slot=\"switch-input\"], aria-hidden"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useSwitch(props) + SwitchRootProvider value",
+			"to": "createSwitchController() passed as controller; mirror state through checked / onCheckedChange (controller reads are not reactive)"
+		},
+		{
+			"from": "useSwitchContext()",
+			"to": null,
+			"note": "no context hook: read state through render(props, state) or a function class/style"
+		},
+		{
+			"from": "@celados/glaze/motion/switch attachFluidSwitch(row)",
+			"to": "createSwitchDrag() handlers; the rest of the motion is CSS",
+			"note": "the attachment no longer exists"
+		}
+	]
+}

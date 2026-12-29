@@ -1,0 +1,32 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/avatar.tsx",
+	"uiSdk": {
+		"page": "avatar",
+		"entry": "@ui-sdk/solid/avatar"
+	},
+	"files": ["src/stylex/avatar.ts"],
+	"parts": {
+		"Avatar": {
+			"element": "`<span>` (or the `render` element)"
+		},
+		"AvatarImage": {
+			"element": "`<img>`, hidden by UI SDK's inline style until it loads",
+			"aria": "`alt` is the avatar's `name`"
+		},
+		"AvatarFallback": {
+			"element": "`<span>`, mounted while no image is loaded"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "initials and name",
+			"element": "two `<span>` in the fallback: the initials (`aria-hidden`) and the visually hidden name",
+			"slot": null,
+			"attributes": {},
+			"aria": "the hidden name is the fallback's text for assistive technology"
+		}
+	],
+	"selectors": "`:not(:first-child)` on a stacked avatar."
+}

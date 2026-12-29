@@ -1,0 +1,149 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/hover-card",
+		"docs": "components/hover-card.md",
+		"seam": "src/primitives/hover-card.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/hover-card.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createHoverCardController",
+		"type": "HoverCardController",
+		"instantiations": [["{ name: string }"]]
+	},
+	"exports": {
+		"HoverCard": {
+			"props": "HoverCard",
+			"propsType": "HoverCardProps",
+			"own": [],
+			"withheld": {}
+		},
+		"HoverCardTrigger": {
+			"props": "HoverCardTrigger",
+			"propsType": "HoverCardTriggerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"HoverCardContent": {
+			"props": "HoverCardContent",
+			"propsType": "HoverCardContentProps",
+			"own": ["contentStyles", "size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["unknown"],
+					["{ name: string; role: string }"],
+					["string"]
+				],
+				"calls": [
+					{
+						"name": "an annotated children payload types the other state functions",
+						"props": "{ children: (state: import('@ui-sdk/solid/hover-card').HoverCardContentState<{ id: number }>) => String(state.payload?.id), class: (state) => String(exactly<{ id: number } | undefined>()(state.payload)) }"
+					}
+				]
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "HoverCard.Root",
+			"to": "HoverCard",
+			"kind": "renamed"
+		},
+		{
+			"from": "HoverCard.Trigger",
+			"to": "HoverCardTrigger",
+			"kind": "renamed",
+			"note": "a link: give it an href"
+		},
+		{
+			"from": "HoverCard.Positioner + HoverCard.Content",
+			"to": "HoverCardContent",
+			"kind": "reshaped",
+			"note": "placement is flat props on the content"
+		},
+		{
+			"from": "HoverCard.Arrow",
+			"to": "HoverCardArrow (@celados/glaze/primitives/hover-card)",
+			"kind": "reshaped",
+			"note": "no styled part until a design exists"
+		},
+		{
+			"from": "HoverCardRootProvider",
+			"to": "HoverCard with controller={createHoverCardController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "open",
+			"to": "open",
+			"kind": "same"
+		},
+		{
+			"from": "defaultOpen",
+			"to": "defaultOpen",
+			"kind": "same"
+		},
+		{
+			"from": "openDelay",
+			"to": "delay",
+			"kind": "renamed"
+		},
+		{
+			"from": "closeDelay",
+			"to": "closeDelay",
+			"kind": "same"
+		},
+		{
+			"from": "positioning",
+			"to": "HoverCardContent side / align / sideOffset / alignOffset / collisionPadding",
+			"kind": "reshaped",
+			"note": "Glaze's sideOffset default is 6"
+		},
+		{
+			"from": "lazyMount | unmountOnExit | present",
+			"to": null,
+			"kind": "dropped",
+			"note": "core owns presence"
+		},
+		{
+			"from": null,
+			"to": "HoverCard disabled, controller, onPayloadChange; HoverCardTrigger payload",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"closed\"]",
+			"to": "[data-closed]"
+		},
+		{
+			"from": "[data-placement]",
+			"to": "[data-side] + [data-align]"
+		},
+		{
+			"from": "[data-scope=\"hover-card\"][data-part=\"content\"]",
+			"to": "[data-slot=\"hover-card-content\"]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useHoverCard(props) + HoverCardRootProvider value",
+			"to": "createHoverCardController() passed as controller"
+		}
+	]
+}

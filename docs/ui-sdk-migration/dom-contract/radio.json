@@ -1,0 +1,64 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/radio.tsx",
+	"uiSdk": {
+		"page": "radio",
+		"entry": "@ui-sdk/solid/radio"
+	},
+	"parts": {
+		"RadioGroup": {
+			"element": "`<div>`",
+			"aria": "`role=\"radiogroup\"`, `aria-required`, `aria-readonly`, `aria-disabled`, named by the app's `aria-label`"
+		},
+		"Radio": {
+			"element": "`<button type=\"button\">`, the circle",
+			"aria": "`role=\"radio\"`, `aria-checked`, roving `tabindex`, `disabled` when disabled"
+		},
+		"RadioIndicator": {
+			"element": "`<span>` inside the circle, mounted while checked"
+		}
+	},
+	"observed": [
+		{
+			"part": "native radio",
+			"element": "`<input type=\"radio\">` after each radio",
+			"slot": "radio-input",
+			"attributes": {},
+			"native": "`checked`, `name`, `value`, `required`, `form`",
+			"aria": "`aria-hidden=\"true\"`, `tabindex=\"-1\"`",
+			"note": "Not in UI SDK's docs table; rendered by 0.1.0-beta.2 for forms. Tests may read it, never click or focus it; checkPattern reports it (vercel-labs/ui#514)."
+		}
+	],
+	"glaze": [
+		{
+			"part": "row",
+			"element": "`Radio`'s `<label>` around the circle and its text",
+			"slot": null,
+			"attributes": {
+				"data-fluid-hover-index": "The row's `index`: the group's fluid layers (src/motion/fluid/group.ts) find their rows by it."
+			},
+			"aria": "names the radio (its text is the accessible name)",
+			"note": "Styles read the radio through `:has(> [data-slot=\"radio\"]…)`."
+		},
+		{
+			"part": "group layers",
+			"element": "`RadioGroup`'s painted layers (`src/motion/fluid/group.ts`)",
+			"slot": null,
+			"attributes": {
+				"data-fluid-layer": "On every layer the group paints (selected background, highlight, ring); gone when the group unmounts.",
+				"data-fluid-selection": "The checked row's background.",
+				"data-fluid-exiting": "A selection background on its way out.",
+				"data-fluid-ring": "The keyboard ring, on the row with keyboard focus.",
+				"data-fluid-hover-active": "On the row the group's pointer or keyboard lights."
+			}
+		},
+		{
+			"part": "label text",
+			"element": "`<span>` after the radio: an `aria-hidden` semibold copy and the visible text, stacked",
+			"slot": null,
+			"attributes": {},
+			"note": "Styled through the row's `:has(> [data-slot=\"radio\"][data-checked])`."
+		}
+	],
+	"selectors": "`:hover` on the row (behind `@media (hover: hover) and (pointer: fine)`), `:has(> [data-slot=\"radio\"]…)` on the row, `@media (forced-colors: active)`, `@media (prefers-reduced-motion: reduce)`."
+}

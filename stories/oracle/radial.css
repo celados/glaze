@@ -1,0 +1,12 @@
+.radial-oracle {
+	--foreground: light-dark(#171717, #f5f5f5);
+	--muted: light-dark(#f4f4f5, #1e1e1e);
+	--muted-foreground: light-dark(#737373, #a3a3a3);
+}
+.radial-oracle .gc-radial {
+	--chart-1: oklch(58.5% 0.233 277.117);
+	--chart-2: oklch(85.2% 0.199 91.936);
+	--chart-3: oklch(0.459 0.156 302.679);
+	--chart-4: oklch(0.56 0.021 213.5);
+	--chart-5: light-dark(#000, #fff);
+}

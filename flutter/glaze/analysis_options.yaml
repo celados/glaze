@@ -1,0 +1,50 @@
+# The official flutter_lints set, a few additions, and rill_lint (every rule an
+# error). rill_lint is pinned to the same SHA as the rill dependency.
+include: package:flutter_lints/flutter.yaml
+
+formatter:
+  page_width: 120
+
+analyzer:
+  language:
+    strict-inference: true
+  errors:
+    unused_import: error
+    unused_local_variable: error
+    dead_code: error
+  exclude:
+    - build/**
+    # The gallery is its own analysis context (cd example && flutter analyze).
+    # Analyzed from here as well, two contexts carry the plugin config and
+    # rill_lint reports nothing in either.
+    - example/**
+
+linter:
+  rules:
+    - no_dynamic_casts
+    - no_raw_types
+    - unawaited_futures
+    - discarded_futures
+    - cancel_subscriptions
+    - close_sinks
+    - use_build_context_synchronously
+    - prefer_final_locals
+    - prefer_single_quotes
+    - always_declare_return_types
+    - avoid_print
+
+plugins:
+  rill_lint:
+    git:
+      url: https://github.com/celados/rill.git
+      path: packages/rill_lint
+      ref: 518dac585a4c753623002f3d4cc3dd405977d0ca # v0.7.3
+    diagnostics:
+      rill_cast_to_signal: error
+      rill_write_in_computed: error
+      rill_write_in_build: error
+      rill_create_in_build: error
+      rill_untracked_read: error
+      rill_write_after_await: error
+      rill_effect_in_lifecycle: error
+      rill_async_star_stream: error

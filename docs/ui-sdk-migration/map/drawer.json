@@ -1,0 +1,238 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/drawer",
+		"docs": "components/drawer.md",
+		"seam": "src/primitives/drawer.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/drawer.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createDrawerController",
+		"type": "DrawerController",
+		"instantiations": [["{ name: string }", "string"]]
+	},
+	"exports": {
+		"Drawer": {
+			"props": "Drawer",
+			"propsType": "DrawerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"DrawerTrigger": {
+			"props": "DrawerTrigger",
+			"propsType": "DrawerTriggerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"DrawerClose": {
+			"props": "DrawerClose",
+			"propsType": "DrawerCloseProps",
+			"own": [],
+			"withheld": {}
+		},
+		"DrawerBackdrop": {
+			"props": "DrawerBackdrop",
+			"propsType": "DrawerBackdropProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"DrawerContent": {
+			"props": "DrawerContent",
+			"propsType": "DrawerContentProps",
+			"own": ["size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["unknown"],
+					["{ name: string; role: string }"],
+					["string"]
+				],
+				"calls": [
+					{
+						"name": "an annotated children payload types the other state functions",
+						"props": "{ children: (state: import('@ui-sdk/solid/drawer').DrawerContentState<{ id: number }>) => String(state.payload?.id), class: (state) => String(exactly<{ id: number } | undefined>()(state.payload)) }"
+					}
+				]
+			}
+		},
+		"DrawerHandle": {
+			"props": "DrawerHandle",
+			"propsType": "DrawerHandleProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "Glaze draws the grip; a handle of your own design uses `@celados/glaze/primitives/drawer`"
+			}
+		},
+		"DrawerTitle": {
+			"props": "DrawerTitle",
+			"propsType": "DrawerTitleProps",
+			"own": [],
+			"withheld": {}
+		},
+		"DrawerDescription": {
+			"props": "DrawerDescription",
+			"propsType": "DrawerDescriptionProps",
+			"own": [],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "MobileDrawer / Drawer.Root (a Dialog with a drag)",
+			"to": "Drawer",
+			"kind": "reshaped",
+			"note": "one component for every edge: `side`, snap points and the drag are UI SDK's"
+		},
+		{
+			"from": "Drawer.Trigger",
+			"to": "DrawerTrigger",
+			"kind": "renamed"
+		},
+		{
+			"from": "Drawer.Backdrop",
+			"to": "DrawerBackdrop",
+			"kind": "renamed",
+			"note": "UI SDK drives its opacity"
+		},
+		{
+			"from": "Drawer.Positioner + Drawer.Content",
+			"to": "DrawerContent",
+			"kind": "reshaped",
+			"note": "UI SDK's viewport places it; leave its translate alone"
+		},
+		{
+			"from": "Drawer.Grabber / handle",
+			"to": "DrawerHandle",
+			"kind": "reshaped",
+			"note": "a button: a press steps to the next snap point, arrows move between them; give it an aria-label"
+		},
+		{
+			"from": "Drawer.Title",
+			"to": "DrawerTitle",
+			"kind": "renamed"
+		},
+		{
+			"from": "Drawer.Description",
+			"to": "DrawerDescription",
+			"kind": "renamed"
+		},
+		{
+			"from": "Drawer.CloseTrigger",
+			"to": "DrawerClose",
+			"kind": "renamed"
+		},
+		{
+			"from": "DrawerRootProvider",
+			"to": "Drawer with controller={createDrawerController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "open",
+			"to": "open",
+			"kind": "same"
+		},
+		{
+			"from": "defaultOpen",
+			"to": "defaultOpen",
+			"kind": "same"
+		},
+		{
+			"from": "closeOnEscape",
+			"to": "onOpenChange",
+			"kind": "reshaped",
+			"rewrite": "closeOnEscape={false} → onOpenChange={(open, details) => details.reason === 'escape-key' && details.cancel()}, or dismissible={false}"
+		},
+		{
+			"from": "closeOnInteractOutside",
+			"to": "onOpenChange",
+			"kind": "reshaped",
+			"rewrite": "closeOnInteractOutside={false} → onOpenChange={(open, details) => details.reason === 'outside-press' && details.cancel()}, or dismissible={false}"
+		},
+		{
+			"from": "onEscapeKeyDown | onPointerDownOutside | onFocusOutside | onInteractOutside",
+			"to": "onOpenChange(open, details) and onDismissAttempt",
+			"kind": "reshaped",
+			"note": "details.reason and details.event say what happened"
+		},
+		{
+			"from": "onExitComplete | onEnterComplete",
+			"to": "onOpenChangeComplete(open)",
+			"kind": "renamed"
+		},
+		{
+			"from": "lazyMount | unmountOnExit | present | immediate | skipAnimationOnMount",
+			"to": null,
+			"kind": "dropped",
+			"note": "core owns presence: the content mounts while open and through its exit; keepMounted keeps it hidden"
+		},
+		{
+			"from": "ids | id | translations | dir | getRootNode",
+			"to": null,
+			"kind": "dropped",
+			"note": "ids are generated (an author id on a part wins); direction is read from computed style"
+		},
+		{
+			"from": "placement | side",
+			"to": "side",
+			"kind": "reshaped",
+			"note": "'bottom' (default), 'top', 'left', 'right', 'start', 'end'"
+		},
+		{
+			"from": "snapPoints | snapPoint | defaultSnapPoint | onSnapPointChange",
+			"to": "snapPoints | snapPoint | defaultSnapPoint | onSnapPointChange",
+			"kind": "same",
+			"note": "fractions, pixels, '…px', '…rem', '…%' or 'content'"
+		},
+		{
+			"from": "swipeThreshold | velocityThreshold",
+			"to": "physics",
+			"kind": "manual",
+			"note": "UI SDK's spring and projection decide; override part of `sheetPhysics.ios` with `physics`"
+		},
+		{
+			"from": null,
+			"to": "Drawer modalAbove, driver, expandOnScroll, themeColor, preventEdgeSwipe, dismissible, onDismissAttempt, controller",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"closed\"]",
+			"to": "[data-closed]"
+		},
+		{
+			"from": "[data-scope=\"drawer\"][data-part=\"content\"]",
+			"to": "[data-slot=\"drawer-content\"]"
+		},
+		{
+			"from": "[data-placement]",
+			"to": "[data-side]"
+		},
+		{
+			"from": "[data-dragging] (Glaze motion)",
+			"to": "[data-dragging]",
+			"note": "set by UI SDK"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useDrawer(props) + DrawerRootProvider value",
+			"to": "createDrawerController() passed as controller"
+		}
+	]
+}

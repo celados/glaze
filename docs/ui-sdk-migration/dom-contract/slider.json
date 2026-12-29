@@ -1,0 +1,150 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/slider.tsx",
+	"uiSdk": {
+		"page": "slider",
+		"entry": "@ui-sdk/solid/slider"
+	},
+	"parts": {
+		"Slider": {
+			"element": "`<div>`, the root and host of native attributes",
+			"aria": "`role=\"group\"`, named by the app's `aria-label` / `aria-labelledby`, or by Glaze's label in a range"
+		},
+		"SliderValue": {
+			"element": "`<output>`: the `track` look's value (label, value, click to edit) or the row's value; a second one in the pips' occluders renders as a plain `aria-hidden` `<span>`",
+			"aria": "`role=\"status\"`, `aria-live=\"off\"`, `for` the thumbs' inputs"
+		},
+		"SliderControl": {
+			"element": "`<div>`, the press target: the `track` look's 36px band around the pill, or the row's frame; reaches 8px past either end"
+		},
+		"SliderTrack": {
+			"element": "`<div>` sized so UI SDK's percentages land where FF draws: the knob centers' span inside the pill (`track`), the row's border box (`pips`, `scrubber`)"
+		},
+		"SliderIndicator": {
+			"element": "`<div>`, the fill (not rendered with `hideFill`)"
+		},
+		"SliderThumb": {
+			"element": "`<div>`, one per value: a 20px box with FF's 16px knob (`track`), or the 2px handle line (`pips`, `scrubber`); with `valuePosition=\"tooltip\"` it holds its value bubble",
+			"aria": "holds the range input; Glaze names it with `aria-label` / `aria-labelledby`, which UI SDK moves to the input"
+		}
+	},
+	"observed": [
+		{
+			"part": "thumb input",
+			"element": "`<input type=\"range\">` inside each thumb, visually hidden",
+			"slot": "slider-thumb-input",
+			"attributes": {
+				"data-readonly": "present when `readOnly`"
+			},
+			"aria": "`role=\"slider\"`, `aria-valuetext` (the formatted value), `aria-orientation`, `aria-readonly`; `min` / `max` end at a range neighbour",
+			"note": "Not in UI SDK's docs table; rendered by 0.1.0-beta.1. It takes focus: the thumb's ring is `:has(:focus-visible)`."
+		},
+		{
+			"part": "form input",
+			"element": "`<input type=\"hidden\">`, the root's last child",
+			"slot": "slider-input",
+			"attributes": {},
+			"native": "`name`, `value` (a number, or `start/end`), `form`, `disabled`",
+			"note": "Not in UI SDK's docs table; rendered by 0.1.0-beta.1. Tests may read it."
+		},
+		{
+			"part": "read-only and required",
+			"element": "every part",
+			"slot": "slider",
+			"attributes": {
+				"data-readonly": "present when `readOnly` (0.1.0-beta.1; the docs list it only as state)",
+				"data-required": "present when `required` (the docs' `required` prop says so; not in the data attribute table)"
+			},
+			"note": "Glaze shows a plain cursor on a read-only control."
+		},
+		{
+			"part": "positions",
+			"element": "thumbs and indicator",
+			"slot": "slider-thumb",
+			"attributes": {},
+			"note": "UI SDK writes the place inline as percentages of the track: a thumb's `inset-inline` (centered by `margin-inline: auto`) or `bottom` when vertical, the indicator's `inset-inline-start` / `width` or `bottom` / `height`. Glaze transitions those properties, and turns the transition off under `[data-dragging]`."
+		}
+	],
+	"glaze": [
+		{
+			"part": "area",
+			"element": "`<div>` around the control (`track` look): the hover target of the bubbles, the dots' growth and the preview",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "pill",
+			"element": "`aria-hidden` `<div>` in the control (`track` look): the visible 18px track, `trackStyles`",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "row",
+			"element": "`<div>` in the control (`pips`, `scrubber`): FF's 32px bordered row, `trackStyles`",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "label",
+			"element": "`<span>`: \"<label>: \" in the `track` look's value, the label inside a row",
+			"slot": "slider-label",
+			"attributes": {}
+		},
+		{
+			"part": "value text",
+			"element": "`<span>` per value in the `track` look's value: a click edits it",
+			"slot": "slider-value-text",
+			"attributes": {}
+		},
+		{
+			"part": "value editor",
+			"element": "`<input type=\"number\">` in place of a value text while it is edited",
+			"slot": "slider-value-input",
+			"attributes": {},
+			"aria": "named \"Edit <thumb name>\""
+		},
+		{
+			"part": "step dots",
+			"element": "`aria-hidden` dots on the pill (`showSteps`) or the row's pips, at their numeric places",
+			"slot": "slider-step",
+			"attributes": {},
+			"note": "Hidden where the fill covers them (`--glaze-slider-*`)."
+		},
+		{
+			"part": "occluders",
+			"element": "`aria-hidden` `<div>` in the row (`pips`): copies of the label and value on the page background",
+			"slot": null,
+			"attributes": {},
+			"note": "Keeps the pips off the row text, under the fill."
+		},
+		{
+			"part": "hover preview",
+			"element": "`<div>` in the pill or the row: the band from the nearest knob to where a press would land",
+			"slot": "slider-preview",
+			"attributes": {
+				"data-shown": "present while a mouse hovers the track and no thumb is pressed (src/motion/fluid/slider.ts)"
+			}
+		},
+		{
+			"part": "value bubble",
+			"element": "`aria-hidden` `<div>`: the hover value over the track or row, or a thumb's value (`valuePosition=\"tooltip\"`)",
+			"slot": "slider-tooltip",
+			"attributes": {
+				"data-shown": "on the bubble's inner box while the hover value shows",
+				"data-glide": "on the hover bubble while it is shown and the steps sit at least 16px apart on average: it glides from step to step",
+				"data-flip": "on the gliding hover bubble and its inner box while the viewport has no room above the track: it sits below the track"
+			}
+		},
+		{
+			"part": "root state",
+			"element": "the root (UI SDK's group)",
+			"slot": "slider",
+			"attributes": {
+				"data-mouse-hover": "present while a mouse hovers the area or row, independent of touch and pen hover",
+				"data-track-press": "present from a press on the track (not on a thumb) until the thumb's spring there has had its time: the travel transition stays on under `data-dragging`"
+			},
+			"note": "Inline custom properties from UI SDK's state: `--glaze-slider-p0` / `--glaze-slider-p1` (the first and last value as fractions of the travel), `--glaze-slider-min` (1 while one value sits at `min`), `--glaze-slider-dir` (1, or -1 right to left); dots carry `--glaze-slider-f`."
+		}
+	],
+	"selectors": "`[data-mouse-hover]`, `:has(:focus-visible)` on the thumb and the row (rings are outlines), `[data-orientation=\"vertical\"]`, `[data-dragging]`, `[data-disabled]`, `[data-shown]`, `[data-glide]`, `[data-flip]`, `[data-track-press]`, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)` and an ancestor `[dir=\"rtl\"]` (not `:dir()`)."
+}

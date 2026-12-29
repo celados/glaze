@@ -1,0 +1,51 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/drawer.tsx",
+	"uiSdk": {
+		"page": "drawer",
+		"entry": "@ui-sdk/solid/drawer"
+	},
+	"composes": ["scroll-area", "menu", "popover", "select"],
+	"parts": {
+		"DrawerTrigger": {
+			"element": "`<button type=\"button\">` (or the `render` element)",
+			"aria": "`aria-haspopup=\"dialog\"`, `aria-controls`"
+		},
+		"DrawerBackdrop": {
+			"element": "`<div popover=\"manual\">`: Glaze covers the viewport and colors it; UI SDK writes its opacity",
+			"aria": "`role=\"presentation\"`"
+		},
+		"Viewport": {
+			"element": "UI SDK's full-screen `<div popover=\"manual\">` around the content, positioned inline by UI SDK",
+			"aria": "none"
+		},
+		"DrawerContent": {
+			"element": "`<div>` in the viewport, moved by UI SDK's inline `translate`",
+			"aria": "`role=\"dialog\"`, `aria-labelledby`, `aria-describedby`, `aria-modal=\"true\"` while modal"
+		},
+		"DrawerHandle": {
+			"element": "`<button type=\"button\">`",
+			"aria": "`aria-controls` (the content); named by the app's `aria-label`"
+		},
+		"DrawerClose": {
+			"element": "`<button type=\"button\">`"
+		}
+	},
+	"observed": [
+		{
+			"part": "DrawerTitle slot",
+			"element": "the title (`<h2>`)",
+			"slot": "drawer-title",
+			"attributes": {},
+			"note": "Not in UI SDK's table; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "DrawerDescription slot",
+			"element": "the description (`<p>`)",
+			"slot": "drawer-description",
+			"attributes": {}
+		}
+	],
+	"glaze": [],
+	"selectors": "`[data-side=\"…\"]` on the content (its size and the rounded inner edge), `:focus-visible` on the handle, `@media (forced-colors: active)`. `--visual-viewport-height` is read (inherited from UI SDK's viewport). Nothing sets `translate`, the backdrop's `opacity` or a `--drawer-*` variable."
+}

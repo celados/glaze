@@ -1,0 +1,9 @@
+5: DialogFooter (@celados/glaze/dialog): removed: the app's own layout around `DialogTitle` / `DialogDescription` and the actions ([downstream migration](downstream-migration.md#dialogs))
+6: DialogHeader (@celados/glaze/dialog): removed: the app's own layout around `DialogTitle` / `DialogDescription` and the actions ([downstream migration](downstream-migration.md#dialogs))
+45: DialogContent no longer draws the ✕: add a `DialogClose` labelled "Close" (docs/ui-sdk-migration/downstream-migration.md#dialogs)
+68: DrawerHandle (was DrawerGrabber) needs an `aria-label` ("Resize"): it steps between the snap points
+72: `checkedIndex` is gone: the chosen rows are a `MenuRadioGroup`'s `value` (or `MenuCheckboxItem` `checked`) (docs/ui-sdk-migration/downstream-migration.md#menus)
+73: MenuLabel → `MenuGroupLabel` in its own `MenuGroup`: move the rows it labels into that group
+74: `hint` → `description`: a second line under the label, not a right-aligned value; check the row
+80: Select `onSelect` is gone (it fired on re-picking the shown value): read `onOpenChange(false, { reason: 'item-press' })` (docs/ui-sdk-migration/downstream-migration.md#select-onselect)
+86: ToastRegion: `closeButton` → `closeLabel` (the ✕'s name, in the page's language)

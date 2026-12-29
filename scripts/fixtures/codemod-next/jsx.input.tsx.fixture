@@ -1,0 +1,131 @@
+// Component props and parts from 0.33: the JSX rows of the table.
+import {
+	Dialog,
+	DialogContent,
+	DialogFooter,
+	DialogHeader,
+	DialogTitle,
+} from '@celados/glaze/dialog'
+import { Drawer, DrawerGrabber } from '@celados/glaze/drawer'
+import { Field } from '@celados/glaze/field'
+import {
+	Menu,
+	MenuContent,
+	MenuItem,
+	MenuLabel,
+	MenuRadioItemGroup,
+} from '@celados/glaze/menu'
+import { Select, SelectContent, SelectItem, SelectTrigger } from '@celados/glaze/select'
+import { Popover, PopoverContent } from '@celados/glaze/popover'
+import { createToaster, Toaster } from '@celados/glaze/toast'
+import { Collapsible } from '@celados/glaze/collapsible'
+import { SegmentGroup } from '@celados/glaze/segment-group'
+import { Avatar } from '@celados/glaze/avatar'
+import { Checkbox } from '@celados/glaze/checkbox'
+import { TabItem, Tabs } from '@celados/glaze/tabs'
+import * as stylex from '@stylexjs/stylex'
+
+export const stack = createToaster({ position: 'bottom-center', duration: 4200 })
+
+export function Screen(props: { open: boolean; onClose: () => void }) {
+	const [name, setName] = createSignal('')
+	let trigger: HTMLElement | undefined
+	return (
+		<>
+			<Dialog
+				open={props.open}
+				onOpenChange={(details) => {
+					if (!details.open) props.onClose()
+				}}
+				onExitComplete={() => props.onClose()}
+				closeOnInteractOutside={false}
+				closeOnEscape={false}
+				finalFocusEl={() => trigger ?? null}
+			>
+				<DialogContent size="lg" closeLabel="Close">
+					<DialogHeader>
+						<DialogTitle>Rename</DialogTitle>
+					</DialogHeader>
+					<Field
+						label="Name"
+						value={name()}
+						onChange={setName}
+						placeholder="Untitled"
+						description={hint()}
+						error={problem()}
+						readOnly
+						styles={s.field}
+					/>
+					<DialogFooter />
+				</DialogContent>
+			</Dialog>
+			<Dialog open={props.open}>
+				<DialogContent role="alertdialog" showCloseButton={false}>
+					<DialogTitle>Delete?</DialogTitle>
+				</DialogContent>
+			</Dialog>
+			<Drawer open={props.open} swipeDirection="down" aria-label="Sheet">
+				<DrawerGrabber />
+				<p>Body</p>
+			</Drawer>
+			<Menu positioning={{ placement: 'bottom-start', gutter: 8 }}>
+				<MenuContent checkedIndex={0}>
+					<MenuLabel>Account</MenuLabel>
+					<MenuItem index={0} label="Plan" hint="Pro" tone="destructive" />
+				</MenuContent>
+			</Menu>
+			<Popover positioning={{ placement: 'top' }}>
+				<PopoverContent>Hi</PopoverContent>
+			</Popover>
+			<Select value={['en']} onSelect={() => {}}>
+				<SelectTrigger placeholder="Language" />
+				<SelectContent>
+					<SelectItem value="en">English</SelectItem>
+				</SelectContent>
+			</Select>
+			<Toaster toaster={stack} closeButton />
+			<Collapsible.Root>
+				<Collapsible.Trigger>
+					<span>{props.title}</span>
+					<Collapsible.Indicator />
+				</Collapsible.Trigger>
+				<Collapsible.Content>Body</Collapsible.Content>
+			</Collapsible.Root>
+			<SegmentGroup.Root value="a">
+				<SegmentGroup.Item value="a">
+					<SegmentGroup.ItemText>A</SegmentGroup.ItemText>
+					<SegmentGroup.ItemHiddenInput />
+				</SegmentGroup.Item>
+			</SegmentGroup.Root>
+			<Avatar.Root size="sm">
+				<Avatar.Image src={user.image} alt={user.name} />
+				<Avatar.Fallback>{initials(user)}</Avatar.Fallback>
+			</Avatar.Root>
+			<Checkbox onCheckedChange={(details) => setOn(details.checked === true)} />
+			<Tabs>
+				<TabItem value="a" label="A" />
+			</Tabs>
+			<div {...stylex.props(s.row)} />
+			<MenuRadioItemGroup />
+		</>
+	)
+}
+
+toaster.success('Moved', { action: { label: 'Undo', onClick: () => undo() } })
+
+export function Language(props: { up: boolean }) {
+	return (
+		<Menu positioning={{ placement: props.up ? 'top-end' : 'bottom-end' }}>
+			<MenuContent />
+		</Menu>
+	)
+}
+
+export function Profile(props: { name: string; save: (s: string) => void }) {
+	return (
+		<>
+			<Field label="Name" value={props.name} onChange={(next) => props.save(next)} />
+			<Field label="Bio" labelHidden onChange={props.save} />
+		</>
+	)
+}

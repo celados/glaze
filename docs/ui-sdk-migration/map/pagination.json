@@ -1,0 +1,290 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/pagination",
+		"docs": "components/pagination.md",
+		"seam": "src/primitives/pagination.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (landmark, list, current page, steps at their ends, links with href) is asserted on the real server render in tests/ssr/hydration/components/pagination.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createPaginationController",
+		"type": "PaginationController"
+	},
+	"exports": {
+		"Pagination": {
+			"props": "Pagination",
+			"propsType": "PaginationProps",
+			"own": ["size", "styles"],
+			"withheld": {}
+		},
+		"PaginationList": {
+			"props": "PaginationList",
+			"propsType": "PaginationListProps",
+			"own": [],
+			"withheld": {}
+		},
+		"PaginationItem": {
+			"props": "PaginationItem",
+			"propsType": "PaginationItemProps",
+			"own": [],
+			"withheld": {}
+		},
+		"PaginationLink": {
+			"props": "PaginationLink",
+			"propsType": "PaginationLinkProps",
+			"own": [],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"PaginationEllipsis": {
+			"props": "PaginationEllipsis",
+			"propsType": "PaginationEllipsisProps",
+			"own": [],
+			"withheld": {
+				"children": "Glaze draws the gap's dots glyph (a part with no content of its own); free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"PaginationPrevious": {
+			"props": "PaginationPrevious",
+			"propsType": "PaginationPreviousProps",
+			"own": ["label", "icon"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"PaginationNext": {
+			"props": "PaginationNext",
+			"propsType": "PaginationNextProps",
+			"own": ["label", "icon"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"PaginationFirst": {
+			"props": "PaginationFirst",
+			"propsType": "PaginationFirstProps",
+			"own": ["label", "icon"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"PaginationLast": {
+			"props": "PaginationLast",
+			"propsType": "PaginationLastProps",
+			"own": ["label", "icon"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"PaginationPageText": {
+			"props": "PaginationItem",
+			"propsType": "PaginationPageTextProps",
+			"own": [],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Pagination.Root (Ark Root: a <nav> holding the triggers and the list side by side)",
+			"to": "Pagination (UI SDK Pagination: the <nav>) > PaginationList (the <ul>) > PaginationItem (an <li> per page, gap or step)",
+			"kind": "reshaped",
+			"note": "the steps move into the list as entries; compose the list's children as a function of its state ({ page, pageCount, items }) as UI SDK's docs do, keyed by the item. Named \"Pagination\" unless aria-label or aria-labelledby names it (Ark named it \"pagination\")"
+		},
+		{
+			"from": "Pagination.RootProvider value={usePagination(...)}",
+			"to": "Pagination controller={createPaginationController()}",
+			"kind": "reshaped",
+			"note": "the controller pages it (setPage, next, previous, first, last; getPage and getPageCount are not reactive): mirror the page with onPageChange, or control it with page"
+		},
+		{
+			"from": "Pagination.List (no children: Ark's page window; the fluid layers)",
+			"to": "PaginationList with children={(state) => …} rendering a PaginationItem with a PaginationLink per number of state.items and a PaginationEllipsis per string",
+			"kind": "reshaped",
+			"rewrite": "<Pagination.List /> → {(state) => <For each={state.items}>{(item) => <PaginationItem>{typeof item === 'number' ? <PaginationLink page={item} /> : <PaginationEllipsis />}</PaginationItem>}</For>} inside <PaginationList>, with the steps' PaginationItems around it"
+		},
+		{
+			"from": "Pagination.Item type=\"page\" value={n}",
+			"to": "PaginationItem > PaginationLink page={n}",
+			"kind": "reshaped",
+			"note": "the cell shows its page number; children (a custom label) are withheld"
+		},
+		{
+			"from": "Pagination.Ellipsis index={i}",
+			"to": "PaginationItem > PaginationEllipsis",
+			"kind": "reshaped"
+		},
+		{
+			"from": "Pagination.PrevTrigger | NextTrigger | FirstTrigger | LastTrigger",
+			"to": "PaginationItem > PaginationPrevious | PaginationNext | PaginationFirst | PaginationLast",
+			"kind": "renamed",
+			"note": "a text label is the label prop, not children"
+		},
+		{
+			"from": "Pagination.PageText format={…}",
+			"to": "PaginationPageText with the text as children, inside the list's state function",
+			"kind": "reshaped",
+			"rewrite": "<Pagination.PageText /> → {(state) => … <PaginationPageText>Page {state.page} of {state.pageCount}</PaginationPageText> …} inside <PaginationList>"
+		},
+		{
+			"from": "Pagination.Context",
+			"to": null,
+			"kind": "dropped",
+			"note": "read the state from the list's or root's children function, or a part's class / render function of state"
+		},
+		{
+			"from": "the fluid layers (attachFluidLinks: [data-fluid-selection] current block, [data-slot=\"fluid-hover-highlight\"], the [data-fluid-layer] ring)",
+			"to": "each PaginationLink's own background on [data-current] and :hover, and its :focus-visible outline",
+			"kind": "reshaped",
+			"note": "the travelling motion between pages is deferred to the shared list-highlight module (decisions.md, Deferred requirements); see components/pagination.md, Gaps"
+		}
+	],
+	"props": [
+		{
+			"from": "count + pageSize",
+			"to": "total + pageSize",
+			"kind": "renamed",
+			"note": "or pageCount; pageSize defaults to 10"
+		},
+		{
+			"from": "defaultPageSize",
+			"to": "pageSize",
+			"kind": "reshaped",
+			"note": "the page size is the app's (a select beside the pager); no uncontrolled page size"
+		},
+		{
+			"from": "page | defaultPage",
+			"to": "page | defaultPage",
+			"kind": "same"
+		},
+		{
+			"from": "siblingCount",
+			"to": "siblings",
+			"kind": "renamed",
+			"note": "the range keeps its length near the ends (the window slides)"
+		},
+		{
+			"from": "boundaryCount",
+			"to": "boundaries",
+			"kind": "renamed"
+		},
+		{
+			"from": "type (\"button\" | \"link\") + getPageUrl",
+			"to": "getHref",
+			"kind": "reshaped",
+			"note": "with getHref the pages and steps are links; a router link goes through render, which intercepts only an unmodified primary click"
+		},
+		{
+			"from": "ids | id (machine id) | dir | getRootNode",
+			"to": null,
+			"kind": "dropped",
+			"note": "ids are the app's; direction comes from the DOM"
+		},
+		{
+			"from": "translations (rootLabel, itemLabel, prevTriggerLabel, nextTriggerLabel, firstTriggerLabel, lastTriggerLabel)",
+			"to": "aria-label / aria-labelledby on each part (or a step's label)",
+			"kind": "reshaped",
+			"note": "the app localises each name where it renders the part. Defaults: the landmark \"Pagination\"; a page its number (\"1\", \"2\", …; the current one aria-current=\"page\"); a glyph-only step \"Previous page\", \"Next page\", \"First page\", \"Last page\" (a step with a text label is named by it). Story fluid-pagination--localized, spec \"every accessible name is localised…\""
+		},
+		{
+			"from": "size | disabled | styles | class",
+			"to": "size | disabled | styles | class",
+			"kind": "same",
+			"note": "disabled is UI SDK's (since 0.1.0-beta.8): every page and step does what a step at its end does (aria-disabled, data-disabled, no href, presses ignored; a button stays in the tab order), the root gets data-disabled; Glaze dims the pager and takes pointer input away. class may be a function of state on each part"
+		},
+		{
+			"from": "Item children",
+			"to": null,
+			"kind": "dropped",
+			"note": "the cell's number is Glaze's; free-form cells use @ui-sdk/solid/pagination directly"
+		},
+		{
+			"from": "PrevTrigger | NextTrigger | FirstTrigger | LastTrigger children | icon",
+			"to": "PaginationPrevious | PaginationNext | PaginationFirst | PaginationLast label | icon",
+			"kind": "reshaped"
+		},
+		{
+			"from": null,
+			"to": "pageCount",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "render",
+			"kind": "new",
+			"note": "on every part"
+		},
+		{
+			"from": null,
+			"to": "debug",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onPageChange(details: { page, pageSize })",
+			"to": "onPageChange(page: number, details: { reason, event, cancel(), canceled })",
+			"rewrite": "(details) => f(details.page) → (page) => f(page)"
+		},
+		{
+			"from": "onPageSizeChange(details: { pageSize })",
+			"to": null,
+			"kind": "dropped",
+			"note": "the page size is the app's own control; pass pageSize"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"pagination\"][data-part=\"root\"], [data-pagination-root]",
+			"to": "the <nav> (role navigation, by its name)",
+			"kind": "reshaped"
+		},
+		{
+			"from": "[data-pagination-item], [data-index]",
+			"to": "[data-slot=\"pagination-link\"] (its text is the page)",
+			"kind": "reshaped"
+		},
+		{
+			"from": "[data-selected] / aria-current=\"page\" on the item",
+			"to": "[data-current] / aria-current=\"page\" on the link",
+			"kind": "reshaped"
+		},
+		{
+			"from": "[data-pagination-ellipsis]",
+			"to": "the <span aria-hidden=\"true\"> in an <li> (UI SDK's PaginationEllipsis has no data-slot)",
+			"kind": "reshaped"
+		},
+		{
+			"from": "[data-pagination-prev-trigger] | [data-pagination-next-trigger] | … (disabled at the ends)",
+			"to": "[data-slot=\"pagination-previous\" | \"pagination-next\" | \"pagination-first\" | \"pagination-last\"] with [data-disabled] / aria-disabled=\"true\" at the ends",
+			"kind": "reshaped",
+			"note": "a step at its end stays focusable as a button (UI SDK); as a link it loses its href"
+		},
+		{
+			"from": "[aria-disabled][data-disabled] on the root (Glaze's disabled)",
+			"to": "[data-disabled] on the <nav>, [data-disabled] / aria-disabled=\"true\" on each page and step",
+			"kind": "reshaped",
+			"note": "UI SDK's disabled; a link loses its href, a button stays in the tab order"
+		}
+	],
+	"hooks": [
+		{
+			"from": "usePagination()",
+			"to": "createPaginationController()",
+			"kind": "reshaped"
+		},
+		{
+			"from": "usePaginationContext()",
+			"to": null,
+			"kind": "dropped",
+			"note": "read the state through the list's children function, onPageChange, or a part's render / class function of state"
+		}
+	]
+}

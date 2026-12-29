@@ -1,0 +1,135 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/menu.tsx",
+	"uiSdk": {
+		"page": "menu",
+		"entry": "@ui-sdk/solid/menu"
+	},
+	"files": ["src/styles/popup.stylex.ts"],
+	"composes": ["scroll-area", "popover"],
+	"parts": {
+		"MenuTrigger": {
+			"element": "`<button type=\"button\">` (or the `render` element); a submenu's trigger is a `role=\"menuitem\"` `<div>` with the same slot",
+			"aria": "`aria-haspopup=\"menu\"`, `aria-expanded`, `aria-controls` while open"
+		},
+		"MenuContextTrigger": {
+			"element": "`<div>`, the app's area",
+			"aria": "the app gives it `tabindex=\"0\"` and a name"
+		},
+		"MenuContent": {
+			"element": "`<div popover=\"manual\">` in the top layer, rendered in place, placed inline by UI SDK",
+			"aria": "`role=\"menu\"`, `aria-labelledby` (its trigger)"
+		},
+		"MenuItem": {
+			"element": "`<div>` (or an `<a href>` through `render`)",
+			"aria": "`role=\"menuitem\"`, `aria-disabled`, `aria-keyshortcuts` with `shortcut`, `aria-describedby` (Glaze's description)"
+		},
+		"MenuCheckboxItem": {
+			"element": "`<div>`",
+			"aria": "`role=\"menuitemcheckbox\"`, `aria-checked`"
+		},
+		"MenuRadioItem": {
+			"element": "`<div>`",
+			"aria": "`role=\"menuitemradio\"`, `aria-checked`"
+		},
+		"MenuItemIndicator": {
+			"element": "`<span>`, kept mounted by Glaze"
+		},
+		"MenuItemIcon": {
+			"element": "`<span>`",
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		"MenuGroup": {
+			"element": "`<div>`",
+			"aria": "`role=\"group\"`, labelled by its label"
+		},
+		"MenuGroupLabel": {
+			"element": "`<div>`"
+		},
+		"MenuSeparator": {
+			"element": "`<div>`",
+			"aria": "`role=\"separator\"`"
+		},
+		"MenuShortcut": {
+			"element": "`<kbd>` (Glaze's `KeyCaps` through the part's `render`) Glaze places at the end of a row with `shortcut` (UI SDK's item is not given `shortcut`, so it appends none), holding one `<kbd>` keycap per key",
+			"aria": "`aria-hidden=\"true\"`"
+		}
+	},
+	"observed": [
+		{
+			"part": "MenuItem states",
+			"element": "rows (item, checkbox, radio, submenu trigger)",
+			"slot": null,
+			"attributes": {
+				"data-highlighted": "Present on the row under the pointer or the keyboard (UI SDK's Styling section; not in its table)",
+				"data-destructive": "Present on an item with `destructive` (the prop's docs; not in the table)",
+				"data-pending": "Present while the row's `onSelect` / `onAction` Promise runs (the Composition section; not in the table)"
+			},
+			"note": "Rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "MenuContent placement",
+			"element": "the content",
+			"slot": null,
+			"attributes": {
+				"data-side": "`top`, `right`, `bottom` or `left`: the side it opened on, after flipping",
+				"data-align": "`start`, `center` or `end`"
+			},
+			"note": "Rendered by 0.1.0-beta.2 on floating content; the motion reads them."
+		},
+		{
+			"part": "MenuShortcut slot",
+			"element": "the shortcut hint",
+			"slot": "menu-shortcut",
+			"attributes": {},
+			"note": "Not in the page's part tables; Glaze renders the part in its rows (`MenuShortcut`, one `<kbd>` cap per key) and styles it through `stylex/menu` (`shortcut`, `shortcutKey`)."
+		},
+		{
+			"part": "modality",
+			"element": "the document root while a popup is open",
+			"slot": null,
+			"attributes": {
+				"data-modality": "`keyboard` or `pointer`: how the list is driven"
+			},
+			"note": "The keyboard ring on the highlighted row reads it."
+		}
+	],
+	"glaze": [
+		{
+			"part": "row text",
+			"element": "`<span>` column in each row: the label `<span>`, optional description `<span id aria-hidden>`, and optional end-aligned hint slot (`<span>` inline-size container holding `<span id aria-hidden title>`)",
+			"slot": null,
+			"attributes": {},
+			"note": "Lit through `:is([data-highlighted] *, [data-slot=\"menu-trigger\"][data-open] *, [data-checked] *)`, danger ink through `:is([data-destructive] *)`. The hint truncates and hides under 3ch via `@container (width < 3ch)`."
+		},
+		{
+			"part": "indicator marks",
+			"element": "the tick `<svg>` in a checkbox or radio row's indicator, last in the row",
+			"slot": null,
+			"attributes": {},
+			"note": "Drawn through `:is([data-checked] *)`."
+		},
+		{
+			"part": "chevron",
+			"element": "`aria-hidden` `<svg>` at a submenu trigger's end",
+			"slot": null,
+			"attributes": {},
+			"note": "Mirrored under an ancestor `[dir=\"rtl\"]`."
+		},
+		{
+			"part": "list",
+			"element": "Glaze's ScrollArea inside the content, around the rows",
+			"slot": null,
+			"attributes": {},
+			"note": "`composes`: scroll-area."
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the popup's scroll content (each submenu's too), absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding list highlight (decisions, \"Deferred requirements\"): it springs between rows on `fast` and lights the row with `data-highlighted` (keyboard and pointer). A submenu's list owns its own rows (`data-fluid-hover-list`). While it fades out after the pointer leaves, a second one can exist for a moment. Rows are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`[data-presentation=\"popover\"]` / `[data-presentation=\"sheet\"]` and `[data-nested]` to size the popup, the shared popup motion on `[data-starting-style]` / `[data-ending-style]` and `[data-side]`, `[data-modality=\"keyboard\"]` for the ring, `@media (forced-colors: active)`, `@media (prefers-reduced-motion: reduce)`, an ancestor `[dir=\"rtl\"]`. `--anchor-width`, `--available-width`, `--available-height` and `--transform-origin` are read on the content."
+}

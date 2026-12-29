@@ -1,0 +1,3248 @@
+[
+	{
+		"version": "2.1.0",
+		"date": "2026-12-29",
+		"added": [],
+		"headline": "Toolbar trailing icons, steadier scroll fades, Fluid Functionalism 8902526",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**toolbar:** ToolbarButton takes a trailingIcon, such as a menu trigger's chevron"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**chart:** Tooltip rows keep their elements as the pointer moves",
+					"**toolbar:** A button's shortcut caps sit 12px from its edge, as Button's",
+					"**command:** Groups of a mixed list keep 2px rows"
+				]
+			}
+		]
+	},
+	{
+		"version": "2.0.6",
+		"date": "2026-12-24",
+		"added": [],
+		"headline": "Fix macOS WKWebView popup scroll collapse and SVG mark dots",
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**chart,test:** Stop detached spring frames and poll toolbar hover color"
+				]
+			}
+		]
+	},
+	{
+		"version": "2.0.5",
+		"date": "2026-12-24",
+		"added": [],
+		"headline": "Fix macOS WKWebView popup scroll collapse and SVG mark dots",
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**styles:** Fix popup scroll collapse and SVG mark dots in macOS WKWebView"
+				]
+			}
+		]
+	},
+	{
+		"version": "2.0.4",
+		"date": "2026-12-24",
+		"added": [],
+		"headline": "Solid 2.0.6 fixes streamed hydration",
+		"groups": []
+	},
+	{
+		"version": "2.0.3",
+		"date": "2026-12-24",
+		"added": [],
+		"headline": "Solid 2.0.6 and aligned consumer build tooling",
+		"groups": []
+	},
+	{
+		"version": "2.0.2",
+		"date": "2026-12-24",
+		"added": [],
+		"headline": "Solid 2.0.6 fixes streamed hydration",
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"Stop hidden animations and guard animation, timer and frame lifetimes"
+				]
+			}
+		]
+	},
+	{
+		"version": "2.0.1",
+		"date": "2026-12-18",
+		"added": [],
+		"headline": "FF 80c6f1f: Toolbar, NumberInput, Autocomplete and Kbd on FF's new designs (2.0.0 never published)",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**autocomplete:** FF's gliding highlight, key hints and loading glyph",
+					"**number-input:** FF's trailing steppers with one shared hover fill",
+					"**toolbar:** FF's outline frame, one gliding hover fill, tooltips with shortcuts",
+					"**kbd:** FF's key cap labels, array and pre-drawn keys, ShortcutPlatform for server-rendered caps"
+				]
+			}
+		]
+	},
+	{
+		"version": "2.0.0",
+		"date": "2026-12-18",
+		"added": [],
+		"headline": "UI SDK beta.26, Toc as FF's TableOfContents rail, FF 6e9d7f7",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**toc:** Toc becomes FF's TableOfContents rail",
+					"**card:** Balance leading media and tint icons on cards without hover fills"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**input-message:** Draw the ghost suggestion's Tab hint as FF's key cap",
+					"**kbd:** Keep FF's 2px corners and 11px type under every shape and size",
+					"**toc:** Tooltip on the row that opened the list, spy hand-over, stable heading items",
+					"**slider:** Ignore mouse entry synthesized after pen hover",
+					"**slider:** Use mouse hover and align pips previews with the fill and handle"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.1.1",
+		"date": "2026-12-17",
+		"added": [],
+		"headline": "Drop motion from fluid hover, skip hidden hover work",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**patterns:** Add the QuotaView glass card motion study to Effects"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"**fluid-hover:** Drop motion from the hover highlight; no hover work on hidden lists"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.1.0",
+		"date": "2026-12-14",
+		"added": ["motion/toc", "primitives/toc", "stylex/toc", "toc"],
+		"headline": "Restore Toc component and createToc scroll spy",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["**toc:** Restore Toc component and createToc scroll spy"]
+			}
+		]
+	},
+	{
+		"version": "1.0.0",
+		"date": "2026-12-13",
+		"added": [],
+		"headline": "Solid 2 on UI SDK",
+		"groups": []
+	},
+	{
+		"version": "1.0.0-beta.29",
+		"date": "2026-12-11",
+		"added": [],
+		"headline": "NavigationMenu panels as wide as their body",
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**navigation-menu:** The panel sizes to its body; the 560px cap is the body's default"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.28",
+		"date": "2026-12-10",
+		"added": [],
+		"headline": "Editorial controls, choice cards, narrow-width options",
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**tabs:** Forward TabsList ref recursively inside callback to avoid untracked merge read"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.27",
+		"date": "2026-12-10",
+		"added": ["button", "stylex/nav-links"],
+		"headline": "Editorial controls, choice cards, narrow-width options",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**tabs, segmented-control, nav-links:** Add horizontal scroll fade affordance",
+					"**control-frame:** Unify frame look on ControlVariant across controls",
+					"**radio:** Add choice-card variant with description, badge and shortcut chip",
+					"**toggle:** Add secondary tile variant with branded pressed state",
+					"**menu, number-input:** Restore end-aligned menu hint and NumberInput suffix",
+					"**field, select, input:** Add editorial underline appearance",
+					"**nav-links:** Add underline-tabs style function for page links",
+					"**navigation-menu:** Add current-section state on trigger and bar link",
+					"**card:** Add surface=\"raised\" standalone tile option",
+					"**badge,button,segmented-control:** Add wrap and overflow options for narrow widths",
+					"**button:** Add size=\"large\" CTA step",
+					"**patterns:** Chat App restored on the Sidebar pattern",
+					"**patterns:** Restore Tour on UI SDK Popover and Dialog",
+					"**patterns:** Restore Editable as a block on Field, control frame and UI SDK Input",
+					"**patterns:** Restore Steps on UI SDK as patterns/blocks/steps",
+					"**patterns:** Restore image-reveal with its WebGL engine",
+					"**patterns:** Restore drag-and-drop on UI SDK createReorder, createTransfer and createTreeReorder",
+					"**patterns:** Restore image-viewer on UI SDK Dialog",
+					"**patterns:** Restore morphing-modal on UI SDK Dialog",
+					"**patterns:** Restore bouncy-accordion on UI SDK Accordion",
+					"**patterns:** Restore wheel-picker on UI SDK Listbox and pull-to-refresh in ScrollArea",
+					"**patterns:** Restore attachment-upload on UI SDK FileInput, Dialog and Tooltip",
+					"**patterns:** Restore upload-queue and shared/upload-list on UI SDK FileInput",
+					"**patterns:** Restore availability-scheduler on UI SDK parts",
+					"**patterns:** Restore knockout-wheel on UI SDK Tooltip and ScrollArea",
+					"**patterns:** Restore signup-form on Field and PasswordInput",
+					"**patterns:** Restore feedback-widget on UI SDK Popover",
+					"**patterns:** Restore project-folder on UI SDK Dialog",
+					"**patterns:** ImageGeneration agent pattern, restored on UI SDK",
+					"**patterns:** StreamingResponse agent pattern, restored on UI SDK",
+					"**patterns:** Message and MessageBubble agent patterns, restored on UI SDK",
+					"**patterns:** Restore morphing-search on UI SDK Dialog + Command",
+					"**patterns:** Restore command-palette on UI SDK Dialog + Command",
+					"**patterns:** Bloom Menu block, restored on UI SDK",
+					"**patterns:** AgentActivity agent pattern (+ ActivityRow, types), restored on UI SDK",
+					"**patterns:** AskUserQuestions agent pattern, restored on UI SDK",
+					"**button:** Restore Fluid slot structure on buttonStyle() and add styled <Button>"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**tabs:** Forward the app's ref as given, arrays included",
+					"**input-message:** Pass 0-arity slot accessors through to JSX insert",
+					"**tabs:** Forward TabsList ref via callback instead of untracked rest.ref read",
+					"**input-message:** Focus field synchronously on enqueue so rAF cannot steal focus",
+					"**radio:** Merge aria-describedby on choice cards and document display-only shortcut",
+					"**navigation-menu:** Emit aria-current=\"true\" for currentSection",
+					"**reveal:** Keep landing hero free of reveal-leave so fixed descendants stay pinned",
+					"**spinner, thinking-indicator, waterfall, banner:** Derive look once and avoid server write on hydration",
+					"**spinner, thinking-indicator, waterfall, banner:** Memoize look derivations so conditional-expression props hydrate cleanly and avoid SSR signal writes in Banner",
+					"**segmented-control:** Shadcn Tabs look for the pill, no ring",
+					"**command:** Start new results at the top so the highlighted row shows"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.26",
+		"date": "2026-12-09",
+		"added": [
+			"kbd",
+			"primitives/dialog-scope",
+			"resizable",
+			"stylex/resizable",
+			"tokens/brands/signage.stylex",
+			"tokens/page-roles.stylex",
+			"tokens/regions"
+		],
+		"headline": "Button pending state, Dialog close guard",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**command:** Style parts for a command menu in a dialog",
+					"**flutter:** Desktop shell kit — signage brand, inspector drawer, dialogs, tooltip, context menu",
+					"**checkbox, resizable:** A parent row heads its group; a disabled handle looks fixed",
+					"**markdown:** Code blocks, tables and diagrams scroll in ScrollArea",
+					"**command:** The footer names Close Esc in a dialog; its hairline marks rows below",
+					"**select:** A search field in the list (SelectContent `search`)",
+					"**color-picker:** Removable field trigger; format menu open state",
+					"**command:** Row descriptions and actions; CommandTabs, CommandFilters, CommandFooter",
+					"**thinking-steps:** A step's meta, and error and upcoming statuses",
+					"**separator:** A text label between two rules, FF's FieldSeparator",
+					"**dialog:** FF's built-in close ✕ (closeButton, closeLabel)",
+					"**badge:** FF's accent color; a ghost badge's label takes the surrounding color",
+					"**carousel:** FF's dots, a 6px dot in an 18px round hit area",
+					"**chat-message:** FF's 24px meta-row action as chatMessageStyle().action()",
+					"**calendar:** Several months captioned, stacked months, cellSize, toned dayDetail, week numbers",
+					"**combobox:** HideSelected, bordered/borderless variant, chips keep the chevron",
+					"**scroll-area:** Fade the edges that have more to scroll",
+					"Close component gaps exposed by the sink",
+					"**kbd:** One cap per key; symbol keys in the sans face with kbdGlyph() and isGlyphKey(); KeyCaps draws a shortcut string, as Menu and Command rows do",
+					"**regions:** Region() in @celados/glaze/tokens/regions",
+					"**tokens:** Roles a ground maps, unset or unchanged on the page",
+					"**palette:** Glaze palette CLI, any color as a brand module",
+					"**tokens:** Ground pairs in brandScale, generated under a contrast proof",
+					"**tokens:** Page values live in palette groups; colors and brand are mappings"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**dialog:** The second-✕ guard looks at the dialog's own body, by close semantics, while it is open",
+					"**button:** A pending row button fades its whole content, keycaps and count chip too",
+					"**button:** The pending spinner is CSS alone: no image to block, visible in forced colors",
+					"**checkbox:** A checked row takes no fill; checked is not selected",
+					"**dialog:** One close ✕ per dialog; a development build names a second",
+					"**button:** A pending button shows FF's loading state instead of vanishing",
+					"**slider, tokens:** HighContrast inks the value; on-accent text takes FF's ink",
+					"**calendar, date-picker, slider, input-message:** Derive the look once so conditional props hydrate",
+					"**navigation-menu:** Read the panel's children once so a server-rendered panel hydrates",
+					"**scroll-area:** The horizontal fade follows the writing direction",
+					"**command:** A click on the selected tab hands focus back to the field",
+					"**lists:** A list's ScrollArea viewport is no tab stop",
+					"**select:** Search renders the list's active collection, so emptyItems show",
+					"**combobox:** HideSelected follows the accepted selection and filters emptyItems",
+					"Hover card, navigation menu and date picker panels scroll in ScrollArea",
+					"**pagination:** Re-export paginationRange through @ui-sdk/solid",
+					"**listbox:** A long list scrolls in Glaze's ScrollArea",
+					"**command:** The list scrolls in Glaze's ScrollArea, not the platform bar",
+					"**command:** A row clears its footer report through the setter",
+					"**combobox:** Borderless and the chips actions follow the control frame's 1px border",
+					"**styles:** Controls draw FF's 1px border",
+					"**typography:** LineHeight1/2/6/8 are FF's 12/14/22/34px (were 14/16/24/36)",
+					"**dialog:** Dialog and AlertDialog round to shape.container (12px, was 16px) and their shadow follows their surface level",
+					"**drawer:** Two levels above its substrate (was four); drawerStyle() defaults to level 3 (was 5) with the level-3 shadow (was 4)",
+					"**button:** An icon-only Button inherits its context's font size and line height; a row Button's gap applies on both axes",
+					"**command:** The search field is 14/24 (compact 13/20) and the whole field row focuses it",
+					"**command:** One keycap per key in a row's shortcut, shared with Menu",
+					"**surface:** A raised part's children resolve on its own level",
+					"**command:** The whole field row focuses the input",
+					"**styles:** Menu rows light from TriggerMenu's option rows too",
+					"**styles:** FF's surface levels for Dialog and Drawer; the command field's line box",
+					"**lint:** Keep type-pair out of the published plugin",
+					"**styles:** FF's command, dialog and row values; rows light from their own row",
+					"**styles:** FF's type pairs: every text part sets its line height",
+					"**themes:** Every brand bundle carries pageRoles; a colored ground takes a scale",
+					"**regions:** Proven primary hover and press, off Switch, Card hover, ColorPicker panel",
+					"**palette:** Refuse translucent colors as grounds and inks",
+					"**charts:** Server render and hydration on the documentation site",
+					"Library bugs the documentation site exposed"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.25",
+		"date": "2026-12-08",
+		"added": [],
+		"headline": "FF 0a430b9 (slider glide, data-table drag-select), lightbox fixes",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**fluid:** Sync FF to 0a430b9 — slider hover value glides between steps, data-table drag-select"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.24",
+		"date": "2026-12-07",
+		"added": ["primitives/lightbox"],
+		"headline": "Solid 2.0.5, official @ui-sdk/solid 0.1.0-beta.24 peerDependency, drop 72 thin primitive re-exports",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**lightbox:** Port ramka's lightbox to a Solid primitive with the ramka.dev landing demo"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"Reuse UI SDK behaviors in composer and interactive patterns"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.23",
+		"date": "2026-12-04",
+		"added": ["charts/radial", "radial-chart"],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**charts:** Port Effect UI radial charts with dual-theme oracle proofs"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": ["**charts:** Preserve radial artwork through hover updates"]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.22",
+		"date": "2026-12-03",
+		"added": ["charts/number-flow", "profit-loss-line", "stat-flow"],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**charts:** Expose stat flow and profit loss line",
+					"**charts:** Add cartesian guides across chart hosts"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**charts:** Stabilize heatmap text layers and match guide probes by role",
+					"**charts:** Isolate optional peers and synchronize oracle startup clocks",
+					"**charts:** Align composed hover order and sunburst drill entrance",
+					"**charts:** Scope guide motion attributes to charts with guides",
+					"**charts:** Cover guide interactions and align composed geometry"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.21",
+		"date": "2026-12-02",
+		"added": ["charts/sparkline", "sparkline-chart"],
+		"headline": "Sparkline, chart lifecycle fixes",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["**charts:** Sparkline chart"]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**charts:** A paused first live-line frame picks its y-label step on the drawn domain",
+					"**charts:** Sparkline avoids ES2023 findLast for ES2022 consumers",
+					"**package:** Ship the bklit MIT notice with the charts, register provenance",
+					"**charts:** Resolve Solid dev diagnostics in charts and masonry"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": ["Fix Solid 2 chart interaction lifecycles"]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.20",
+		"date": "2026-12-01",
+		"added": [
+			"area-chart",
+			"area-chart-loading",
+			"bar-chart",
+			"bar-chart-loading",
+			"candlestick-chart",
+			"chart-brush-layout",
+			"chart-legend",
+			"chart.css",
+			"charts/bar",
+			"charts/candlestick",
+			"charts/cartesian",
+			"charts/choropleth",
+			"charts/composed",
+			"charts/funnel",
+			"charts/gauge",
+			"charts/heatmap",
+			"charts/kit",
+			"charts/live-line",
+			"charts/pie",
+			"charts/radar",
+			"charts/ring",
+			"charts/sankey",
+			"charts/scatter",
+			"charts/sunburst",
+			"choropleth-chart",
+			"composed-chart",
+			"funnel-chart",
+			"gauge-chart",
+			"heatmap-chart",
+			"line-chart",
+			"line-chart-loading",
+			"live-line-chart",
+			"pie-chart",
+			"primitives/chart",
+			"projection-path",
+			"radar-chart",
+			"ring-chart",
+			"sankey-chart",
+			"scatter-chart",
+			"stylex/chart",
+			"sunburst-chart"
+		],
+		"headline": "Bklit charts",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**charts:** Add overlay render prop, expose public chart kit, clean dead code",
+					"**charts:** Candlestick",
+					"**charts:** Scatter",
+					"**charts:** Composed",
+					"**charts:** Bar",
+					"**charts:** Heatmap and funnel",
+					"**charts:** Live line",
+					"**charts:** Sankey, sunburst, choropleth",
+					"**charts:** Cartesian utilities on Area/Line",
+					"**charts:** Polar charts — pie, ring, radar, gauge",
+					"**charts:** Bklit chart port foundation — oracle, chart kit, Area and Line",
+					"**patterns:** Add Phase 2 domain charts (Heatmap, Funnel, Candlestick, LiveLine, Sankey, Sunburst, Choropleth)",
+					"**charts:** Add core Cartesian, Polar and metric charts (Line, Bar, Composed, Scatter, Pie, Ring, Radar, Gauge, Sparkline)",
+					"**charts:** Vertical spike for AreaChart on @tanstack/charts across four layers",
+					"**patterns:** DataTable slice 1 on @tanstack/table-core"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**data-table:** Stable cells across data updates, unknown data, link row actions, consumer README",
+					"**patterns:** Pass an app's lint (glaze() preset, StyleX extension and contextual-style rules)"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.19",
+		"date": "2026-11-28",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**markdown:** Prose leading at both sizes, CJK-safe — 1.0.0-beta.19"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.18",
+		"date": "2026-11-28",
+		"added": [],
+		"headline": "ColorPicker after Fluid Functionalism: FF's card (format menu, alpha percent, swatch strip, rounded-square thumbs that grow on press), ColorPickerPopover (field or swatch trigger, a sheet on small touch screens), colorSwatch() for preset buttons",
+		"groups": []
+	},
+	{
+		"version": "1.0.0-beta.17",
+		"date": "2026-11-28",
+		"added": ["primitives/markdown-html"],
+		"headline": "Markdown splits by where it renders: Markdown is browser-only and loads words on first mount (no Wasm at import, safe under a strict CSP); renderMarkdown in primitives/markdown-html for server content",
+		"groups": []
+	},
+	{
+		"version": "1.0.0-beta.16",
+		"date": "2026-11-28",
+		"added": [],
+		"headline": "UI SDK repack 0.1.0-beta.18-celados.3: indicators no longer throw when their list binds before it is in the page",
+		"groups": []
+	},
+	{
+		"version": "1.0.0-beta.15",
+		"date": "2026-11-28",
+		"added": [],
+		"headline": "UI SDK repack 0.1.0-beta.18-celados.2: function-form render triggers hydrate again; render-trigger hydration fixtures for Menu, Popover, Dialog, Tooltip",
+		"groups": []
+	},
+	{
+		"version": "1.0.0-beta.14",
+		"date": "2026-11-28",
+		"added": [],
+		"headline": "Markdown.css: white-space normal on the root, so a pre-wrap host (ChatMessage) no longer turns words' block newlines into blank lines; story In Chat Message and e2e",
+		"groups": []
+	},
+	{
+		"version": "1.0.0-beta.13",
+		"date": "2026-11-28",
+		"added": [
+			"markdown",
+			"markdown.css",
+			"primitives/markdown",
+			"stylex/markdown"
+		],
+		"headline": "Streamed Markdown, MessageScroller keeps its anchor on resize, story receipts and guards",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["**markdown:** Streamed Markdown on @pierre/words"]
+			},
+			{
+				"title": "Fixes",
+				"entries": ["**markdown:** Islands keep their component per id"]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"**markdown:** Words' accepts call is untracked (it runs inside the update effect; IslandPortal's memo follows accepts) — fixes STRICT_READ_UNTRACKED in the Island story",
+					"**button:** State selectors written short (each repeats in every variant's rules); button CSS budget 58 KB for the FF spinner and held looks (55.0 KB, theme unchanged) — fixes the 1.0.0-beta.12 release gate"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.12",
+		"date": "2026-11-27",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**lint:** Glaze() preset for @celados/harness 0.2; Glaze on harness 0.2.0 — 1.0.0-beta.11"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.11",
+		"date": "2026-11-27",
+		"added": [],
+		"headline": "UI SDK 0.1.0-beta.18, Solid 2.0.4, FF sync to 1f71664; MenuItem warning allowlisted; decisions for beta.16 and beta.18; publishing doc on prerelease versions",
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"Menu height, toolbar select width, style prop types, consumer check cleanup"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"**skill:** Regenerate the catalog after the FF sync batches",
+					"FF hover sync: nav menu no from; tabs selected fill stays opaque, pill never crosses selected tab; 2px row gap in menu/select/combobox/command/listbox/fluid-list/accordion/tabs; seam hold and seam click; pointer entering lit row takes it over; followScroll for table",
+					"FF sync (controls): spinner two-arc lap, button loading/open-popup holds, held trigger fill, key cap redesign, command destructive, badge ghost+truncation, card inset ring",
+					"Ff content: remote files, AI SDK input status, ThinkingSteps running and meta"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.10",
+		"date": "2026-11-24",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**drawer:** Allow mobile scroll-snap swipe-to-dismiss — 1.0.0-beta.10",
+					"Update UI SDK 0.1.0-beta.16 conformance scopes and diagnostics sweep"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.9",
+		"date": "2026-11-24",
+		"added": ["stylex/waterfall", "waterfall"],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"**InputMessage:** @-mentions (web + Flutter) and every visible string as a label",
+					"**InputMessage:** QueuedStack, steer, paste files (web + Flutter)",
+					"**menu:** Single-choice and checkbox rows take FF's look — a trailing check that draws in (80ms) and a neutral colors.active fill on the checked row, no leading dot (web + Flutter); Flutter menu rows take a leading slot (an avatar or letter tile); a workspace switcher example (sidebar-row trigger, tile-led workspaces, a New workspace action) in the gallery and stories",
+					"Waterfall (web + Flutter) and InputMessage stop/queue labels"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.8",
+		"date": "2026-11-22",
+		"added": [
+			"input-message",
+			"motion/input-message",
+			"primitives/input-message",
+			"stylex/input-message"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"InputMessage restored on UI SDK (Solid) and GlazeInputMessage (Flutter)"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"**skill:** UI SDK behavior first, Glaze polish second; Flutter; capability map moved in from solid2"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.7",
+		"date": "2026-11-20",
+		"added": ["primitives/core", "primitives/testing"],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**next:** UI SDK 0.1.0-beta.13 (repack, no patches), Solid 2.0.3, primitives/core and primitives/testing (1.0.0-beta.7)"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.6",
+		"date": "2026-11-17",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "1.0.0-beta.5",
+		"date": "2026-11-17",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**next:** UI SDK 0.1.0-beta.7 through the repack; 1.0.0-beta.5"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.4",
+		"date": "2026-11-16",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**next:** Command paints its highlighted row; codemod Field output; 1.0.0-beta.4"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.3",
+		"date": "2026-11-16",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["**next:** A codemod for the rollout; 1.0.0-beta.3"]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.2",
+		"date": "2026-11-16",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**dialog:** Exit in place with the backdrop; UI SDK repack celados.3 (1.0.0-beta.2)"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.1",
+		"date": "2026-11-16",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**next:** The sliding highlight on Menu and TriggerMenu; 1.0.0-beta.1"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**next:** Restore the Fluid sliding hover on list-like components",
+					"**next:** Clear the diagnostics sweep for 1.0.0-beta.0"
+				]
+			}
+		]
+	},
+	{
+		"version": "1.0.0-beta.0",
+		"date": "2026-11-15",
+		"added": [
+			"alert-dialog",
+			"autocomplete",
+			"command",
+			"file-input",
+			"label",
+			"menubar",
+			"meter",
+			"motion/aspect-ratio",
+			"motion/dnd",
+			"otp-input",
+			"primitives/accordion",
+			"primitives/agent",
+			"primitives/alert-dialog",
+			"primitives/async-options",
+			"primitives/autocomplete",
+			"primitives/avatar",
+			"primitives/button",
+			"primitives/calendar",
+			"primitives/carousel",
+			"primitives/checkbox",
+			"primitives/collapsible",
+			"primitives/color",
+			"primitives/color-picker",
+			"primitives/combobox",
+			"primitives/command",
+			"primitives/control-frame",
+			"primitives/date",
+			"primitives/date-input",
+			"primitives/date-picker",
+			"primitives/dialog",
+			"primitives/drawer",
+			"primitives/field",
+			"primitives/fieldset",
+			"primitives/file-input",
+			"primitives/gesture",
+			"primitives/history",
+			"primitives/hover-card",
+			"primitives/icon",
+			"primitives/image",
+			"primitives/image-cropper",
+			"primitives/input",
+			"primitives/label",
+			"primitives/listbox",
+			"primitives/menu",
+			"primitives/menubar",
+			"primitives/meter",
+			"primitives/navigation-menu",
+			"primitives/number",
+			"primitives/number-input",
+			"primitives/observe",
+			"primitives/otp-input",
+			"primitives/overlays",
+			"primitives/pagination",
+			"primitives/password-input",
+			"primitives/popover",
+			"primitives/preferences",
+			"primitives/primitive",
+			"primitives/progress",
+			"primitives/radio",
+			"primitives/rating",
+			"primitives/resizable",
+			"primitives/scroll-area",
+			"primitives/segmented-control",
+			"primitives/select",
+			"primitives/separator",
+			"primitives/shortcuts",
+			"primitives/slider",
+			"primitives/switch",
+			"primitives/tabs",
+			"primitives/text-match",
+			"primitives/textarea",
+			"primitives/time-input",
+			"primitives/timeline",
+			"primitives/toast",
+			"primitives/toggle",
+			"primitives/token-input",
+			"primitives/toolbar",
+			"primitives/tooltip",
+			"primitives/tree",
+			"primitives/trigger-menu",
+			"primitives/waterfall",
+			"radio",
+			"rating",
+			"segmented-control",
+			"separator",
+			"status-glyph",
+			"stylex/accordion",
+			"stylex/aspect-ratio",
+			"stylex/autocomplete",
+			"stylex/avatar",
+			"stylex/badge",
+			"stylex/banner",
+			"stylex/breadcrumb",
+			"stylex/button",
+			"stylex/calendar",
+			"stylex/card",
+			"stylex/carousel",
+			"stylex/chat-message",
+			"stylex/checkbox",
+			"stylex/collapsible",
+			"stylex/color-picker",
+			"stylex/combobox",
+			"stylex/command",
+			"stylex/compose",
+			"stylex/control-frame",
+			"stylex/date-input",
+			"stylex/date-picker",
+			"stylex/dialog",
+			"stylex/dnd",
+			"stylex/drawer",
+			"stylex/field",
+			"stylex/fieldset",
+			"stylex/file-input",
+			"stylex/file-thumbnail",
+			"stylex/fluid-hover",
+			"stylex/hover-card",
+			"stylex/input",
+			"stylex/kbd",
+			"stylex/label",
+			"stylex/listbox",
+			"stylex/marquee",
+			"stylex/menu",
+			"stylex/menubar",
+			"stylex/meter",
+			"stylex/nav-menu",
+			"stylex/navigation-menu",
+			"stylex/number-input",
+			"stylex/otp-input",
+			"stylex/pagination",
+			"stylex/password-input",
+			"stylex/popover",
+			"stylex/progress",
+			"stylex/radio",
+			"stylex/rating",
+			"stylex/scroll-area",
+			"stylex/segmented-control",
+			"stylex/select",
+			"stylex/separator",
+			"stylex/skeleton",
+			"stylex/slider",
+			"stylex/spinner",
+			"stylex/surface",
+			"stylex/switch",
+			"stylex/table",
+			"stylex/tabs",
+			"stylex/text",
+			"stylex/thinking-indicator",
+			"stylex/thinking-steps",
+			"stylex/time-input",
+			"stylex/timeline",
+			"stylex/toast",
+			"stylex/toggle",
+			"stylex/token-input",
+			"stylex/toolbar",
+			"stylex/tooltip",
+			"stylex/tree",
+			"stylex/trigger-menu",
+			"time-input",
+			"timeline",
+			"token-input",
+			"toolbar",
+			"tree",
+			"trigger-menu"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**next:** FieldSet and FieldLegend on UI SDK (batch: forms)",
+					"**next:** FileInput on UI SDK (batch: forms)",
+					"**next:** ColorPicker on UI SDK (batch: forms)",
+					"**next:** DatePicker on UI SDK (batch: forms)",
+					"**next:** Calendar on UI SDK (batch: forms)",
+					"**next:** DateInput and TimeInput on UI SDK (batch: forms)",
+					"**next:** Menubar and trigger menu on UI SDK",
+					"**next:** OTPInput on UI SDK, the pin input (batch: forms)",
+					"**next:** Separator, label, meter, toolbar on UI SDK; marquee style-only",
+					"**next:** PasswordInput on UI SDK (batch: forms)",
+					"**next:** NumberInput on UI SDK (batch: forms)",
+					"**next:** List batch on UI SDK: combobox, autocomplete, listbox, command, token input, tree, carousel",
+					"**next:** Popup batch on UI SDK: Dialog, AlertDialog, Drawer, HoverCard, Tooltip, Menu, Toast",
+					"**next:** Breadcrumb look as a style-only stylex module (batch: controls)",
+					"**next:** Timeline on UI SDK, the old Steps (batch: controls)",
+					"**next:** NavigationMenu on UI SDK (batch: controls)",
+					"**next:** SegmentedControl on UI SDK (batch: controls)",
+					"**next:** Toggle, RadioGroup, Rating and Avatar on UI SDK (batch: controls)",
+					"**next:** Install UI SDK from the Celados repack; oncePending and the listbox stand-in removed",
+					"**next:** Batch style components onto the public layers",
+					"**next:** Behavior batch on the utilisation layer",
+					"**next:** Control frame primitive; Field and Select on public layers",
+					"**next:** Popover and Tabs on the utilisation layer",
+					"**next:** Utilisation layer pilot: stylex/* public layer and Switch on it",
+					"**next:** Rebuild ScrollArea on UI SDK and delete the last Ark/Zag code",
+					"**next:** The environment shell: primitives layer, AGENTS.md for UI SDK, review router",
+					"**checkbox:** Baseline spec, the group controller through the seam, every-frame state changes",
+					"**checkbox:** Rebuild on UI SDK",
+					"**progress:** Rebuild on UI SDK",
+					"**pagination:** Rebuild on UI SDK (wip)",
+					"**accordion:** An item that renders open turns its chevron once at mount",
+					"**slider:** Rebuild Slider on UI SDK",
+					"**field:** Rebuild on UI SDK",
+					"**collapsible:** Rebuild on UI SDK",
+					"**accordion:** Rebuild on UI SDK",
+					"**tabs:** Rebuild Tabs on UI SDK",
+					"**select:** Rebuild Select on UI SDK",
+					"**styles:** Warn once in development when a text style meets a dynamic recipe",
+					"**tokens:** One spring source: <tier>SpringDuration / <tier>SpringEasing",
+					"**switch:** Rebuild Switch on UI SDK",
+					"**popover:** Rebuild the styled Popover on UI SDK with CSS enter and exit"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**button, menu:** Aria-disabled buttons keep pointer events; menu shortcuts draw keycaps",
+					"**next:** Adopt UI SDK's tab stop on Select's list; drop dead Zag fallbacks",
+					"**pagination:** The focused page's ring stacks above the next page's tint",
+					"**checkbox:** One label per choice card, Field-owned card recipe, baseline looks",
+					"Generated motion docs fit the formatter; one spinner locator in the button spec",
+					"**pagination:** Hover wash as a function (no module-level var read); record commands",
+					"**pagination:** Keyboard focus lights a page as hover does; disabled pager keeps its current tint; localised names; disabled router links",
+					"**progress:** Polite value announcement, indeterminate→value lands at once",
+					"**slider:** An edit commits once, with the value it set",
+					"**slider:** Value lists of any numbers, removable handlers, IME-safe editing, one-read hover",
+					"**pagination:** Keep the disabled pager inert to a press that reaches it",
+					"**field:** One control frame for every control in a field; disabled actions, N reserved lines, textarea in the box",
+					"**slider:** Restore FF's layout, value feedback, editing and value lists on UI SDK",
+					"**collapsible:** Tints in on FF's 120ms as moderateDuration × 3/4; ThinkingSteps spec off UI SDK selectors",
+					"**field:** Legacy frame keeps its ledger path, rebuilt parts in field-parts.stylex.ts; upstream drafts; map, catalog and timing",
+					"**field:** Restore Glaze's field experiences as data props on UI SDK's parts",
+					"**collapsible:** ThinkingSteps' disclosure on UI SDK; bounded exit timing; FF's 120ms tints",
+					"**popup:** Keep a sheet hidden and out of the flow while UI SDK loads its code",
+					"**select:** Name the list as the trigger is named",
+					"**select:** Leave align to UI SDK, whose Select already starts-aligns",
+					"**command-menu:** A pointer pick on a tab keeps focus in the field",
+					"**popover,switch:** A pending controlled input no longer rebuilds the app's component",
+					"**popups:** Zag popups keep their max width beside a UI SDK popup",
+					"**motion:** The toast stack takes its spring from springCss",
+					"**popups:** Zag popups keep their max height beside a UI SDK popup",
+					"**input-message:** The composer never held its textarea",
+					"**headless:** A failed download data promise is no longer swallowed",
+					"**switch:** A finger drags a bare switch; test touch, pointercancel, outside labels and fieldsets",
+					"**styles:** One style-merge helper that never parses CSS text",
+					"**switch:** Forward StyleX style beside class, and keep Switch legible in forced colors",
+					"**reveal:** Keep the hero's leave timeline through Lightning CSS minification"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"**motion:** Pagination's label fade on motion.colorFade",
+					"**motion:** Loop tokens for indeterminate indicators; Tabs' 80ms fades on motion.colorFade",
+					"**harness:** Per-component map and DOM contract, per-component vocabulary, gates read map/"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.33.3",
+		"date": "2026-11-12",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**sidebar:** No inset card below mobileBreakpoint; release 0.33.3"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.33.2",
+		"date": "2026-11-10",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**lint:** No-module-var-read flags only compiler-only declarations; release 0.33.2"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.33.1",
+		"date": "2026-11-09",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"**styles:** No module-level reads of imported StyleX vars; split field part styles"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.33.0",
+		"date": "2026-11-09",
+		"added": [
+			"breadcrumb",
+			"motion/breadcrumb-collapse",
+			"motion/held-height",
+			"motion/hover-open"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**field:** FF field parts, hairline text fields and choice cards",
+					"**menu:** Hover-driven open and close leave focus where it was",
+					"Sidebar rail gives its width back below the drawer breakpoint; Select ring waits after a pointer pick; Calendar today by hydration; setPdfWorkerSrc; port notes and tests",
+					"**tabs:** Port FF f4867a5 (TabsSubtle becomes Tabs); drop the segment variant, subtle is the default",
+					"**fluid:** Fluid hover lights only the item under the pointer; reveal skeleton delay; scroll-divider end; chat message entrance",
+					"Breadcrumb and Menu openOnHover (FF sync 7a03657, 1fa8939)",
+					"TableEmpty; popups keep their height while nothing matches; listed transitions; wrapping checkbox and radio labels; larger remove hit areas; slider value slot fits both ends; compact slider settles on the emitted value; platform hint for SSR shortcut caps",
+					"**theme:** Sharp shape, accent-derived brand default, destructive button, sticky z tier",
+					"**color-picker:** Swatches share a fluid hover and carry names; two-segment trigger with a real remove button; popover on the fast tier toward its real side"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**breadcrumb:** No untracked reactive reads (Ellipsis merges its native props; collapse pass untracked)"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.32.1",
+		"date": "2026-11-08",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**headless:** A controlled prop changed before machine startup reaches its tracker; release 0.32.1"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"**calendar:** Share range/picking/count as memos so day cells don't each subscribe to the machine"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.32.0",
+		"date": "2026-11-08",
+		"added": ["motion/open"],
+		"headline": "Machine kernel; @celados/zag and @celados/stylex",
+		"groups": []
+	},
+	{
+		"version": "0.31.0",
+		"date": "2026-11-05",
+		"added": [
+			"accordion",
+			"angle-slider",
+			"ask-user-questions",
+			"aspect-ratio",
+			"avatar",
+			"avatar-styles",
+			"badge",
+			"badge-styles",
+			"banner",
+			"banner-styles",
+			"button",
+			"calendar",
+			"card",
+			"card-styles",
+			"carousel",
+			"chat-message",
+			"checkbox",
+			"clipboard",
+			"collapsible",
+			"color-picker",
+			"combobox",
+			"command-menu",
+			"date-input",
+			"date-picker",
+			"dialog",
+			"dnd",
+			"drawer",
+			"editable",
+			"field",
+			"fieldset",
+			"file-thumbnail",
+			"file-upload",
+			"fluid-hover",
+			"headless",
+			"headless/accordion",
+			"headless/anatomy",
+			"headless/angle-slider",
+			"headless/avatar",
+			"headless/carousel",
+			"headless/checkbox",
+			"headless/client-only",
+			"headless/clipboard",
+			"headless/collapsible",
+			"headless/collection",
+			"headless/color-picker",
+			"headless/combobox",
+			"headless/date-input",
+			"headless/date-picker",
+			"headless/dialog",
+			"headless/download-trigger",
+			"headless/drawer",
+			"headless/editable",
+			"headless/environment",
+			"headless/field",
+			"headless/fieldset",
+			"headless/file-upload",
+			"headless/floating-panel",
+			"headless/focus-trap",
+			"headless/format",
+			"headless/frame",
+			"headless/highlight",
+			"headless/hover-card",
+			"headless/image-cropper",
+			"headless/interaction",
+			"headless/json-tree-view",
+			"headless/listbox",
+			"headless/locale",
+			"headless/marquee",
+			"headless/menu",
+			"headless/navigation-menu",
+			"headless/number-input",
+			"headless/pagination",
+			"headless/password-input",
+			"headless/pin-input",
+			"headless/popover",
+			"headless/presence",
+			"headless/progress",
+			"headless/qr-code",
+			"headless/radio-group",
+			"headless/rating-group",
+			"headless/scroll-area",
+			"headless/segment-group",
+			"headless/select",
+			"headless/signature-pad",
+			"headless/slider",
+			"headless/splitter",
+			"headless/steps",
+			"headless/swap",
+			"headless/switch",
+			"headless/tabs",
+			"headless/tags-input",
+			"headless/timer",
+			"headless/toast",
+			"headless/toc",
+			"headless/toggle",
+			"headless/toggle-group",
+			"headless/tooltip",
+			"headless/tour",
+			"headless/tree-view",
+			"headless/zag",
+			"hover-card",
+			"icons",
+			"input",
+			"input-message",
+			"kbd",
+			"listbox",
+			"marquee",
+			"menu",
+			"motion",
+			"motion/accordion",
+			"motion/angle-slider",
+			"motion/ask-user-questions",
+			"motion/banner",
+			"motion/calendar",
+			"motion/card-group",
+			"motion/carousel-dots",
+			"motion/chat-message",
+			"motion/chips",
+			"motion/collapse",
+			"motion/command-menu",
+			"motion/date-picker",
+			"motion/field",
+			"motion/fluid-hover",
+			"motion/group",
+			"motion/hover-list",
+			"motion/hover-open-click",
+			"motion/icon-swap",
+			"motion/input-message",
+			"motion/links",
+			"motion/listbox",
+			"motion/menu",
+			"motion/menu-search",
+			"motion/motion-style",
+			"motion/nav-menu",
+			"motion/number-field",
+			"motion/panel",
+			"motion/popup",
+			"motion/progress",
+			"motion/rating",
+			"motion/ring",
+			"motion/rows",
+			"motion/scroll-fade",
+			"motion/selection",
+			"motion/sidebar-menu",
+			"motion/slider",
+			"motion/springs",
+			"motion/swap",
+			"motion/switch",
+			"motion/table",
+			"motion/tabs",
+			"motion/thinking-indicator",
+			"motion/thinking-steps",
+			"motion/tooltip",
+			"motion/touch-primary",
+			"nav-menu",
+			"navigation-menu",
+			"number-input",
+			"pagination",
+			"password-input",
+			"pin-input",
+			"popover",
+			"progress",
+			"radio-group",
+			"rating-group",
+			"scroll-area",
+			"segment-group",
+			"select",
+			"sidebar",
+			"skeleton",
+			"slider",
+			"spinner",
+			"steps",
+			"surface",
+			"surface-styles",
+			"switch",
+			"table",
+			"table-styles",
+			"tabs",
+			"tags-input",
+			"text",
+			"thinking-indicator",
+			"thinking-steps",
+			"toast",
+			"toc",
+			"toggle",
+			"toggle-group",
+			"tooltip",
+			"tour",
+			"tree-view"
+		],
+		"groups": []
+	},
+	{
+		"version": "0.30.0",
+		"date": "2026-11-05",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.29.0",
+		"date": "2026-10-28",
+		"added": ["react/calendar", "solid/calendar"],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**react:** Calendar and FF DatePicker",
+					"**date-picker:** FF DatePicker trigger, time and presets",
+					"**calendar:** FF Calendar on Zag; DatePicker uses it"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**sidebar:** Badges and actions center on every row height; FF pin 3699f84"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.28.2",
+		"date": "2026-10-25",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.28.1",
+		"date": "2026-10-25",
+		"added": ["react/fluid-hover", "solid/fluid-hover"],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**sidebar:** SidebarMenuButton description (second line); release 0.28.1",
+					"**fluid-hover:** Public fluid-hover primitive for app-owned lists (Solid + React)"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.28.0",
+		"date": "2026-10-25",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**sidebar:** SidebarMenuButton takes label, icon and trailing data props"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**text-motion:** Digits share the text baseline; number motion renders on the server",
+					"**solid:** Zero Solid dev diagnostics across stories, with a sweep gate",
+					"**tabs:** Orientation=\"vertical\" lays out a column and runs the indicator vertically",
+					"**ssr:** ScrollReveal renders on runtimes without Element; one guarded DOM check"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.27.1",
+		"date": "2026-10-24",
+		"added": [],
+		"headline": ": styled hydration, Card/Banner/Accordion/Clipboard SSR, outlined fields, diagnostics",
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"0.27.1: styled hydration, Card/Banner/Accordion/Clipboard SSR, outlined fields, diagnostics"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.27.0",
+		"date": "2026-10-24",
+		"added": ["reveal.css"],
+		"headline": "FF typography, Inter default, Reveal, menu search keys, Highlights, ImageReveal without three",
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"Migrate to Fluid Functionalism's typography system",
+					"**reveal:** Fluid Functionalism Reveal as @celados/glaze/reveal.css",
+					"**menu:** Absorb FF dropdown search keys, keyboard highlight fade, scroll-fade and iOS input fixes"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**fluid-hover:** The item under the pointer wins; a disabled or inert item lights nothing"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.26.0",
+		"date": "2026-10-23",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.25.5",
+		"date": "2026-10-23",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.25.4",
+		"date": "2026-10-23",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.25.3",
+		"date": "2026-10-21",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**combobox:** Defaults only pre-fill; rc.16 attribution and comment cleanup"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.25.2",
+		"date": "2026-10-21",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.25.1",
+		"date": "2026-10-20",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**navigation-menu:** The viewport opens in place; a click right after a hover keeps the submenu open; release 0.25.1"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.25.0",
+		"date": "2026-10-20",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["Qualify Solid RC15 for Glaze 0.25.0"]
+			}
+		]
+	},
+	{
+		"version": "0.24.3",
+		"date": "2026-10-20",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**navigation-menu:** Hover in columns lights the link under the pointer; React selectors use Ark parts; release 0.24.3"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.24.2",
+		"date": "2026-10-19",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**lint:** Ship type declarations; document page chrome below the scrim; release 0.24.2"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.24.1",
+		"date": "2026-10-18",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**lint:** RecommendedRules and configs.recommended; migration guide: assertion-free narrowing, Tooltip aria-label, exact-pin note"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"Popups opened inside modal layers are interactive (overlay z-index tiers, aria-hidden, nested dismissal); release 0.24.1",
+					"**lint:** No-setter-callback recognizes Ark namespace roots by import source"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"Move product blocks into Storybook as Solid-only references"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.24.0",
+		"date": "2026-10-18",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": ["Release 0.24.0: MenuItem hint, single-line menu row text"]
+			}
+		]
+	},
+	{
+		"version": "0.23.1",
+		"date": "2026-10-18",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Release 0.23.1: no-setter-callback lint rule, migration guide corrections"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.23.0",
+		"date": "2026-10-18",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Styled roots and parts take Ark props verbatim; RootProviders; Drawer on Ark Drawer"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.22.0",
+		"date": "2026-10-16",
+		"added": ["lint", "touch"],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"StyleX interaction states — gated hover, touch reveals, focus rings, 44px hit areas, @celados/glaze/lint"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"ViteOptions({ shadowRoot }) sets token defaults on :host for shadow-only CSS"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.21.0",
+		"date": "2026-10-15",
+		"added": ["react/skeleton", "solid/skeleton"],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"Styled components forward native attributes and handlers to their host, ahead of Zag",
+					"Toaster offset per edge, Sonner's shape",
+					"Skeleton() style function; Sidebar and data-table loading rows use it"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**solid:** Banner and Menu checkedIndices read reactive values in tracked scopes",
+					"**solid:** Teardown writes no reactive state — deleting a row from its own menu no longer halts the app"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.20.0",
+		"date": "2026-10-09",
+		"added": ["solid/icons"],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**react/ask-user-questions:** A late render no longer overwrites newer answers (Other text lost after a quick check)"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"Public solid/icons (move src/icons.tsx under src/solid), add lucide languages and cookie",
+					"**sidebar:** Collapsible=\"icon\" icon rail (Solid + React)",
+					"Remove charts: Glaze carries no chart library (breaking 0.x minor)",
+					"Make slide/hold/expanding-arrow buttons follow container width",
+					"**button:** Additive `row` option for glyph + label + trailing chip",
+					"**skill:** Regenerate discovery index"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.19.0",
+		"date": "2026-10-08",
+		"added": ["react/text", "solid/text"],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["Text() type roles and the Glaze System skill reference"]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**field:** A reserved message row counts its own 4px padding"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.18.1",
+		"date": "2026-10-08",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**field:** A closed message row leaves no dead 4px under the box",
+					"**navigation-menu:** Measure the viewport when opened by defaultValue"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"Adopt fallow dead-code in lint and PR CI; remove what it found (dead modules, unused exports and dependencies, a nav-menu import cycle)",
+					"Shipped src imports are extensionless; consumers type-check without allowImportingTsExtensions and without pdfjs-dist (local pdfjs types)"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.18.0",
+		"date": "2026-10-07",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Remove the href prop from MenuItem and TabsNavItem; link rows are decided by render only",
+					"Retire lane: notes become code comments, worktree:setup replaces lane:setup",
+					"React Select/Listbox rows know their index from the first render",
+					"Remove the dead verify:inventory script and its inventory data",
+					"Accordion group: re-measure its layers when the container width changes",
+					"Fluid hover: an index holds every row registered under it",
+					"Fill container width: drop FF demo widths from layout components",
+					"Drop the FF reference and Compare mode; default font is Google Sans Flex"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.17.0",
+		"date": "2026-10-07",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Tabs that navigate: TabsNav and TabsNavItem",
+					"**Menu:** Link rows and nested submenus",
+					"Single-source style-function bindings (generated Solid/React modules)",
+					"Remove 'use client' directives and their docs"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.16.0",
+		"date": "2026-10-07",
+		"added": [
+			"react/avatar-styles",
+			"react/badge-styles",
+			"react/banner-styles",
+			"react/card-styles",
+			"react/surface-styles",
+			"react/table-styles",
+			"solid/avatar-styles",
+			"solid/badge-styles",
+			"solid/banner-styles",
+			"solid/card-styles",
+			"solid/surface-styles",
+			"solid/table-styles"
+		],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Style functions for simple components (0.16.0)",
+					"**Avatar:** Sm initials at 8px so two letters no longer fill the 20px circle"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.15.0",
+		"date": "2026-10-07",
+		"added": [
+			"tokens/gray-roles.stylex",
+			"tokens/scaling.stylex",
+			"tokens/status-roles.stylex",
+			"tokens/status-scale-themes.stylex",
+			"tokens/status-scales.stylex",
+			"tokens/status-themes.stylex",
+			"tokens/status.stylex"
+		],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Status colors: roles ride the mode bundles, Radix scales are opt-in modules",
+					"Replace deprecated <Dynamic> with dynamic() and ban it in lint",
+					"Status colors as Radix scales with roles; uniform per-component color",
+					"Add space and type scales and Radix-style scaling",
+					"Drop the action/inkActions layer; keep grayScale + grayRoles",
+					"App neutrals and ink actions: grayScale + grayRoles, action + inkActions"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.14.0",
+		"date": "2026-10-07",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Menu row descriptions, Field label-row actions, any color on Badge",
+					"Fix SSR-unsafe render reads; gate Solid consumers on unused code",
+					"Hold shipped source to consumers' strict compiler options"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.13.0",
+		"date": "2026-10-07",
+		"added": [
+			"tokens/brand-roles.stylex",
+			"tokens/brands/amber.stylex",
+			"tokens/brands/blood-orange.stylex",
+			"tokens/brands/blue.stylex",
+			"tokens/brands/bronze.stylex",
+			"tokens/brands/brown.stylex",
+			"tokens/brands/crimson.stylex",
+			"tokens/brands/cyan.stylex",
+			"tokens/brands/gold.stylex",
+			"tokens/brands/grass.stylex",
+			"tokens/brands/green.stylex",
+			"tokens/brands/indigo.stylex",
+			"tokens/brands/iris.stylex",
+			"tokens/brands/jade.stylex",
+			"tokens/brands/lime.stylex",
+			"tokens/brands/mint.stylex",
+			"tokens/brands/orange.stylex",
+			"tokens/brands/pink.stylex",
+			"tokens/brands/plum.stylex",
+			"tokens/brands/purple.stylex",
+			"tokens/brands/red.stylex",
+			"tokens/brands/rose.stylex",
+			"tokens/brands/sky.stylex",
+			"tokens/brands/teal.stylex",
+			"tokens/brands/violet.stylex",
+			"tokens/brands/yellow.stylex",
+			"tokens/catalog",
+			"tokens/elevation.stylex",
+			"tokens/grays/mauve.stylex",
+			"tokens/grays/olive.stylex",
+			"tokens/grays/sage.stylex",
+			"tokens/grays/sand.stylex",
+			"tokens/grays/slate.stylex",
+			"tokens/shapes.stylex",
+			"tokens/sizes.stylex"
+		],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Per-theme modules: apps pay only for the themes they import (0.13.0)",
+					"Release fix: inventory provenance for 0.12.0 additions"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.12.0",
+		"date": "2026-10-06",
+		"added": [
+			"react/ask-user-questions",
+			"react/aspect-ratio",
+			"react/chat-message",
+			"react/dnd",
+			"react/expressive/image-viewer",
+			"react/input",
+			"react/input-message",
+			"react/kbd",
+			"react/thinking-indicator",
+			"react/thinking-steps",
+			"solid/ask-user-questions",
+			"solid/aspect-ratio",
+			"solid/chat-message",
+			"solid/dnd",
+			"solid/expressive/image-viewer",
+			"solid/input",
+			"solid/input-message",
+			"solid/kbd",
+			"solid/thinking-indicator",
+			"solid/thinking-steps"
+		],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**react:** Typecheck under Workers runtime types",
+					"**react:** Packed React consumer installs pdfjs-dist; command-menu utils stop importing Solid types"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"Radius levels: Radix-style none/small/large shape themes (0.12.0)",
+					"Port Fluid AskUserQuestions; retire the beUI ApprovalCard",
+					"**Select:** Close Ark's behavior layer at once; pin the exiting popup",
+					"Image viewer: expressive lightbox with FLIP, zoom, pan and swipe (beUI morphing-lightbox)",
+					"AspectRatio() style functions with ratio morph (beUI AspectRatio)",
+					"**DatePicker:** Range mode (beUI-style)",
+					"Drag and drop: Glaze DnD visuals + Pragmatic patterns + studio board/list (0.12)",
+					"**Tabs:** One component with variant segment | subtle | underline (0.12, breaking)",
+					"InputMessage and ChatMessage: Fluid chat composer and transcript entry; retire beUI PromptInput",
+					"**ThinkingSteps:** FF chain-of-thought display (Solid + React)",
+					"**ThinkingIndicator:** FF primitive for loading text; retire beUI ThinkingShimmer",
+					"**input:** Native text-entry style function sharing the Field control; style the Popover share field",
+					"Format baseline: oxfmt the repo, fmt --check in lint",
+					"0.12.0: kbd(), Dialog placement sheets, panel/popup ScrollArea, ScrollArea sizer fix"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.11.0",
+		"date": "2026-10-06",
+		"added": [
+			"react/accordion",
+			"react/badge",
+			"react/banner",
+			"react/card",
+			"react/carousel",
+			"react/clipboard",
+			"react/command-menu",
+			"react/dialog",
+			"react/drawer",
+			"react/file-thumbnail",
+			"react/file-upload",
+			"react/listbox",
+			"react/nav-menu",
+			"react/popover",
+			"react/radio-group",
+			"react/sidebar",
+			"react/slider",
+			"react/surface",
+			"react/table",
+			"react/tabs",
+			"react/tabs-subtle",
+			"react/tree-view"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**tokens:** System theme bundles that follow color-scheme",
+					"**react:** Port FF color picker to React"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"React FF port: command-menu",
+					"React FF port: overlays — Popover, HoverCard, Dialog, Drawer, Toast, DatePicker, Clipboard, Carousel, FileUpload, Tour",
+					"React FF port: Toggle, ToggleGroup, Steps, Pagination, NumberInput, PasswordInput, TagsInput, DateInput, Editable, RatingGroup, AngleSlider",
+					"React FF port: Sidebar, NavMenu, TreeView, ChatApp",
+					"Brand color scales (Radix-style)",
+					"Explicit z-index on floating contents; fixture ?theme param",
+					"React FF port: Slider, Listbox, Combobox, NavigationMenu",
+					"React FF port: foundation internals — surface, press, field frame, scroll area, tooltip",
+					"React FF port: Avatar, Badge, Card, Banner, Accordion, Select",
+					"React FF port: display batch (radio-group, segment-group, progress, table, tabs, tabs-subtle, toc, fieldset, collapsible, file-thumbnail)",
+					"**button:** Accept scoped createTheme themes in the rest args"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.10.0",
+		"date": "2026-10-06",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"SelectTrigger iconOnly: a glyph-only trigger for narrow layouts (0.10)",
+					"Toggle and Avatar color: a per-instance hue (0.10)",
+					"**button:** Inverse variant for one action on a dark surface (0.10)",
+					"Brand.primary: the primary action follows an app brand (0.10)",
+					"Button becomes the button() style function (0.10)"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.9.2",
+		"date": "2026-10-06",
+		"added": ["fonts.css"],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"**Fonts:** Make Inter opt-in via fonts.css and ship it as WOFF2"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.9.1",
+		"date": "2026-10-05",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"**SegmentGroup:** Drop the Indicator part; the root paints the selected pill",
+					"React Fieldset: one fieldset-wide grid column",
+					"Toast swipe never selects text; menu search keeps a key pressed before its takeover"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.9.0",
+		"date": "2026-10-05",
+		"added": [
+			"react/expressive/action-swap",
+			"react/expressive/action-swap-blur",
+			"react/expressive/action-swap-cascade",
+			"react/expressive/action-swap-roll",
+			"react/expressive/animated-badge",
+			"react/expressive/bloom-menu",
+			"react/expressive/border-beam",
+			"react/expressive/bounce-toc",
+			"react/expressive/bouncy-accordion",
+			"react/expressive/command-palette",
+			"react/expressive/cylinder-carousel",
+			"react/expressive/dock",
+			"react/expressive/dynamic-island",
+			"react/expressive/expandable-action-bar",
+			"react/expressive/expandable-control",
+			"react/expressive/expandable-tabs",
+			"react/expressive/expanding-arrow-button",
+			"react/expressive/hold-action-button",
+			"react/expressive/image-reveal",
+			"react/expressive/infinite-masonry",
+			"react/expressive/magnetic",
+			"react/expressive/magnetic-button",
+			"react/expressive/metallic-button",
+			"react/expressive/morphing-modal",
+			"react/expressive/morphing-search",
+			"react/expressive/morphing-tabs",
+			"react/expressive/overflow-actions",
+			"react/expressive/preview-rail",
+			"react/expressive/pull-to-refresh",
+			"react/expressive/scroll-effects",
+			"react/expressive/shader-background",
+			"react/expressive/slide-action-button",
+			"react/expressive/smooth-scroll",
+			"react/expressive/stateful-button",
+			"react/expressive/swipeable-list",
+			"react/expressive/text-motion",
+			"react/expressive/theme-toggle",
+			"react/expressive/thinking-orb",
+			"react/expressive/tilt-card",
+			"react/expressive/wheel-picker",
+			"react/menu",
+			"react/pin-input",
+			"react/spinner",
+			"react/toast",
+			"react/toc",
+			"solid/accordion",
+			"solid/badge",
+			"solid/banner",
+			"solid/card",
+			"solid/carousel",
+			"solid/command-menu",
+			"solid/dialog",
+			"solid/drawer",
+			"solid/expressive/action-swap",
+			"solid/expressive/action-swap-blur",
+			"solid/expressive/action-swap-cascade",
+			"solid/expressive/action-swap-roll",
+			"solid/expressive/animated-badge",
+			"solid/expressive/bloom-menu",
+			"solid/expressive/border-beam",
+			"solid/expressive/bounce-toc",
+			"solid/expressive/bouncy-accordion",
+			"solid/expressive/command-palette",
+			"solid/expressive/cylinder-carousel",
+			"solid/expressive/dock",
+			"solid/expressive/dynamic-island",
+			"solid/expressive/expandable-action-bar",
+			"solid/expressive/expandable-control",
+			"solid/expressive/expandable-tabs",
+			"solid/expressive/expanding-arrow-button",
+			"solid/expressive/hold-action-button",
+			"solid/expressive/image-reveal",
+			"solid/expressive/infinite-masonry",
+			"solid/expressive/magnetic",
+			"solid/expressive/magnetic-button",
+			"solid/expressive/metallic-button",
+			"solid/expressive/morphing-modal",
+			"solid/expressive/morphing-search",
+			"solid/expressive/morphing-tabs",
+			"solid/expressive/overflow-actions",
+			"solid/expressive/preview-rail",
+			"solid/expressive/pull-to-refresh",
+			"solid/expressive/scroll-effects",
+			"solid/expressive/shader-background",
+			"solid/expressive/slide-action-button",
+			"solid/expressive/smooth-scroll",
+			"solid/expressive/stateful-button",
+			"solid/expressive/swipeable-list",
+			"solid/expressive/text-motion",
+			"solid/expressive/theme-toggle",
+			"solid/expressive/thinking-orb",
+			"solid/expressive/tilt-card",
+			"solid/expressive/wheel-picker",
+			"solid/file-thumbnail",
+			"solid/listbox",
+			"solid/menu",
+			"solid/nav-menu",
+			"solid/pin-input",
+			"solid/radio-group",
+			"solid/sidebar",
+			"solid/slider",
+			"solid/spinner",
+			"solid/surface",
+			"solid/tabs-subtle",
+			"solid/toast",
+			"solid/toc",
+			"solid/tree-view",
+			"springs",
+			"tokens/button.stylex"
+		],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**date-picker:** Mark today in the local time zone",
+					"**select,combobox:** Empty-open highlight, trigger rest colour, combobox scroll-fade"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"Storybook cleanup 3: retire goo/morph popovers and beUI slider skins, Bounce TOC",
+					"**Toast:** Sonner-style stacking, swipe and motion",
+					"Storybook cleanup 2: Fluid/Field Playground, retire MorphSelect and Liquid, Blocks/Data Table",
+					"**Slider:** Dark compact fill uses accent/40 (FF parity)",
+					"Storybook cleanup: merge beUI duplicates into FF, drop retired components",
+					"Phase 3: drop legacy-colors; extensions read FF tokens",
+					"Isolate parallel lanes; steps: no hover on unclickable steps",
+					"Reorg wave 3: carousel, file-upload, listbox, marquee",
+					"Reorg wave 3: navigation-menu, pagination, toc, tour",
+					"Reorg wave 3: rating-group, angle-slider, editable, fieldset",
+					"Retire Explorer; CI deploys Storybook to glaze.dev.celados.com",
+					"Reorg follow-ups: progress ink, steps upcoming, calendar selection",
+					"Reorg wave 2: number-input, password-input, tags-input, date-input, date-picker",
+					"Reorg wave 2: menu rows (kbd, destructive, checkbox/radio), color-picker disabled, font.mono, disabled convention",
+					"Reorg wave 2: progress, avatar, hover-card, tree-view",
+					"Reorg wave 1: field, checkbox, pin-input, clipboard",
+					"Reorg wave 1: menu (context menu), popover, tooltip anchoring, spinner, drawer",
+					"Reorg wave 1: segment-group, toggle, toggle-group, collapsible, steps, toast",
+					"Reorg PR-0: paths and names by Ark taxonomy",
+					"Phase 2 B: table, sidebar, nav-menu, carousel-dots, file-thumbnail",
+					"Phase 2 B: command-menu, dropdown-search, color-picker",
+					"Phase 2 B: badge, banner, card, input-copy, input-group",
+					"Fluid render check: repeatable captures on both sides",
+					"Migrate icons to Sigil 0.5: ff preset on lucide, semantic Icon<Name> components",
+					"Phase 2: slider, select, combobox, accordion",
+					"Phase 2: checkbox-group, radio-group, tabs, tabs-subtle, tooltip",
+					"Phase 2: Dialog, Mobile drawer, Scroll area",
+					"Fluid Functionalism Phase 1: FF tokens become the Glaze foundation",
+					"Fluid Functionalism Phase 0 spike: token layer, Button/Switch/Dropdown, pixel parity suite"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.8.1",
+		"date": "2026-09-29",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": ["**image-reveal:** Keep the native image on software WebGL"]
+			}
+		]
+	},
+	{
+		"version": "0.8.0",
+		"date": "2026-09-29",
+		"added": [
+			"react/render",
+			"tokens",
+			"tokens.stylex",
+			"tokens/themes.stylex",
+			"vite"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["Reorganize public exports and drop Base UI"]
+			}
+		]
+	},
+	{
+		"version": "0.7.0",
+		"date": "2026-09-28",
+		"added": [
+			"solid/headless",
+			"solid/headless/accordion",
+			"solid/headless/anatomy",
+			"solid/headless/angle-slider",
+			"solid/headless/avatar",
+			"solid/headless/carousel",
+			"solid/headless/checkbox",
+			"solid/headless/client-only",
+			"solid/headless/clipboard",
+			"solid/headless/collapsible",
+			"solid/headless/collection",
+			"solid/headless/color-picker",
+			"solid/headless/combobox",
+			"solid/headless/date-input",
+			"solid/headless/date-picker",
+			"solid/headless/dialog",
+			"solid/headless/download-trigger",
+			"solid/headless/drawer",
+			"solid/headless/editable",
+			"solid/headless/environment",
+			"solid/headless/field",
+			"solid/headless/fieldset",
+			"solid/headless/file-upload",
+			"solid/headless/floating-panel",
+			"solid/headless/focus-trap",
+			"solid/headless/format",
+			"solid/headless/frame",
+			"solid/headless/highlight",
+			"solid/headless/hover-card",
+			"solid/headless/image-cropper",
+			"solid/headless/interaction",
+			"solid/headless/json-tree-view",
+			"solid/headless/listbox",
+			"solid/headless/locale",
+			"solid/headless/marquee",
+			"solid/headless/menu",
+			"solid/headless/navigation-menu",
+			"solid/headless/number-input",
+			"solid/headless/pagination",
+			"solid/headless/password-input",
+			"solid/headless/pin-input",
+			"solid/headless/popover",
+			"solid/headless/presence",
+			"solid/headless/progress",
+			"solid/headless/qr-code",
+			"solid/headless/radio-group",
+			"solid/headless/rating-group",
+			"solid/headless/scroll-area",
+			"solid/headless/segment-group",
+			"solid/headless/select",
+			"solid/headless/signature-pad",
+			"solid/headless/slider",
+			"solid/headless/splitter",
+			"solid/headless/steps",
+			"solid/headless/swap",
+			"solid/headless/switch",
+			"solid/headless/tabs",
+			"solid/headless/tags-input",
+			"solid/headless/timer",
+			"solid/headless/toast",
+			"solid/headless/toc",
+			"solid/headless/toggle",
+			"solid/headless/toggle-group",
+			"solid/headless/tooltip",
+			"solid/headless/tour",
+			"solid/headless/tree-view",
+			"solid/headless/zag"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**solid:** Integrate solid-ark headless layer and qualify consumers",
+					"Qualify Solid RC10 and stabilize reactive prop composition",
+					"Qualify Solid RC9 and release 0.3.0",
+					"Qualify Solid RC8 with packaged consumer and hydration checks",
+					"Qualify Toc bindings for Solid 2",
+					"Qualify Solid rc.6 and Zag next.2 for 0.1.4",
+					"Solid 2 binding layer for zag v2 machines"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"Stable item-state records, release 0.5.1",
+					"Triggers keep aria-controls while lazily mounted content is open",
+					"Preserve native rating, clipboard, and toc behavior",
+					"Retain pre-start machine events and release 0.2.2",
+					"Align Zag infrastructure with Solid 2 state and effect semantics",
+					"Preserve async source ownership at machine Roots",
+					"Preserve color channel drafts across pending updates",
+					"Restart tours after the previous step settles",
+					"Retain tour positioner through content exit",
+					"**hover-card:** Expose arrow positioning hook",
+					"**tags-input:** Enforce per-tag paste constraints",
+					"**tour:** Reconcile target state after Solid updates",
+					"Preserve date picker view state through custom renders",
+					"Keep clipboard indicator props reactive",
+					"Qualify async clipboard and expansion component lifecycles",
+					"**number-input:** Finish caret sync before the next edit",
+					"**field:** Normalize required indicator accessibility",
+					"**field:** Preserve labels and dynamic form state in Solid 2",
+					"**menu:** Track item callbacks and defer trigger context reads",
+					"**checkbox:** Restore native state after controlled rejection",
+					"**accordion:** Track nested content ids reactively",
+					"**checkbox:** Project initial mixed state onto native input",
+					"Track Slider hidden input props in Solid 2",
+					"Preserve boolean ARIA tokens in Solid 2 DOM props",
+					"Resolve menu props from zag metadata",
+					"Qualify popover and tooltip for gloss",
+					"Build composed refs once, not per prop read",
+					"Children must not depend on machine state",
+					"Slot must be a component, not an expression",
+					"Context defaults and onSettled cleanups",
+					"Widen render props, drop hardcoded pin count",
+					"Clear remaining zag v2 API differences",
+					"Render prop leak and onSettled cleanup",
+					"Composed refs must reach the render path",
+					"Jsx-runtime imports, For import, Ref namespace",
+					"Split all effects into compute/effect phases",
+					"Narrow id against solid 2 RemoveAttribute"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.6.2",
+		"date": "2026-09-28",
+		"added": [],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": [
+					"Solid-ark 0.5.1 and stable activity conditions, release 0.6.2"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.6.1",
+		"date": "2026-09-28",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"**solid:** PreviewRail items hydrate without a dynamic() tag, release 0.6.1"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.6.0",
+		"date": "2026-09-27",
+		"added": [
+			"react/action-event-target",
+			"react/action-swap",
+			"react/action-swap-blur",
+			"react/action-swap-cascade",
+			"react/action-swap-roll",
+			"react/adaptive-stepper",
+			"react/agents/activity-row",
+			"react/agents/agent-activity",
+			"react/agents/agent-activity-types",
+			"react/agents/agent-code",
+			"react/agents/agent-disclosure",
+			"react/agents/agent-prose",
+			"react/agents/ai-sidebar",
+			"react/agents/approval-card",
+			"react/agents/approval-card-types",
+			"react/agents/chat-app",
+			"react/agents/citations",
+			"react/agents/code-block",
+			"react/agents/file-diff",
+			"react/agents/image-generation",
+			"react/agents/loading-states",
+			"react/agents/message",
+			"react/agents/message-bubble",
+			"react/agents/message-context",
+			"react/agents/message-scroller",
+			"react/agents/prompt-input",
+			"react/agents/streaming-response",
+			"react/agents/todo-list",
+			"react/agents/tool-approval",
+			"react/agents/tool-result",
+			"react/agents/use-copy",
+			"react/agents/use-stream-disclosure",
+			"react/angle-slider",
+			"react/animated-badge",
+			"react/animated-sidebar",
+			"react/animated-toast-stack",
+			"react/attachment-upload",
+			"react/availability-scheduler",
+			"react/avatar",
+			"react/bloom-menu",
+			"react/border-beam",
+			"react/bounce-sidebar",
+			"react/bouncy-accordion",
+			"react/bump-chart",
+			"react/button",
+			"react/card-folder",
+			"react/checkbox",
+			"react/clipboard",
+			"react/collapsible",
+			"react/color-picker",
+			"react/combobox",
+			"react/command-palette",
+			"react/compact-motion",
+			"react/compact-swap",
+			"react/composition-chart",
+			"react/context-menu",
+			"react/core/motion",
+			"react/core/render",
+			"react/cylinder-carousel",
+			"react/date-input",
+			"react/date-picker",
+			"react/dock",
+			"react/dynamic-island",
+			"react/editable",
+			"react/expandable-action-bar",
+			"react/expandable-control",
+			"react/expandable-tabs",
+			"react/expanding-arrow-button",
+			"react/feedback-widget",
+			"react/field",
+			"react/fieldset",
+			"react/file-tree",
+			"react/file-upload",
+			"react/funnel-chart",
+			"react/heat-calendar",
+			"react/hold-action-button",
+			"react/hover-card",
+			"react/icons",
+			"react/image-reveal",
+			"react/infinite-masonry",
+			"react/input",
+			"react/knockout-bracket",
+			"react/knockout-wheel",
+			"react/liquid",
+			"react/magnetic",
+			"react/marquee",
+			"react/morphing-modal",
+			"react/morphing-search",
+			"react/morphing-tabs",
+			"react/motion",
+			"react/motion-lifecycle",
+			"react/motion-props",
+			"react/motion-surface",
+			"react/navigation-menu",
+			"react/not-found",
+			"react/notification-stack",
+			"react/number-input",
+			"react/otp-input",
+			"react/overflow-actions",
+			"react/overlays",
+			"react/pagination",
+			"react/password-input",
+			"react/popover",
+			"react/prediction-market",
+			"react/preview-rail",
+			"react/progress",
+			"react/project-folder",
+			"react/pull-to-refresh",
+			"react/radio",
+			"react/range-slider",
+			"react/range-slider-bubble",
+			"react/range-slider-fluid",
+			"react/range-slider-inline",
+			"react/range-slider-wave",
+			"react/rating-group",
+			"react/ruler-slider",
+			"react/scroll-area",
+			"react/scroll-effects",
+			"react/search-cursor",
+			"react/search-surface",
+			"react/segment-group",
+			"react/select",
+			"react/shader-background",
+			"react/shared-layout-bg",
+			"react/signup-form",
+			"react/slide-action-button",
+			"react/smooth-scroll",
+			"react/stateful-button",
+			"react/steps",
+			"react/swap",
+			"react/swap-data",
+			"react/swipeable-list",
+			"react/switch",
+			"react/table",
+			"react/table-of-contents",
+			"react/table/table-menu",
+			"react/table/types",
+			"react/tabs",
+			"react/tabs-compound",
+			"react/tags-input",
+			"react/text-motion",
+			"react/theme-toggle",
+			"react/thinking-orb",
+			"react/tilt-card",
+			"react/toggle",
+			"react/toggle-group",
+			"react/tooltip",
+			"react/tour",
+			"react/wallet-card",
+			"react/wheel-picker",
+			"styles/react-popover",
+			"styles/react-popover.stylex"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"Solid RC10 with solid-ark 0.5.0, release 0.6.0",
+					"Complete React bindings for all public Glaze modules",
+					"Establish React rendering core and reference components"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"Preserve React action cancellation and scroll controller lifetimes"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.5.0",
+		"date": "2026-09-27",
+		"added": [
+			"motion/beui-charts",
+			"motion/range-slider-inline",
+			"solid/bump-chart",
+			"solid/composition-chart",
+			"solid/funnel-chart",
+			"solid/heat-calendar",
+			"solid/range-slider-inline",
+			"styles/beui-charts",
+			"styles/beui-charts.stylex",
+			"styles/range-slider-inline",
+			"styles/range-slider-inline.stylex",
+			"utils/bump-chart",
+			"utils/composition-chart",
+			"utils/funnel-chart",
+			"utils/heat-calendar"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["Sync beUI September updates and release 0.5.0"]
+			}
+		]
+	},
+	{
+		"version": "0.4.7",
+		"date": "2026-09-23",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.4.6",
+		"date": "2026-09-23",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": ["Align Tags Input with Multi Select field styling"]
+			}
+		]
+	},
+	{
+		"version": "0.4.5",
+		"date": "2026-09-23",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"Complete native visual alignment and qualify 0.4.5",
+					"Align navigation surfaces and verify interrupted motion",
+					"Align native editing states and qualify visual baselines",
+					"Align native pickers and preserve calendar focus"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": ["Qualify beam focus and native data foundations"]
+			}
+		]
+	},
+	{
+		"version": "0.4.4",
+		"date": "2026-09-21",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"Preserve consumer theme colors and own component spacing (0.4.4)"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.4.3",
+		"date": "2026-09-20",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.4.2",
+		"date": "2026-09-20",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": [
+					"Preserve slider shadows and remove duplicate ruler focus outline",
+					"Preserve rounded geometry in inset focus rings"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.4.1",
+		"date": "2026-09-20",
+		"added": [],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"**explorer:** Serve interactive component playground on Workers SSR"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"**motion:** Attach controllers after Solid commits async DOM",
+					"**explorer:** Use Glaze search and appearance controls"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.4.0",
+		"date": "2026-09-19",
+		"added": [],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": ["Clear Solid lint findings (98 → 0)"]
+			}
+		]
+	},
+	{
+		"version": "0.3.0",
+		"date": "2026-09-19",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.2.0",
+		"date": "2026-09-18",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.1.3",
+		"date": "2026-09-17",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.1.2",
+		"date": "2026-09-17",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.1.1",
+		"date": "2026-09-17",
+		"added": ["motion/border-beam"],
+		"groups": [
+			{
+				"title": "Fixes",
+				"entries": ["Restore upstream Border Beam glow and motion"]
+			}
+		]
+	},
+	{
+		"version": "0.1.0",
+		"date": "2026-09-17",
+		"added": [
+			"motion/image-reveal",
+			"motion/thinking-orb",
+			"motion/visual-environment",
+			"solid/border-beam",
+			"solid/image-reveal",
+			"solid/thinking-orb",
+			"styles/border-beam",
+			"styles/border-beam.stylex",
+			"styles/image-reveal",
+			"styles/image-reveal.stylex",
+			"styles/thinking-orb",
+			"styles/thinking-orb.stylex"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["Add Glaze AI visual effects for 0.1.0"]
+			}
+		]
+	},
+	{
+		"version": "0.0.3",
+		"date": "2026-09-12",
+		"added": [],
+		"groups": []
+	},
+	{
+		"version": "0.0.2",
+		"date": "2026-09-10",
+		"added": [
+			"motion/action-swap",
+			"motion/adaptive-stepper",
+			"motion/agent-prose",
+			"motion/agents/activity",
+			"motion/agents/approval-card",
+			"motion/agents/disclosure",
+			"motion/agents/image-generation",
+			"motion/agents/message",
+			"motion/agents/message-scroller",
+			"motion/agents/todo",
+			"motion/ai-sidebar",
+			"motion/angle-slider",
+			"motion/animated-badge",
+			"motion/animated-sidebar",
+			"motion/animated-toast-stack",
+			"motion/attachment-upload",
+			"motion/availability-scheduler",
+			"motion/bloom-menu",
+			"motion/bounce-sidebar",
+			"motion/bouncy-accordion",
+			"motion/button",
+			"motion/card-folder",
+			"motion/combobox",
+			"motion/command-palette",
+			"motion/compact-gestures",
+			"motion/compact-layout",
+			"motion/compact-swap",
+			"motion/context-menu",
+			"motion/controls",
+			"motion/cylinder-carousel",
+			"motion/dock",
+			"motion/dynamic-island",
+			"motion/expandable-control",
+			"motion/expandable-tabs",
+			"motion/expanding-arrow-button",
+			"motion/feedback-widget",
+			"motion/file-tree",
+			"motion/file-upload",
+			"motion/hold-action-button",
+			"motion/infinite-masonry",
+			"motion/knockout-bracket",
+			"motion/knockout-wheel",
+			"motion/liquid",
+			"motion/list-presence",
+			"motion/loader",
+			"motion/magnetic",
+			"motion/magnetic-button",
+			"motion/marquee",
+			"motion/message-scroller",
+			"motion/metallic-button",
+			"motion/morphing-search",
+			"motion/morphing-tabs",
+			"motion/not-found",
+			"motion/notification-stack",
+			"motion/number",
+			"motion/otp-input",
+			"motion/overlay",
+			"motion/popover",
+			"motion/popover-geometry",
+			"motion/prediction-market",
+			"motion/preview-rail",
+			"motion/project-folder",
+			"motion/pull-to-refresh",
+			"motion/range-slider",
+			"motion/range-slider-wave",
+			"motion/ruler-slider",
+			"motion/scroll-effects",
+			"motion/search-cursor",
+			"motion/select",
+			"motion/shader-background",
+			"motion/shared-layout-bg",
+			"motion/sidebar-layout",
+			"motion/signup-form",
+			"motion/slide-action-button",
+			"motion/smooth-scroll",
+			"motion/stateful-button",
+			"motion/streaming-response",
+			"motion/swap",
+			"motion/swipeable-list",
+			"motion/table",
+			"motion/tabs-compound",
+			"motion/text-animation",
+			"motion/text-dom",
+			"motion/theme-toggle",
+			"motion/upload-list",
+			"motion/wallet-card",
+			"motion/wheel-picker",
+			"reset.css",
+			"solid/action-swap",
+			"solid/action-swap-blur",
+			"solid/action-swap-cascade",
+			"solid/action-swap-roll",
+			"solid/adaptive-stepper",
+			"solid/agents/activity-row",
+			"solid/agents/agent-activity",
+			"solid/agents/agent-activity-types",
+			"solid/agents/agent-code",
+			"solid/agents/agent-disclosure",
+			"solid/agents/agent-prose",
+			"solid/agents/ai-sidebar",
+			"solid/agents/approval-card",
+			"solid/agents/approval-card-types",
+			"solid/agents/chat-app",
+			"solid/agents/citations",
+			"solid/agents/code-block",
+			"solid/agents/file-diff",
+			"solid/agents/image-generation",
+			"solid/agents/loading-states",
+			"solid/agents/message",
+			"solid/agents/message-bubble",
+			"solid/agents/message-context",
+			"solid/agents/message-scroller",
+			"solid/agents/prompt-input",
+			"solid/agents/streaming-response",
+			"solid/agents/todo-list",
+			"solid/agents/tool-approval",
+			"solid/agents/tool-result",
+			"solid/angle-slider",
+			"solid/animated-badge",
+			"solid/animated-sidebar",
+			"solid/animated-toast-stack",
+			"solid/attachment-upload",
+			"solid/availability-scheduler",
+			"solid/avatar",
+			"solid/bloom-menu",
+			"solid/bounce-sidebar",
+			"solid/bouncy-accordion",
+			"solid/button",
+			"solid/card-folder",
+			"solid/checkbox",
+			"solid/clipboard",
+			"solid/collapsible",
+			"solid/color-picker",
+			"solid/combobox",
+			"solid/command-palette",
+			"solid/compact-motion",
+			"solid/compact-swap",
+			"solid/context-menu",
+			"solid/cylinder-carousel",
+			"solid/date-input",
+			"solid/date-picker",
+			"solid/dock",
+			"solid/dynamic-island",
+			"solid/editable",
+			"solid/expandable-action-bar",
+			"solid/expandable-control",
+			"solid/expandable-tabs",
+			"solid/expanding-arrow-button",
+			"solid/feedback-widget",
+			"solid/field",
+			"solid/fieldset",
+			"solid/file-tree",
+			"solid/file-upload",
+			"solid/hold-action-button",
+			"solid/hover-card",
+			"solid/infinite-masonry",
+			"solid/input",
+			"solid/knockout-bracket",
+			"solid/knockout-wheel",
+			"solid/liquid",
+			"solid/magnetic",
+			"solid/marquee",
+			"solid/morphing-search",
+			"solid/morphing-tabs",
+			"solid/navigation-menu",
+			"solid/not-found",
+			"solid/notification-stack",
+			"solid/number-input",
+			"solid/otp-input",
+			"solid/overflow-actions",
+			"solid/overlays",
+			"solid/pagination",
+			"solid/password-input",
+			"solid/popover",
+			"solid/prediction-market",
+			"solid/preview-rail",
+			"solid/progress",
+			"solid/project-folder",
+			"solid/pull-to-refresh",
+			"solid/radio",
+			"solid/range-slider",
+			"solid/range-slider-bubble",
+			"solid/range-slider-fluid",
+			"solid/range-slider-wave",
+			"solid/rating-group",
+			"solid/ruler-slider",
+			"solid/scroll-area",
+			"solid/scroll-effects",
+			"solid/search-cursor",
+			"solid/segment-group",
+			"solid/select",
+			"solid/shader-background",
+			"solid/shared-layout-bg",
+			"solid/signup-form",
+			"solid/slide-action-button",
+			"solid/smooth-scroll",
+			"solid/stateful-button",
+			"solid/steps",
+			"solid/swap",
+			"solid/swap-data",
+			"solid/swipeable-list",
+			"solid/switch",
+			"solid/table",
+			"solid/table-of-contents",
+			"solid/table/types",
+			"solid/tabs-compound",
+			"solid/tags-input",
+			"solid/text-motion",
+			"solid/theme-toggle",
+			"solid/toggle",
+			"solid/toggle-group",
+			"solid/tooltip",
+			"solid/tour",
+			"solid/wallet-card",
+			"solid/wheel-picker",
+			"styles/action-swap",
+			"styles/action-swap.stylex",
+			"styles/adaptive-stepper",
+			"styles/adaptive-stepper.stylex",
+			"styles/agent-activity",
+			"styles/agent-activity.stylex",
+			"styles/agent-prose",
+			"styles/agent-prose.stylex",
+			"styles/agents",
+			"styles/agents.stylex",
+			"styles/ai-sidebar",
+			"styles/ai-sidebar.stylex",
+			"styles/angle-slider",
+			"styles/angle-slider.stylex",
+			"styles/animated-badge",
+			"styles/animated-badge.stylex",
+			"styles/animated-sidebar",
+			"styles/animated-sidebar.stylex",
+			"styles/animated-toast-stack",
+			"styles/animated-toast-stack.stylex",
+			"styles/approval-card",
+			"styles/approval-card.stylex",
+			"styles/attachment-upload",
+			"styles/attachment-upload.stylex",
+			"styles/availability-scheduler",
+			"styles/availability-scheduler.stylex",
+			"styles/avatar",
+			"styles/avatar.stylex",
+			"styles/bloom-menu",
+			"styles/bloom-menu.stylex",
+			"styles/bounce-sidebar",
+			"styles/bounce-sidebar.stylex",
+			"styles/button",
+			"styles/button.stylex",
+			"styles/card-folder",
+			"styles/card-folder.stylex",
+			"styles/chat-app",
+			"styles/chat-app.stylex",
+			"styles/citations",
+			"styles/citations.stylex",
+			"styles/clipboard",
+			"styles/clipboard.stylex",
+			"styles/collapsible",
+			"styles/collapsible.stylex",
+			"styles/color-picker",
+			"styles/color-picker.stylex",
+			"styles/combobox",
+			"styles/combobox.stylex",
+			"styles/command-palette",
+			"styles/command-palette.stylex",
+			"styles/compact-actions",
+			"styles/compact-actions.stylex",
+			"styles/compact-swap",
+			"styles/compact-swap.stylex",
+			"styles/context-menu",
+			"styles/context-menu.stylex",
+			"styles/controls",
+			"styles/controls-tokens",
+			"styles/controls-tokens.stylex",
+			"styles/controls.stylex",
+			"styles/cylinder-carousel",
+			"styles/cylinder-carousel.stylex",
+			"styles/date-input",
+			"styles/date-input.stylex",
+			"styles/date-picker",
+			"styles/date-picker.stylex",
+			"styles/dock",
+			"styles/dock.stylex",
+			"styles/dynamic-island",
+			"styles/dynamic-island.stylex",
+			"styles/editable",
+			"styles/editable.stylex",
+			"styles/expandable-control",
+			"styles/expandable-control.stylex",
+			"styles/expandable-tabs",
+			"styles/expandable-tabs.stylex",
+			"styles/expanding-arrow-button",
+			"styles/expanding-arrow-button.stylex",
+			"styles/feedback-widget",
+			"styles/feedback-widget.stylex",
+			"styles/field",
+			"styles/field.stylex",
+			"styles/fieldset",
+			"styles/fieldset.stylex",
+			"styles/file-tree",
+			"styles/file-tree.stylex",
+			"styles/file-upload",
+			"styles/file-upload.stylex",
+			"styles/hold-action-button",
+			"styles/hold-action-button.stylex",
+			"styles/hover-card",
+			"styles/hover-card.stylex",
+			"styles/image-generation",
+			"styles/image-generation.stylex",
+			"styles/infinite-masonry",
+			"styles/infinite-masonry.stylex",
+			"styles/knockout-bracket",
+			"styles/knockout-bracket.stylex",
+			"styles/knockout-wheel",
+			"styles/knockout-wheel.stylex",
+			"styles/liquid",
+			"styles/liquid.stylex",
+			"styles/loader",
+			"styles/loader.stylex",
+			"styles/magnetic",
+			"styles/magnetic.stylex",
+			"styles/marquee",
+			"styles/marquee.stylex",
+			"styles/message-scroller",
+			"styles/message-scroller.stylex",
+			"styles/modal.stylex",
+			"styles/morphing-search",
+			"styles/morphing-search.stylex",
+			"styles/morphing-tabs",
+			"styles/morphing-tabs.stylex",
+			"styles/navigation-menu",
+			"styles/navigation-menu.stylex",
+			"styles/not-found",
+			"styles/not-found.stylex",
+			"styles/notification-stack",
+			"styles/notification-stack.stylex",
+			"styles/number-input",
+			"styles/number-input.stylex",
+			"styles/otp-input",
+			"styles/otp-input.stylex",
+			"styles/overlay",
+			"styles/overlay.stylex",
+			"styles/pagination",
+			"styles/pagination.stylex",
+			"styles/password-input",
+			"styles/password-input.stylex",
+			"styles/popover",
+			"styles/popover.stylex",
+			"styles/prediction-market",
+			"styles/prediction-market.stylex",
+			"styles/preview-rail",
+			"styles/preview-rail.stylex",
+			"styles/progress",
+			"styles/progress.stylex",
+			"styles/project-folder",
+			"styles/project-folder.stylex",
+			"styles/pull-to-refresh",
+			"styles/pull-to-refresh.stylex",
+			"styles/range-slider",
+			"styles/range-slider.stylex",
+			"styles/rating-group",
+			"styles/rating-group.stylex",
+			"styles/ruler-slider",
+			"styles/ruler-slider.stylex",
+			"styles/scroll-area",
+			"styles/scroll-area.stylex",
+			"styles/scroll-effects",
+			"styles/scroll-effects.stylex",
+			"styles/segment-group",
+			"styles/segment-group.stylex",
+			"styles/select",
+			"styles/select.stylex",
+			"styles/shader-background",
+			"styles/shader-background.stylex",
+			"styles/shared-layout-bg",
+			"styles/shared-layout-bg.stylex",
+			"styles/signup-form",
+			"styles/signup-form.stylex",
+			"styles/slide-action-button",
+			"styles/slide-action-button.stylex",
+			"styles/steps",
+			"styles/steps.stylex",
+			"styles/streaming-response",
+			"styles/streaming-response.stylex",
+			"styles/swap",
+			"styles/swap.stylex",
+			"styles/swipeable-list",
+			"styles/swipeable-list.stylex",
+			"styles/table",
+			"styles/table-of-contents",
+			"styles/table-of-contents.stylex",
+			"styles/table.stylex",
+			"styles/tabs-compound",
+			"styles/tabs-compound.stylex",
+			"styles/tabs.stylex",
+			"styles/tag",
+			"styles/tag.stylex",
+			"styles/tags-input",
+			"styles/tags-input.stylex",
+			"styles/text-motion",
+			"styles/text-motion.stylex",
+			"styles/theme-toggle",
+			"styles/theme-toggle-vars",
+			"styles/theme-toggle-vars.stylex",
+			"styles/theme-toggle.stylex",
+			"styles/themes.stylex",
+			"styles/tilt.stylex",
+			"styles/toggle",
+			"styles/toggle-group",
+			"styles/toggle-group.stylex",
+			"styles/toggle.stylex",
+			"styles/tokens.stylex",
+			"styles/tool-approval",
+			"styles/tool-approval.stylex",
+			"styles/tour",
+			"styles/tour.stylex",
+			"styles/wallet-card",
+			"styles/wallet-card.stylex",
+			"styles/wheel-picker",
+			"styles/wheel-picker.stylex",
+			"stylex",
+			"utils/attachment-upload",
+			"utils/availability-scheduler",
+			"utils/bounce-sidebar",
+			"utils/cylinder-carousel",
+			"utils/favicon",
+			"utils/file-upload",
+			"utils/infinite-masonry",
+			"utils/knockout-bracket",
+			"utils/knockout-wheel",
+			"utils/otp-input",
+			"utils/prediction-market",
+			"utils/ruler-slider",
+			"utils/search-cursor",
+			"utils/shader-background",
+			"utils/sidebar-resource",
+			"utils/signup-form",
+			"utils/swap",
+			"utils/swap-types",
+			"utils/swipeable-list",
+			"utils/table",
+			"utils/tick-sound",
+			"utils/wheel-picker"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": [
+					"Add native editing and navigation components",
+					"Add seven native form and selection components",
+					"Add pagination and standalone scroll area studies",
+					"Add avatar and progress foundations with real consumers",
+					"Add native field and number input foundations",
+					"Add native ScrollArea and grouped Explorer navigation",
+					"Complete the 124-preview Glaze catalog and verification",
+					"Integrate overlays, selects and complete chat composition",
+					"Port form blocks and gesture action controls",
+					"Port agent approvals media and citations",
+					"Port AI Agents code and tool results",
+					"Port AI Agents loading states",
+					"Port AI Agents task and response core",
+					"Port AI Agents conversation foundation",
+					"Complete verified Button family",
+					"Add verified Metallic and Magnetic Buttons",
+					"Complete verified Range Slider family",
+					"Add verified Wave Slider variant",
+					"Add verified Fluid Slider variant",
+					"Add verified stepped Range Slider variant",
+					"Add verified Ruler Slider drag inertia study",
+					"Add themed Button foundation and Motion inventory"
+				]
+			},
+			{
+				"title": "Fixes",
+				"entries": [
+					"Publish executable StyleX downstream contract",
+					"Theme message scrolling and correct composer focus and overflow",
+					"**avatar:** Preserve styles through the Ark class contract"
+				]
+			},
+			{
+				"title": "Changes",
+				"entries": [
+					"Add consumer skill for component discovery and source-backed imports",
+					"Consolidate durable docs and remove completed agent work orders",
+					"Prepare source package exports and downstream release verification",
+					"Complete native expansion and resolve component feedback",
+					"Integrate text motion and seven compact Blocks with interruption fixes",
+					"Port Action Swap variants with motion and controlled-state verification",
+					"Port controls and agent activity flows with continuous todo motion"
+				]
+			}
+		]
+	},
+	{
+		"version": "0.0.1",
+		"date": "2026-09-07",
+		"added": [
+			"motion/modal",
+			"motion/presets",
+			"motion/tabs",
+			"motion/tilt",
+			"solid/morphing-modal",
+			"solid/motion",
+			"solid/tabs",
+			"solid/tilt-card",
+			"styles/modal",
+			"styles/tabs",
+			"styles/themes",
+			"styles/tilt",
+			"styles/tokens",
+			"utils/geometry"
+		],
+		"groups": [
+			{
+				"title": "Features",
+				"entries": ["Add representative beUI StyleX motion studies"]
+			}
+		]
+	},
+	{
+		"version": "0.0.0",
+		"date": "2026-08-27",
+		"added": [
+			"button",
+			"contract/switch",
+			"plain",
+			"scoped",
+			"slider",
+			"spring",
+			"switch",
+			"tokens",
+			"tokens/plain",
+			"tooltip"
+		],
+		"groups": [
+			{
+				"title": "Changes",
+				"entries": ["Restore Glaze snapshot as Style X foundation"]
+			}
+		]
+	}
+]

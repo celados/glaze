@@ -1,0 +1,95 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/command.tsx",
+	"uiSdk": {
+		"page": "command",
+		"entry": "@ui-sdk/solid/command"
+	},
+	"composes": ["select"],
+	"parts": {
+		"Command": {
+			"element": "`<div>`"
+		},
+		"CommandInput": {
+			"element": "`<input>`",
+			"aria": "`role=\"combobox\"`, `aria-expanded=\"true\"`, `aria-activedescendant`; named by `aria-label`"
+		},
+		"CommandList": {
+			"element": "`<div>`",
+			"aria": "`role=\"listbox\"`"
+		},
+		"CommandItem": {
+			"element": "`<div>`",
+			"aria": "`role=\"option\"`, `aria-selected` on the highlighted one, `aria-disabled`, `aria-keyshortcuts`, `aria-busy` while pending"
+		},
+		"CommandEmpty": {
+			"element": "`<div>`"
+		}
+	},
+	"observed": [
+		{
+			"part": "CommandShortcut",
+			"element": "`<kbd>` (Glaze's `KeyCaps` through the part's `render`) at the end of a row with `shortcut`, `aria-hidden=\"true\"`, holding one `<kbd>` keycap per key",
+			"slot": "command-shortcut",
+			"attributes": {},
+			"note": "No state attributes in UI SDK's docs; Glaze draws one cap per key (`KeyCaps`) and styles it through `stylex/command` (`shortcut`, `shortcutKey`)."
+		}
+	],
+	"glaze": [
+		{
+			"part": "destructive row",
+			"element": "a `CommandItem` with Glaze's `destructive` prop",
+			"slot": null,
+			"attributes": {
+				"data-destructive": "Present on a row with `destructive`; its label and glyph read in the danger color"
+			}
+		},
+		{
+			"part": "field row",
+			"element": "a `<div>` around the glyph and the input, with the hairline under it",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "match mark",
+			"element": "a `<mark>` per matched segment of a row's text (UI SDK's `segments` state, drawn by Glaze)",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "page chevron",
+			"element": "an `<svg>` ending a row that opens a page; mirrored under an ancestor `[dir=\"rtl\"]`",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "row description",
+			"element": "a `<span>` after the row's text, inside a `<span>` that holds both (rows with `description`)",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "tab row",
+			"element": "`CommandTabs`: a `<div>` under the field holding Glaze's compact `Tabs` (a `tablist` named `Filter results`) and nothing else",
+			"slot": null,
+			"attributes": {
+				"data-command-bar": "On a header row under the field; the last one draws the hairline above the list"
+			}
+		},
+		{
+			"part": "filter bar",
+			"element": "`CommandFilters`: a `<div>` of compact controls under the field or under a tab row",
+			"slot": null,
+			"attributes": {
+				"data-command-bar": "Present when the bar is its own header row (not inside a tab row)"
+			}
+		},
+		{
+			"part": "footer",
+			"element": "`CommandFooter`: a `<div>` under the list with one hint per key (label, then `KeyCaps`) and, at its trailing edge, the highlighted row's action with an Enter cap",
+			"slot": null,
+			"attributes": {}
+		}
+	],
+	"selectors": "`[data-highlighted]`, `[data-disabled]`, `[data-pending]` / `[data-destructive]` on a row, `[data-empty]` / `[data-loading]` on the empty part, an ancestor `[dir=\"rtl\"]`, `@media (forced-colors: active)`."
+}

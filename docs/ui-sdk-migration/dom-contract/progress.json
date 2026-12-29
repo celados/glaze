@@ -1,0 +1,49 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/progress.tsx",
+	"uiSdk": {
+		"page": "progress",
+		"entry": "@ui-sdk/solid/progress"
+	},
+	"parts": {
+		"Progress": {
+			"element": "`<div>`",
+			"aria": "`role=\"progressbar\"`, `aria-labelledby` (its label) or the app's `aria-label`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow` and `aria-valuetext` (absent while indeterminate)"
+		},
+		"ProgressLabel": {
+			"element": "`<span>`"
+		},
+		"ProgressValue": {
+			"element": "`<span>`, no ARIA of its own: a presentational descendant of the progressbar, which reads the value (`aria-valuetext`)"
+		},
+		"ProgressTrack": {
+			"element": "`<div>`; `ProgressCircle`'s box"
+		},
+		"ProgressIndicator": {
+			"element": "`<div>`, inline `width` (the value); in `ProgressCircle` a `<circle>` through `render`"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "status",
+			"element": "visually hidden `<span aria-live=\"polite\" aria-atomic=\"true\">` (a live region, as the old value text was; no `status` role), the root's next sibling (outside the progressbar), rendered by `Progress`",
+			"slot": "progress-status",
+			"attributes": {},
+			"note": "Empty at mount and hydration; after each value change it holds the root's `aria-valuetext` (empty while indeterminate), only while a `ProgressValue` without `aria-live=\"off\"` is mounted."
+		},
+		{
+			"part": "ring",
+			"element": "`aria-hidden` `<svg>` in `ProgressCircle`'s track, holding the track ring (a `<circle>`) and UI SDK's indicator as a `<circle pathLength=\"100\">`",
+			"slot": null,
+			"attributes": {},
+			"variables": {
+				"--size": "the ring's box (default: the density's control height)",
+				"--thickness": "the ring's stroke width (default 3px)",
+				"--progress": "the arc's value from 0 to 100, from UI SDK's state (StyleX writes it inline on the arc through its dynamic variable)"
+			},
+			"note": "The arc's dash pattern is in hundredths of the ring; it is `opacity: 0` while the value is at the minimum."
+		}
+	],
+	"selectors": "`[data-indeterminate]` on the indicator (the sweep) and the arc (the travel); `var(--progress-value)` (UI SDK's, inherited from the root) slides the fill; `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`, and an ancestor `[dir=\"rtl\"]` (not `:dir()`, which Lightning CSS lowers to `:lang()`)."
+}

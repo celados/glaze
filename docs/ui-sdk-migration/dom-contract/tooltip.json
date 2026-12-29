@@ -1,0 +1,51 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/tooltip.tsx",
+	"uiSdk": {
+		"page": "tooltip",
+		"entry": "@ui-sdk/solid/tooltip"
+	},
+	"files": ["src/styles/popup.stylex.ts"],
+	"composes": ["popover"],
+	"parts": {
+		"TooltipTrigger": {
+			"element": "`<button type=\"button\">` (or the `render` element)",
+			"aria": "`aria-labelledby` or `aria-describedby` (the content), `aria-keyshortcuts` with the root's `shortcut`"
+		},
+		"TooltipContent": {
+			"element": "`<div popover=\"manual\">` in the top layer, kept in the page hidden while closed",
+			"aria": "`role=\"tooltip\"`; `aria-label` (its text without the shortcut)"
+		},
+		"TooltipShortcut": {
+			"element": "`<span>`",
+			"aria": "`aria-hidden=\"true\"`"
+		}
+	},
+	"observed": [
+		{
+			"part": "TooltipContent placement and grouping",
+			"element": "the content",
+			"slot": null,
+			"attributes": {
+				"data-side": "`top`, `right`, `bottom` or `left`: the side it opened on, after flipping",
+				"data-align": "`start`, `center` or `end`",
+				"data-instant": "Present when it opened at once, right after another tooltip (UI SDK's Styling section; not in its table)"
+			},
+			"note": "Rendered by 0.1.0-beta.2; the motion reads them."
+		},
+		{
+			"part": "TooltipTrigger slot",
+			"element": "the trigger",
+			"slot": "tooltip-trigger",
+			"attributes": {}
+		},
+		{
+			"part": "TooltipShortcut slot",
+			"element": "the shortcut",
+			"slot": "tooltip-shortcut",
+			"attributes": {}
+		}
+	],
+	"glaze": [],
+	"selectors": "`[data-starting-style]` / `[data-ending-style]`, `[data-side]` and `[data-instant]` for the anchored popup motion (`fast` tier), `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`. `--available-width` and `--transform-origin` are read on the content."
+}

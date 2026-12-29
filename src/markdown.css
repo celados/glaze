@@ -1,0 +1,273 @@
+/* ── @celados/glaze/markdown.css — the look of streamed Markdown ─────────────
+   Styles the HTML that @pierre/words writes (every element names itself in
+   `data-markdown`), for `@celados/glaze/markdown` and the bare primitive.
+   Plain CSS, not StyleX: the elements are words' markup, not Glaze's, and
+   StyleX has no descendant selectors. The values come from Glaze's tokens
+   through `--md-*` properties, which the styled `Markdown` sets on its root;
+   without it the fallbacks follow the surrounding text.
+   The caret, fade and code-line rules keep words' own (Apache-2.0,
+   packages/words/react/styles.css): they are load-bearing for streaming, a
+   caret of zero width and code lines laid out 64 at a time. */
+[data-markdown='root'] {
+	color: var(--md-ink, inherit);
+	font-size: var(--md-font-size, inherit);
+	line-height: var(--md-line-height, 1.7);
+	overflow-wrap: anywhere;
+	/* words separates blocks with newlines; a host that keeps them (ChatMessage's
+	   body is pre-wrap) would turn each into a blank line. Code keeps its own pre. */
+	white-space: normal;
+}
+[data-markdown='root']
+	:where(
+		p,
+		ul,
+		ol,
+		blockquote,
+		[data-markdown='table'],
+		[data-markdown='code-block'],
+		[data-markdown='math-display'],
+		[data-markdown='scroll'][data-block='table']
+	) {
+	margin-block: var(--md-block-gap, 0.9em);
+}
+[data-markdown='root'] > :first-child {
+	margin-block-start: 0;
+}
+[data-markdown='root'] > :last-child {
+	margin-block-end: 0;
+}
+[data-markdown='root'] :is(h1, h2, h3, h4, h5, h6) {
+	font-weight: 600;
+	font-variation-settings: var(--md-heading-axes, normal);
+	line-height: 1.3;
+	margin-block: 1.4em 0.5em;
+}
+[data-markdown='h1'] {
+	font-size: 1.5em;
+	letter-spacing: -0.02em;
+}
+[data-markdown='h2'] {
+	font-size: 1.25em;
+	letter-spacing: -0.015em;
+}
+[data-markdown='h3'] {
+	font-size: 1.1em;
+}
+[data-markdown='root'] :is(h4, h5, h6) {
+	font-size: 1em;
+}
+[data-markdown='strong'],
+[data-markdown='root'] strong {
+	font-weight: 600;
+	font-variation-settings: var(--md-strong-axes, normal);
+}
+[data-markdown='ul'] {
+	list-style: disc;
+	padding-inline-start: 1.25em;
+}
+[data-markdown='ol'] {
+	list-style: decimal;
+	padding-inline-start: 1.25em;
+}
+[data-markdown='li'] + [data-markdown='li'] {
+	margin-block-start: var(--md-item-gap, 0.4em);
+}
+[data-markdown='li'] > :is(ul, ol, p) {
+	margin-block: var(--md-item-gap, 0.4em);
+}
+[data-markdown='li']:has(> input[type='checkbox']) {
+	list-style: none;
+	margin-inline-start: -1.25em;
+}
+[data-markdown='a'] {
+	color: var(--md-link, inherit);
+	text-decoration-line: underline;
+	text-decoration-color: var(
+		--md-link-line,
+		color-mix(in oklab, currentColor 40%, transparent)
+	);
+	text-underline-offset: 3px;
+}
+[data-markdown='a']:hover {
+	text-decoration-color: currentColor;
+}
+[data-markdown='blockquote'] {
+	border-inline-start: 2px solid
+		var(--md-border, color-mix(in oklab, currentColor 20%, transparent));
+	padding-inline-start: 0.85em;
+	color: var(--md-muted, inherit);
+}
+[data-markdown='hr'] {
+	border: 0;
+	border-block-start: 1px solid
+		var(--md-border, color-mix(in oklab, currentColor 15%, transparent));
+	margin-block: 1.5em;
+}
+[data-markdown='table'] {
+	display: block;
+	overflow-x: auto;
+	border-collapse: collapse;
+	font-size: 0.92em;
+}
+[data-markdown='root'] :is(th, td) {
+	border: 1px solid
+		var(--md-border, color-mix(in oklab, currentColor 15%, transparent));
+	padding: 0.4em 0.75em;
+	text-align: start;
+}
+[data-markdown='th'] {
+	font-weight: 600;
+	font-variation-settings: var(--md-strong-axes, normal);
+	background: var(
+		--md-code-bg,
+		color-mix(in oklab, currentColor 4%, transparent)
+	);
+}
+[data-markdown='code'] {
+	font-family: var(--md-mono, ui-monospace, monospace);
+	font-size: 0.9em;
+	background: var(
+		--md-code-bg,
+		color-mix(in oklab, currentColor 6%, transparent)
+	);
+	padding: 0.1em 0.3em;
+	border-radius: var(--md-code-radius, 4px);
+}
+[data-markdown='code-block'] {
+	border: 1px solid
+		var(--md-border, color-mix(in oklab, currentColor 15%, transparent));
+	border-radius: var(--md-block-radius, 8px);
+	background: var(--md-pre-bg, transparent);
+	overflow: hidden;
+}
+[data-markdown='code-header'] {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	padding: 0.4rem 0.75rem;
+	font-family: var(--md-mono, ui-monospace, monospace);
+	font-size: 0.8em;
+	color: var(--md-muted, inherit);
+	border-block-end: 1px solid
+		var(--md-border, color-mix(in oklab, currentColor 12%, transparent));
+}
+[data-markdown='code-header'] button {
+	all: unset;
+	cursor: pointer;
+	padding-inline: 0.4rem;
+	border-radius: var(--md-code-radius, 4px);
+}
+[data-markdown='code-header'] button:hover {
+	color: var(--md-ink, inherit);
+}
+[data-markdown='code-header'] button:focus-visible {
+	outline: 2px solid var(--md-ring, currentColor);
+}
+[data-markdown='code-header'] button:disabled {
+	opacity: 0.4;
+	cursor: default;
+}
+[data-markdown='code-block'] pre {
+	display: flex;
+	gap: 1rem;
+	overflow: auto;
+	margin: 0;
+	padding: 0.75rem;
+	font-family: var(--md-mono, ui-monospace, monospace);
+	font-size: 0.86em;
+	line-height: 1.65;
+	max-height: 28rem;
+	tab-size: 2;
+}
+[data-markdown='code-block'] pre code {
+	display: block;
+	padding: 0;
+	background: transparent;
+	border-radius: 0;
+	font: inherit;
+	white-space: pre;
+}
+/* Each 64-line group is its own layout block, so a streamed line only lays out its group. */
+[data-markdown='code-block'] [data-markdown='code-lines'] {
+	display: block;
+}
+[data-markdown='line-numbers'] {
+	white-space: pre;
+	text-align: end;
+	opacity: 0.4;
+	user-select: none;
+}
+/* A wide block in the frame `scrollFrame` renders (the styled Markdown's
+   ScrollArea): the frame scrolls, so the block itself no longer does. */
+[data-markdown='scroll'] {
+	min-width: 0;
+}
+/* In its frame a table keeps words whole and grows past the reply's width
+   instead of breaking them anywhere: the frame scrolls it across. */
+[data-markdown='scroll'] [data-markdown='table'] {
+	display: table;
+	overflow: visible;
+	overflow-wrap: normal;
+	margin-block: 0;
+}
+[data-markdown='code-block'] [data-markdown='scroll'] pre {
+	overflow: visible;
+	max-height: none;
+}
+[data-markdown='scroll'] [data-markdown='mermaid'] {
+	overflow: visible;
+}
+[data-markdown='img'] {
+	max-width: 100%;
+	height: auto;
+	border-radius: var(--md-block-radius, 8px);
+}
+[data-markdown='root']
+	:is([data-markdown='math'], [data-markdown='math-display']) {
+	font-size: 1.3em;
+}
+[data-markdown='math-display'] {
+	box-sizing: content-box;
+	padding-block: 0.5em;
+}
+[data-markdown='mermaid'] {
+	display: flex;
+	justify-content: safe center;
+	overflow-x: auto;
+	padding: 1rem;
+}
+/* Zero width: a moving caret must not change line widths, or a long code fence lays out all its lines again. */
+[data-markdown='caret'] {
+	display: inline-block;
+	width: 0;
+	user-select: none;
+	color: var(--md-muted, inherit);
+	animation: glaze-markdown-caret 1s steps(2, start) infinite;
+}
+/* The glyph is CSS content, so the caret never adds text to blocks or copied code. */
+[data-markdown='caret']::after {
+	content: '\258d';
+}
+[data-markdown='caret'][data-shape='circle']::after {
+	content: '\25cf';
+}
+[data-markdown][data-animated='true'] {
+	animation: glaze-markdown-fade 180ms ease-out backwards;
+}
+@keyframes glaze-markdown-fade {
+	from {
+		opacity: 0;
+	}
+}
+@keyframes glaze-markdown-caret {
+	to {
+		opacity: 0;
+	}
+}
+@media (prefers-reduced-motion: reduce) {
+	[data-markdown='caret'],
+	[data-markdown][data-animated='true'] {
+		animation: none;
+	}
+}

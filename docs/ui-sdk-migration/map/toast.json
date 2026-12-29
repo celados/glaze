@@ -1,0 +1,125 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/toast",
+		"docs": "components/toast.md",
+		"seam": "src/primitives/toast.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/toast.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "no controlled input: the region takes no value or open; toasts come from `toast()` calls"
+	},
+	"exports": {
+		"ToastRegion": {
+			"props": "ToastRegion",
+			"propsType": "ToastRegionProps",
+			"own": ["closeLabel", "size", "styles"],
+			"withheld": {
+				"children": "each toast's content is its data (title, description, type, action, cancel); a toast of your own design uses `@celados/glaze/primitives/toast`"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Toaster (createToaster + Toaster component)",
+			"to": "createToaster() + ToastRegion toaster={…}",
+			"kind": "reshaped",
+			"note": "`toast()` alone feeds the default region"
+		},
+		{
+			"from": "Toast.Root | Toast.Title | Toast.Description | Toast.ActionTrigger | Toast.CloseTrigger",
+			"to": "ToastRegion (data-driven)",
+			"kind": "reshaped",
+			"note": "Glaze renders each toast from its data; parts of your own: @celados/glaze/primitives/toast"
+		}
+	],
+	"props": [
+		{
+			"from": "placement ('bottom-end' …)",
+			"to": "ToastRegion side + align",
+			"kind": "reshaped",
+			"note": "'<side>-<align>' → side ('top' | 'bottom'), align ('start' | 'center' | 'end')"
+		},
+		{
+			"from": "max",
+			"to": "maxVisible",
+			"kind": "renamed"
+		},
+		{
+			"from": "overlap",
+			"to": "expanded",
+			"kind": "reshaped",
+			"note": "overlap={false} → expanded"
+		},
+		{
+			"from": "gap | offsets",
+			"to": null,
+			"kind": "manual",
+			"note": "the region sits 24px from the edges; move it with `styles`"
+		},
+		{
+			"from": "hotkey",
+			"to": "shortcut",
+			"kind": "renamed"
+		},
+		{
+			"from": "removeDelay | pauseOnPageIdle",
+			"to": null,
+			"kind": "dropped",
+			"note": "ToastRegion pauseOnHover and pauseOnWindowBlur default to true. Focus inside the region and a hidden page always pause timers."
+		},
+		{
+			"from": "toaster.create({ title, description, type, action, duration })",
+			"to": "toast(title, { description, type, action, cancel, duration })",
+			"kind": "reshaped"
+		},
+		{
+			"from": "toaster.promise",
+			"to": "toast.promise",
+			"kind": "renamed"
+		},
+		{
+			"from": "toaster.update | dismiss",
+			"to": "toast.update | dismiss",
+			"kind": "renamed"
+		},
+		{
+			"from": null,
+			"to": "ToastRegion closeLabel (an × on every toast)",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onStatusChange(details)",
+			"to": "toast({ onDismiss(details) })",
+			"note": "details.reason: timeout, swipe, close-press, escape-key, action, imperative"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-type]",
+			"to": "[data-type]"
+		},
+		{
+			"from": "[data-state=\"open\"]",
+			"to": null,
+			"note": "a showing toast is mounted; its exit is [data-ending-style]"
+		},
+		{
+			"from": "[data-scope=\"toast\"][data-part=\"root\"]",
+			"to": "[data-slot=\"toast\"]"
+		},
+		{
+			"from": "[data-scope=\"toast\"][data-part=\"group\"]",
+			"to": "[data-slot=\"toast-region\"]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useToastContext()",
+			"to": null,
+			"note": "the region's children function receives each toast's data"
+		}
+	]
+}

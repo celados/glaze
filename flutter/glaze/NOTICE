@@ -1,0 +1,55 @@
+Glaze for Flutter
+Copyright (c) 2026 STACK CRAFT LLC (Celados) (see ../../LICENSE, MIT).
+
+This package contains code ported from third-party projects:
+
+------------------------------------------------------------------------------
+UI SDK (vercel-labs/ui), packages/core
+https://github.com/vercel-labs/ui
+Snapshot: commit b4dbe88209ecf4dc555225f630268095f510ad49 (0.1.0-beta.13)
+Licensed under the Apache License, Version 2.0:
+http://www.apache.org/licenses/LICENSE-2.0
+
+Ported to Dart, with the changes stated in each file's header:
+  lib/src/behavior/selection.dart   <- src/foundation/selection/listbox-range.ts,
+                                       src/foundation/selection/selection-model.ts
+  lib/src/behavior/typeahead.dart   <- src/foundation/text/typeahead.ts
+  lib/src/behavior/trigger_match.dart <- src/components/trigger-menu/trigger-match.ts
+  lib/src/behavior/token_value.dart <- src/components/token-input/token-input-model.ts
+                                       (value, offsets, range rule, word and line
+                                       boundaries, removedTokens, equality),
+                                       src/foundation/text/text-editor.ts (Token)
+  lib/src/behavior/token_codec.dart <- src/components/token-input/token-input-model.ts
+                                       (TokenCodec, defaultCodec, toText, fromText)
+  lib/src/behavior/token_editing.dart <- src/components/token-input/token-input-editing.ts
+                                       (deletions, undo grouping, clipboard text),
+                                       src/components/token-input/token-input-api.ts
+                                       (the history of value and selection)
+  lib/src/behavior/undo_stack.dart  <- src/foundation/kernel/undo-stack.ts
+  lib/src/behavior/change.dart      <- src/foundation/kernel/details.ts,
+                                       src/foundation/kernel/change.ts
+  lib/src/behavior/spring.dart      <- src/foundation/motion/spring.ts
+  lib/src/behavior/physics.dart     <- src/foundation/motion/physics.ts
+  lib/src/behavior/rubber_band.dart <- src/foundation/motion/rubber-band.ts
+  lib/src/behavior/projection.dart  <- src/foundation/motion/projection.ts
+  lib/src/behavior/snap_points.dart <- src/foundation/motion/snap-points.ts
+  lib/src/behavior/waterfall.dart   <- src/components/waterfall/waterfall-api.ts
+  lib/src/behavior/waterfall_time.dart <- src/components/waterfall/waterfall-time.ts
+  lib/src/behavior/handoff.dart     <- src/foundation/motion/handoff.ts
+  lib/src/behavior/sheet_machine.dart <- src/foundation/motion/machine.ts
+  test/behavior/selection_test.dart <- test/listbox-range.test.ts,
+                                       test/selection-anchor.test.ts
+  test/behavior/typeahead_test.dart <- test/typeahead.test.ts
+  test/behavior/trigger_match_test.dart <- test/trigger-match.test.ts
+  test/behavior/token_value_test.dart <- test/token-input-model.test.ts
+  test/behavior/spring_test.dart    <- test/gesture/spring.test.ts
+  test/behavior/rubber_band_test.dart <- test/gesture/rubber-band.test.ts
+  test/behavior/projection_test.dart <- test/gesture/projection.test.ts
+  test/behavior/sheet_machine_test.dart <- test/gesture/machine.test.ts
+  test/behavior/waterfall_test.dart <- test/waterfall.test.ts (rows, controller)
+  test/behavior/waterfall_time_test.dart <- test/waterfall.test.ts (time axis)
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the Apache License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+------------------------------------------------------------------------------

@@ -1,0 +1,22 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/fieldset.tsx",
+	"uiSdk": {
+		"page": "field",
+		"entry": "@ui-sdk/solid/field"
+	},
+	"files": ["src/styles/fieldset.stylex.ts"],
+	"parts": {
+		"FieldSet": {
+			"element": "native `<fieldset>`, frameless, a column 12px apart",
+			"aria": "`role=\"group\"` named by its legend, described by a description right inside it"
+		},
+		"FieldLegend": {
+			"element": "native `<legend>`, the set's first line; dimmed on `data-disabled`",
+			"aria": "names the set, and a checkbox or radio group inside"
+		}
+	},
+	"observed": [],
+	"glaze": [],
+	"selectors": "`[data-disabled]` on the legend."
+}

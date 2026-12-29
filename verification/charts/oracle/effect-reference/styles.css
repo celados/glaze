@@ -1,0 +1,85 @@
+@layer theme, base, components, bklit-charts, utilities;
+@import 'tailwindcss';
+@import '../../effect-ui/charts/palette.css';
+@source '../../effect-ui/charts/sparkline.ts';
+@source './main.ts';
+
+@font-face {
+	font-family: 'Inter Variable';
+	font-style: normal;
+	font-display: block;
+	font-weight: 100 900;
+	src: url('/oracle/inter.woff2') format('woff2-variations');
+}
+
+:root {
+	color-scheme: light dark;
+}
+
+body {
+	margin: 0;
+	padding: 0;
+}
+
+.oracle-box {
+	box-sizing: content-box;
+	width: 800px;
+	padding: 24px;
+	background: #fff;
+	color: oklch(0.141 0.005 285.823);
+	font-family: 'Inter Variable', sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
+}
+
+@media (prefers-color-scheme: dark) {
+	.oracle-box {
+		background: oklch(0.14 0.0047 263.79);
+		color: oklch(0.987 0.002 197.1);
+	}
+}
+
+.oracle-controls {
+	display: flex;
+	gap: 8px;
+	padding: 8px 24px;
+}
+
+.oracle-box:not([data-show-focus]) :focus-visible {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+/* Match the fixture's neutral Glaze theme for tooltip text. */
+.guide-oracle-box .ts-chart-tooltip {
+	--chart-tooltip-muted: light-dark(rgb(115 115 115), rgb(163 163 163));
+}
+
+@source '../../effect-ui/charts/stat-flow.ts';
+@source '../../effect-ui/charts/radial-chart.ts';
+@source '../../effect-ui/charts/radial-view.ts';
+@source '../../effect-ui/charts/legend.ts';
+@source '../../effect-ui/charts/legend-parts.ts';
+.radial-oracle {
+	--foreground: light-dark(#171717, #f5f5f5);
+	--muted: light-dark(#f4f4f5, #1e1e1e);
+	--muted-foreground: light-dark(#737373, #a3a3a3);
+}
+.radial-oracle [data-effect-radial] {
+	--chart-1: oklch(58.5% 0.233 277.117);
+	--chart-2: oklch(85.2% 0.199 91.936);
+	--chart-3: oklch(0.459 0.156 302.679);
+	--chart-4: oklch(0.56 0.021 213.5);
+	--chart-5: light-dark(#000, #fff);
+}
+.radial-oracle [data-radial-now] > circle:first-child {
+	animation-play-state: paused;
+	animation-delay: -0.6s;
+}
+
+/* Radial uses the live showcase Fluid theme mapping (fluid/styles/theme.css). */
+@theme inline {
+	--color-muted-foreground: var(--muted-foreground);
+}

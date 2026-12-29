@@ -1,0 +1,146 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/textarea",
+		"docs": "components/textarea.md",
+		"seam": "src/primitives/input-message.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the card, the named field, the send button) is asserted on the real server render in tests/ssr/hydration/components/input-message.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createInputController",
+		"type": "InputController"
+	},
+	"exports": {
+		"InputMessage": {
+			"props": "Textarea",
+			"propsType": "InputMessageProps",
+			"own": [
+				"triggers",
+				"tokenIcon",
+				"codec",
+				"tokenValue",
+				"defaultTokenValue",
+				"onTokenValueChange",
+				"triggerEmptyLabel",
+				"triggerLoadingLabel",
+				"onSend",
+				"leftSlot",
+				"rightSlot",
+				"minRows",
+				"maxRows",
+				"clickToFocus",
+				"sendLabel",
+				"stopLabel",
+				"queueLabel",
+				"steer",
+				"steerLabel",
+				"attachmentCountLabel",
+				"fieldLabel",
+				"dropLabel",
+				"attachmentsLabel",
+				"queueListLabel",
+				"queuedItemLabel",
+				"removeQueuedLabel",
+				"sentAnnouncement",
+				"suggestionsLabel",
+				"suggestionHint",
+				"apiRef",
+				"files",
+				"defaultFiles",
+				"onFilesChange",
+				"accept",
+				"maxFiles",
+				"filePreviewSize",
+				"status",
+				"onStop",
+				"queue",
+				"defaultQueue",
+				"onQueueChange",
+				"showQueue",
+				"history",
+				"placeholderSuggestion",
+				"suggestions",
+				"size",
+				"styles"
+			],
+			"withheld": {
+				"autoResize": "the composer always grows with its text, between minRows and maxRows",
+				"onSubmit": "Enter sends through onSend, which also queues while streaming; a field with its own submit uses @celados/glaze/primitives/textarea",
+				"submitShortcut": "Enter sends and Shift+Enter breaks the line, as FF's composer",
+				"rows": "minRows sets the rows and the minimum height together",
+				"children": "a textarea has no children"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "InputMessage (root <div>, host of native attributes; textareaProps for the field)",
+			"to": "InputMessage (native attributes, class, style and ref land on UI SDK's Textarea; styles on the card)",
+			"kind": "reshaped",
+			"note": "spread what was textareaProps on InputMessage; a root id or data-* moves to a wrapper"
+		}
+	],
+	"props": [
+		{
+			"from": "textareaProps",
+			"to": "(InputMessage's own props)",
+			"kind": "reshaped",
+			"note": "the field's attributes are the component's props"
+		},
+		{
+			"from": "ref (the root <div>)",
+			"to": "ref (the <textarea>)",
+			"kind": "manual",
+			"note": "a ref that measured the card wraps the composer in its own element"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(value)",
+			"to": "onValueChange(value, details)",
+			"rewrite": "unchanged call sites keep working; details.reason is input-change, clear-press, reset or imperative"
+		},
+		{
+			"from": "onSend(value, files, meta?: { queuedId })",
+			"to": "onSend({ text, files }, details)",
+			"rewrite": "(v, f, meta) => g(v, f, meta?.queuedId) → (m, d) => g(m.text, m.files, d.queuedId); the composer empties itself unless details.cancel()"
+		},
+		{
+			"from": "onFilesChange(files)",
+			"to": "onFilesChange(files, details)",
+			"rewrite": "unchanged call sites keep working"
+		},
+		{
+			"from": "onQueueChange(queue)",
+			"to": "onQueueChange(queue, details)",
+			"rewrite": "unchanged call sites keep working"
+		},
+		{
+			"from": "onStop()",
+			"to": "onStop(details)",
+			"rewrite": "unchanged call sites keep working"
+		},
+		{
+			"from": "slot context openFilePicker(acceptOverride?)",
+			"to": "openFilePicker()",
+			"rewrite": "a narrower picker is a second composer accept, or a FileInputTrigger of its own"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-im-region]",
+			"to": "[data-slot=\"collapsible-panel\"]"
+		},
+		{
+			"from": "[data-im-qrow]",
+			"to": "[data-item-key] in the queue list"
+		},
+		{
+			"from": "[data-stop]",
+			"to": "[data-shown] on the visible send glyph"
+		}
+	],
+	"hooks": []
+}

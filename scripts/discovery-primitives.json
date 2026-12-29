@@ -1,0 +1,10 @@
+{
+	"chart": "`Chart`: the unstyled Solid host for a `@tanstack/charts` definition; SVG in server HTML, interactive once mounted.",
+	"control-frame": "`ControlFrame`, `FrameAction`, `FrameTick`, `useFieldFrame()`: the box a control in a Field draws, and the Field's state.",
+	"dialog-scope": "`DialogScope`, `useInDialog()`: whether code renders inside a Glaze Dialog or Drawer (`CommandFooter` adds Close Esc there).",
+	"icon": "The glyph contract (`IconComponent`, `IconComponentProps`) Glaze's components draw icons through.",
+	"lightbox": "Lightbox: a fullscreen image viewer that morphs from its trigger, with zoom, pull to dismiss and thumbnails. Unstyled.",
+	"markdown-html": "`renderMarkdown(text)`: finished Markdown as safe HTML for a `[data-markdown=\"root\"]` element, on the server too.",
+	"markdown": "`Markdown`: streaming Markdown rendered in the browser into an unstyled `<div data-markdown=\"root\">`.",
+	"toc": "`createToc(options)`: the scroll spy and the click to a section; `createHeadings(container)`: a container's headings as items."
+}

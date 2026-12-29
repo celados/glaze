@@ -1,0 +1,101 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/calendar.tsx",
+	"uiSdk": {
+		"page": "calendar",
+		"entry": "@ui-sdk/solid/calendar"
+	},
+	"files": ["src/styles/calendar.stylex.ts"],
+	"parts": {
+		"Calendar": {
+			"element": "`<div>`: the header, then the months"
+		},
+		"CalendarPrevious": {
+			"element": "`<button>` holding Glaze's chevron",
+			"aria": "named \"Previous month\" (UI SDK); `aria-disabled` at `min`"
+		},
+		"CalendarNext": {
+			"element": "`<button>` holding Glaze's chevron",
+			"aria": "named \"Next month\" (UI SDK)"
+		},
+		"CalendarGrid": {
+			"element": "`<table>` per month shown",
+			"aria": "`role=\"grid\"` named by its month; `aria-multiselectable` for several dates or a range"
+		},
+		"CalendarDay": {
+			"element": "`<td>` holding Glaze's band and mark spans",
+			"aria": "`role=\"gridcell\"` named by its full date; `aria-selected`, `aria-disabled`, `aria-current=\"date\"`; one roving `tabindex=\"0\"`"
+		}
+	},
+	"observed": [
+		{
+			"part": "CalendarHeading",
+			"element": "`<h2>`, `aria-live=\"polite\"`",
+			"slot": "calendar-heading",
+			"attributes": {},
+			"aria": "the months shown; labels the grids",
+			"note": "No state attributes in UI SDK's docs (0.1.0-beta.2); listed for its slot."
+		},
+		{
+			"part": "CalendarWeekday",
+			"element": "`<th>` in the header row (`calendar-weekdays`)",
+			"slot": "calendar-weekday",
+			"attributes": {},
+			"aria": "`role=\"columnheader\"` named by the full weekday",
+			"note": "No state attributes in UI SDK's docs (0.1.0-beta.2)."
+		},
+		{
+			"part": "week row",
+			"element": "`<tr>` per week in `CalendarWeeks`",
+			"slot": "calendar-week",
+			"attributes": {},
+			"aria": "`role=\"row\"`",
+			"note": "Not in UI SDK's docs table (0.1.0-beta.2); tests count the rows."
+		}
+	],
+	"glaze": [
+		{
+			"part": "header",
+			"element": "a `<div>` around Previous, the heading and Next",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "months",
+			"element": "a `<div>` around the grids, wrapping when narrow",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "month",
+			"element": "with several `months`, a `<div>` (the grid's `render`) around a month's caption and its grid",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "caption",
+			"element": "with several `months`, a `<div aria-hidden>` with the grid's month name (`label`); the `<h2>` heading stays, visually hidden",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "weekNumbers",
+			"element": "with `weekNumbers`, a `<div aria-hidden>` before the grid: a `<span>` per week with its ISO number",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "band",
+			"element": "a `<span>` in each day: a range's band (whole in the middle, half at an end)",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "mark",
+			"element": "a `<span>` in each day: the number, filled when selected; a `dayDetail` `<span>` under it",
+			"slot": null,
+			"attributes": {}
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible`, an ancestor `[dir=\"rtl\"]` (the chevrons and the half band turn), `@media (forced-colors: active)`."
+}

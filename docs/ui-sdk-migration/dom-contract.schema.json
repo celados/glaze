@@ -1,0 +1,105 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "https://github.com/celados/glaze/docs/ui-sdk-migration/dom-contract.schema.json",
+	"title": "DOM contract: one component",
+	"description": "Glaze's side of the DOM contract for one component rebuilt on UI SDK (plan.md §5.2): docs/ui-sdk-migration/dom-contract/<module>.json, named after its module in src/components. The UI SDK docs page it builds on and the parts it uses (their slots, state attributes and CSS variables come from ui-sdk-dom.json, extracted from UI SDK's docs, never copied here), what Glaze observed that the docs omit (`observed`), and the elements and attributes Glaze itself renders (`glaze`). The component owns its conventional files (scripts/dom-contract.mjs, `ownedPaths`) and any listed in `files`; scripts/lint-dom-contract.mjs holds each owned file to this component's vocabulary and that of the components it `composes`, plus the test markers (test-markers.json). dom-contract.md is rendered from these files (bun scripts/generate-dom-contract.mjs).",
+	"type": "object",
+	"additionalProperties": false,
+	"required": ["styled", "uiSdk", "parts", "observed", "glaze"],
+	"definitions": {
+		"text": { "type": "string", "pattern": "\\S" },
+		"row": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["part", "element", "slot", "attributes"],
+			"properties": {
+				"part": { "$ref": "#/definitions/text" },
+				"element": { "$ref": "#/definitions/text" },
+				"slot": {
+					"description": "The row's `data-slot`, or null for an element without one.",
+					"anyOf": [
+						{ "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+						{ "type": "null" }
+					]
+				},
+				"attributes": {
+					"description": "Each attribute the row adds to the vocabulary, with what it means.",
+					"type": "object",
+					"propertyNames": { "pattern": "^data-[a-z0-9-]+$" },
+					"additionalProperties": { "$ref": "#/definitions/text" }
+				},
+				"variables": {
+					"type": "object",
+					"propertyNames": { "pattern": "^--[\\w-]+$" },
+					"additionalProperties": { "$ref": "#/definitions/text" }
+				},
+				"native": {
+					"description": "Native attributes the element carries (a form input's `name`, `value`).",
+					"$ref": "#/definitions/text"
+				},
+				"aria": { "$ref": "#/definitions/text" },
+				"note": { "$ref": "#/definitions/text" }
+			}
+		}
+	},
+	"properties": {
+		"$schema": { "type": "string" },
+		"styled": {
+			"type": "string",
+			"pattern": "^src/components/[a-z0-9-]+\\.tsx$"
+		},
+		"uiSdk": {
+			"description": "The UI SDK component it builds on, or null for a component on a primitive of Glaze's own (src/primitives, e.g. toc): its vocabulary is then its `observed` and `glaze` rows alone, and it lists no `parts`.",
+			"anyOf": [
+				{
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["page", "entry"],
+					"properties": {
+						"page": {
+							"description": "The UI SDK docs page (a key of ui-sdk-dom.json).",
+							"type": "string",
+							"pattern": "^[a-z][a-z0-9-]*$"
+						},
+						"entry": { "type": "string", "pattern": "^@ui-sdk/solid/" }
+					}
+				},
+				{ "type": "null" }
+			]
+		},
+		"files": {
+			"description": "Files this component owns beyond its conventional ones (scripts/dom-contract.mjs, `ownedPaths`), repo-relative. A file may be owned by several components (a style module two popups share); it is then held to the union of their vocabularies.",
+			"type": "array",
+			"uniqueItems": true,
+			"items": {
+				"type": "string",
+				"pattern": "^(src|tests|stories|patterns)/\\S+$"
+			}
+		},
+		"composes": {
+			"description": "Other rebuilt components this one renders or selects on (Select composes nothing; a dialog that renders a Popover composes it): their vocabulary is allowed in this component's files.",
+			"type": "array",
+			"uniqueItems": true,
+			"items": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+		},
+		"parts": {
+			"description": "UI SDK parts Glaze uses, by UI SDK's part name, with the element Glaze renders and its ARIA: at least one on a UI SDK page, none when `uiSdk` is null (scripts/dom-contract.mjs checks both).",
+			"type": "object",
+			"additionalProperties": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["element"],
+				"properties": {
+					"element": { "$ref": "#/definitions/text" },
+					"aria": { "$ref": "#/definitions/text" }
+				}
+			}
+		},
+		"observed": { "type": "array", "items": { "$ref": "#/definitions/row" } },
+		"glaze": { "type": "array", "items": { "$ref": "#/definitions/row" } },
+		"selectors": {
+			"description": "Pseudo-classes, media queries and ancestor selectors the styles also use (prose).",
+			"$ref": "#/definitions/text"
+		}
+	}
+}

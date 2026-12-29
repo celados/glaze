@@ -1,0 +1,93 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/waterfall.tsx",
+	"uiSdk": {
+		"page": "waterfall",
+		"entry": "@ui-sdk/solid/waterfall"
+	},
+	"parts": {
+		"WaterfallMark": {
+			"element": "`<span>`"
+		},
+		"WaterfallRow": {
+			"element": "`<div>`",
+			"aria": "`role=\"row\"`, `aria-level`, `aria-posinset`, `aria-setsize`, `aria-expanded` on a branch, `aria-selected`"
+		},
+		"WaterfallRowHeader": {
+			"element": "`<div>`",
+			"aria": "`role=\"rowheader\"`"
+		},
+		"WaterfallIndicator": {
+			"element": "`<span>`"
+		},
+		"WaterfallCell": {
+			"element": "`<div>`",
+			"aria": "`role=\"gridcell\"`"
+		},
+		"WaterfallBar": {
+			"element": "`<div>`",
+			"aria": "`role=\"gridcell\"`, named by `getBarLabel`"
+		}
+	},
+	"observed": [
+		{
+			"part": "Waterfall",
+			"element": "`<div>`",
+			"slot": null,
+			"attributes": {},
+			"aria": "`role=\"treegrid\"`; named by `aria-label`",
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		},
+		{
+			"part": "WaterfallHeaderRow",
+			"element": "`<div>`",
+			"slot": null,
+			"attributes": {},
+			"aria": "`role=\"row\"`",
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		},
+		{
+			"part": "WaterfallColumnHeader",
+			"element": "`<div>`",
+			"slot": null,
+			"attributes": {},
+			"aria": "`role=\"columnheader\"`",
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		},
+		{
+			"part": "WaterfallAxis",
+			"element": "`<div>`, hidden from assistive technology",
+			"slot": "waterfall-axis",
+			"attributes": {},
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		},
+		{
+			"part": "WaterfallTick",
+			"element": "`<span>`",
+			"slot": "waterfall-tick",
+			"attributes": {},
+			"variables": {
+				"--waterfall-tick": "Where the tick's time sits on the axis, as a percentage (UI SDK waterfall.md, Styling)."
+			},
+			"note": "Only a CSS variable in UI SDK's docs; listed for its slot."
+		}
+	],
+	"glaze": [
+		{
+			"part": "Tick label",
+			"element": "the label span inside WaterfallTick",
+			"slot": null,
+			"attributes": {
+				"data-overlapping": "Hides a label that still collides at the lowest tick count."
+			}
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the waterfall, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding row highlight: it springs between rows (`[data-slot=\"waterfall-row\"]`) and lights the row under the pointer or with DOM focus. Rows are numbered with `data-fluid-hover-index`."
+		}
+	],
+	"selectors": "`:hover`, `:focus-visible` (the row, a cell, and the bar's pill through `:is(:focus-visible > *)`), `:is([hidden])`, an ancestor `[dir=\"rtl\"]`, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`."
+}

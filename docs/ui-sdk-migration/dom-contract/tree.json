@@ -1,0 +1,49 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/tree.tsx",
+	"uiSdk": {
+		"page": "tree",
+		"entry": "@ui-sdk/solid/tree"
+	},
+	"parts": {
+		"TreeItem": {
+			"element": "`<div>` with a roving `tabindex`",
+			"aria": "`role=\"treeitem\"`, `aria-level`, `aria-expanded` on a branch, `aria-selected`, `aria-current`, `aria-checked` with `checkable`"
+		},
+		"TreeItemLabel": {
+			"element": "`<span>`, the row"
+		},
+		"TreeItemIndicator": {
+			"element": "`<span>`"
+		},
+		"TreeItemCheckbox": {
+			"element": "`<span aria-hidden=\"true\">`, with `checkable` (the item carries `aria-checked`)"
+		},
+		"TreeGroup": {
+			"element": "`<div>`",
+			"aria": "`role=\"group\"`"
+		}
+	},
+	"observed": [
+		{
+			"part": "TreeGroup animation",
+			"element": "`<div data-slot=\"tree-group\">`",
+			"slot": "tree-group",
+			"attributes": {
+				"data-starting-style": "On the group's first frame as it opens (UI SDK tree.md, Animation).",
+				"data-ending-style": "While the group animates shut (UI SDK tree.md, Animation)."
+			},
+			"note": "Documented in UI SDK's Animation section, not its Data Attributes."
+		},
+		{
+			"part": "Tree",
+			"element": "`<div>`",
+			"slot": null,
+			"attributes": {},
+			"aria": "`role=\"tree\"`, `aria-multiselectable` with `mode=\"multiple\"`; named by `aria-label`",
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		}
+	],
+	"glaze": [],
+	"selectors": "`:is(:focus-visible > *)` (the focused item's row), `:hover`, an ancestor `[dir=\"rtl\"]`, `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`."
+}

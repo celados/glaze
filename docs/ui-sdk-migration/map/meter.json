@@ -1,0 +1,50 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/meter",
+		"docs": "components/meter.md",
+		"seam": "src/primitives/meter.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/meter.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"exports": {
+		"Meter": {
+			"props": "Meter",
+			"propsType": "MeterProps",
+			"own": ["size", "color", "highContrast", "styles"],
+			"withheld": {}
+		},
+		"MeterLabel": {
+			"props": "MeterLabel",
+			"propsType": "MeterLabelProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"MeterValue": {
+			"props": "MeterValue",
+			"propsType": "MeterValueProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"MeterTrack": {
+			"props": "MeterTrack",
+			"propsType": "MeterTrackProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"MeterIndicator": {
+			"props": "MeterIndicator",
+			"propsType": "MeterIndicatorProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "the fill has no content of its own; free-form content uses @ui-sdk/solid/meter directly"
+			}
+		}
+	},
+	"parts": [],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

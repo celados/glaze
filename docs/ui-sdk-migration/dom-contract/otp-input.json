@@ -1,0 +1,36 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/otp-input.tsx",
+	"uiSdk": {
+		"page": "otp-input",
+		"entry": "@ui-sdk/solid/otp-input"
+	},
+	"composes": ["field"],
+	"parts": {
+		"OTPInput": {
+			"element": "`<div>` holding the groups and UI SDK's input laid over them"
+		},
+		"OTPInputGroup": {
+			"element": "`<div>`, `aria-hidden`"
+		},
+		"OTPInputSlot": {
+			"element": "`<div>` per character, `aria-hidden`: the character, or Glaze's caret `<span>` while `hasFakeCaret`"
+		},
+		"OTPInputSeparator": {
+			"element": "`<div>`, `aria-hidden`, holding Glaze's dash"
+		}
+	},
+	"observed": [
+		{
+			"part": "input",
+			"element": "the one native `<input>`, the root's last child, transparent and absolutely positioned over it",
+			"slot": "otp-input-control",
+			"attributes": {},
+			"native": "`name`, `value`, `maxlength`, `minlength`, `pattern`, `inputmode`, `autocomplete=\"one-time-code\"`",
+			"aria": "a textbox named by a Field label or the root's `aria-label`; `aria-invalid` in an invalid Field",
+			"note": "Not in UI SDK's docs table (0.1.0-beta.2): the page says the root creates it. Glaze styles the slots through it (`:has(> [aria-invalid=\"true\"])`) and never the input."
+		}
+	],
+	"glaze": [],
+	"selectors": "`:has(> [aria-invalid=\"true\"])` on the root (the OTP marker), `@media (prefers-reduced-motion: reduce)` (the caret stops blinking), `@media (forced-colors: active)`."
+}

@@ -1,0 +1,60 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/input-message.tsx",
+	"uiSdk": {
+		"page": "textarea",
+		"entry": "@ui-sdk/solid/textarea"
+	},
+	"composes": ["collapsible", "file-input", "token-input", "trigger-menu"],
+	"parts": {
+		"Textarea": {
+			"element": "`<textarea>`, the field: autoResize between the rows' min-height and max-height, Enter sends",
+			"aria": "named \"Message\" unless `aria-label` / `aria-labelledby`; `aria-activedescendant` points at the highlighted suggestion while focus stays here"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "card",
+			"element": "`<div>`, the composer's surface; UI SDK's FileInputDropzone when it takes files",
+			"slot": null,
+			"attributes": {
+				"data-edge": "`drag` | `focus` | `hover`: which edge ring shows (drag wins over focus, focus over hover)",
+				"data-disabled": "the composer is disabled (with `aria-disabled=\"true\"`)"
+			}
+		},
+		{
+			"part": "region",
+			"element": "a Collapsible root (`display: contents`) and its panel around the files, the queue or the suggestions",
+			"slot": null,
+			"attributes": {},
+			"note": "The panel's height runs on `--collapsible-panel-height` with `[data-starting-style]` / `[data-ending-style]` on the `moderate` spring; the suggestions panel only fades in."
+		},
+		{
+			"part": "item",
+			"element": "a file tile (UI SDK's FileInputItem) or a queued `<li>`",
+			"slot": null,
+			"attributes": {
+				"data-item-key": "the item's stable key; `attachComposerItems` pops a new one in and slides the others",
+				"data-dragging": "a queued row being dragged (written by the motion)"
+			}
+		},
+		{
+			"part": "send glyph",
+			"element": "the arrow and the stop square, two `<span>`s in one grid cell inside the send button",
+			"slot": null,
+			"attributes": {
+				"data-shown": "the visible glyph; also the lit suggestion's return glyph"
+			}
+		},
+		{
+			"part": "suggestion",
+			"element": "`<div role=\"option\">` in the `role=\"listbox\"` named \"Suggested prompts\"",
+			"slot": null,
+			"attributes": {
+				"data-highlighted": "the option the arrows or the pointer lit (with `aria-selected=\"true\"`)"
+			}
+		}
+	],
+	"selectors": "`[data-edge=…]` on the card, `:hover` (behind `@media (hover: hover) and (pointer: fine)`) on tiles and rows, `:focus-visible`, `[data-starting-style]` / `[data-ending-style]` and `var(--collapsible-panel-height)` on the region panels, `[data-shown]`, `[data-highlighted]`, `@media (prefers-reduced-motion: reduce)`."
+}

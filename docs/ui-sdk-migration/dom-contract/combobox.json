@@ -1,0 +1,87 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/combobox.tsx",
+	"uiSdk": {
+		"page": "combobox",
+		"entry": "@ui-sdk/solid/combobox"
+	},
+	"composes": ["scroll-area", "select"],
+	"parts": {
+		"ComboboxInput": {
+			"element": "`<input>`",
+			"aria": "`role=\"combobox\"`, `aria-expanded`, `aria-controls` while open, `aria-activedescendant` naming the highlighted row; named by `aria-label` or a Field label"
+		},
+		"ComboboxTrigger": {
+			"element": "`<button>` out of the tab order",
+			"aria": "named by Glaze's `triggerLabel` (default \"Show options\")"
+		},
+		"ComboboxClear": {
+			"element": "`<button>`",
+			"aria": "named by `clearLabel` (default \"Clear\")"
+		},
+		"ComboboxContent": {
+			"element": "`<div>` in the top layer"
+		},
+		"ComboboxItem": {
+			"element": "`<div>`",
+			"aria": "`role=\"option\"`, `aria-selected`, `aria-disabled`"
+		},
+		"ComboboxChip": {
+			"element": "`<div>`",
+			"aria": "`role=\"group\"` named by its label"
+		},
+		"ComboboxChipRemove": {
+			"element": "`<button>`",
+			"aria": "named by `removeLabel` (default `Remove ${label}`)"
+		},
+		"ComboboxCreate": {
+			"element": "`<div>`",
+			"aria": "`role=\"option\"`; `aria-busy` while pending"
+		},
+		"ComboboxEmpty": {
+			"element": "`<div>`"
+		}
+	},
+	"observed": [
+		{
+			"part": "ComboboxList",
+			"element": "`<div>`",
+			"slot": null,
+			"attributes": {},
+			"aria": "`role=\"listbox\"`, `aria-labelledby` the input (UI SDK; see components/combobox.md, Gaps)",
+			"note": "No state attributes in UI SDK's docs; listed for its element and ARIA."
+		}
+	],
+	"glaze": [
+		{
+			"part": "field box",
+			"element": "a `<span data-slot=\"control-frame\">` (primitives/control-frame) around the input, the clear and the chevron; with `multiple` it is UI SDK's `ComboboxChips` rendered as the frame",
+			"slot": "control-frame",
+			"attributes": {},
+			"note": "The list lines up with it and matches its width (`anchor`)."
+		},
+		{
+			"part": "frame control",
+			"element": "the input, the field box's direct child",
+			"slot": null,
+			"attributes": {
+				"data-frame-control": "On the input: the control the control frame (stylex/control-frame) draws the state of (focus ring, invalid, disabled, no hover fill while expanded)."
+			},
+			"aria": "the input's own"
+		},
+		{
+			"part": "match mark",
+			"element": "a `<mark>` per matched segment of a row's text (UI SDK's `segments` state, drawn by Glaze)",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the scroll content of the list, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding list highlight (decisions, \"Deferred requirements\"): it springs between rows on `fast` and lights the row with `data-highlighted` (keyboard and pointer). While it fades out after the pointer leaves, a second one can exist for a moment. Rows are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible`, `:has(> [data-frame-control]…)` (the control frame), the Select's row selectors (`[data-highlighted]`, `[data-selected]`, `[data-modality=\"keyboard\"]` on the popup, `[data-presentation]`), `@media (forced-colors: active)`."
+}

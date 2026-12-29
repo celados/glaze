@@ -1,0 +1,83 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/autocomplete",
+		"docs": "components/autocomplete.md",
+		"seam": "src/primitives/autocomplete.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/autocomplete.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createAutocompleteController",
+		"type": "AutocompleteController"
+	},
+	"exports": {
+		"Autocomplete": {
+			"props": "Autocomplete",
+			"propsType": "AutocompleteProps",
+			"own": ["size"],
+			"withheld": {}
+		},
+		"AutocompleteInput": {
+			"props": "AutocompleteInput",
+			"propsType": "AutocompleteInputProps",
+			"own": [
+				"icon",
+				"clearable",
+				"clearLabel",
+				"triggerLabel",
+				"error",
+				"variant",
+				"styles"
+			],
+			"withheld": {}
+		},
+		"AutocompleteContent": {
+			"props": "AutocompleteContent",
+			"propsType": "AutocompleteContentProps",
+			"own": ["emptyText", "size", "styles"],
+			"withheld": {}
+		},
+		"AutocompleteItem": {
+			"props": "AutocompleteItem",
+			"propsType": "AutocompleteItemProps",
+			"own": ["icon", "styles"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@celados/glaze/primitives/*` directly"
+			}
+		},
+		"AutocompleteGroup": {
+			"props": "AutocompleteGroup",
+			"propsType": "AutocompleteGroupProps",
+			"own": [],
+			"withheld": {}
+		},
+		"AutocompleteGroupLabel": {
+			"props": "AutocompleteGroupLabel",
+			"propsType": "AutocompleteGroupLabelProps",
+			"own": [],
+			"withheld": {}
+		},
+		"AutocompleteSeparator": {
+			"props": "AutocompleteSeparator",
+			"propsType": "AutocompleteSeparatorProps",
+			"own": [],
+			"withheld": {
+				"children": "a line has no content of its own"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": null,
+			"to": "Autocomplete > AutocompleteInput + AutocompleteContent",
+			"kind": "new",
+			"note": "no Ark predecessor: a text field whose value is its text, with suggestions"
+		}
+	],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

@@ -1,0 +1,73 @@
+/* The oracle box, identical on both sides: fixed width, background and font, so a pixel
+   difference is the chart's. The reference side declares the Inter face itself
+   (scripts/chart-oracle/showcase.mjs copies the file); Storybook loads it from @fontsource. */
+.oracle-box {
+	box-sizing: content-box;
+	width: 800px;
+	padding: 24px;
+	background: #fff;
+	color: oklch(0.141 0.005 285.823);
+	font-family: 'Inter Variable', sans-serif;
+	font-size: 14px;
+	line-height: 1.5;
+}
+@media (prefers-color-scheme: dark) {
+	.oracle-box {
+		background: oklch(0.14 0.0047 263.79);
+		color: oklch(0.987 0.002 197.1);
+	}
+}
+/* The theme aliases the reference's charts read (`--bkm-foreground`, `--bkm-muted-foreground`, resolved at :root from the showcase's shadcn tokens) carry
+   Glaze's values, as the tooltip surface does (scripts/chart-oracle/showcase.mjs face.css): Glaze's chart() aliases `--gc-*` to its own tokens, so a diff
+   here would be the theme's, not the chart's. Glaze's side ignores these. */
+.oracle-box {
+	--radius: 8px; /* Glaze's item radius, which chart() gives the legend rows */
+	--bkm-background: #fafafa;
+	--bkm-foreground: #171717;
+	--bkm-muted: #f4f4f5;
+	--bkm-muted-foreground: #737373;
+	--bkm-border: color-mix(in oklab, #171717 12%, transparent);
+	--bkm-popover: #fff;
+	--bkm-popover-foreground: #171717;
+	--bkm-ring: #e5e5e5;
+}
+@media (prefers-color-scheme: dark) {
+	.oracle-box {
+		--bkm-background: #171717;
+		--bkm-foreground: #f5f5f5;
+		--bkm-muted: #1e1e1e;
+		--bkm-muted-foreground: #a3a3a3;
+		--bkm-border: color-mix(in oklab, #f5f5f5 12%, transparent);
+		--bkm-popover: #252525;
+		--bkm-popover-foreground: #f5f5f5;
+		--bkm-ring: #404040;
+	}
+}
+.oracle-controls {
+	display: flex;
+	gap: 8px;
+	padding: 8px 24px;
+}
+/* Focus rings come from each page (the showcase's Tailwind base, Glaze's theme), not the chart, unless a shot explicitly enables `showFocus`. */
+.oracle-box:not([data-show-focus]) :focus-visible {
+	outline: none !important;
+	box-shadow: none !important;
+}
+
+/* A looping loading animation never settles. A case page that needs a frame sets `data-freeze` on the box (a / b / c): every
+   animation under it is paused at a fixed offset, so both sides compare the same frame instead of whichever one a screenshot lands on. */
+.oracle-box[data-freeze='a'] {
+	--oracle-freeze: -0.6s;
+}
+.oracle-box[data-freeze='b'] {
+	--oracle-freeze: -1.5s;
+}
+.oracle-box[data-freeze='c'] {
+	--oracle-freeze: -2.3s;
+}
+.oracle-box[data-freeze] *,
+.oracle-box[data-freeze] *::before,
+.oracle-box[data-freeze] *::after {
+	animation-delay: var(--oracle-freeze) !important;
+	animation-play-state: paused !important;
+}

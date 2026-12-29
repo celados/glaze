@@ -1,0 +1,41 @@
+/* A doc page's Markdown (components/prose.tsx), the parts the `--md-*`
+   values cannot reach, after FF's site: the inline code chip (globals.css
+   `code:not(pre code)`), links in text (`text-foreground underline
+   underline-offset-4`) and tables in the look of its props table
+   (lib/docs/PropsTable.tsx). Colors come in as custom properties from the
+   root's StyleX; the one literal is FF's chip ground. */
+.doc-prose [data-markdown='code']:not(pre code) {
+	padding: 1px 4px;
+	border-radius: 4px;
+	font-size: var(--prose-code-size, 12px);
+	line-height: var(--prose-code-line, 16px);
+	background: light-dark(#ebebed, #2c2c2c);
+	color: var(--prose-ink);
+}
+.doc-prose [data-markdown='a'] {
+	text-decoration-color: currentColor;
+	text-underline-offset: 4px;
+}
+.doc-prose [data-markdown='strong'] {
+	color: var(--prose-ink);
+}
+.doc-prose [data-markdown='table'] {
+	font-size: inherit;
+	width: 100%;
+	display: table;
+}
+.doc-prose :is(th, td) {
+	border: 0;
+	border-bottom: 1px solid var(--prose-rule);
+	padding: 8px 12px;
+	text-align: start;
+	vertical-align: top;
+}
+.doc-prose th {
+	background: none;
+	color: var(--prose-ink);
+	border-bottom-color: var(--prose-rule-strong);
+}
+.doc-prose :is(th, td):first-child {
+	padding-inline-start: 0;
+}

@@ -1,0 +1,74 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/token-input",
+		"docs": "components/token-input.md",
+		"seam": "src/primitives/token-input.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/token-input.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createTokenInputController",
+		"type": "TokenInputController"
+	},
+	"exports": {
+		"TokenInput": {
+			"props": "TokenInput",
+			"propsType": "TokenInputProps",
+			"own": ["size", "tokenIcon"],
+			"withheld": {
+				"renderToken": "Glaze draws each token (label, `tokenIcon` glyph, remove glyph); custom token markup uses `@celados/glaze/primitives/token-input`"
+			}
+		},
+		"TokenInputEditor": {
+			"props": "TokenInputEditor",
+			"propsType": "TokenInputEditorProps",
+			"own": ["styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "TagsInput (Ark: chips before an input)",
+			"to": "TokenInput > TokenInputEditor (+ a TriggerMenu for suggestions)",
+			"kind": "manual",
+			"note": "UI SDK's tokens live in the text: a list of tags that is a set of choices is a `multiple` Combobox with `allowCustomValue` or a ComboboxCreate; a prompt with mentions or files is a TokenInput"
+		}
+	],
+	"props": [
+		{
+			"from": "max",
+			"to": null,
+			"kind": "dropped",
+			"note": "refuse in onValueChange with details.cancel()"
+		},
+		{
+			"from": "sanitizeValue",
+			"to": null,
+			"kind": "dropped",
+			"note": "tokens come from the app or a trigger menu, already formed"
+		},
+		{
+			"from": "editable (double-click edits a chip)",
+			"to": "tokenDeletion=\"revert\"",
+			"kind": "manual",
+			"note": "Backspace turns a token back into text to edit; there is no in-place chip editor"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details)",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		}
+	],
+	"attributes": [],
+	"hooks": [
+		{
+			"from": "useTagsInput()",
+			"to": "createTokenInputController()",
+			"kind": "reshaped"
+		}
+	]
+}

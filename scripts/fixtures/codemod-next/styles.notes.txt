@@ -1,0 +1,3 @@
+3: buttonIcon (@celados/glaze/button): removed: use `buttonStyle().icon()` from `@celados/glaze/stylex/button`, or `<Button leadingIcon={…} />` from `@celados/glaze/button`
+17: Surface is not exported by @celados/glaze/surface
+28: options renamed; check the values. `attachFluidTable(wrapper, { highlight })`: the whole `table().highlight()`

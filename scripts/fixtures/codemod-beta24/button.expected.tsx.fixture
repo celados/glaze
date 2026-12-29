@@ -1,0 +1,53 @@
+
+import { DialogClose } from '@celados/glaze/dialog'
+import { IconPlus, IconX } from '@celados/glaze/icons'
+import { button, buttonSpinner, buttonStyleList, type ButtonStyleOptions, buttonStyle } from '@celados/glaze/stylex/button'
+import { shadows } from '@celados/glaze/tokens.stylex'
+import { brandDefault, lightPalette, themes } from '@celados/glaze/tokens/themes.stylex'
+
+type Look = Pick<ButtonStyleOptions, 'variant'>
+const theme = [...themes.system, ...brandDefault, lightPalette]
+const shadow = { boxShadow: shadows.indicator }
+const glyph = buttonStyleList().icon
+const close = [...buttonStyleList({ variant: 'ghost' }).root, s.close]
+const plain = buttonStyleList({ iconOnly: true }).root
+
+export const Save = (props: { saving: boolean; look: Look }) => (
+	<button aria-busy={props.saving ? 'true' : undefined}
+		type="button"
+		{...button({ leadingIcon: true, variant: props.look.variant })}
+	>
+		<IconPlus {...buttonStyle().icon(s.icon)} />
+		Save
+	</button>
+)
+
+export const Social = (props: { busy: string | null }) => (
+	<button aria-busy={props.busy === 'google' ? 'true' : undefined} type="button" {...button({ leadingIcon: true })}>
+		
+			<IconPlus {...buttonStyle().icon()} />
+		
+		Google
+	</button>
+)
+
+export const Busy = (props: { saving: boolean }) => (
+	<button type="button" aria-busy={props.saving ? 'true' : undefined} {...button()}>
+		Go
+	</button>
+)
+
+export const Undo = (props: { busy: boolean }) => (
+	<button type="button" aria-busy={props.busy ? 'true' : undefined} {...button({ leadingIcon: true })}>
+		<IconPlus {...buttonStyle().icon()} />
+		Undo
+	</button>
+)
+
+export const Loose = () => <span aria-busy="true" {...buttonSpinner()} />
+
+export const Dismiss = (props: { label: string }) => (
+	<DialogClose aria-label={props.label} {...button({ iconOnly: true })}>
+		<IconX {...buttonStyle().icon()} />
+	</DialogClose>
+)

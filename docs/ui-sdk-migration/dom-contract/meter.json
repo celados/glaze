@@ -1,0 +1,53 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/meter.tsx",
+	"uiSdk": {
+		"page": "meter",
+		"entry": "@ui-sdk/solid/meter"
+	},
+	"parts": {
+		"Meter": {
+			"element": "`<div>`",
+			"aria": "`role=\"meter\"`, `aria-labelledby` (its label) or the app's `aria-label`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, `aria-valuetext`"
+		}
+	},
+	"observed": [
+		{
+			"part": "Meter",
+			"element": "the root",
+			"slot": "meter",
+			"attributes": {},
+			"note": "The page gives the root no slot in its table; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "MeterLabel",
+			"element": "`<span>`",
+			"slot": "meter-label",
+			"attributes": {},
+			"note": "The page names the slots only by example (\"such as `meter-indicator`\", Styling) and lists no part table but the root's; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "MeterValue",
+			"element": "`<span>`, hidden from assistive technology (the root reads the value)",
+			"slot": "meter-value",
+			"attributes": {},
+			"note": "The page names the slots only by example (\"such as `meter-indicator`\", Styling) and lists no part table but the root's; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "MeterTrack",
+			"element": "`<div>`",
+			"slot": "meter-track",
+			"attributes": {},
+			"note": "The page names the slots only by example (\"such as `meter-indicator`\", Styling) and lists no part table but the root's; rendered by 0.1.0-beta.2."
+		},
+		{
+			"part": "MeterIndicator",
+			"element": "`<div>`, inline `width` (the reading)",
+			"slot": "meter-indicator",
+			"attributes": {},
+			"note": "The page names the slots only by example (\"such as `meter-indicator`\", Styling) and lists no part table but the root's; rendered by 0.1.0-beta.2."
+		}
+	],
+	"glaze": [],
+	"selectors": "`var(--meter-value)` (UI SDK's, inherited from the root) slides the fill; `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`, and an ancestor `[dir=\"rtl\"]`."
+}

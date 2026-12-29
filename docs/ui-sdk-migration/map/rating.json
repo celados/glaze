@@ -1,0 +1,110 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/rating",
+		"docs": "components/rating.md",
+		"seam": "src/primitives/rating.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the radios, the checked score, the form input) is asserted on the real server render in tests/ssr/hydration/components/rating.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createRatingController",
+		"type": "RatingController"
+	},
+	"exports": {
+		"Rating": {
+			"props": "Rating",
+			"propsType": "RatingProps",
+			"own": ["size", "color", "highContrast", "styles"],
+			"withheld": {
+				"children": "Glaze renders the star (`RatingItem` and its glyph); a custom glyph uses @ui-sdk/solid/rating directly"
+			}
+		}
+	},
+	"parts": [
+		{ "from": "RatingGroup.Root", "to": "Rating", "kind": "renamed" },
+		{
+			"from": "RatingGroup.Control",
+			"to": null,
+			"kind": "dropped",
+			"note": "the root holds the stars"
+		},
+		{
+			"from": "RatingGroup.Item",
+			"to": null,
+			"kind": "dropped",
+			"note": "Glaze renders UI SDK's RatingItem once; UI SDK repeats it per star"
+		},
+		{
+			"from": "RatingGroup.Label",
+			"to": "aria-label",
+			"kind": "reshaped",
+			"note": "name the rating with `aria-label` or a Field"
+		},
+		{
+			"from": "RatingGroup.HiddenInput",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK renders the form input"
+		},
+		{
+			"from": "RatingGroupRootProvider",
+			"to": "Rating with controller={createRatingController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{ "from": "value", "to": "value", "kind": "same" },
+		{ "from": "defaultValue", "to": "defaultValue", "kind": "same" },
+		{ "from": "count", "to": "max", "kind": "renamed" },
+		{
+			"from": "allowHalf",
+			"to": "step",
+			"kind": "reshaped",
+			"note": "`allowHalf` → `step={0.5}`"
+		},
+		{ "from": "disabled", "to": "disabled", "kind": "same" },
+		{ "from": "readOnly", "to": "readOnly", "kind": "same" },
+		{ "from": "required", "to": "required", "kind": "same" },
+		{ "from": "name", "to": "name", "kind": "same" },
+		{ "from": "form", "to": "form", "kind": "same" },
+		{ "from": null, "to": "getValueLabel", "kind": "new" },
+		{ "from": null, "to": "deselectable", "kind": "new" },
+		{ "from": null, "to": "controller", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		},
+		{
+			"from": "onHoverChange(details: { hoveredValue })",
+			"to": null,
+			"note": "the preview is UI SDK's `highlighted` state (render, class or style functions)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"rating-group\"][data-part=\"root\"]",
+			"to": "[data-slot=\"rating\"]"
+		},
+		{
+			"from": "[data-scope=\"rating-group\"][data-part=\"item\"]",
+			"to": "[data-slot=\"rating-item\"]"
+		},
+		{ "from": "[data-highlighted]", "to": "[data-highlighted]" },
+		{
+			"from": "[data-half]",
+			"to": "[data-partial]",
+			"note": "with `--rating-fill` for how full"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useRatingGroup(props) + RatingGroupRootProvider value",
+			"to": "createRatingController() passed as controller; mirror state through value / onValueChange"
+		}
+	]
+}

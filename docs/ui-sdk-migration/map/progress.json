@@ -1,0 +1,235 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/progress",
+		"docs": "components/progress.md",
+		"seam": "src/primitives/progress.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (role, value, label, the fill's pose, the indeterminate state, the ring) is asserted on the real server render in tests/ssr/hydration/components/progress.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"exports": {
+		"Progress": {
+			"props": "Progress",
+			"propsType": "ProgressProps",
+			"own": [
+				"size",
+				"color",
+				"highContrast",
+				"inline",
+				"orientation",
+				"styles"
+			],
+			"withheld": {}
+		},
+		"ProgressLabel": {
+			"props": "ProgressLabel",
+			"propsType": "ProgressLabelProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ProgressValue": {
+			"props": "ProgressValue",
+			"propsType": "ProgressValueProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ProgressTrack": {
+			"props": "ProgressTrack",
+			"propsType": "ProgressTrackProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ProgressIndicator": {
+			"props": "ProgressIndicator",
+			"propsType": "ProgressIndicatorProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "the fill has no content of its own; free-form content uses @ui-sdk/solid/progress directly"
+			}
+		},
+		"ProgressCircle": {
+			"props": "ProgressTrack",
+			"propsType": "ProgressCircleProps",
+			"own": ["size", "thickness", "styles"],
+			"withheld": {
+				"children": "Glaze draws the ring and its arc (UI SDK's indicator as a <circle>); free-form content uses @ui-sdk/solid/progress directly"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Progress.Root (Ark Root: a <div>; the progressbar role was on Progress.Track or Progress.Circle)",
+			"to": "Progress (UI SDK Progress: the <div role=\"progressbar\">, host of native attributes)",
+			"kind": "reshaped",
+			"note": "the root is the progressbar: aria-label, aria-labelledby and the value attributes are on it, no longer on the track or the circle"
+		},
+		{
+			"from": "Progress.RootProvider",
+			"to": "Progress with value from the app's state",
+			"kind": "reshaped",
+			"note": "UI SDK's Progress has no controller: it displays the value it is given (no onValueChange)"
+		},
+		{ "from": "Progress.Label", "to": "ProgressLabel", "kind": "renamed" },
+		{ "from": "Progress.ValueText", "to": "ProgressValue", "kind": "renamed" },
+		{
+			"from": "Progress.Track",
+			"to": "ProgressTrack",
+			"kind": "reshaped",
+			"note": "no longer the progressbar: move aria-label to Progress"
+		},
+		{ "from": "Progress.Range", "to": "ProgressIndicator", "kind": "renamed" },
+		{
+			"from": "Progress.Circle",
+			"to": "ProgressCircle",
+			"kind": "reshaped",
+			"rewrite": "<Progress.Circle …><Progress.CircleTrack /><Progress.CircleRange /></Progress.Circle> → <ProgressCircle … />",
+			"note": "Glaze draws the track ring and the arc inside; `size` and `thickness` stay"
+		},
+		{
+			"from": "Progress.CircleTrack",
+			"to": "ProgressCircle",
+			"kind": "reshaped",
+			"note": "drawn by ProgressCircle"
+		},
+		{
+			"from": "Progress.CircleRange",
+			"to": "ProgressCircle",
+			"kind": "reshaped",
+			"note": "drawn by ProgressCircle (UI SDK's ProgressIndicator rendered as a <circle>)"
+		},
+		{
+			"from": "Progress.Context",
+			"to": null,
+			"kind": "dropped",
+			"note": "no context: read state through render(props, state) or a function class/style/children"
+		}
+	],
+	"props": [
+		{
+			"from": "value",
+			"to": "value",
+			"kind": "same",
+			"note": "null while indeterminate"
+		},
+		{ "from": "min", "to": "min", "kind": "same" },
+		{ "from": "max", "to": "max", "kind": "same" },
+		{
+			"from": "defaultValue",
+			"to": "value",
+			"kind": "reshaped",
+			"note": "Progress displays the app's value; there is no uncontrolled value"
+		},
+		{
+			"from": "formatOptions",
+			"to": "format",
+			"kind": "renamed",
+			"note": "Intl.NumberFormat options, or a function of the value"
+		},
+		{ "from": "locale", "to": "locale", "kind": "same" },
+		{
+			"from": "translations",
+			"to": "getValueLabel",
+			"kind": "reshaped",
+			"note": "translations.value({ value, percent, … }) → getValueLabel(value, { formatted, percent, min, max })"
+		},
+		{
+			"from": "orientation",
+			"to": "orientation",
+			"kind": "reshaped",
+			"note": "Glaze's own look prop (UI SDK has none); no data-orientation attribute"
+		},
+		{
+			"from": "onValueChange",
+			"to": null,
+			"kind": "dropped",
+			"note": "Progress displays the app's value; the app already knows when it changes"
+		},
+		{
+			"from": "id",
+			"to": "id",
+			"kind": "same",
+			"note": "a native attribute of the root"
+		},
+		{ "from": "ids", "to": null, "kind": "dropped" },
+		{ "from": "size", "to": "size", "kind": "same" },
+		{ "from": "color", "to": "color", "kind": "same" },
+		{ "from": "highContrast", "to": "highContrast", "kind": "same" },
+		{ "from": "inline", "to": "inline", "kind": "same" },
+		{ "from": "styles", "to": "styles", "kind": "same" },
+		{
+			"from": "class",
+			"to": "class",
+			"kind": "reshaped",
+			"note": "may be a function of ProgressState"
+		},
+		{ "from": null, "to": "render", "kind": "new" },
+		{ "from": null, "to": "debug", "kind": "new" }
+	],
+	"callbacks": [],
+	"attributes": [
+		{
+			"from": "[data-scope=\"progress\"][data-part=\"root\"], [data-progress-root]",
+			"to": "[data-slot=\"progress\"]"
+		},
+		{
+			"from": "[data-scope=\"progress\"][data-part=\"label\"], [data-progress-label]",
+			"to": "[data-slot=\"progress-label\"]"
+		},
+		{
+			"from": "[data-scope=\"progress\"][data-part=\"value-text\"], [data-progress-value-text]",
+			"to": "[data-slot=\"progress-value\"]"
+		},
+		{
+			"from": "[data-scope=\"progress\"][data-part=\"track\"], [data-progress-track]",
+			"to": "[data-slot=\"progress-track\"]"
+		},
+		{
+			"from": "[data-scope=\"progress\"][data-part=\"range\"], [data-progress-range]",
+			"to": "[data-slot=\"progress-indicator\"]"
+		},
+		{
+			"from": "[data-progress-circle]",
+			"to": "[data-slot=\"progress-track\"] (ProgressCircle's box)"
+		},
+		{
+			"from": "[data-progress-circle-range]",
+			"to": "circle[data-slot=\"progress-indicator\"]"
+		},
+		{ "from": "[data-state=\"indeterminate\"]", "to": "[data-indeterminate]" },
+		{ "from": "[data-state=\"loading\"]", "to": "[data-progressing]" },
+		{ "from": "[data-state=\"complete\"]", "to": "[data-complete]" },
+		{
+			"from": "[data-orientation]",
+			"to": null,
+			"note": "no attribute: orientation is a Glaze look prop"
+		},
+		{
+			"from": "[data-value], [data-max]",
+			"to": "aria-valuenow, aria-valuemax",
+			"note": "on the root"
+		},
+		{
+			"from": "--percent",
+			"to": "--progress-value",
+			"note": "a percentage like 40% (was a number), unset while indeterminate"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useProgress(props) + Progress.RootProvider value",
+			"to": "the app's own signal passed as value",
+			"note": "UI SDK's Progress has no controller"
+		},
+		{
+			"from": "useProgressContext()",
+			"to": null,
+			"note": "no context hook: read state through render(props, state) or a function class/style/children"
+		},
+		{
+			"from": "@celados/glaze/motion/progress attachFluidProgress(element, write)",
+			"to": null,
+			"note": "the module is gone: the fill and the arc spring in CSS (transitions on the moderate spring tokens)"
+		}
+	]
+}

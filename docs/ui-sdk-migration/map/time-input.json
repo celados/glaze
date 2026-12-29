@@ -1,0 +1,72 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/time-input",
+		"docs": "components/time-input.md",
+		"seam": "src/primitives/time-input.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the group, the segments, the form value) is asserted on the real server render in tests/ssr/hydration/components/time-input.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createTimeInputController",
+		"type": "TimeInputController"
+	},
+	"exports": {
+		"TimeInput": {
+			"props": "TimeInput",
+			"propsType": "TimeInputProps",
+			"own": ["size", "variant", "styles"],
+			"withheld": {
+				"children": "Glaze renders the segments (and a Field's success tick); segments of your own use @ui-sdk/solid/time-input directly"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "DatePicker time field (Fluid)",
+			"to": "TimeInput",
+			"kind": "manual",
+			"note": "a time alone is a TimeInput; a date with a time is a DateInput with `granularity`"
+		}
+	],
+	"props": [
+		{
+			"from": null,
+			"to": "hourCycle",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "granularity",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": null,
+			"to": "onValueChange(value, details)"
+		}
+	],
+	"attributes": [
+		{
+			"from": null,
+			"to": "[data-slot=\"time-input\"]"
+		},
+		{
+			"from": null,
+			"to": "[data-slot=\"time-input-segment\"]"
+		}
+	],
+	"hooks": [
+		{
+			"from": null,
+			"to": "createTimeInputController() passed as controller"
+		}
+	]
+}

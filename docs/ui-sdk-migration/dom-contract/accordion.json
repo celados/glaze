@@ -1,0 +1,63 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/accordion.tsx",
+	"uiSdk": {
+		"page": "accordion",
+		"entry": "@ui-sdk/solid/accordion"
+	},
+	"parts": {
+		"Accordion": {
+			"element": "`<div>`",
+			"aria": "none"
+		},
+		"AccordionItem": {
+			"element": "`<div>`",
+			"aria": "none"
+		},
+		"AccordionHeader": {
+			"element": "`<h3>` (or the `render` element)",
+			"aria": "a heading"
+		},
+		"AccordionTrigger": {
+			"element": "`<button type=\"button\">`",
+			"aria": "`aria-expanded`, `aria-controls` (its panel), `aria-disabled` when disabled or when it is the one open item of a non-collapsible accordion"
+		},
+		"AccordionPanel": {
+			"element": "`<div>`, unmounted while closed unless `keepMounted` (then `hidden`) or `hiddenUntilFound` (`hidden=\"until-found\"`)",
+			"aria": "`role=\"region\"`, `aria-labelledby` (its trigger)"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "label",
+			"element": "`<span>` (inline grid) in each trigger: an `aria-hidden` semibold copy and the visible text, stacked",
+			"slot": null,
+			"attributes": {},
+			"aria": "the visible text names the trigger",
+			"note": "The copy reserves the bold width; lit through `[data-slot=\"accordion-trigger\"][data-open]` / `:hover` / `:focus-visible` ancestors."
+		},
+		{
+			"part": "chevron",
+			"element": "`aria-hidden` `<span>` around the trigger's icon",
+			"slot": null,
+			"attributes": {},
+			"note": "Turns 90° under `[data-slot=\"accordion-trigger\"][data-open]`; mirrored under an ancestor `[dir=\"rtl\"]`."
+		},
+		{
+			"part": "panel content box",
+			"element": "`<div>` inside each panel around the app's children",
+			"slot": null,
+			"attributes": {},
+			"note": "Carries the padding, so the panel's height can reach 0 while it collapses."
+		},
+		{
+			"part": "hover fill and tints",
+			"element": "the trigger's `::after` (hover fill) and `::before` (`highlight=\"trigger\"` tint), the item's `::before` (`highlight=\"item\"` tint)",
+			"slot": null,
+			"attributes": {},
+			"note": "Shown on `:hover` of a trigger that is not `[data-disabled]`, and on `[data-open]`."
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible` (the ring is an outline), `@media (prefers-reduced-motion: reduce)`, `@media (forced-colors: active)`, an ancestor `[dir=\"rtl\"]` (not `:dir()`). The panel's closed pose is `[data-starting-style]` / `[data-ending-style]`, its open height `var(--accordion-panel-height)`."
+}

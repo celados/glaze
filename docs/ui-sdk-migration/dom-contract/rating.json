@@ -1,0 +1,30 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/rating.tsx",
+	"uiSdk": {
+		"page": "rating",
+		"entry": "@ui-sdk/solid/rating"
+	},
+	"parts": {
+		"Rating": {
+			"element": "`<div>`",
+			"aria": "`role=\"radiogroup\"` named by the app's `aria-label`; read-only, `role=\"img\"` named by `getValueLabel`"
+		},
+		"RatingItem": {
+			"element": "`<span>` per star, painted by Glaze (a gradient to `--rating-fill` under a star mask), holding UI SDK's radios",
+			"aria": "its radios: `role=\"radio\"`, `aria-checked`, named by `getValueLabel`"
+		}
+	},
+	"observed": [
+		{
+			"part": "radios",
+			"element": "`<button type=\"button\">` per whole or half score, laid over the star, each followed by its form input",
+			"slot": "rating-radio",
+			"attributes": {},
+			"aria": "`role=\"radio\"`, `aria-checked`, `aria-label` from `getValueLabel`, roving `tabindex`",
+			"note": "Not in UI SDK's docs table (0.1.0-beta.2); the inputs are `input[data-slot=\"rating-input\"]`, `aria-hidden`. Tests reach the radios by role; Glaze does not style them."
+		}
+	],
+	"glaze": [],
+	"selectors": "`--rating-fill` (read for the gradient), `@media (forced-colors: active)`, an ancestor `[dir=\"rtl\"]` (the fill clips from the right)."
+}

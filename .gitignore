@@ -1,0 +1,21 @@
+node_modules/
+AGENTS.local.md
+verification/results/
+.scratch/
+dist/
+test-results/
+playwright-report/
+*.tgz
+.npmrc
+
+.wrangler/
+storybook-static/
+verification/start/file-routes.d.ts
+
+# Per-task git worktrees
+.claude/worktrees/
+test-reports/
+
+# Storybook failure logs
+debug-storybook.log
+site/file-routes.d.ts

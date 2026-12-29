@@ -1,0 +1,20 @@
+/* The site's own type asset (a site decision, not the library's: Glaze ships no
+   font files). FF's site loads the full Inter 4 variable font (InterVariable.ttf);
+   @fontsource-variable/inter's subsets carry no ⌘ (U+2318) or the other key
+   symbols, so a key cap would draw the system face's. The full face, under the
+   family name Glaze's `font.sans` asks for first, with its wght and opsz axes. */
+@font-face {
+	font-family: 'Inter Variable';
+	font-style: normal;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('inter-ui/variable/InterVariable.woff2') format('woff2');
+}
+
+@font-face {
+	font-family: 'Inter Variable';
+	font-style: italic;
+	font-weight: 100 900;
+	font-display: swap;
+	src: url('inter-ui/variable/InterVariable-Italic.woff2') format('woff2');
+}

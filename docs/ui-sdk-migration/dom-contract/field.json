@@ -1,0 +1,156 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/field.tsx",
+	"uiSdk": {
+		"page": "field",
+		"entry": "@ui-sdk/solid/field"
+	},
+	"files": [
+		"src/styles/field-parts.stylex.ts",
+		"src/styles/control-frame.stylex.ts",
+		"src/styles/choice-card.stylex.ts"
+	],
+	"composes": ["switch", "select"],
+	"parts": {
+		"Field": {
+			"element": "`<div>`: a column, or a grid row with `orientation=\"horizontal\"` (and `\"responsive\"` in a 28rem `FieldGroup`)",
+			"aria": "none (no role)"
+		},
+		"FieldLabel": {
+			"element": "`<label for>` the control; with `action`, inside a Glaze `<div>` row beside the action",
+			"aria": "names the control through `for` and the control's `aria-labelledby`"
+		},
+		"FieldControl": {
+			"element": "`<input>`, or the element `render` returns (`<textarea>`, `<select>`); decorated, inside Glaze's box `<span>`",
+			"aria": "`aria-labelledby` (the label), `aria-describedby` (description and shown errors), `aria-invalid` while invalid, native `disabled`"
+		},
+		"FieldDescription": {
+			"element": "`<p>`"
+		},
+		"FieldError": {
+			"element": "`<div>`, mounted only while it shows (UI SDK owns its presence)",
+			"aria": "describes the control while shown"
+		}
+	},
+	"observed": [
+		{
+			"part": "every part of a field",
+			"element": "Field, FieldLabel, FieldControl, FieldDescription, FieldError",
+			"slot": null,
+			"attributes": {
+				"data-required": "Present while the control is required (its `required` or `aria-required`); documented in field.md's prose (Required and Disabled, Styling), not its table.",
+				"data-focused": "Present while focus is inside the control; documented in field.md's prose (Styling), not its table."
+			},
+			"note": "Rendered by 0.1.0-beta.1 as field.md describes. Glaze's label reads `required` from the part's state for its mark."
+		},
+		{
+			"part": "FieldGroup",
+			"element": "`<div>`, a stack of fields",
+			"slot": "field-group",
+			"attributes": {},
+			"aria": "none",
+			"note": "field.md names it in prose (\"`FieldGroup` has `data-slot=\\\"field-group\\\"` and no state attributes\"), not in its table. Glaze makes it the `field-group` size container `orientation=\"responsive\"` measures."
+		}
+	],
+	"glaze": [
+		{
+			"part": "field orientation",
+			"element": "Field's `<div>`",
+			"slot": null,
+			"attributes": {
+				"data-orientation": "`vertical` (default), `horizontal` or `responsive`: Field's `orientation` prop. A row puts the control in one grid column and the label, description and errors in the other."
+			},
+			"note": "The parts read it through `stylex.when.ancestor` on the field marker; the control's column follows its DOM order (`:has(> [data-slot=\"field-label\"]:first-child)`)."
+		},
+		{
+			"part": "field success",
+			"element": "Field's `<div>`",
+			"slot": null,
+			"attributes": {
+				"data-success": "Present while Field's `success` is true. With UI SDK's `data-invalid` absent, the control's tick shows and its `trailingIcon` hides."
+			}
+		},
+		{
+			"part": "reserved message lines",
+			"element": "Field's `<div>`",
+			"slot": null,
+			"attributes": {},
+			"variables": {
+				"--field-reserve-lines": "Set inline by Field while `reserveMessage` is on: the caption lines kept for the first error (`true` = 1). The field pads that room while no error shows; the first error is at least that tall."
+			}
+		},
+		{
+			"part": "control box",
+			"element": "The control frame's `<span data-slot=\"control-frame\">` (the public primitive src/primitives/control-frame.tsx, its look src/stylex/control-frame.ts), around every `FieldControl`: `display: contents` (the control draws its own box) until there is something to draw (`icon`, `trailingIcon`, `suffix`, `action`, or the field's `success` true), then the box around the glyphs, the control, the suffix, the tick and the action; the Select trigger's box in a field",
+			"slot": "control-frame",
+			"attributes": {},
+			"note": "Its `data-slot` is the primitive's; no state attribute: it draws the ring, fill, tint and dimming from the state of the control inside it (`:focus-visible`, `:disabled` / `data-disabled`, `data-invalid` / `aria-invalid=\"true\"`, `aria-expanded=\"true\"`) through `:has(> [data-frame-control]...)`, never a component's slot; the glyphs read its hover and the control's focus through markers. A press on it outside the control and the action focuses the control. A textarea inside keeps its 3-10 line height and the glyphs sit on its first line. Under forced colors: a 1px `CanvasText` outline, 2px `Highlight` while the control has focus."
+		},
+		{
+			"part": "success tick",
+			"element": "`FrameTick`: the field's success tick `<svg aria-hidden>` at the box's trailing edge, in place of `trailingIcon`, rendered while the field's `success` is true",
+			"slot": "frame-tick",
+			"attributes": {},
+			"note": "Shown while the field has `data-success` and no `data-invalid`; its `<path pathLength=\"1\">` draws in over `motion.fastDuration`."
+		},
+		{
+			"part": "frame control",
+			"element": "the control inside a drawn control frame: a decorated `FieldControl`'s element, the Select trigger in a field",
+			"slot": null,
+			"attributes": {
+				"data-frame-control": "Present on the one child of the control frame whose state the frame draws (focus, disabled, invalid, expanded); absent while the frame is not drawn. Set by the control that joins the frame (docs/ui-sdk-migration/components/field.md, \"Contract for controls in a Field\")."
+			},
+			"note": "The frame reads it as `:has(> [data-frame-control]...)` in src/styles/control-frame.stylex.ts; no component's slot is named there."
+		},
+		{
+			"part": "glyphs",
+			"element": "`icon` and `trailingIcon` `<svg>`s and the tick `<svg>` (`aria-hidden`), in the box",
+			"slot": null,
+			"attributes": {},
+			"note": "The tick's path draws on `@starting-style` (`stroke-dashoffset` 1 → 0, 80ms ease-out)."
+		},
+		{
+			"part": "suffix",
+			"element": "`<span>` of text after the control, in the box",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "actions",
+			"element": "`<button type=\"button\">` (or the element the action's `render` returns): `FieldControl action` in the box, `FieldLabel action` in the label row",
+			"slot": null,
+			"attributes": {},
+			"aria": "its `label` as text, or as `aria-label` beside an icon only; `aria-pressed` from `pressed`. Disabled (its own `disabled`; the control disabled or read-only for `FieldControl action`; the field disabled for both): a `<button>` is natively `disabled`; a `render` host gets `aria-disabled=\"true\"` and `tabindex=\"-1\"`, and its click, auxclick, Enter and Space are cancelled (a link does not navigate)",
+			"note": "Outside the `<label>`: not part of the control's name."
+		},
+		{
+			"part": "label row",
+			"element": "`<div>` around FieldLabel and its action, only with `FieldLabel action`",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "error glyph",
+			"element": "`::before` of FieldError (a CSS mask)",
+			"slot": null,
+			"attributes": {},
+			"note": "Keeps FieldError's content UI SDK's: the app's text or the browser's message."
+		},
+		{
+			"part": "choice card",
+			"element": "`FieldLabel` (a `<label>`) around a whole `Field`: the card's only label; the field's own `FieldLabel` inside it is the title, rendered as a non-label element through `render` (a `<span>`), and every part inside renders as phrasing content",
+			"slot": null,
+			"attributes": {},
+			"aria": "the title names the choice control through `aria-labelledby`; the description and a shown error describe it",
+			"note": "No attribute: `choiceCardStyles.card` (src/styles/choice-card.stylex.ts, composed by `FieldLabel`) applies under `:has(> [data-slot=\"field\"])` and reads the control's `aria-checked` and `:focus-visible`, never its slot. A choice control composes `choiceControlStyles.dim` for its disabled dimming."
+		},
+		{
+			"part": "required mark",
+			"element": "`::after` of FieldLabel, `\"*\" / \"\"`",
+			"slot": null,
+			"attributes": {},
+			"note": "Empty alternative text: not part of the accessible name."
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus`, `:disabled`, `:enabled`, `:is(textarea)` and `:is(select)` on the control, `[aria-invalid=\"true\"]`, `:has()` on the field (the label's position, a description or error present) and the control frame's `:has(> [data-frame-control]...)` on the control it holds (its glyphs through `stylex.when.ancestor` on the frame marker) (`:focus-visible`, `:disabled`, `data-disabled`, `data-invalid`, `aria-invalid`, `aria-expanded`, `:is(textarea)`), `@container field-group (min-width: 28rem)`, `@starting-style` and `@media (prefers-reduced-motion: reduce)` on the error and the tick, `@media (forced-colors: active)`, `@media (pointer: coarse)`. Glaze's own styles are `src/styles/field-parts.stylex.ts` (the parts) and `src/styles/control-frame.stylex.ts` (the frame every control in a field draws, shared with Select); it draws FF's real 1px border."
+}

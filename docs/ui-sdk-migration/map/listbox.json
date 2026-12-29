@@ -1,0 +1,122 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/listbox",
+		"docs": "components/listbox.md",
+		"seam": "src/primitives/listbox.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/listbox.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createListboxController",
+		"type": "ListboxController"
+	},
+	"exports": {
+		"Listbox": {
+			"props": "Listbox",
+			"propsType": "ListboxProps",
+			"own": ["size", "maxHeight", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["string", "false"],
+					["{ id: number; name: string }", "false"],
+					["'a' | 'b'", "true"],
+					["number", "boolean"]
+				],
+				"calls": [
+					{
+						"name": "no inference source: T and Multiple take their defaults",
+						"props": "{ onValueChange: (value) => exactly<string | null>()(value) }"
+					},
+					{
+						"name": "multiple switches the value to T[]",
+						"props": "{ multiple: true, defaultValue: ['a'], onValueChange: (value) => exactly<string[]>()(value) }"
+					},
+					{
+						"name": "T is inferred from items",
+						"props": "{ items: [{ value: 1, label: 'One' }], onValueChange: (value) => exactly<number | null>()(value) }"
+					}
+				]
+			}
+		},
+		"ListboxItem": {
+			"props": "ListboxItem",
+			"propsType": "ListboxItemProps",
+			"own": ["icon", "styles"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@celados/glaze/primitives/*` directly"
+			},
+			"generic": {
+				"instantiations": [["string"], ["{ id: number }"], ["number"]],
+				"calls": [
+					{
+						"name": "an object value is accepted as T without a type argument",
+						"props": "{ value: { id: 1 }, label: 'One', disabled: false }"
+					}
+				]
+			}
+		},
+		"ListboxGroup": {
+			"props": "ListboxGroup",
+			"propsType": "ListboxGroupProps",
+			"own": [],
+			"withheld": {}
+		},
+		"ListboxGroupLabel": {
+			"props": "ListboxGroupLabel",
+			"propsType": "ListboxGroupLabelProps",
+			"own": [],
+			"withheld": {}
+		},
+		"ListboxSeparator": {
+			"props": "ListboxSeparator",
+			"propsType": "ListboxSeparatorProps",
+			"own": [],
+			"withheld": {
+				"children": "a line has no content of its own"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Listbox (Ark: root, label, content, items, fluid hover layers)",
+			"to": "Listbox (the list) > ListboxItem | ListboxGroup > ListboxGroupLabel | ListboxSeparator",
+			"kind": "reshaped",
+			"note": "name it with aria-label or a Field label; the hover layer is each row's own background"
+		}
+	],
+	"props": [
+		{
+			"from": "selectionMode=\"multiple\"",
+			"to": "multiple",
+			"kind": "reshaped"
+		},
+		{
+			"from": "loopFocus",
+			"to": "loop",
+			"kind": "renamed"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details)",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		},
+		{
+			"from": "onHighlightChange(details)",
+			"to": "onHighlight(value, details)",
+			"kind": "renamed"
+		}
+	],
+	"attributes": [],
+	"hooks": [
+		{
+			"from": "useListbox()",
+			"to": "createListboxController()",
+			"kind": "reshaped"
+		}
+	]
+}

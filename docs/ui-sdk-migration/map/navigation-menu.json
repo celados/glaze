@@ -1,0 +1,174 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/navigation-menu",
+		"docs": "components/navigation-menu.md",
+		"seam": "src/primitives/navigation-menu.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the nav, its triggers and links, an open panel) is asserted on the real server render in tests/ssr/hydration/components/navigation-menu.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createNavigationMenuController",
+		"type": "NavigationMenuController",
+		"instantiations": [["'docs' | 'blog'"]]
+	},
+	"exports": {
+		"NavigationMenu": {
+			"props": "NavigationMenu",
+			"propsType": "NavigationMenuProps",
+			"own": ["size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["string"], ["'docs' | 'blog'"]],
+				"calls": [
+					{
+						"name": "no inference source",
+						"props": "{ 'aria-label': 'Main' }"
+					},
+					{
+						"name": "value infers T and types onValueChange",
+						"props": "{ value: 'a' as 'a' | 'b' | null, onValueChange: (next) => exactly<'a' | 'b' | null>()(next) }"
+					}
+				]
+			}
+		},
+		"NavigationMenuList": {
+			"props": "NavigationMenuList",
+			"propsType": "NavigationMenuListProps",
+			"own": [],
+			"withheld": {}
+		},
+		"NavigationMenuItem": {
+			"props": "NavigationMenuItem",
+			"propsType": "NavigationMenuItemProps",
+			"own": [],
+			"withheld": {}
+		},
+		"NavigationMenuTrigger": {
+			"props": "NavigationMenuTrigger",
+			"propsType": "NavigationMenuTriggerProps",
+			"own": ["label", "currentSection"],
+			"withheld": {
+				"children": "the trigger's structure is Glaze's (the label and the chevron); free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"NavigationMenuContent": {
+			"props": "NavigationMenuContent",
+			"propsType": "NavigationMenuContentProps",
+			"own": ["columns", "styles"],
+			"withheld": {}
+		},
+		"NavigationMenuLink": {
+			"props": "NavigationMenuLink",
+			"propsType": "NavigationMenuLinkProps",
+			"own": ["label", "description", "icon", "currentSection"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"NavigationMenuViewport": {
+			"props": "NavigationMenuViewport",
+			"propsType": "NavigationMenuViewportProps",
+			"own": [],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "NavigationMenu.Root",
+			"to": "NavigationMenu",
+			"kind": "renamed"
+		},
+		{
+			"from": "NavigationMenu.List",
+			"to": "NavigationMenuList",
+			"kind": "renamed"
+		},
+		{
+			"from": "NavigationMenu.Item",
+			"to": "NavigationMenuItem",
+			"kind": "renamed"
+		},
+		{
+			"from": "NavigationMenu.Trigger",
+			"to": "NavigationMenuTrigger",
+			"kind": "reshaped",
+			"note": "the text comes through `label`; Glaze renders the chevron"
+		},
+		{
+			"from": "NavigationMenu.Content",
+			"to": "NavigationMenuContent",
+			"kind": "renamed"
+		},
+		{
+			"from": "NavigationMenu.Link",
+			"to": "NavigationMenuLink",
+			"kind": "reshaped",
+			"note": "`label`, `description`, `icon`; `href` is the anchor's own"
+		},
+		{
+			"from": "NavigationMenu.ViewportPositioner + NavigationMenu.Viewport",
+			"to": "NavigationMenuViewport",
+			"kind": "reshaped",
+			"note": "UI SDK places the viewport; no positioner"
+		},
+		{
+			"from": "NavigationMenu.Indicator",
+			"to": "NavigationMenuIndicator (rendered by Glaze)",
+			"kind": "reshaped",
+			"note": "a decorative part inside the root; not exported by the styled module"
+		},
+		{
+			"from": "NavigationMenu.Arrow",
+			"to": null,
+			"kind": "dropped",
+			"note": "no Glaze design; the primitive has none either"
+		},
+		{
+			"from": "NavigationMenuRootProvider",
+			"to": "NavigationMenu with controller={createNavigationMenuController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{ "from": "value", "to": "value", "kind": "same" },
+		{ "from": "defaultValue", "to": "defaultValue", "kind": "same" },
+		{ "from": "openDelay", "to": "delay", "kind": "renamed" },
+		{ "from": "closeDelay", "to": "closeDelay", "kind": "same" },
+		{ "from": "orientation", "to": "orientation", "kind": "same" },
+		{ "from": null, "to": "openOnHover", "kind": "new" },
+		{ "from": null, "to": "closeOnSelect", "kind": "new" },
+		{ "from": null, "to": "controller", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"navigation-menu\"][data-part=\"root\"]",
+			"to": "[data-slot=\"navigation-menu\"]"
+		},
+		{
+			"from": "[data-scope=\"navigation-menu\"][data-part=\"trigger\"]",
+			"to": "[data-slot=\"navigation-menu-trigger\"]"
+		},
+		{ "from": "[data-state=\"open\"]", "to": "[data-open]" },
+		{ "from": "[data-state=\"closed\"]", "to": "[data-closed]" },
+		{ "from": "[data-motion]", "to": "[data-motion]" },
+		{
+			"from": "--viewport-width, --viewport-height",
+			"to": "--viewport-width, --viewport-height"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useNavigationMenu(props) + NavigationMenuRootProvider value",
+			"to": "createNavigationMenuController() passed as controller; mirror state through value / onValueChange"
+		}
+	]
+}

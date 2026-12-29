@@ -1,0 +1,6 @@
+/* The highlighted example code (site/vite/example-code.ts): Pierre's markup,
+   colored inline with light-dark(), so only its box is set here. */
+.highlights {
+	margin: 0;
+	tab-size: 2;
+}

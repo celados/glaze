@@ -1,0 +1,108 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/file-input",
+		"docs": "components/file-input.md",
+		"seam": "src/primitives/file-input.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the zone, the browse button, the named native input) is asserted on the real server render in tests/ssr/hydration/components/file-input.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createFileInputController",
+		"type": "FileInputController"
+	},
+	"exports": {
+		"FileInput": {
+			"props": "FileInput",
+			"propsType": "FileInputProps",
+			"own": ["size", "heading", "hint", "triggerLabel", "listLabel", "styles"],
+			"withheld": {
+				"children": "Glaze renders the zone and a row per file; another structure (image previews, an attachment composer, a page-wide drop) uses @celados/glaze/primitives/file-input with stylex/file-input"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "FileUpload (Fluid parts, Ark FileUpload)",
+			"to": "FileInput",
+			"kind": "renamed",
+			"note": "UI SDK's name; one export renders the zone and the rows"
+		},
+		{
+			"from": "FileUploadDropzone / FileUploadTrigger / FileUploadLabel",
+			"to": "FileInputDropzone, FileInputTrigger in the zone; `heading`, `hint`",
+			"kind": "manual",
+			"note": "the label is a Field's or `heading`"
+		},
+		{
+			"from": "FileUploadItemGroup / FileUploadItem",
+			"to": "FileInputList, FileInputItem, FileInputItemRemove",
+			"kind": "manual",
+			"note": "Glaze renders a row per file; tiles with previews compose the primitive"
+		},
+		{
+			"from": "FileUploadItemGroup type=\"rejected\"",
+			"to": "onReject",
+			"kind": "reshaped",
+			"note": "rejected files are never held; `onReject` reports them with their reasons"
+		},
+		{
+			"from": "FileUploadRootProvider",
+			"to": "controller",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "maxFiles / maxFileSize / minFileSize",
+			"to": "maxFiles / maxSize / minSize",
+			"kind": "renamed"
+		},
+		{
+			"from": "accept (Record<mime, ext[]>)",
+			"to": "accept (string | string[])",
+			"kind": "reshaped"
+		},
+		{
+			"from": "validate (returning error codes)",
+			"to": "validate (returning a reason or nothing)",
+			"kind": "reshaped"
+		},
+		{
+			"from": "disableClick",
+			"to": null,
+			"kind": "dropped",
+			"note": "the zone never opens the picker; the browse button does"
+		},
+		{
+			"from": "acceptedFiles",
+			"to": "value",
+			"kind": "renamed",
+			"note": "File[]; `defaultValue` restores on a form reset"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onFileChange(details: { acceptedFiles, rejectedFiles })",
+			"to": "onValueChange(files, details) / onReject(rejected, details)",
+			"rewrite": "(d) => f(d.acceptedFiles) → (files) => f(files); rejections move to onReject"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"file-upload\"][data-part=\"dropzone\"]",
+			"to": "[data-slot=\"file-input-dropzone\"]"
+		},
+		{
+			"from": "[data-dragging]",
+			"to": "[data-dragging]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useFileUpload + FileUploadRootProvider",
+			"to": "createFileInputController() passed as controller"
+		}
+	]
+}

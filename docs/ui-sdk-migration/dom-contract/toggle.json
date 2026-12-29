@@ -1,0 +1,33 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/toggle.tsx",
+	"uiSdk": {
+		"page": "toggle",
+		"entry": "@ui-sdk/solid/toggle"
+	},
+	"parts": {
+		"Toggle": {
+			"element": "`<button type=\"button\">`",
+			"aria": "`aria-pressed`; alone and disabled, native `disabled`; in a group, `aria-disabled` and a roving `tabindex`"
+		},
+		"ToggleIcon": {
+			"element": "`<span>` around the glyph",
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		"ToggleGroup": {
+			"element": "`<div>`",
+			"aria": "`role=\"group\"`, named by the app's `aria-label`"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "label",
+			"element": "`<span>` after the icon",
+			"slot": null,
+			"attributes": {},
+			"aria": "its text names the toggle"
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:active` and `:focus-visible` on the toggle (through the button recipe), `:disabled` and `[aria-disabled=\"true\"]`, an ancestor `[dir=\"rtl\"]` for a mirrored glyph, `[data-orientation=\"vertical\"]` on the group."
+}

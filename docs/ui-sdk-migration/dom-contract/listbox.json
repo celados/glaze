@@ -1,0 +1,38 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/listbox.tsx",
+	"uiSdk": {
+		"page": "listbox",
+		"entry": "@ui-sdk/solid/listbox"
+	},
+	"composes": ["select"],
+	"parts": {
+		"Listbox": {
+			"element": "`<div>`",
+			"aria": "`role=\"listbox\"`, `aria-multiselectable` with `multiple`, `aria-orientation`; named by `aria-label`, `aria-labelledby` or a Field label"
+		},
+		"ListboxItem": {
+			"element": "`<div>` with a roving `tabindex`",
+			"aria": "`role=\"option\"`, `aria-selected`, `aria-disabled`"
+		},
+		"ListboxGroup": {
+			"element": "`<div>`",
+			"aria": "`role=\"group\"` named by its label"
+		},
+		"ListboxSeparator": {
+			"element": "`<div>`",
+			"aria": "hidden from assistive technology"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the list, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding list highlight (decisions, \"Deferred requirements\"): it springs between rows on `fast` and lights the row with `data-highlighted` or DOM focus, and the row under the pointer. While it fades out after the pointer leaves, a second one can exist for a moment. Rows are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`:focus-visible` (the keyboard ring on the focused option), `:has(+ [data-selected])` and `[data-selected] + [data-selected]` (merged neighbours), `@media (forced-colors: active)`."
+}

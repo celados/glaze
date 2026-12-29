@@ -1,0 +1,90 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/pagination.tsx",
+	"uiSdk": {
+		"page": "pagination",
+		"entry": "@ui-sdk/solid/pagination"
+	},
+	"parts": {
+		"PaginationLink": {
+			"element": "`<button type=\"button\">`, or `<a href>` with `getHref` (or the `render` element)",
+			"aria": "`aria-current=\"page\"` on the current page; its text (the page number) names it"
+		},
+		"PaginationPrevious": {
+			"element": "`<button type=\"button\">`, or `<a>` with `getHref` (no `href` at its end)",
+			"aria": "`aria-disabled=\"true\"` on the first page, where a button stays focusable; named by `label` or Glaze's default `aria-label`"
+		},
+		"PaginationNext": {
+			"element": "as `PaginationPrevious`",
+			"aria": "`aria-disabled=\"true\"` on the last page"
+		},
+		"PaginationFirst": {
+			"element": "as `PaginationPrevious`",
+			"aria": "`aria-disabled=\"true\"` on the first page"
+		},
+		"PaginationLast": {
+			"element": "as `PaginationPrevious`",
+			"aria": "`aria-disabled=\"true\"` on the last page"
+		}
+	},
+	"observed": [
+		{
+			"part": "Pagination",
+			"element": "`<nav>`",
+			"slot": "pagination",
+			"attributes": {},
+			"aria": "`role=\"navigation\"`, named by `aria-label` (Glaze's default: \"Pagination\")",
+			"note": "Not in UI SDK's docs (its Styling section says the root, list, items and ellipsis have no state attributes); rendered by 0.1.0-beta.1."
+		},
+		{
+			"part": "PaginationList",
+			"element": "`<ul>`",
+			"slot": "pagination-list",
+			"attributes": {},
+			"aria": "`role=\"list\"` (kept when styled without bullets)",
+			"note": "Not in UI SDK's docs (its Styling section says the root, list, items and ellipsis have no state attributes); rendered by 0.1.0-beta.1."
+		},
+		{
+			"part": "PaginationItem",
+			"element": "`<li>` (also Glaze's `PaginationPageText`)",
+			"slot": "pagination-item",
+			"attributes": {},
+			"aria": "`role=\"listitem\"`",
+			"note": "Not in UI SDK's docs (its Styling section says the root, list, items and ellipsis have no state attributes); rendered by 0.1.0-beta.1."
+		},
+		{
+			"part": "PaginationEllipsis",
+			"element": "`<span>`",
+			"slot": "pagination-ellipsis",
+			"attributes": {},
+			"aria": "`aria-hidden=\"true\"`, not focusable",
+			"note": "Not in UI SDK's docs (its Styling section says the root, list, items and ellipsis have no state attributes); rendered by 0.1.0-beta.1."
+		}
+	],
+	"glaze": [
+		{
+			"part": "page label",
+			"element": "two stacked `<span>`s in each `PaginationLink`: an `aria-hidden` semibold copy (generated content from `data-label`) and the visible number",
+			"slot": null,
+			"attributes": {
+				"data-label": "On the `aria-hidden` copy: the page number, drawn by `::before { content: attr(data-label) }` so the copy reserves the semibold width without entering the link's text."
+			},
+			"aria": "the visible number names the link"
+		},
+		{
+			"part": "step glyph",
+			"element": "the `<svg>` in a step, before its label (First, Previous) or after it (Next, Last)",
+			"slot": null,
+			"attributes": {},
+			"note": "Mirrored under an ancestor `[dir=\"rtl\"]`."
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts first in the `<ul>`, absolutely positioned on the lit row's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {},
+			"note": "The shared sliding list highlight (decisions, \"Deferred requirements\"): it springs between rows on `fast` and lights the page under the pointer or with DOM focus. While it fades out after the pointer leaves, a second one can exist for a moment. Rows are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible` (the ring is an outline), `[aria-disabled=\"true\"]` (a disabled pager, UI SDK's `disabled`, and the steps at their ends, through the Button recipe), `@media (forced-colors: active)`, and an ancestor `[dir=\"rtl\"]` (not `:dir()`)."
+}

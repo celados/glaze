@@ -1,0 +1,91 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/number-input.tsx",
+	"uiSdk": {
+		"page": "number-input",
+		"entry": "@ui-sdk/solid/number-input"
+	},
+	"composes": ["field"],
+	"files": ["src/styles/control-frame.stylex.ts"],
+	"parts": {
+		"NumberInput": {
+			"element": "`<div>`, a column: the scrub handle above the box"
+		},
+		"NumberInputGroup": {
+			"element": "the control frame's `<span>` (Glaze renders it through `render`)",
+			"aria": "`role=\"group\"`"
+		},
+		"NumberInputControl": {
+			"element": "`<input type=\"text\">` with `inputmode`",
+			"aria": "a textbox named by a Field label or `aria-label` (UI SDK documents the spinbutton model on it; see components/number-input.md, Gaps)"
+		},
+		"NumberInputDecrement": {
+			"element": "`<button type=\"button\">` out of the tab order",
+			"aria": "named \"Decrease\" unless `aria-label`; `aria-controls` the input"
+		},
+		"NumberInputIncrement": {
+			"element": "`<button type=\"button\">` out of the tab order",
+			"aria": "named \"Increase\" unless `aria-label`; `aria-controls` the input"
+		},
+		"NumberInputScrubArea": {
+			"element": "`<span>` holding the app's handle"
+		},
+		"NumberInputScrubAreaCursor": {
+			"element": "`<span>` in the body while the pointer is locked, holding Glaze's arrows"
+		}
+	},
+	"observed": [
+		{
+			"part": "step buttons",
+			"element": "`NumberInputDecrement` / `NumberInputIncrement` at their bound",
+			"slot": null,
+			"attributes": {
+				"data-at-bound": "Present on a step button while the value is at the bound it steps toward (beside `data-disabled`)."
+			},
+			"note": "Listed without a description in UI SDK's docs table (decrement only, 0.1.0-beta.2); rendered on both buttons. Tests read it; Glaze styles `disabled`."
+		},
+		{
+			"part": "form input",
+			"element": "`<input type=\"hidden\">` after the group, holding the number unformatted",
+			"slot": "number-input-hidden-input",
+			"attributes": {},
+			"native": "`name`, `value`",
+			"note": "Not in UI SDK's docs table (0.1.0-beta.2). Glaze does not style it."
+		}
+	],
+	"glaze": [
+		{
+			"part": "frame control",
+			"element": "the input, the box's direct child",
+			"slot": null,
+			"attributes": {
+				"data-frame-control": "On the input: the control the control frame (stylex/control-frame) draws the state of (focus ring, invalid ring, disabled, the pressed fill while it carries `data-scrubbing`)."
+			},
+			"aria": "the input's own"
+		},
+		{
+			"part": "suffix",
+			"element": "optional muted `<span>` after the input inside the control frame",
+			"slot": null,
+			"attributes": {},
+			"aria": "outside the input's accessible name"
+		},
+		{
+			"part": "success tick",
+			"element": "the control frame's `FrameTick` after the input, while a Field around it has `success`",
+			"slot": "frame-tick",
+			"attributes": {},
+			"aria": "`aria-hidden=\"true\"`"
+		},
+		{
+			"part": "hover surface",
+			"element": "one `<div aria-hidden=\"true\" data-fluid-layer>` that `attachFluidHover` (`@celados/glaze/motion/fluid-hover`) inserts in the group (the control frame), over the step buttons, absolutely positioned on the lit item's box",
+			"slot": "fluid-hover-highlight",
+			"attributes": {
+				"data-fluid-hover-active": "On the step button the shared fill lights (never one at its bound)."
+			},
+			"note": "FF's one gliding hover fill (craft.md#numberfield: one fill shared by − and +, which skips a button at its bound). Items are numbered with `data-fluid-hover-index`; the lit one carries `data-fluid-hover-active`."
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible`, `:has(> [data-frame-control]…)` (the control frame), `@media (forced-colors: active)`."
+}

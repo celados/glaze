@@ -1,0 +1,55 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/file-input.tsx",
+	"uiSdk": {
+		"page": "file-input",
+		"entry": "@ui-sdk/solid/file-input"
+	},
+	"files": ["src/styles/file-input.stylex.ts"],
+	"parts": {
+		"FileInput": {
+			"element": "`<div>`: the zone, then the list; holds the hidden native input"
+		},
+		"FileInputTrigger": {
+			"element": "`<button>` in the zone, Glaze's secondary button",
+			"aria": "named by `triggerLabel` (default \"Browse files\")"
+		},
+		"FileInputDropzone": {
+			"element": "`<div>`, the composer's box: glyph, heading, hint, the trigger"
+		},
+		"FileInputList": {
+			"element": "`<div>` of rows, not shown while empty",
+			"aria": "`role=\"list\"` named by `listLabel` (default \"Files\"); one tab stop"
+		},
+		"FileInputItem": {
+			"element": "`<div>` row: glyph, name, size, remove; the list's focusable item",
+			"aria": "`role=\"listitem\"`"
+		},
+		"FileInputItemRemove": {
+			"element": "`<button>` holding Glaze's cross",
+			"aria": "named \"Remove <file>\" (UI SDK); `tabindex=\"-1\"`"
+		}
+	},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "glyph",
+			"element": "the zone's upload glyph (`aria-hidden`), its direct child",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "heading / hint",
+			"element": "`<span>`s under the glyph",
+			"slot": null,
+			"attributes": {}
+		},
+		{
+			"part": "row glyph, name, size",
+			"element": "a glyph for the file's type, the name (truncated), the size from `formatFileSize`",
+			"slot": null,
+			"attributes": {}
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus-visible` on a row, `:empty` on the list, `@media (forced-colors: active)`."
+}

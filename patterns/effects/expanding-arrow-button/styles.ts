@@ -1,0 +1,73 @@
+import { brand, colors, font, shape } from '@celados/glaze/tokens.stylex'
+import * as stylex from '@stylexjs/stylex'
+export const expandingArrowStyles = stylex.create({
+	root: {
+		position: 'relative',
+		display: 'flex',
+		height: 64,
+		width: '100%',
+		minWidth: 200,
+		alignItems: 'center',
+		overflow: 'hidden',
+		borderRadius: shape.sheet,
+		backgroundColor: colors.foreground,
+		padding: 6,
+		color: colors.background,
+		userSelect: 'none',
+		outline: 'none',
+		boxShadow: {
+			default: 'none',
+			':focus-visible': `0 0 0 2px ${colors.background},0 0 0 4px ${brand.focusRing}`,
+		},
+		pointerEvents: { default: null, ':disabled': 'none' },
+		opacity: { default: null, ':disabled': 0.5 },
+	},
+	accent: {
+		position: 'absolute',
+		top: 6,
+		bottom: 6,
+		left: 6,
+		zIndex: 10,
+		overflow: 'hidden',
+		backgroundColor: brand.accent,
+		color: brand.accentForeground,
+		borderRadius: shape.panel,
+		width: 52,
+	},
+	single: {
+		position: 'absolute',
+		inset: 0,
+		display: 'grid',
+		placeItems: 'center',
+	},
+	trail: {
+		position: 'absolute',
+		inset: 0,
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'space-around',
+		paddingInline: 12,
+	},
+	arrow: {
+		display: 'inline-grid',
+		placeItems: 'center',
+		opacity: 0,
+		transform: 'translateX(-6px)',
+	},
+	// Each chevron fades the accent ink it sits on (the `accent` block sets it).
+	arrowColor: (opacity: number) => ({
+		color: `color-mix(in srgb, currentColor ${opacity * 100}%, transparent)`,
+	}),
+	chevron: { height: 28, width: 20 },
+	label: {
+		position: 'relative',
+		zIndex: 0,
+		marginLeft: 76,
+		marginRight: 20,
+		whiteSpace: 'nowrap',
+		fontSize: 18,
+		lineHeight: '28px',
+		fontVariationSettings: font.normal,
+		letterSpacing: '-.02em',
+	},
+})

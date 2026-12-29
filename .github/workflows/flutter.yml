@@ -1,0 +1,63 @@
+name: Flutter
+
+# Glaze for Flutter (flutter/glaze): its own job, apart from the web CI. It
+# fails when the generated Dart tokens no longer match the web sources they
+# come from (flutter/glaze/tool/glaze.tokens.json, the `motion` and `font` groups of
+# src/styles/tokens.stylex.ts, the shadow ladders of
+# src/styles/elevation.stylex.ts, and the chart palette of
+# src/styles/chart.stylex.ts), then runs the analyzer (rill_lint
+# included) and the tests. Goldens are drawn on macOS and skipped here (text
+# rasterizes differently on Linux); they run locally (flutter/glaze/README.md).
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'flutter/**'
+      - 'src/styles/tokens.stylex.ts'
+      - 'src/styles/elevation.stylex.ts'
+      - 'src/styles/chart.stylex.ts'
+      - 'icons.json'
+      - '.github/workflows/flutter.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: flutter-${{ github.sha }}
+  cancel-in-progress: false
+
+jobs:
+  glaze:
+    runs-on: celados-linux
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: flutter/glaze
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.0
+          channel: stable
+          # No actions/cache: nothing goes to GitHub storage (the post-step
+          # upload also held the job open on the shared pool).
+          cache: false
+      - name: Dependencies
+        run: flutter pub get && (cd example && flutter pub get)
+      - name: Tokens match the web sources
+        run: dart run tool/generate_tokens.dart --check
+      - name: Analyze (rill_lint included)
+        run: flutter analyze && (cd example && flutter analyze)
+      # rill_lint goes silent without a word when a nested package with its own
+      # package_config sits in the analyzed tree (analysis_server: plugins in
+      # one context only). The canary plants a violation and fails if nothing
+      # reports.
+      - name: rill_lint canary
+        run: dart run rill_test:lint_canary && (cd example && dart run rill_test:lint_canary)
+      - name: Format
+        run: dart format --output=none --set-exit-if-changed lib test tool example/lib example/test
+      - name: Tests
+        run: flutter test
+      - name: Gallery walk (every page under rill's frame guards)
+        run: cd example && flutter test

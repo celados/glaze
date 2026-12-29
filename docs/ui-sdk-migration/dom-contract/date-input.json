@@ -1,0 +1,40 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/date-input.tsx",
+	"uiSdk": {
+		"page": "date-input",
+		"entry": "@ui-sdk/solid/date-input"
+	},
+	"composes": ["field"],
+	"parts": {
+		"DateInput": {
+			"element": "`<div>`: the box (the control frame's look in its group mode)",
+			"aria": "`role=\"group\"` named by a Field label or `aria-label`; `aria-invalid` out of range or in an invalid Field"
+		},
+		"DateInputSegment": {
+			"element": "`<input>` per unit; `<span aria-hidden>` for the text between",
+			"aria": "`role=\"spinbutton\"` named by its unit (\"month\", \"hour\", \"AM/PM\"), `aria-valuenow`/`min`/`max`/`valuetext` (\"Empty\")"
+		}
+	},
+	"observed": [
+		{
+			"part": "form input",
+			"element": "`<input type=\"hidden\">`, the root's last child, holding an ISO date like `2026-11-02`",
+			"slot": "date-input-hidden-input",
+			"attributes": {},
+			"native": "`name`, `value`",
+			"note": "Not in UI SDK's docs table (0.1.0-beta.2). Glaze does not style it."
+		}
+	],
+	"glaze": [
+		{
+			"part": "success tick",
+			"element": "the control frame's `FrameTick` after the segments, while a Field around it has `success`",
+			"slot": "frame-tick",
+			"attributes": {},
+			"aria": "`aria-hidden=\"true\"`"
+		}
+	],
+	"selectors": "`:hover` (behind `@media (hover: hover) and (pointer: fine)`), `:focus`, `:has(:focus-visible)` (the control frame's group mode), `::placeholder`, `@media (forced-colors: active)`.",
+	"files": ["src/styles/date-input.stylex.ts"]
+}

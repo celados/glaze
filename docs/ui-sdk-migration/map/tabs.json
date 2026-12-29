@@ -1,0 +1,350 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/tabs",
+		"docs": "components/tabs.md",
+		"seam": "src/primitives/tabs.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (roles, state, ids) is asserted on the real server render in tests/ssr/hydration/components/tabs.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createTabsController",
+		"type": "TabsController",
+		"instantiations": [["'inbox' | 'sent'"], ["`tab-${number}`"]]
+	},
+	"exports": {
+		"Tabs": {
+			"props": "Tabs",
+			"propsType": "TabsProps",
+			"own": [
+				"variant",
+				"activeLabel",
+				"size",
+				"color",
+				"highContrast",
+				"styles"
+			],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["string"],
+					["'inbox' | 'drafts' | 'sent'"],
+					["`tab-${number}`"]
+				],
+				"calls": [
+					{
+						"name": "value infers T and types onValueChange",
+						"props": "{ value: 'a' as 'a' | 'b', onValueChange: (next) => exactly<'a' | 'b' | null>()(next) }"
+					},
+					{
+						"name": "a typed controller infers T",
+						"props": "{ controller: undefined as unknown as import('@ui-sdk/solid/tabs').TabsController<'x' | 'y'>, onValueChange: (next) => exactly<'x' | 'y' | null>()(next) }"
+					},
+					{
+						"name": "defaultValue types the state of children and class",
+						"props": "{ defaultValue: 'q' as 'q' | 'r', children: (state) => String(exactly<'q' | 'r' | null>()(state.value)), class: (state) => String(exactly<'q' | 'r' | null>()(state.value)) }"
+					}
+				]
+			}
+		},
+		"TabsList": {
+			"props": "TabsList",
+			"propsType": "TabsListProps",
+			"own": [],
+			"withheld": {}
+		},
+		"TabsTab": {
+			"props": "TabsTab",
+			"propsType": "TabsTabProps",
+			"own": ["label", "icon"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"TabsPanel": {
+			"props": "TabsPanel",
+			"propsType": "TabsPanelProps",
+			"own": ["styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Tabs (Ark Root: createMachineRoot + Ark.RootProvider)",
+			"to": "Tabs (UI SDK Tabs)",
+			"kind": "reshaped",
+			"note": "generic over the value type T (inferred from value, defaultValue, onValueChange or controller); subtle and horizontal its root is still `display: contents`"
+		},
+		{
+			"from": "TabsRootProvider",
+			"to": "Tabs with controller={createTabsController()}",
+			"kind": "reshaped",
+			"note": "mirror the selection with value / onValueChange; the controller writes (select, setValue, focus) and reads getValue() (not reactive)"
+		},
+		{
+			"from": "TabsList",
+			"to": "TabsList",
+			"kind": "same",
+			"note": "renders UI SDK's TabsIndicator after the tabs (the selected indicator)"
+		},
+		{
+			"from": "TabItem",
+			"to": "TabsTab",
+			"kind": "renamed"
+		},
+		{
+			"from": "TabPanel",
+			"to": "TabsPanel",
+			"kind": "renamed"
+		},
+		{
+			"from": "TabsNav, route tabs (the links switch a content region the page marks as the selected tab's panel)",
+			"to": "Tabs + TabsList + TabsPanel (UI SDK Route Tabs: tabs rendered as links, value from the route, the region as the panel)",
+			"kind": "reshaped",
+			"rewrite": "<TabsNav aria-label={l} value={v} variant={x}>…</TabsNav> {region} → <Tabs value={v} variant={x ?? 'underline'}><TabsList aria-label={l}>…</TabsList><TabsPanel value={v}>{region}</TabsPanel></Tabs>, with v derived from the current path and no onValueChange that navigates (the link navigates; the route then selects)",
+			"note": "only when the page has the region the links switch, so each selected tab names its panel (aria-controls) and a link that navigates is still a tab (tabs.md Links, Route Tabs). Activation stays the variant's default only when the route's content shows without a noticeable load; with async content set activation=\"manual\". TabsNav defaulted to underline; Tabs defaults to subtle. Without such a region it is navigation: see the next entry"
+		},
+		{
+			"from": "TabsNav, site or page navigation (links to other pages, no associated content region)",
+			"to": "a <nav aria-label> of plain links, the current one with aria-current=\"page\" (UI SDK NavigationMenu when it is a menu of links)",
+			"kind": "manual",
+			"note": "not tabs: a tablist whose tabs control no panel fails the tabs pattern, and arrow keys between page links are not what navigation offers. Never converted mechanically: someone decides per call site whether the links switch a region (route tabs, previous entry) or move between pages. Style the links with the app's own look; Glaze's tabs parts are not used"
+		},
+		{
+			"from": "TabsNavItem, route tabs",
+			"to": "TabsTab with render (a link)",
+			"kind": "reshaped",
+			"rewrite": "<TabsNavItem value={v} label={l} icon={i} render={(link) => <a {...link} href={h} />} /> → <TabsTab value={v} label={l} icon={i} render={(props) => <a {...props} href={h} />} />",
+			"note": "the current page is the Tabs value (aria-selected), not aria-current. A router link's own click handler intercepts only an uncancelled, unmodified primary click and leaves the rest (new tab or window) to the browser"
+		},
+		{
+			"from": "TabsNavItem, site or page navigation",
+			"to": "<a href aria-current={current ? \"page\" : undefined}> inside the <nav>",
+			"kind": "manual",
+			"note": "pairs with the navigation TabsNav entry: a plain link, aria-current=\"page\" on the current one, no tab role. Never converted mechanically"
+		},
+		{
+			"from": "the Glaze motion layers ([data-fluid-pill], [data-fluid-layer] ring)",
+			"to": "TabsIndicator (inside TabsList) + each tab's ::before hover pill and :focus-visible outline",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "value",
+			"to": "value",
+			"kind": "reshaped",
+			"note": "T | null; null selects nothing (Ark took '' for none)"
+		},
+		{
+			"from": "defaultValue",
+			"to": "defaultValue",
+			"kind": "reshaped",
+			"note": "T | null; omitted, the first enabled tab is selected"
+		},
+		{
+			"from": "activationMode",
+			"to": "activation",
+			"kind": "renamed",
+			"note": "'automatic' | 'manual'; Glaze's default still follows variant (subtle manual, underline automatic)"
+		},
+		{
+			"from": "loopFocus",
+			"to": "loop",
+			"kind": "renamed"
+		},
+		{
+			"from": "orientation",
+			"to": "orientation",
+			"kind": "same"
+		},
+		{
+			"from": "deselectable",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK's tabs never deselect on a press; controller.setValue(null) or value={null} selects nothing"
+		},
+		{
+			"from": "navigate",
+			"to": "TabsTab render",
+			"kind": "reshaped",
+			"note": "render a link: render={(props) => <a {...props} href=… />}"
+		},
+		{
+			"from": "onFocusChange",
+			"to": null,
+			"kind": "dropped",
+			"note": "listen to onFocus on the tabs (native handlers reach each tab)"
+		},
+		{
+			"from": "ids | id (machine id) | translations | virtualFocus | dir | getRootNode | composite",
+			"to": null,
+			"kind": "dropped",
+			"note": "ids are generated (an author id on a part wins); direction comes from the DOM"
+		},
+		{
+			"from": "variant",
+			"to": "variant",
+			"kind": "same"
+		},
+		{
+			"from": "activeLabel",
+			"to": "activeLabel",
+			"kind": "same"
+		},
+		{
+			"from": "size | color | highContrast | styles",
+			"to": "size | color | highContrast | styles",
+			"kind": "same"
+		},
+		{
+			"from": "class",
+			"to": "class",
+			"kind": "reshaped",
+			"note": "on each part; may be a function of the part's state"
+		},
+		{
+			"from": "TabItem value",
+			"to": "TabsTab value",
+			"kind": "same",
+			"note": "string (UI SDK's tab and panel values are not generic)"
+		},
+		{
+			"from": "TabItem label | icon",
+			"to": "TabsTab label | icon",
+			"kind": "same",
+			"note": "the icon sits in UI SDK's TabsTabIcon (out of the accessible name)"
+		},
+		{
+			"from": "TabItem disabled",
+			"to": "TabsTab disabled",
+			"kind": "reshaped",
+			"note": "focusable by the arrow keys, never selected (the tabs pattern); was skipped"
+		},
+		{
+			"from": "TabPanel value",
+			"to": "TabsPanel value",
+			"kind": "same"
+		},
+		{
+			"from": "TabsNav value",
+			"to": "Tabs value",
+			"kind": "reshaped",
+			"note": "the current page's tab value, derived from the route; no change handler needed"
+		},
+		{
+			"from": "TabsNav aria-label",
+			"to": "TabsList aria-label",
+			"kind": "reshaped"
+		},
+		{
+			"from": "TabsNav variant | size | color | highContrast | styles | class",
+			"to": "Tabs variant | size | color | highContrast | styles | class",
+			"kind": "reshaped",
+			"note": "TabsNav defaulted to underline"
+		},
+		{
+			"from": "TabsNavItem value | label | icon",
+			"to": "TabsTab value | label | icon",
+			"kind": "same"
+		},
+		{
+			"from": "TabsNavItem render (required; props carry aria-current)",
+			"to": "TabsTab render (optional, (props, state))",
+			"kind": "reshaped",
+			"note": "props carry role tab, aria-selected, tabindex and the handlers; spread them on the link"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "hiddenUntilFound",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "TabsPanel keepMounted | hiddenUntilFound",
+			"kind": "new"
+		},
+		{
+			"from": null,
+			"to": "render",
+			"kind": "new",
+			"note": "on every part"
+		},
+		{
+			"from": null,
+			"to": "debug",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value })",
+			"to": "onValueChange(value: T | null, details: { reason, event, cancel(), canceled })",
+			"rewrite": "(details) => f(details.value) → (value) => value !== null && f(value)"
+		},
+		{
+			"from": "onFocusChange(details: { focusedValue })",
+			"to": null,
+			"kind": "dropped"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"tabs\"][data-part=\"root\" | \"list\" | \"trigger\" | \"content\"]",
+			"to": "[data-slot=\"tabs\" | \"tabs-list\" | \"tabs-tab\" | \"tabs-panel\"]",
+			"kind": "renamed"
+		},
+		{
+			"from": "[data-selected] / aria-selected on the trigger, [data-state=\"open\"] on the panel",
+			"to": "[data-selected] on the tab and its panel (aria-selected on the tab)",
+			"kind": "reshaped"
+		},
+		{
+			"from": "[data-variant] on the root",
+			"to": null,
+			"kind": "dropped",
+			"note": "the variant shows in the styles only; no attribute"
+		},
+		{
+			"from": "[data-fluid-pill=\"selected\"]",
+			"to": "[data-slot=\"tabs-indicator\"]",
+			"kind": "reshaped",
+			"note": "placed by --active-tab-left / top / width / height"
+		},
+		{
+			"from": "[data-fluid-pill=\"hover\"], [data-fluid-layer] (the ring)",
+			"to": null,
+			"kind": "dropped",
+			"note": "the hover pill is each tab's ::before, the ring its :focus-visible outline"
+		},
+		{
+			"from": "[data-shown] (activeLabel)",
+			"to": "[data-slot=\"tabs-tab\"][data-selected]",
+			"kind": "reshaped"
+		},
+		{
+			"from": "[data-tabs-nav-item], a[aria-current=\"page\"] (TabsNav)",
+			"to": "[data-slot=\"tabs-tab\"][data-selected], aria-selected",
+			"kind": "reshaped"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useTabs()",
+			"to": "createTabsController()",
+			"kind": "reshaped"
+		},
+		{
+			"from": "useTabsContext()",
+			"to": null,
+			"kind": "dropped",
+			"note": "read the state through value / onValueChange, or a part's render / class function of state"
+		}
+	]
+}

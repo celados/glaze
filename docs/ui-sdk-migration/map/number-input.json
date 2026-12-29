@@ -1,0 +1,199 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/number-input",
+		"docs": "components/number-input.md",
+		"seam": "src/primitives/number-input.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the input, its formatted value, the form input) is asserted on the real server render in tests/ssr/hydration/components/number-input.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createNumberInputController",
+		"type": "NumberInputController"
+	},
+	"exports": {
+		"NumberInput": {
+			"props": "NumberInput",
+			"propsType": "NumberInputProps",
+			"own": ["size", "variant", "styles"],
+			"withheld": {}
+		},
+		"NumberInputGroup": {
+			"props": "NumberInputGroup",
+			"propsType": "NumberInputGroupProps",
+			"own": ["styles"],
+			"withheld": {
+				"render": "Glaze renders the group as the control frame's box (primitives/control-frame); a group of another element uses @ui-sdk/solid/number-input directly"
+			}
+		},
+		"NumberInputControl": {
+			"props": "NumberInputControl",
+			"propsType": "NumberInputControlProps",
+			"own": ["suffix", "styles"],
+			"withheld": {}
+		},
+		"NumberInputDecrement": {
+			"props": "NumberInputDecrement",
+			"propsType": "NumberInputDecrementProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "Glaze draws the minus; another glyph uses @ui-sdk/solid/number-input directly"
+			}
+		},
+		"NumberInputIncrement": {
+			"props": "NumberInputIncrement",
+			"propsType": "NumberInputIncrementProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "Glaze draws the plus; another glyph uses @ui-sdk/solid/number-input directly"
+			}
+		},
+		"NumberInputScrubArea": {
+			"props": "NumberInputScrubArea",
+			"propsType": "NumberInputScrubAreaProps",
+			"own": ["styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "NumberInput (Fluid, all-in-one)",
+			"to": "NumberInput with NumberInputGroup, NumberInputControl and the step buttons as children",
+			"kind": "manual",
+			"note": "label → a Field's FieldLabel (inside NumberInputScrubArea to scrub by it) or `aria-label` on NumberInputControl; the stepper → NumberInputDecrement / NumberInputIncrement inside NumberInputGroup; error → Field `invalid` and FieldError"
+		},
+		{ "from": "NumberInput.Root", "to": "NumberInput", "kind": "renamed" },
+		{
+			"from": "NumberInput.Control",
+			"to": "NumberInputGroup",
+			"kind": "renamed"
+		},
+		{
+			"from": "NumberInput.Input",
+			"to": "NumberInputControl",
+			"kind": "renamed"
+		},
+		{
+			"from": "NumberInput.DecrementTrigger",
+			"to": "NumberInputDecrement",
+			"kind": "renamed"
+		},
+		{
+			"from": "NumberInput.IncrementTrigger",
+			"to": "NumberInputIncrement",
+			"kind": "renamed"
+		},
+		{
+			"from": "NumberInput.Scrubber",
+			"to": "NumberInputScrubArea",
+			"kind": "renamed",
+			"note": "the pointer-locked cursor is drawn inside it by Glaze"
+		},
+		{
+			"from": "NumberInput.Label",
+			"to": "FieldLabel",
+			"kind": "reshaped",
+			"note": "put the number input in a Field"
+		},
+		{
+			"from": "NumberInputRootProvider",
+			"to": "NumberInput with controller={createNumberInputController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "value (string)",
+			"to": "value (number | null)",
+			"kind": "reshaped",
+			"note": "the value is a number, `null` when empty"
+		},
+		{
+			"from": "defaultValue (string)",
+			"to": "defaultValue (number | null)",
+			"kind": "reshaped"
+		},
+		{ "from": "min", "to": "min", "kind": "same" },
+		{ "from": "max", "to": "max", "kind": "same" },
+		{ "from": "step", "to": "step", "kind": "same" },
+		{ "from": "formatOptions", "to": "format", "kind": "renamed" },
+		{ "from": "locale", "to": "locale", "kind": "same" },
+		{ "from": "allowMouseWheel", "to": "wheel", "kind": "renamed" },
+		{
+			"from": "allowOverflow",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK clamps a typed value on commit; no option keeps it past the bounds"
+		},
+		{
+			"from": "clampValueOnBlur",
+			"to": null,
+			"kind": "dropped",
+			"note": "always clamped on commit"
+		},
+		{ "from": "disabled", "to": "disabled", "kind": "same" },
+		{ "from": "readOnly", "to": "readOnly", "kind": "same" },
+		{ "from": "required", "to": "required", "kind": "same" },
+		{ "from": "name", "to": "name", "kind": "same" },
+		{ "from": "form", "to": "form", "kind": "same" },
+		{ "from": null, "to": "largeStep", "kind": "new" },
+		{ "from": null, "to": "smallStep", "kind": "new" },
+		{ "from": null, "to": "controller", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onValueChange(details: { value, valueAsNumber })",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.valueAsNumber) → (value) => f(value)"
+		},
+		{
+			"from": null,
+			"to": "onValueCommit(value, details)",
+			"note": "runs once an interaction ends: Enter or blur, a released key or button, the end of a scrub"
+		},
+		{
+			"from": "onValueInvalid(details)",
+			"to": null,
+			"note": "dropped: a typed value past the bounds is clamped on commit"
+		},
+		{
+			"from": "onFocusChange(details)",
+			"to": null,
+			"note": "use the input's onFocus / onBlur"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"number-input\"][data-part=\"root\"]",
+			"to": "[data-slot=\"number-input\"]"
+		},
+		{
+			"from": "[data-scope=\"number-input\"][data-part=\"control\"]",
+			"to": "[data-slot=\"number-input-group\"]"
+		},
+		{
+			"from": "[data-scope=\"number-input\"][data-part=\"input\"]",
+			"to": "[data-slot=\"number-input-control\"]"
+		},
+		{
+			"from": "[data-scope=\"number-input\"][data-part=\"increment-trigger\"]",
+			"to": "[data-slot=\"number-input-increment\"]"
+		},
+		{
+			"from": "[data-scope=\"number-input\"][data-part=\"decrement-trigger\"]",
+			"to": "[data-slot=\"number-input-decrement\"]"
+		},
+		{
+			"from": "[data-scope=\"number-input\"][data-part=\"scrubber\"]",
+			"to": "[data-slot=\"number-input-scrub-area\"]"
+		},
+		{ "from": "[data-scrubbing]", "to": "[data-scrubbing]" }
+	],
+	"hooks": [
+		{
+			"from": "useNumberInput(props) + NumberInputRootProvider value",
+			"to": "createNumberInputController() passed as controller; mirror state through value / onValueChange"
+		}
+	]
+}

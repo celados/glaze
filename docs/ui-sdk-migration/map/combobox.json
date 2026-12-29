@@ -1,0 +1,173 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/combobox",
+		"docs": "components/combobox.md",
+		"seam": "src/primitives/combobox.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/combobox.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createComboboxController",
+		"type": "ComboboxController"
+	},
+	"exports": {
+		"Combobox": {
+			"props": "Combobox",
+			"propsType": "ComboboxProps",
+			"own": ["hideSelected", "size"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["string", "false"],
+					["{ id: number; name: string }", "false"],
+					["'a' | 'b'", "true"],
+					["number", "boolean"]
+				],
+				"calls": [
+					{
+						"name": "no inference source: T and Multiple take their defaults",
+						"props": "{ onValueChange: (value) => exactly<string | null>()(value) }"
+					},
+					{
+						"name": "multiple switches the value to T[]",
+						"props": "{ multiple: true, defaultValue: ['a'], onValueChange: (value) => exactly<string[]>()(value) }"
+					},
+					{
+						"name": "T is inferred from items",
+						"props": "{ items: [{ value: 1, label: 'One' }], onValueChange: (value) => exactly<number | null>()(value) }"
+					}
+				]
+			}
+		},
+		"ComboboxInput": {
+			"props": "ComboboxInput",
+			"propsType": "ComboboxInputProps",
+			"own": [
+				"icon",
+				"clearable",
+				"clearLabel",
+				"triggerLabel",
+				"removeLabel",
+				"error",
+				"variant",
+				"styles"
+			],
+			"withheld": {}
+		},
+		"ComboboxContent": {
+			"props": "ComboboxContent",
+			"propsType": "ComboboxContentProps",
+			"own": ["allSelectedText", "emptyText", "size", "styles"],
+			"withheld": {}
+		},
+		"ComboboxItem": {
+			"props": "ComboboxItem",
+			"propsType": "ComboboxItemProps",
+			"own": ["icon", "styles"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@celados/glaze/primitives/*` directly"
+			},
+			"generic": {
+				"instantiations": [["string"], ["{ id: number }"], ["number"]],
+				"calls": [
+					{
+						"name": "an object value is accepted as T without a type argument",
+						"props": "{ value: { id: 1 }, label: 'One', disabled: false }"
+					}
+				]
+			}
+		},
+		"ComboboxCreate": {
+			"props": "ComboboxCreate",
+			"propsType": "ComboboxCreateProps",
+			"own": ["label", "styles"],
+			"withheld": {
+				"children": "Glaze designs the row (a plus glyph and the label from the query); free-form content uses `@celados/glaze/primitives/combobox`"
+			}
+		},
+		"ComboboxGroup": {
+			"props": "ComboboxGroup",
+			"propsType": "ComboboxGroupProps",
+			"own": [],
+			"withheld": {}
+		},
+		"ComboboxGroupLabel": {
+			"props": "ComboboxGroupLabel",
+			"propsType": "ComboboxGroupLabelProps",
+			"own": [],
+			"withheld": {}
+		},
+		"ComboboxSeparator": {
+			"props": "ComboboxSeparator",
+			"propsType": "ComboboxSeparatorProps",
+			"own": [],
+			"withheld": {
+				"children": "a line has no content of its own"
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Combobox (Ark: root, control, input, trigger, clear, positioner, content, items)",
+			"to": "Combobox > ComboboxInput (the box: input, clear, chevron, chips with `multiple`) + ComboboxContent (the list)",
+			"kind": "reshaped",
+			"note": "the positioner is gone: placement props are on ComboboxContent; rows come from `items` on the root or composed ComboboxItems"
+		},
+		{
+			"from": "Combobox create row",
+			"to": "ComboboxCreate onCreate={(query) => …}",
+			"kind": "reshaped",
+			"note": "creating does not choose: add the item and select it in onCreate"
+		}
+	],
+	"props": [
+		{
+			"from": "inputValue | defaultInputValue",
+			"to": "query | defaultQuery",
+			"kind": "renamed"
+		},
+		{
+			"from": "closeOnSelect={false}",
+			"to": "multiple",
+			"kind": "manual",
+			"note": "a single combobox closes on choose; `multiple` keeps the list open"
+		},
+		{
+			"from": null,
+			"to": "controller",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onInputValueChange(details)",
+			"to": "onQueryChange(query, details)",
+			"rewrite": "(details) => f(details.inputValue) → (query) => f(query)"
+		},
+		{
+			"from": "onValueChange(details)",
+			"to": "onValueChange(value, details)",
+			"rewrite": "(details) => f(details.value) → (value) => f(value)"
+		},
+		{
+			"from": "onOpenChange(details)",
+			"to": "onOpenChange(open, details)",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		},
+		{
+			"from": "onHighlightChange(details)",
+			"to": "onHighlight(value, details)",
+			"kind": "renamed"
+		}
+	],
+	"attributes": [],
+	"hooks": [
+		{
+			"from": "useCombobox()",
+			"to": "createComboboxController()",
+			"kind": "reshaped"
+		}
+	]
+}

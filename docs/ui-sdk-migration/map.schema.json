@@ -1,0 +1,305 @@
+{
+	"$schema": "http://json-schema.org/draft-07/schema#",
+	"$id": "https://github.com/celados/glaze/docs/ui-sdk-migration/map.schema.json",
+	"title": "UI SDK migration map: one component",
+	"description": "One component of the Rosetta table (plan.md §5.1): docs/ui-sdk-migration/map/<module>.json, named after its module in src/components; every file in map/ is validated against this schema by scripts/generate-sdk-props-check.mjs before it writes the props gate. `uiSdk` names the upstream entry, its docs page (under node_modules/@ui-sdk/solid/docs) and the seam. `exports` drives the props gate and must name every styled export of the module: per export, the seam export whose props it takes verbatim (`props`), its exported props alias (`propsType`), Glaze's own keys (`own`, the only keys it may add), the keys it withholds with a non-empty reason (`withheld`), and for a generic export the instantiations and calls the gate compiles (`generic`). `parts`, `props`, `callbacks`, `attributes` and `hooks` map the old Ark shape to the new one for the downstream codemod. An export listed here has left the old Ark gates (scripts/generate-machine-props-check.mjs, generate-native-props-check.mjs): the generators filter their entries for it out at generation time, so a component task never edits those scripts.",
+	"definitions": {
+		"reason": {
+			"type": "string",
+			"pattern": "\\S"
+		},
+		"key": {
+			"type": "string",
+			"pattern": "^[A-Za-z_$][\\w$-]*$"
+		},
+		"typeArgument": {
+			"type": "string",
+			"pattern": "\\S"
+		},
+		"kind": {
+			"description": "How an old name reaches UI SDK. `manual`: no mechanical rewrite; the call site decides the target (the note says how), so a codemod never converts it.",
+			"enum": ["same", "renamed", "reshaped", "dropped", "new", "manual"]
+		},
+		"export": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["props", "propsType", "own", "withheld"],
+			"properties": {
+				"props": {
+					"description": "The seam export whose props this export takes verbatim.",
+					"type": "string",
+					"pattern": "^[A-Z]\\w*$"
+				},
+				"propsType": {
+					"description": "The styled module's exported props alias for this export; the gate checks it like the function.",
+					"type": "string",
+					"pattern": "^[A-Z]\\w*Props$"
+				},
+				"own": {
+					"description": "Glaze's own keys, layered on top of UI SDK's. Any other key UI SDK does not have fails the gate (`extra <key>`).",
+					"type": "array",
+					"uniqueItems": true,
+					"items": {
+						"$ref": "#/definitions/key"
+					}
+				},
+				"withheld": {
+					"description": "UI SDK keys the export does not accept, each with a non-empty reason.",
+					"type": "object",
+					"propertyNames": {
+						"$ref": "#/definitions/key"
+					},
+					"additionalProperties": {
+						"$ref": "#/definitions/reason"
+					}
+				},
+				"generic": {
+					"description": "For a generic export (Tabs<T>, Select<T, Multiple>): the function and the props alias are compared at their type-parameter defaults (always, unlisted) and at each instantiation, and each call compiles against UI SDK's component and Glaze's with the same inferred types. Give every type argument in an instantiation, and list one call with no inference source.",
+					"type": "object",
+					"additionalProperties": false,
+					"required": ["instantiations", "calls"],
+					"properties": {
+						"instantiations": {
+							"type": "array",
+							"minItems": 1,
+							"items": {
+								"type": "array",
+								"minItems": 1,
+								"items": {
+									"$ref": "#/definitions/typeArgument"
+								}
+							}
+						},
+						"calls": {
+							"type": "array",
+							"minItems": 1,
+							"items": {
+								"type": "object",
+								"additionalProperties": false,
+								"required": ["name", "props"],
+								"properties": {
+									"name": {
+										"$ref": "#/definitions/reason"
+									},
+									"props": {
+										"description": "An object literal passed to both components. `exactly<T>()(value)` compiles only when value's inferred type is exactly T.",
+										"$ref": "#/definitions/reason"
+									}
+								}
+							}
+						}
+					}
+				}
+			}
+		},
+		"controller": {
+			"description": "The UI SDK controller the styled module re-exports unchanged (plan.md §3, rule 4). The gate checks that the factory, the controller type and the factory's return type equal the seam's, at each instantiation.",
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["factory", "type"],
+			"properties": {
+				"factory": {
+					"type": "string",
+					"pattern": "^create[A-Z]\\w*Controller$"
+				},
+				"type": {
+					"type": "string",
+					"pattern": "^[A-Z]\\w*Controller$"
+				},
+				"instantiations": {
+					"description": "Type arguments the controller is compared at (a payload, a result), besides its defaults.",
+					"type": "array",
+					"minItems": 1,
+					"items": {
+						"type": "array",
+						"minItems": 1,
+						"items": {
+							"$ref": "#/definitions/typeArgument"
+						}
+					}
+				}
+			}
+		},
+		"mapping": {
+			"type": "object",
+			"required": ["from", "to"],
+			"properties": {
+				"from": {
+					"type": ["string", "null"]
+				},
+				"to": {
+					"type": ["string", "null"]
+				},
+				"kind": {
+					"$ref": "#/definitions/kind"
+				},
+				"note": {
+					"$ref": "#/definitions/reason"
+				},
+				"rewrite": {
+					"$ref": "#/definitions/reason"
+				}
+			},
+			"additionalProperties": false,
+			"if": {
+				"type": "object",
+				"required": ["kind"],
+				"properties": {
+					"kind": {
+						"const": "manual"
+					}
+				}
+			},
+			"then": {
+				"type": "object",
+				"required": ["note"],
+				"properties": {
+					"note": {
+						"$ref": "#/definitions/reason"
+					},
+					"rewrite": false
+				}
+			}
+		}
+	},
+	"type": "object",
+	"additionalProperties": false,
+	"required": [
+		"uiSdk",
+		"exports",
+		"parts",
+		"props",
+		"callbacks",
+		"attributes",
+		"hooks"
+	],
+	"properties": {
+		"$schema": {
+			"type": "string"
+		},
+		"uiSdk": {
+			"type": "object",
+			"additionalProperties": false,
+			"required": ["entry", "docs", "seam"],
+			"properties": {
+				"entry": {
+					"type": "string",
+					"pattern": "^@ui-sdk/solid/"
+				},
+				"docs": {
+					"type": "string",
+					"pattern": "^components/.+\\.md$"
+				},
+				"seam": {
+					"type": "string",
+					"pattern": "^src/primitives/.+\\.ts$"
+				}
+			}
+		},
+		"controller": {
+			"description": "The controller, or the controllers when the module re-exports several (a checkbox and a checkbox group): the gate checks each.",
+			"oneOf": [
+				{
+					"$ref": "#/definitions/controller"
+				},
+				{
+					"type": "array",
+					"minItems": 2,
+					"items": {
+						"$ref": "#/definitions/controller"
+					}
+				}
+			]
+		},
+		"exports": {
+			"description": "Every styled export of the module, by name. Coverage is checked against the module's real exports.",
+			"type": "object",
+			"minProperties": 1,
+			"propertyNames": {
+				"pattern": "^[A-Z]\\w*$"
+			},
+			"additionalProperties": {
+				"$ref": "#/definitions/export"
+			}
+		},
+		"glaze": {
+			"description": "Styled exports with no UI SDK part under them (a header or footer row Glaze adds around UI SDK's parts): no props to compare, so the gate only checks each is exported, with its props alias, and says why it is Glaze's. A name or props alias the seam exports (a UI SDK part) is rejected: it belongs under `exports`, where its props are gated.",
+			"type": "object",
+			"propertyNames": {
+				"pattern": "^[A-Z]\\w*$"
+			},
+			"additionalProperties": {
+				"type": "object",
+				"additionalProperties": false,
+				"required": ["propsType", "reason"],
+				"properties": {
+					"propsType": {
+						"type": "string",
+						"pattern": "^[A-Z]\\w*Props$"
+					},
+					"reason": {
+						"$ref": "#/definitions/reason"
+					}
+				}
+			}
+		},
+		"parts": {
+			"type": "array",
+			"items": {
+				"$ref": "#/definitions/mapping"
+			}
+		},
+		"props": {
+			"type": "array",
+			"items": {
+				"$ref": "#/definitions/mapping"
+			}
+		},
+		"callbacks": {
+			"type": "array",
+			"items": {
+				"$ref": "#/definitions/mapping"
+			}
+		},
+		"attributes": {
+			"type": "array",
+			"items": {
+				"$ref": "#/definitions/mapping"
+			}
+		},
+		"hooks": {
+			"type": "array",
+			"items": {
+				"$ref": "#/definitions/mapping"
+			}
+		},
+		"exempt": {
+			"description": "Requirements of a rebuilt component (scripts/lint-migration-registry.mjs) this component does not meet, each with the reason it does not apply. `seam`: src/primitives/<name>.ts; `domContract`: dom-contract/<name>.json; `contract`: tests/conformance/<name>.contract.ts calling runContract; `hydration`: tests/ssr/hydration/components/<name>.tsx + .spec.ts; `pendingValues`: stories/previews/pending-values/<name>.tsx + tests/storybook/pending-values/<name>.spec.ts (a root with a controlled input); `ssr`: tests/ssr/components/<name>.test.tsx; `record`: docs/ui-sdk-migration/components/<name>.md.baseline.ts (the look comparison with the build before the rebuild, scripts/compare-baseline.mjs; waive it only when the component had no stories before). A waiver for a file that exists fails.",
+			"type": "object",
+			"additionalProperties": false,
+			"properties": {
+				"seam": {
+					"$ref": "#/definitions/reason"
+				},
+				"domContract": {
+					"$ref": "#/definitions/reason"
+				},
+				"contract": {
+					"$ref": "#/definitions/reason"
+				},
+				"hydration": {
+					"$ref": "#/definitions/reason"
+				},
+				"pendingValues": {
+					"$ref": "#/definitions/reason"
+				},
+				"ssr": {
+					"$ref": "#/definitions/reason"
+				},
+				"record": {
+					"$ref": "#/definitions/reason"
+				}
+			}
+		}
+	}
+}

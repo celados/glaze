@@ -1,0 +1,6 @@
+interface:
+  display_name: 'Glaze'
+  short_description: 'UI SDK behavior with Glaze look and motion, on Solid and Flutter'
+  default_prompt: 'Use $glaze to choose Glaze components or UI SDK behaviors for this interface, read their props, and finish it with Glaze style and motion.'
+policy:
+  allow_implicit_invocation: true

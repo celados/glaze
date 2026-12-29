@@ -1,0 +1,44 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/resizable",
+		"docs": "components/resizable.md",
+		"seam": "src/primitives/resizable.ts"
+	},
+	"exempt": {
+		"contract": "tests/storybook/resizable.spec.ts verifies UI SDK's keyboard and ARIA contract",
+		"pendingValues": "layout goes straight to the UI SDK root; tests/storybook/resizable.spec.ts drives the controlled layout",
+		"ssr": "site-check renders and hydrates both Resizable compositions on /sink"
+	},
+	"controller": {
+		"factory": "createResizableController",
+		"type": "ResizableController"
+	},
+	"exports": {
+		"Resizable": {
+			"props": "Resizable",
+			"propsType": "ResizableProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ResizablePanel": {
+			"props": "ResizablePanel",
+			"propsType": "ResizablePanelProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"ResizableHandle": {
+			"props": "ResizableHandle",
+			"propsType": "ResizableHandleProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "Glaze renders the grip. For custom handle content compose @ui-sdk/solid/resizable with the style functions."
+			}
+		}
+	},
+	"parts": [],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

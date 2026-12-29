@@ -1,0 +1,209 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/collapsible",
+		"docs": "components/collapsible.md",
+		"seam": "src/primitives/collapsible.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (button, aria-expanded, the panel open by default, hidden=\"until-found\") is asserted on the real server render in tests/ssr/hydration/components/collapsible.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createCollapsibleController",
+		"type": "CollapsibleController"
+	},
+	"exports": {
+		"Collapsible": {
+			"props": "Collapsible",
+			"propsType": "CollapsibleProps",
+			"own": ["highlight", "size", "styles"],
+			"withheld": {}
+		},
+		"CollapsibleTrigger": {
+			"props": "CollapsibleTrigger",
+			"propsType": "CollapsibleTriggerProps",
+			"own": ["label"],
+			"withheld": {
+				"children": "row structure is Glaze's; free-form content uses `@ui-sdk/solid/*` directly"
+			}
+		},
+		"CollapsiblePanel": {
+			"props": "CollapsiblePanel",
+			"propsType": "CollapsiblePanelProps",
+			"own": ["styles"],
+			"withheld": {}
+		}
+	},
+	"parts": [
+		{
+			"from": "Collapsible.Root",
+			"to": "Collapsible",
+			"kind": "renamed"
+		},
+		{
+			"from": "Collapsible.RootProvider",
+			"to": "Collapsible with controller={createCollapsibleController()}",
+			"kind": "reshaped"
+		},
+		{
+			"from": "Collapsible.Trigger (children: the label and an Indicator)",
+			"to": "CollapsibleTrigger label=\"…\"",
+			"kind": "reshaped",
+			"note": "the label is a data prop; Glaze renders the label and the chevron. Free-form trigger content uses @ui-sdk/solid/collapsible directly"
+		},
+		{
+			"from": "Collapsible.Indicator",
+			"to": null,
+			"kind": "dropped",
+			"note": "CollapsibleTrigger renders the chevron; its `icon` and `rotate` are gone (no call site set them except a motion probe)"
+		},
+		{
+			"from": "Collapsible.Content",
+			"to": "CollapsiblePanel",
+			"kind": "renamed",
+			"note": "native attributes, class and style now land on the panel itself (UI SDK's part), not on the padded box inside it"
+		},
+		{
+			"from": "ThinkingSteps, ThinkingStepDetails (Ark Collapsible.Root props)",
+			"to": "ThinkingSteps, ThinkingStepDetails (UI SDK Collapsible props)",
+			"kind": "reshaped",
+			"note": "the root's props map as Collapsible's below (lazyMount, collapsedHeight / collapsedWidth, dir, getRootNode and asChild dropped; ids → id; controller, render, onOpenChangeComplete new). ThinkingSteps' onOpenChange(open) is UI SDK's onOpenChange(open, details), which a (open) => … handler still fits; unmountOnExit has no answer: both panels stay mounted (keepMounted), hidden once closed. size, styles, class and defaultOpen (true; ThinkingStepDetails false) are unchanged"
+		},
+		{
+			"from": "ThinkingStepsHeader (Ark Collapsible.Trigger props)",
+			"to": "ThinkingStepsHeader (UI SDK CollapsibleTrigger props)",
+			"kind": "reshaped",
+			"note": "asChild → render; children (the header's label, default 'Thinking'), styles and class are unchanged"
+		},
+		{
+			"from": "Collapsible.Context",
+			"to": null,
+			"kind": "dropped",
+			"note": "read the state through a part's render / class / children function of state"
+		}
+	],
+	"props": [
+		{ "from": "open", "to": "open", "kind": "same" },
+		{ "from": "defaultOpen", "to": "defaultOpen", "kind": "same" },
+		{ "from": "disabled", "to": "disabled", "kind": "same" },
+		{
+			"from": "lazyMount",
+			"to": null,
+			"kind": "dropped",
+			"note": "UI SDK mounts the panel when it opens"
+		},
+		{
+			"from": "unmountOnExit",
+			"to": "keepMounted (on CollapsiblePanel, inverted)",
+			"kind": "reshaped",
+			"note": "UI SDK unmounts a closed panel after its exit by default; keepMounted keeps it, hidden"
+		},
+		{
+			"from": "collapsedHeight",
+			"to": null,
+			"kind": "dropped"
+		},
+		{
+			"from": "collapsedWidth",
+			"to": null,
+			"kind": "dropped"
+		},
+		{
+			"from": "ids",
+			"to": "id",
+			"kind": "reshaped",
+			"note": "an `id` on each part; UI SDK wires aria-controls itself"
+		},
+		{
+			"from": "dir",
+			"to": null,
+			"kind": "dropped",
+			"note": "direction comes from the DOM (dir attribute or CSS)"
+		},
+		{ "from": "getRootNode", "to": null, "kind": "dropped" },
+		{ "from": "highlight", "to": "highlight", "kind": "same" },
+		{ "from": "size", "to": "size", "kind": "same" },
+		{ "from": "styles", "to": "styles", "kind": "same" },
+		{
+			"from": "Trigger children",
+			"to": "label",
+			"kind": "reshaped",
+			"note": "a string; it names the button"
+		},
+		{
+			"from": "Indicator icon / rotate",
+			"to": null,
+			"kind": "dropped"
+		},
+		{ "from": null, "to": "controller", "kind": "new" },
+		{ "from": null, "to": "onOpenChangeComplete", "kind": "new" },
+		{ "from": null, "to": "hiddenUntilFound", "kind": "new" },
+		{ "from": null, "to": "keepMounted", "kind": "new" },
+		{ "from": null, "to": "render", "kind": "new" },
+		{ "from": null, "to": "debug", "kind": "new" }
+	],
+	"callbacks": [
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		},
+		{
+			"from": "onExitComplete()",
+			"to": "onOpenChangeComplete(open)",
+			"rewrite": "() => f() → (open) => { if (!open) f() }"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-scope=\"collapsible\"][data-part=\"root\"], [data-fluid-accordion-item]",
+			"to": "[data-slot=\"collapsible\"]"
+		},
+		{
+			"from": "[data-scope=\"collapsible\"][data-part=\"trigger\"]",
+			"to": "[data-slot=\"collapsible-trigger\"]"
+		},
+		{
+			"from": "[data-scope=\"collapsible\"][data-part=\"content\"], [data-fluid-accordion-content]",
+			"to": "[data-slot=\"collapsible-panel\"]"
+		},
+		{
+			"from": "[data-scope=\"collapsible\"][data-part=\"indicator\"]",
+			"to": null,
+			"note": "the chevron is an svg inside the trigger"
+		},
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"closed\"]",
+			"to": "[data-closed]"
+		},
+		{
+			"from": "[data-disabled]",
+			"to": "[data-disabled]"
+		},
+		{
+			"from": "[data-thinking-panel]",
+			"to": "[data-slot=\"collapsible-panel\"]",
+			"note": "ThinkingSteps' panels are UI SDK's; the padded box is the panel's first child (`[data-thinking-inner]` is gone)"
+		},
+		{
+			"from": "[data-fluid-highlight]",
+			"to": null,
+			"note": "no attribute: the `highlight` prop picks Glaze's classes"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useCollapsible(props) + Collapsible.RootProvider value",
+			"to": "createCollapsibleController() passed as controller; mirror state through open / onOpenChange (controller reads are not reactive)"
+		},
+		{
+			"from": "useCollapsibleContext()",
+			"to": null,
+			"note": "no context hook: read state through render(props, state) or a function class/style/children"
+		}
+	]
+}

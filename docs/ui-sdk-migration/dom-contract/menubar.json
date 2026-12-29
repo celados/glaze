@@ -1,0 +1,26 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/menubar.tsx",
+	"uiSdk": {
+		"page": "menubar",
+		"entry": "@ui-sdk/solid/menubar"
+	},
+	"composes": ["menu", "scroll-area", "popover"],
+	"parts": {
+		"Menubar": {
+			"element": "`<div>`",
+			"aria": "`role=\"menubar\"`, `aria-orientation`, the app's `aria-label`"
+		}
+	},
+	"observed": [
+		{
+			"part": "MenuTrigger in a menubar",
+			"element": "the `<button>` of each Menu inside the bar",
+			"slot": "menu-trigger",
+			"attributes": {},
+			"note": "UI SDK gives a trigger in a menubar `role=\"menuitem\"`, a roving `tabindex` and, when disabled (its own `disabled` or the bar's), `aria-disabled=\"true\"` while it stays focusable; `data-open` is Menu's. Rendered by 0.1.0-beta.2."
+		}
+	],
+	"glaze": [],
+	"selectors": "`[data-orientation=\"vertical\"]` on the bar for a column; on a trigger (`menubarStyle().trigger()`), `[data-open]` for the lit trigger, `[aria-disabled=\"true\"]` (dimmed, no hover), `:focus-visible` for the ring, `@media (hover: hover) and (pointer: fine)` and `@media (forced-colors: active)`. The popups are Menu's."
+}

@@ -1,0 +1,47 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/switch.tsx",
+	"uiSdk": {
+		"page": "switch",
+		"entry": "@ui-sdk/solid/switch"
+	},
+	"files": ["tests/shape-sharp.spec.ts"],
+	"parts": {
+		"Switch": {
+			"element": "`<button type=\"button\">`, the track",
+			"aria": "`role=\"switch\"`, `aria-checked`, `aria-readonly`, `aria-disabled` + `disabled`, `aria-invalid` (in a Field), `aria-busy` when the app sets it"
+		},
+		"SwitchThumb": {
+			"element": "`<span>`"
+		}
+	},
+	"observed": [
+		{
+			"part": "form input",
+			"element": "`<input type=\"checkbox\">`, after the switch",
+			"slot": "switch-input",
+			"attributes": {},
+			"native": "`checked`, `name`, `value`, `required`, `form`",
+			"aria": "`aria-hidden=\"true\"`, `tabindex=\"-1\"`",
+			"note": "Not in UI SDK's docs table; rendered by 0.1.0-beta.1. Tests may read it, never click or focus it."
+		}
+	],
+	"glaze": [
+		{
+			"part": "row",
+			"element": "`<label>` around switch and text",
+			"slot": null,
+			"attributes": {},
+			"aria": "names the switch (its text is the accessible name)",
+			"note": "No attribute: styles read the switch through `:has(> [data-slot=\"switch\"][data-disabled])` / `[data-readonly]`."
+		},
+		{
+			"part": "label text",
+			"element": "`<span>` after the switch",
+			"slot": null,
+			"attributes": {},
+			"note": "Styled through `[data-checked] ~` on the switch."
+		}
+	],
+	"selectors": "`:hover`, `:active` and `:focus-visible` on the row and the switch, `@media (forced-colors: active)`, and an ancestor `[dir=\"rtl\"]` (not `:dir()`, which Lightning CSS lowers to `:lang()`). Inline `translate` and `transition-property` on the thumb exist only during a drag (`src/motion/fluid/switch.ts`) and are removed on release."
+}

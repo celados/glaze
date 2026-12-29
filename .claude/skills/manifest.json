@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "items": [
+    {
+      "type": "skills",
+      "repo": "celados/sigil",
+      "skills": [
+        {
+          "id": "sigil",
+          "source": "skills/sigil"
+        }
+      ]
+    }
+  ]
+}

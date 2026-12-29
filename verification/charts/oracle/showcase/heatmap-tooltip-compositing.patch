@@ -1,0 +1,16 @@
+diff --git a/showcase/migrated/charts/styles.css b/showcase/migrated/charts/styles.css
+index 4800c3d04ff8f0e13f195320c5462ae45b38c508..2f9eba756c1123486a1b9d52d9af0945c9b910a5 100644
+--- a/showcase/migrated/charts/styles.css
++++ b/showcase/migrated/charts/styles.css
+@@ -404,6 +404,11 @@ body .ts-chart-surface > .ts-chart-tooltip.bkm-heatmap-tooltip--instant > .ts-ch
+ body .ts-chart-surface > .ts-chart-tooltip.bkm-heatmap-tooltip {
+   transform: none !important;
+ }
++/* Keep animated heatmap tooltips on an opacity layer after entrance. The inner body owns the scale spring.
++   Matching Glaze's compositing keeps updated glyph runs at the same raster origin across cell moves. */
++body .ts-chart-surface > .ts-chart-tooltip.bkm-heatmap-tooltip:not(.bkm-heatmap-tooltip--instant) {
++  will-change: opacity;
++}
+ [data-bkm-chart] .bkm-tooltip-panel {
+   /* min-w-[140px] overflow-hidden rounded-lg shadow-lg backdrop-blur-md */
+   min-width: 140px;

@@ -1,0 +1,113 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/trigger-menu",
+		"docs": "components/trigger-menu.md",
+		"seam": "src/primitives/trigger-menu.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML (the field in its Field, no list) is asserted on the real server render in tests/ssr/hydration/components/trigger-menu.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx",
+		"pendingValues": "TriggerMenu's one controlled input, `open`, shows only while the text holds a match (its page, Controlled): a pending `open` alone has nothing to show; the root takes a pending input in its own scope like every UI SDK root in the repack"
+	},
+	"controller": {
+		"factory": "createTriggerMenuController",
+		"type": "TriggerMenuController"
+	},
+	"exports": {
+		"TriggerMenu": {
+			"props": "TriggerMenu",
+			"propsType": "TriggerMenuProps",
+			"own": ["size"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [["string"], ["number"]],
+				"calls": [
+					{
+						"name": "no inference source",
+						"props": "{ triggers: [] }"
+					},
+					{
+						"name": "a numeric value from onSelect",
+						"props": "{ triggers: [], onSelect: (value: number) => void value }"
+					}
+				]
+			}
+		},
+		"TriggerMenuInput": {
+			"props": "TriggerMenuInput",
+			"propsType": "TriggerMenuInputProps",
+			"own": [],
+			"withheld": {}
+		},
+		"TriggerMenuHint": {
+			"props": "TriggerMenuHint",
+			"propsType": "TriggerMenuHintProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"TriggerMenuStatus": {
+			"props": "TriggerMenuStatus",
+			"propsType": "TriggerMenuStatusProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"TriggerMenuContent": {
+			"props": "TriggerMenuContent",
+			"propsType": "TriggerMenuContentProps",
+			"own": ["size", "styles"],
+			"withheld": {}
+		},
+		"TriggerMenuEmpty": {
+			"props": "TriggerMenuEmpty",
+			"propsType": "TriggerMenuEmptyProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"TriggerMenuList": {
+			"props": "TriggerMenuList",
+			"propsType": "TriggerMenuListProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"TriggerMenuItem": {
+			"props": "TriggerMenuItem",
+			"propsType": "TriggerMenuItemProps",
+			"own": ["description", "icon", "mirror", "styles"],
+			"withheld": {
+				"children": "Glaze designs the row from data props (label, icon, description); a free-form row uses `@celados/glaze/primitives/trigger-menu`"
+			},
+			"generic": {
+				"instantiations": [["string"], ["number"]],
+				"calls": [
+					{ "name": "no inference source", "props": "{ value: 'hollis' }" },
+					{ "name": "a numeric value", "props": "{ value: 3 }" }
+				]
+			}
+		},
+		"TriggerMenuGroup": {
+			"props": "TriggerMenuGroup",
+			"propsType": "TriggerMenuGroupProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"TriggerMenuGroupLabel": {
+			"props": "TriggerMenuGroupLabel",
+			"propsType": "TriggerMenuGroupLabelProps",
+			"own": ["styles"],
+			"withheld": {}
+		},
+		"TriggerMenuSeparator": {
+			"props": "TriggerMenuSeparator",
+			"propsType": "TriggerMenuSeparatorProps",
+			"own": ["styles"],
+			"withheld": {
+				"children": "a line has no content"
+			}
+		}
+	},
+	"parts": [],
+	"props": [],
+	"callbacks": [],
+	"attributes": [],
+	"hooks": []
+}

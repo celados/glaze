@@ -1,0 +1,16 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/label.tsx",
+	"uiSdk": {
+		"page": "label",
+		"entry": "@ui-sdk/solid/label"
+	},
+	"parts": {
+		"Label": {
+			"element": "`<label>`",
+			"aria": "a native `for`; a control that is not labelable takes the label through `aria-labelledby`"
+		}
+	},
+	"observed": [],
+	"glaze": []
+}

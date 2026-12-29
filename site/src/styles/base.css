@@ -1,0 +1,16 @@
+/* FF's site base rules the site carries over (app/globals.css, @layer base):
+   headings balance their lines, paragraphs avoid orphans. Without them a
+   description wraps at other words than FF's. In the reset layer, as FF keeps
+   them in its base layer: a default that any StyleX style overrides (a prose
+   example that wraps plainly, the Typography page's wrap side). */
+@layer reset {
+	h1,
+	h2,
+	h3 {
+		text-wrap: balance;
+	}
+
+	p {
+		text-wrap: pretty;
+	}
+}

@@ -1,0 +1,36 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/hover-card.tsx",
+	"uiSdk": {
+		"page": "hover-card",
+		"entry": "@ui-sdk/solid/hover-card"
+	},
+	"files": [
+		"src/styles/popup.stylex.ts",
+		"src/styles/popover-surface.stylex.ts"
+	],
+	"parts": {
+		"HoverCardTrigger": {
+			"element": "`<a href>`",
+			"aria": "a plain link"
+		},
+		"HoverCardContent": {
+			"element": "`<div popover=\"manual\">` in the top layer, rendered in place, placed inline by UI SDK",
+			"aria": "no role: a preview beside the link"
+		}
+	},
+	"observed": [
+		{
+			"part": "HoverCardContent placement",
+			"element": "the content",
+			"slot": null,
+			"attributes": {
+				"data-side": "`top`, `right`, `bottom` or `left`: the side it opened on, after flipping",
+				"data-align": "`start`, `center` or `end`"
+			},
+			"note": "Not in UI SDK's table; rendered by 0.1.0-beta.2 (the page's Styling section names `data-side`). The motion reads them."
+		}
+	],
+	"glaze": [],
+	"selectors": "`[data-starting-style]` / `[data-ending-style]` and `[data-side]` for the anchored popup motion (src/styles/popup.stylex.ts, the `moderate` tier), `@media (prefers-reduced-motion: reduce)`. `--transform-origin`, `--available-width` and `--available-height` are read on the content."
+}

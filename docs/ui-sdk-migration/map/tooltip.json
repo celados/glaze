@@ -1,0 +1,174 @@
+{
+	"$schema": "../map.schema.json",
+	"uiSdk": {
+		"entry": "@ui-sdk/solid/tooltip",
+		"docs": "components/tooltip.md",
+		"seam": "src/primitives/tooltip.ts"
+	},
+	"exempt": {
+		"ssr": "no Node-only server-render case: the server HTML is asserted on the real server render in tests/ssr/hydration/components/tooltip.spec.ts, and the plain render of every module is tests/ssr/solid.test.tsx"
+	},
+	"controller": {
+		"factory": "createTooltipController",
+		"type": "TooltipController",
+		"instantiations": [["string"]]
+	},
+	"exports": {
+		"Tooltip": {
+			"props": "Tooltip",
+			"propsType": "TooltipProps",
+			"own": [],
+			"withheld": {}
+		},
+		"TooltipTrigger": {
+			"props": "TooltipTrigger",
+			"propsType": "TooltipTriggerProps",
+			"own": [],
+			"withheld": {}
+		},
+		"TooltipContent": {
+			"props": "TooltipContent",
+			"propsType": "TooltipContentProps",
+			"own": ["size", "styles"],
+			"withheld": {},
+			"generic": {
+				"instantiations": [
+					["unknown"],
+					["{ name: string; role: string }"],
+					["string"]
+				],
+				"calls": [
+					{
+						"name": "an annotated children payload types the other state functions",
+						"props": "{ children: (state: import('@ui-sdk/solid/tooltip').TooltipContentState<{ id: number }>) => String(state.payload?.id), class: (state) => String(exactly<{ id: number } | undefined>()(state.payload)) }"
+					}
+				]
+			}
+		}
+	},
+	"parts": [
+		{
+			"from": "Tooltip.Root",
+			"to": "Tooltip",
+			"kind": "renamed"
+		},
+		{
+			"from": "Tooltip.Trigger",
+			"to": "TooltipTrigger",
+			"kind": "renamed"
+		},
+		{
+			"from": "Tooltip.Positioner + Tooltip.Content",
+			"to": "TooltipContent",
+			"kind": "reshaped"
+		},
+		{
+			"from": "Tooltip.Arrow",
+			"to": "TooltipArrow (@celados/glaze/primitives/tooltip)",
+			"kind": "reshaped",
+			"note": "no styled part until a design exists"
+		},
+		{
+			"from": "TooltipProvider (shared delay)",
+			"to": null,
+			"kind": "dropped",
+			"note": "tooltips group without a provider: after one opens, the next opens at once"
+		},
+		{
+			"from": "TooltipRootProvider",
+			"to": "Tooltip with controller={createTooltipController()}",
+			"kind": "reshaped"
+		}
+	],
+	"props": [
+		{
+			"from": "open",
+			"to": "open",
+			"kind": "same"
+		},
+		{
+			"from": "defaultOpen",
+			"to": "defaultOpen",
+			"kind": "same"
+		},
+		{
+			"from": "openDelay",
+			"to": "delay",
+			"kind": "renamed"
+		},
+		{
+			"from": "closeDelay",
+			"to": "closeDelay",
+			"kind": "same"
+		},
+		{
+			"from": "disabled",
+			"to": "disabled",
+			"kind": "same"
+		},
+		{
+			"from": "interactive",
+			"to": null,
+			"kind": "dropped",
+			"note": "the pointer can always move onto the tooltip"
+		},
+		{
+			"from": "closeOnPointerDown | closeOnClick",
+			"to": "closeOnPress",
+			"kind": "renamed"
+		},
+		{
+			"from": "positioning",
+			"to": "TooltipContent side / align / sideOffset / alignOffset / collisionPadding / anchor",
+			"kind": "reshaped",
+			"note": "placement 'top' by default"
+		},
+		{
+			"from": "followCursor",
+			"to": "TooltipContent anchor",
+			"kind": "manual",
+			"note": "an anchor point ({ x, y }) or anything with getBoundingClientRect()"
+		},
+		{
+			"from": "forceOpen",
+			"to": "open",
+			"kind": "renamed"
+		},
+		{
+			"from": null,
+			"to": "Tooltip type ('label' | 'description'), toggleable, shortcut, controller, onPayloadChange",
+			"kind": "new"
+		}
+	],
+	"callbacks": [
+		{
+			"from": "onOpenChange(details: { open })",
+			"to": "onOpenChange(open, details: { reason, event, cancel() })",
+			"rewrite": "(details) => f(details.open) → (open) => f(open)"
+		}
+	],
+	"attributes": [
+		{
+			"from": "[data-state=\"open\"]",
+			"to": "[data-open]"
+		},
+		{
+			"from": "[data-state=\"closed\"]",
+			"to": "[data-closed]"
+		},
+		{
+			"from": "[data-placement]",
+			"to": "[data-side] + [data-align]"
+		},
+		{
+			"from": "[data-scope=\"tooltip\"][data-part=\"content\"]",
+			"to": "[data-slot=\"tooltip-content\"]"
+		}
+	],
+	"hooks": [
+		{
+			"from": "useTooltip(props) + TooltipRootProvider value",
+			"to": "createTooltipController() passed as controller"
+		}
+	]
+}
