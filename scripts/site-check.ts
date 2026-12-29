@@ -253,11 +253,23 @@ try {
 	})
 	const page = await context.newPage()
 	let current = ''
+	// An image on someone else's host (flagcdn.com in the knockout patterns) can
+	// refuse a CI runner; the pattern falls back, and the check only warns.
+	const isThirdParty = (url: string) =>
+		URL.canParse(url) && new URL(url).origin !== new URL(base).origin
 	page.on('pageerror', (error) => problems.push(`${current}: ${error.message}`))
 	page.on('console', (message) => {
 		const finding = parseDiagnostic(message.text(), current)
 		if (finding) {
 			if (!isAllowed(finding)) findings.push(finding)
+			return
+		}
+		const { url } = message.location()
+		if (
+			message.text().startsWith('Failed to load resource') &&
+			isThirdParty(url)
+		) {
+			console.warn(`warning: ${current}: ${message.text()} (${url})`)
 			return
 		}
 		// A hydration mismatch is only a warning, in every build, yet a node the

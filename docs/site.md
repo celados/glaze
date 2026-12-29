@@ -367,7 +367,8 @@ Recorded, not scheduled:
 URLs redirect, a switch toggles after hydration, a theme choice survives a reload. Any page
 or console error fails it; with `--dev` (against `site:dev`) so does any Solid diagnostic
 outside `tests/diagnostics/allowlist.ts`. Diagnostics are a dev-build signal; the production
-build is checked for behavior.
+build is checked for behavior. A resource another host refuses (a flag from flagcdn.com) only
+warns.
 
 **Coverage** (`site/src/content/coverage.ts`). The same run holds the site to two inventories:
 
