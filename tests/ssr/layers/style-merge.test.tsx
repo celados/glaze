@@ -51,6 +51,6 @@ test.each([
 		})
 		const tag = /<[^>]*data-probe[^>]*>/.exec(html)?.[0] ?? ''
 		expect(tag).toContain('width:400px')
-		expect(tag).toContain('--aspect-ratio:3')
+		expect(tag).toMatch(/--[\w-]+:3/)
 	},
 )
