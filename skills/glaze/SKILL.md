@@ -184,7 +184,9 @@ import { Markdown } from '@celados/glaze/markdown'
   `animated` fades new text in, `caret` adds a caret; both only while streaming.
 - The app imports `@celados/glaze/markdown.css` once, beside `reset.css`. It styles the parser's
   HTML (`[data-markdown="…"]`) from Glaze's tokens; restyle through its `--md-*` properties, not
-  StyleX on the elements.
+  StyleX on the elements. It sits in a layer below StyleX and names only the parser's elements, so
+  `styles` on the root win and a component inside an article keeps its own look; plain CSS of the
+  app outside a layer wins over it.
 - Raw HTML is dropped and unsafe URL schemes are rejected. `urlTransform` rewrites or blocks
   links and images as they are formatted; changing it later leaves completed blocks as they
   were, so set the policy before the text arrives. `allowedHtml` keeps the raw tags it names,

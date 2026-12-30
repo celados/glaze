@@ -24,18 +24,18 @@
 	width: 100%;
 	display: table;
 }
-.doc-prose :is(th, td) {
+.doc-prose :is([data-markdown='th'], [data-markdown='td']) {
 	border: 0;
 	border-bottom: 1px solid var(--prose-rule);
 	padding: 8px 12px;
 	text-align: start;
 	vertical-align: top;
 }
-.doc-prose th {
+.doc-prose [data-markdown='th'] {
 	background: none;
 	color: var(--prose-ink);
 	border-bottom-color: var(--prose-rule-strong);
 }
-.doc-prose :is(th, td):first-child {
+.doc-prose :is([data-markdown='th'], [data-markdown='td']):first-child {
 	padding-inline-start: 0;
 }

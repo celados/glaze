@@ -149,6 +149,41 @@ test('renderMarkdown HTML on its own root has the same look', async ({
 	await expect(reply).toHaveCSS('white-space', 'normal')
 })
 
+test('a component inside an article keeps its own look', async ({ page }) => {
+	await openStory(page, 'fluid-markdown--component-in-article')
+	const reply = page.getByTestId('reply')
+	const embed = page.getByTestId('embed')
+	await expect(embed.getByRole('heading')).toHaveCSS('font-size', '13px')
+	await expect(embed.getByRole('heading')).toHaveCSS('margin', '0px')
+	for (const tag of ['ol', 'p'])
+		await expect(embed.locator(tag)).toHaveCSS('margin', '0px')
+	// The article's own elements still have its look, and a style on the root wins.
+	const heading = reply.getByRole('heading', { name: 'Export limits' })
+	await expect(heading).toHaveCSS('font-weight', '600')
+	await expect(reply).toHaveCSS('font-size', '15px')
+})
+
+test('a table without a scroll frame keeps words whole and scrolls', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 360, height: 700 })
+	await openStory(page, 'fluid-markdown--server-html')
+	const table = page.getByTestId('reply').getByRole('table')
+	await table.evaluate((node) => {
+		for (const cell of node.querySelectorAll('th'))
+			cell.textContent = 'Uninterruptedly'
+	})
+	const seen = await table.evaluate((node) => ({
+		scrolls: node.scrollWidth > node.clientWidth,
+		lines: [...node.querySelectorAll('th')].map((cell) => {
+			const range = document.createRange()
+			range.selectNodeContents(cell)
+			return range.getClientRects().length
+		}),
+	}))
+	expect(seen).toEqual({ scrolls: true, lines: [1, 1, 1] })
+})
+
 test('an island keeps its state across edits and follows accepts', async ({
 	page,
 }) => {

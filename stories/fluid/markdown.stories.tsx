@@ -4,6 +4,7 @@ import { previewStory } from '../previews/preview-story'
 import {
 	FinishedMarkdownExample,
 	ChatMessageMarkdownExample,
+	ComponentInArticleExample,
 	IslandMarkdownExample,
 	ServerHtmlMarkdownExample,
 	ReplySizesExample,
@@ -42,6 +43,11 @@ export const WideBlocksStreaming = previewStory(() => (
 
 /** Server content: `renderMarkdown`'s HTML string on the page's own root. */
 export const ServerHtml = previewStory(() => <ServerHtmlMarkdownExample />)
+
+/** A component inside an article: its own headings, lists and paragraphs keep its look. */
+export const ComponentInArticle = previewStory(() => (
+	<ComponentInArticleExample />
+))
 
 /** In an assistant ChatMessage (pre-wrap body): blocks keep their own spacing. */
 export const InChatMessage = previewStory(() => <ChatMessageMarkdownExample />)

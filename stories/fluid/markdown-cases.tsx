@@ -82,6 +82,19 @@ const s = stylex.create({
 		borderColor: colors.border,
 		backgroundColor: colors.card,
 	},
+	article: { fontSize: 15 },
+	/** The article's first and last block bring their own margin. */
+	articleCard: { paddingBlock: 0 },
+	embed: {
+		marginBlock: 16,
+		padding: 12,
+		borderRadius: shape.container,
+		backgroundColor: colors.muted,
+		fontSize: size.body,
+		lineHeight: size.bodyLine,
+	},
+	embedTitle: { fontSize: size.body, lineHeight: size.bodyLine },
+	embedList: { paddingInlineStart: 20 },
 })
 
 /**
@@ -163,6 +176,42 @@ export function ServerHtmlMarkdownExample() {
 				// oxlint-disable-next-line solid/no-innerhtml -- renderMarkdown drops raw HTML and rejects unsafe URLs
 				innerHTML={html}
 			/>
+		</div>
+	)
+}
+
+/**
+ * A component between two parts of an article, built from the tags prose uses:
+ * the article styles words' elements only, so the card keeps its own look. Its
+ * list has no margin of its own; the document reset decides, not the article.
+ */
+export function ComponentInArticleExample() {
+	return (
+		<div {...stylex.props(s.frame, s.card, s.articleCard)}>
+			<div
+				{...markdown({}, s.article)}
+				data-testid="reply"
+				data-markdown="root"
+			>
+				<div
+					// oxlint-disable-next-line solid/no-innerhtml -- renderMarkdown drops raw HTML and rejects unsafe URLs
+					innerHTML={renderMarkdown(
+						'## Export limits\n\nEach plan has its own.',
+					)}
+				/>
+				<section data-testid="embed" {...stylex.props(s.embed)}>
+					<h3 {...stylex.props(s.embedTitle)}>Free plan</h3>
+					<ol {...stylex.props(s.embedList)}>
+						<li>200 frames</li>
+						<li>PNG and PDF</li>
+					</ol>
+					<p>One board at a time</p>
+				</section>
+				<div
+					// oxlint-disable-next-line solid/no-innerhtml -- renderMarkdown drops raw HTML and rejects unsafe URLs
+					innerHTML={renderMarkdown('Upgrade for **batch export**.')}
+				/>
+			</div>
 		</div>
 	)
 }

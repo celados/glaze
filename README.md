@@ -57,7 +57,7 @@ The rest of the package:
 | `@celados/glaze/tokens.stylex` | Compiler-resolvable foundation tokens and constants                             |
 | `@celados/glaze/tokens/*`      | Stock themes, one module per group ([theming](docs/theming.md))                 |
 | `@celados/glaze/tokens`        | Tokens and themes for ordinary TypeScript imports, `colorStyles`, `motionTheme` |
-| `@celados/glaze/vite`          | `layers`, the reset-first layer order for the StyleX plugin                     |
+| `@celados/glaze/vite`          | `layers`, the order for the StyleX plugin: reset, Markdown's look, then StyleX  |
 | `@celados/glaze/lint`          | ESLint/Oxlint plugin `glaze-stylex`: StyleX authoring and composition rules     |
 | `@celados/glaze/touch`         | `touch.target` / `.row` / `.cell`: 44px coarse targets                          |
 | `@celados/glaze/reset.css`     | Document reset; loads no font or other asset                                    |
@@ -180,7 +180,7 @@ import '@fontsource-variable/inter/opsz.css' // the app loads the font, see Font
 </body>
 ```
 
-`layers` keeps the reset below every StyleX rule, whichever file loads first. The build stops on
+`layers` keeps the reset and `markdown.css` below every StyleX rule, whichever file loads first. The build stops on
 a style it cannot compile and on an entry that shows StyleX styles without importing the sheet.
 When the built CSS is mounted only inside shadow roots (an extension's overlay), pass
 `stylex({ layers, shadowRoot: true })`: token defaults then also land on `:host`.
