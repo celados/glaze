@@ -74,3 +74,21 @@ export function fromBridge(event: {
 		owner: event.ownerPath?.join(' › '),
 	}
 }
+
+/**
+ * Resources that belong to the page, not to the story that loaded their module:
+ * they end by themselves, and on a slow machine the story may be gone first. An
+ * entry is the start of the leftover the harness reports.
+ */
+const PAGE_RESOURCES: { leftover: string; reason: string }[] = [
+	{
+		leftover: 'requestAnimationFrame at src/charts/live-line/live-display.ts:',
+		reason:
+			"The module measures the display's refresh rate once when it loads: eight frames, no loop.",
+	},
+]
+
+/** Whether the harness's leftover-after-unmount issue is a page's own resource. */
+export const isPageResource = (issue: string): boolean =>
+	issue.endsWith(': active after unmount') &&
+	PAGE_RESOURCES.some(({ leftover }) => issue.startsWith(leftover))

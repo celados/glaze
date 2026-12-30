@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test'
 import { mkdirSync, writeFileSync } from 'node:fs'
 
 import { switchStory } from '../storybook/story'
-import { isAllowed } from './allowlist'
+import { isAllowed, isPageResource } from './allowlist'
 import {
 	collectFindings,
 	interact,
@@ -126,7 +126,8 @@ test('every story passes Solid and browser diagnostics', async ({
 					coverage.scenarios++
 					coverage.observed += result.observed
 					for (const issue of result.issues) issues.add(issue)
-					for (const issue of issues) errors.push(id + ': ' + issue)
+					for (const issue of issues)
+						if (!isPageResource(issue)) errors.push(id + ': ' + issue)
 				} catch (error) {
 					errors.push(
 						`${id} (${phase}): ${(error as Error).message.split('\n')[0]}`,
