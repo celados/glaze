@@ -474,7 +474,6 @@ export function SidebarMenuButton(props: SidebarMenuButtonProps) {
 		props.dot ??
 		(props.status ? (props.status === 'idle' ? 'ring' : 'filled') : undefined)
 	const lit = () => effectiveActive() || (item?.isHovered() ?? false)
-	// Members, not same-scope arrows: StyleX inlines the latter at build time.
 	const view = {
 		get lit() {
 			return lit()

@@ -125,7 +125,7 @@ overrides:
   '@solidjs/signals': 2.0.6
   '@solidjs/compiler': 2.0.5
   '@solidjs/babel-plugin': 2.0.5
-  '@stylexjs/stylex': npm:@celados/stylex@^1.0.0-alpha.6
+  '@stylexjs/stylex': npm:@celados/stylex@^1.0.0
 ```
 
 **UI SDK.** Glaze requires the app to install official `@ui-sdk/core` and `@ui-sdk/solid`

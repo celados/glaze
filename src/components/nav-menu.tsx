@@ -104,7 +104,6 @@ export function NavItem(props: NavItemProps) {
 		'class',
 		'styles',
 	)
-	// Members, not same-scope arrows: StyleX inlines the latter at build time.
 	const view = {
 		get route() {
 			return menu.activeSlug() === props.href

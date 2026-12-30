@@ -682,7 +682,6 @@ export function DataTable<TData extends RowData>(props: DataTableProps<TData>) {
 								>
 									<For each={rows()()} keyed={(row) => row.id}>
 										{(row, index) => {
-											// Members, not same-scope arrows: StyleX inlines the latter at build time.
 											const view = {
 												get selected() {
 													return selected(row())

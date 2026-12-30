@@ -370,7 +370,6 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 	const region = motion((element: HTMLElement) =>
 		attachHeightMorph(element, element.firstElementChild as HTMLElement),
 	)
-	// Members, not same-scope arrows: StyleX inlines the latter at build time.
 	const view = {
 		get multiline() {
 			return isFreeTextMultiline()

@@ -93,7 +93,6 @@ export type TableRowProps = Omit<
 export function TableRow(props: TableRowProps) {
 	const table = useContext(TableContext)
 	const native = omit(props, 'index', 'class', 'styles', 'children')
-	// Members, not same-scope arrows: StyleX inlines the latter at build time.
 	const view = {
 		get body() {
 			return props.index !== undefined

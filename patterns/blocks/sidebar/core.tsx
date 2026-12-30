@@ -828,7 +828,6 @@ export function SidebarShell(props: SidebarShellProps) {
 	const initialWidth = untrack(() =>
 		sb.open ? sb.width : iconMode() ? railCss() : '0rem',
 	)
-	// Members, not same-scope arrows: StyleX inlines the latter at build time.
 	const view = {
 		get clip() {
 			return !(peekEnabled() || pinnedFromPeek())

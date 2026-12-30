@@ -139,7 +139,6 @@ export function Sidebar(props: SidebarProps) {
 	)
 	const side = () => props.side ?? 'left'
 	const variant = () => props.variant ?? 'sidebar'
-	// Members, not same-scope arrows: StyleX inlines the latter at build time.
 	const view = {
 		get side() {
 			return props.side ?? 'left'

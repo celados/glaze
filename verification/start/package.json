@@ -6,7 +6,7 @@
 		"@solidjs/meta": "2.0.0",
 		"@solidjs/router": "2.0.1",
 		"@solidjs/web": "2.0.6",
-		"@stylexjs/stylex": "npm:@celados/stylex@^1.0.0-alpha.6",
+		"@stylexjs/stylex": "npm:@celados/stylex@^1.0.0",
 		"@ui-sdk/core": "0.1.0-beta.26",
 		"@ui-sdk/solid": "0.1.0-beta.26",
 		"solid-js": "2.0.6"
