@@ -1,4 +1,5 @@
 import { colors, motion } from '../../styles/tokens.stylex'
+import { readMs } from './springs'
 
 // Pragmatic drag and drop's post-move flash
 // (@atlaskit/pragmatic-drag-and-drop-flourish/trigger-post-move-flash), on
@@ -20,16 +21,6 @@ const varName = (reference: string) =>
 const tint = () => {
 	const neutral = varName(colors.active)
 	return neutral ? `var(${neutral})` : 'transparent'
-}
-
-function slowMs(element: Element) {
-	const name = varName(motion.slowDuration)
-	const raw = name
-		? getComputedStyle(element).getPropertyValue(name).trim()
-		: ''
-	const value = Number.parseFloat(raw)
-	if (!Number.isFinite(value)) return fallbackSlowMs
-	return raw.endsWith('ms') ? value : raw.endsWith('s') ? value * 1000 : value
 }
 
 export type FlashOptions = {
@@ -54,7 +45,9 @@ export function flashMoved(
 	if (typeof element.animate !== 'function') return null
 	if (matchMedia('(prefers-reduced-motion: reduce)').matches) return null
 	return element.animate([{ backgroundColor: tint() }, {}], {
-		duration: options.duration ?? slowMs(element) * 3,
+		duration:
+			options.duration ??
+			(readMs(element, motion.slowDuration) ?? fallbackSlowMs) * 3,
 		easing: flashEase,
 		iterations: 1,
 	})

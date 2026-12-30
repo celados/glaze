@@ -3,6 +3,7 @@ import { createSignal, For, onSettled } from 'solid-js'
 
 import { motion } from '../../src/components/motion'
 import { attachFluidDot, attachFluidGroup } from '../../src/motion/fluid/group'
+import { motion as motionTokens } from '../../src/styles/tokens.stylex'
 import { checkboxStyle } from '../../src/stylex/checkbox'
 import { fluidHoverHighlight } from '../../src/stylex/fluid-hover'
 import { fluidGroupProbeStyles as s } from './fluid-group-probe.stylex'
@@ -10,7 +11,8 @@ import { fluidGroupProbeStyles as s } from './fluid-group-probe.stylex'
 // `motion/group` driven directly (tests/storybook/fluid-group.spec.ts): the
 // attachment's return is the cleanup, arrow keys pass over a disabled row and
 // leave a handled key alone, a dynamic highlight keeps its inline variable, and
-// the dot reads `data-checked` by presence.
+// the dot reads `data-checked` by presence. The fast tier's duration variable is
+// printed so the spec can write it as a minifier would.
 const rows = ['Ada', 'Grace (disabled)', 'Linus']
 
 export function FluidGroupProbe() {
@@ -59,6 +61,9 @@ export function FluidGroupProbe() {
 					)}
 				</For>
 			</div>
+			<output data-testid="fast-duration">
+				{motionTokens.fastSpringDuration}
+			</output>
 			<output data-readout>{cleanupType()}</output>
 			<button
 				type="button"

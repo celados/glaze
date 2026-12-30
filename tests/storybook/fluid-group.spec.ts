@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test'
 
+import { holdAnimations, stepAnimation } from '../animation-clock'
 import { collectErrors, storyUrl } from './story'
 
 // `motion/group` on its own (stories/previews/fluid-group-probe.tsx).
@@ -32,6 +33,37 @@ test('a dynamic highlight keeps its inline variable', async ({ page }) => {
 		)
 		.toBe('rgb(255, 0, 0)')
 })
+
+// A minifier writes `100ms` as `.1s` in the consumer's stylesheet.
+for (const written of ['100ms', '.1s', '0.1s'])
+	test(`the highlight glides for 100ms when the duration is written ${written}`, async ({
+		page,
+	}) => {
+		await page.getByTestId('fast-duration').evaluate((output, value) => {
+			const name = /--[^),\s]+/.exec(output.textContent)![0]
+			document.documentElement.style.setProperty(name, value)
+		}, written)
+		const highlight = page.locator('[data-fluid-layer]')
+		await page.getByTestId('row-0').hover()
+		await expect(highlight).toHaveCount(1)
+		await expect
+			.poll(() => highlight.evaluate((el) => el.getAnimations().length))
+			.toBe(0)
+		const top = () => highlight.evaluate((el) => el.getBoundingClientRect().top)
+		const from = await top()
+		await holdAnimations(page, '[data-fluid-layer]', 'now')
+		await page.getByTestId('row-2').hover()
+		const { duration, steps } = await stepAnimation(
+			highlight,
+			(el) => el.getBoundingClientRect().top,
+			[0, 0.3, 1],
+		)
+		expect(duration).toBe(100)
+		const [start, middle, end] = steps.map((step) => step.value)
+		expect(start).toBeCloseTo(from, 0)
+		expect(middle).toBeGreaterThan(start! + 1)
+		expect(middle).toBeLessThan(end! - 1)
+	})
 
 test('arrow keys pass over a disabled row and leave a handled key alone', async ({
 	page,

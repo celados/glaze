@@ -50,10 +50,25 @@ export const exitFallbackMs = (exit: FluidExit) =>
 const varName = (reference: string) =>
 	/^var\((--[^),\s]+)/.exec(reference)?.[1] ?? null
 
-function readVar(element: Element, reference: string): string {
+/** A custom property's text at `element`, by its `var()` reference; '' when unset. */
+export function readVar(element: Element, reference: string): string {
 	const name = varName(reference)
 	if (!name || typeof getComputedStyle === 'undefined') return ''
 	return getComputedStyle(element).getPropertyValue(name).trim()
+}
+
+/**
+ * A CSS time variable at `element`, in ms, or null when it is not set. A custom
+ * property keeps the text it was written in, and a minifier writes `100ms` as
+ * `.1s`: the unit decides, never `parseFloat` alone.
+ */
+export function readMs(element: Element, reference: string): number | null {
+	const [, value, unit] =
+		/^([+-]?[\d.]+(?:e[+-]?\d+)?)(ms|s)$/i.exec(readVar(element, reference)) ??
+		[]
+	const time = Number(value)
+	if (!unit || !Number.isFinite(time)) return null
+	return unit.toLowerCase() === 's' ? time * 1000 : time
 }
 
 /** The enter spring for `tier` as themed at `element` (defaults when unset). */

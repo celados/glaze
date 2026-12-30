@@ -20,7 +20,13 @@
 
 import { motion as motionTokens } from '../../styles/tokens.stylex'
 import { applyLayerStyle, type LayerStyle } from './layer'
-import { fluidSpring, prefersReducedMotion, resolveExit } from './springs'
+import {
+	fluidSpring,
+	prefersReducedMotion,
+	readMs,
+	readVar,
+	resolveExit,
+} from './springs'
 
 export type ItemRect = {
 	top: number
@@ -288,8 +294,6 @@ const cancel = (animations: readonly Animation[]) => {
 /** A fade's tween: the opacity is not on the spring (framer's `opacity` tween). */
 const FADE_IN = { duration: 80, easing: 'ease-out' } as const
 
-const varName = (reference: string) =>
-	/^var\((--[^),\s]+)/.exec(reference)?.[1] ?? ''
 // An engine without `linear()` throws on it in `element.animate`.
 const easings = new Map<string, boolean>()
 const supportsEasing = (easing: string) => {
@@ -310,12 +314,9 @@ const supportsEasing = (easing: string) => {
  * stylesheet) or without `linear()`, the tier's duration on an ease-out.
  */
 function fastSpringTiming(element: Element) {
-	const style = getComputedStyle(element)
-	const read = (reference: string) =>
-		style.getPropertyValue(varName(reference)).trim()
-	const duration = Number.parseFloat(read(motionTokens.fastSpringDuration))
-	const easing = read(motionTokens.fastSpringEasing)
-	return Number.isFinite(duration) && easing && supportsEasing(easing)
+	const duration = readMs(element, motionTokens.fastSpringDuration)
+	const easing = readVar(element, motionTokens.fastSpringEasing)
+	return duration !== null && easing && supportsEasing(easing)
 		? { duration, easing }
 		: { duration: fluidSpring.fast.duration * 1000, easing: 'ease-out' }
 }
