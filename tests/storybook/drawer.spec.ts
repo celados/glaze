@@ -140,6 +140,8 @@ test('Scrollable: the notes scroll inside the sheet, which stays within the view
 	const box = await rect(page, content)
 	expect(box.y).toBeGreaterThanOrEqual(47)
 	const region = page.getByRole('region', { name: 'Notes' })
+	// The inset scroller must not clip the first line to the sheet's corners.
+	await expect(region).toHaveCSS('border-top-left-radius', '0px')
 	expect(
 		await region.evaluate((node) => node.scrollHeight > node.clientHeight),
 	).toBe(true)
