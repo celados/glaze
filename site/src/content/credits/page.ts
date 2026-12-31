@@ -78,6 +78,12 @@ The lightbox and its gesture, zoom and view-transition engines.`,
 The thinking orb and border beam effects.`,
 		},
 		{
+			title: 'Hairline UI',
+			text: `[hairlineui.com](https://hairlineui.com/ui/video-player) · MIT © Hairline UI.
+
+The hairline-to-filmstrip optical video player.`,
+		},
+		{
 			title: 'shadcn/ui',
 			text: `[shadcn-ui/ui](https://github.com/shadcn-ui/ui) · MIT © shadcn.
 
