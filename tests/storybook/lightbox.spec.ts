@@ -99,6 +99,79 @@ test('zoom: the toolbar and double-click zoom the active photo', async ({
 	expect(errors).toEqual([])
 })
 
+/** One wheel stream over the photo, with the deltas a real device reports. */
+const wheelStream = (
+	page: Page,
+	event: { deltaY: number; wheelDeltaY: number },
+	count: number,
+) =>
+	dialog(page).evaluate(
+		async (el, { event, count }) => {
+			for (let i = 0; i < count; i++) {
+				const wheel = new WheelEvent('wheel', {
+					bubbles: true,
+					cancelable: true,
+					deltaY: event.deltaY,
+				})
+				// `WheelEventInit` has no `wheelDelta`.
+				Object.defineProperty(wheel, 'wheelDeltaY', {
+					value: event.wheelDeltaY,
+				})
+				el.dispatchEvent(wheel)
+				await new Promise((resolve) => setTimeout(resolve, 16))
+			}
+		},
+		{ event, count },
+	)
+
+for (const [device, event] of [
+	['Chrome on Windows', { deltaY: 100, wheelDeltaY: -120 }],
+	['Chrome on macOS', { deltaY: 4.000244140625, wheelDeltaY: -120 }],
+	['Safari', { deltaY: 28.00048828125, wheelDeltaY: -84 }],
+] as const) {
+	test(`a mouse wheel leaves the viewer open: ${device}`, async ({ page }) => {
+		const errors = await open(page)
+		await tile(page, meadow).click()
+		await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
+		await settled(page)
+		await wheelStream(page, event, 40)
+		// Still open, and the gallery still takes input.
+		await page.keyboard.press('ArrowRight')
+		await expect(caption(page, 'Seashells on the shore')).toBeVisible()
+		expect(errors).toEqual([])
+	})
+}
+
+test('spinning the mouse wheel over the photo leaves the viewer open', async ({
+	page,
+}) => {
+	const errors = await open(page)
+	await tile(page, meadow).click()
+	await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
+	await settled(page)
+	const box = (await dialog(page).boundingBox())!
+	await page.mouse.move(box.width / 2, box.height / 2 - 60)
+	// Chrome's own event: 120px and a `wheelDelta` of 120, one notch.
+	for (let i = 0; i < 8; i++) await page.mouse.wheel(0, 120)
+	await page.waitForTimeout(300)
+	await page.keyboard.press('ArrowRight')
+	await expect(caption(page, 'Seashells on the shore')).toBeVisible()
+	expect(errors).toEqual([])
+})
+
+test('a two-finger trackpad swipe down or up dismisses', async ({ page }) => {
+	const errors = await open(page)
+	for (const deltaY of [-12, 12]) {
+		await tile(page, meadow).click()
+		await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
+		await settled(page)
+		await wheelStream(page, { deltaY, wheelDeltaY: -deltaY * 3 }, 20)
+		await expect(dialog(page)).toHaveCount(0)
+		await settled(page)
+	}
+	expect(errors).toEqual([])
+})
+
 test('without View Transitions the CSS fallback opens and closes, releasing the page', async ({
 	page,
 }) => {

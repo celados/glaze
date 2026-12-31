@@ -187,7 +187,10 @@ Derived Glaze surface: the `lightbox` primitive, `src/primitives/lightbox.tsx` a
 style-sheet modules) are ramka's files with import paths changed; every part
 (`root`, `trigger`, `portal`, `content`, `slides`, `item`, `zoom`, `thumbnail-strip`, …) and the
 gesture wiring (`use-zoom-gestures`, `pull-to-dismiss`, `content-keyboard`) were rewritten from
-React to Solid with the same logic. The Storybook demo `stories/previews/lightbox-landing*` ports
+React to Solid with the same logic. One deliberate difference: `isMouseWheel` (`pull-math`) keeps a
+mouse wheel from starting a pull in Chromium and WebKit, where ramka's `deltaMode` test takes it for a
+trackpad and closes the viewer ([ramka#101](https://github.com/arturbien/ramka/issues/101)); keep it
+when taking a newer revision. The Storybook demo `stories/previews/lightbox-landing*` ports
 ramka's docs landing demo (`apps/docs/app/_components/landing-demo.tsx`, `lightbox-chrome.tsx`,
 `app/lightbox-demo/*.css`) and its landing photos (Lorem Picsum), re-encoded to WebP in
 `stories/assets/lightbox/`.

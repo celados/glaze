@@ -11,6 +11,7 @@ import {
 	shouldDismissPull,
 	springEasingLinear,
 	wheelAxis,
+	isMouseWheel,
 } from './pull-math'
 import { ref } from './ref'
 
@@ -219,6 +220,9 @@ function createPullToDismiss({
 	// True while this wheel sequence was claimed by a Slides scroll. Outlives
 	// `scrollend` until the stream itself stops.
 	const wheelLockedByScrollRef = ref(false)
+	// Whether the current wheel stream comes from a mouse wheel; `null` until its
+	// first event that moves.
+	const wheelFromMouseRef = ref<boolean | null>(null)
 	// Time of the previous wheel event; a gap marks a new trackpad gesture.
 	const lastWheelTimeRef = ref(0)
 	// The Slides scroller a trackpad pull locked, with the inline `overflow-x`
@@ -622,9 +626,8 @@ function createPullToDismiss({
 			// a frame apart (~8–33ms, 30Hz included); fingers lifting and landing
 			// again take longer.
 			const WHEEL_STREAM_GAP = 50
-			// Require several events so a single discrete mouse-wheel notch (which can
-			// exceed the dismiss distance in one step) can't dismiss — trackpads emit
-			// many small events per swipe.
+			// Trackpads emit many small events per swipe; one or two large ones are
+			// not a pull.
 			const MIN_WHEEL_EVENTS = 3
 			// A locked-vertical pull listens to its own axis only. Events at least
 			// this ratio horizontal (above the jitter floor) are foreign — a sideways
@@ -725,9 +728,19 @@ function createPullToDismiss({
 					scheduleSlidesUnlock()
 					return
 				}
-				// Precision devices (trackpads) report pixel-mode deltas; line/page mode
-				// is a classic mouse wheel — leave those alone.
-				if (event.deltaMode !== 0) return
+				// Only a trackpad swipe pulls; a mouse wheel does nothing at 1×. Decided
+				// once per stream: an accelerated notch can match a trackpad delta by
+				// chance. Some engines open a gesture with an all-zero event, which
+				// tells nothing. `isMouseWheel` runs first because it must read
+				// `deltaMode` before any delta.
+				if (wheelGap >= WHEEL_STREAM_GAP) wheelFromMouseRef.current = null
+				if (wheelFromMouseRef.current === null) {
+					const fromMouse = isMouseWheel(event)
+					if (event.deltaX !== 0 || event.deltaY !== 0) {
+						wheelFromMouseRef.current = fromMouse
+					}
+				}
+				if (wheelFromMouseRef.current) return
 				// Defer to zoom (owns the wheel when zoomed) and to an active touch pull.
 				if (getZoom() > 1 || el.hasAttribute('data-zooming')) return
 				if (pointerIdRef.current !== null) return
