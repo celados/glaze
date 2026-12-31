@@ -224,10 +224,10 @@ function drawnJumped(
 	}
 	return [0, 1].some((i) => {
 		const edge = i === 0 ? target[0] < prev[0] : target[1] > prev[1]
-		const moved = y[i] - drawn[i]
+		const moved = y[i]! - drawn[i]!
 		return (
 			moved !== 0 &&
-			Math.abs(edge ? moved : moved - (eased[i] - prev[i])) * ppu > JUMP_PX
+			Math.abs(edge ? moved : moved - (eased[i]! - prev[i]!)) * ppu > JUMP_PX
 		)
 	})
 }

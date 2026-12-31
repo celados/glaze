@@ -1123,8 +1123,8 @@ export function computeMomentumVelocity(
 	threshold: number,
 ): MomentumVelocity | null {
 	if (samples.length < 2 || zoom <= 0) return null
-	const first = samples[0]
-	const last = samples[samples.length - 1]
+	const first = samples[0]!
+	const last = samples[samples.length - 1]!
 	const dt = last.t - first.t
 	if (dt <= 0) return null
 

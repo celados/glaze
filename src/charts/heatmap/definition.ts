@@ -537,7 +537,7 @@ const buildHeatmapDefinition = (
 		: monthValues.map(String)
 	const xLabelByTick = new Map<number | string, string>()
 	for (const [position, index] of monthValues.entries()) {
-		xLabelByTick.set(xTickValues[position], monthLabels.get(index) ?? '')
+		xLabelByTick.set(xTickValues[position]!, monthLabels.get(index) ?? '')
 	}
 	const yTickValues = dayLabels.filter((_label, row) =>
 		shouldShowHeatmapYAxisTick(row, yAxis.tickFilter),

@@ -297,7 +297,7 @@ export function PieShell(props: PieShellProps) {
 		const custom = data()[index]?.color
 		return custom !== undefined && custom !== ''
 			? custom
-			: defaultPieColors[index % defaultPieColors.length]
+			: defaultPieColors[index % defaultPieColors.length]!
 	}
 	const getFill = (index: number): string => {
 		const custom = data()[index]?.fill

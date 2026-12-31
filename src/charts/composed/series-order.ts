@@ -24,7 +24,7 @@ export function orderSeriesMarks<M extends MarkLike>(
 		if (!match || id.endsWith(':dot')) {
 			return -1
 		}
-		const index = order.indexOf(match[1])
+		const index = order.indexOf(match[1]!)
 		return index === -1 ? order.length : index
 	}
 	const guides = marks.filter((m) => rank(m) === -2)

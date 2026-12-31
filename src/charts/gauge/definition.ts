@@ -60,7 +60,7 @@ const fillScale = (rows: readonly GaugeNotchRow[]): ColorScaleSpec => ({
 	range: [...rows.map((r) => r.trackFill), ...rows.map((r) => r.activeFill)],
 })
 const vertexFillScale = (rows: readonly GaugeNotchRow[]): ColorScaleSpec =>
-	fillScale(rows.filter((r, i) => i === 0 || rows[i - 1].index !== r.index))
+	fillScale(rows.filter((r, i) => i === 0 || rows[i - 1]!.index !== r.index))
 
 interface GaugeDefinitionInput {
 	readonly linear: boolean

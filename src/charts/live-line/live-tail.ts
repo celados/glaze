@@ -71,8 +71,8 @@ export function liveTail(
 			id,
 			channels: {},
 			render: ({ scales }) => {
-				const sx = (t: number): number => scales.x.map(new Date(t))
-				const sy = (v: number): number => scales.y.map(v)
+				const sx = (t: number): number => scales.x!.map(new Date(t))
+				const sy = (v: number): number => scales.y!.map(v)
 				const xa = sx(aT)
 				const xb = sx(bT)
 				const xd = sx(tipT)

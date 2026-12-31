@@ -22,7 +22,7 @@ export function navigationPrimary<P extends { readonly y: number }>(
 	if (resolved.length < 2) {
 		return resolved
 	}
-	let rep = resolved[0]
+	let rep = resolved[0]!
 	for (const p of resolved) {
 		if (
 			p.y < rep.y ||
@@ -71,7 +71,7 @@ export function cartesianFocus(
 			)
 			if (
 				tied.length > 1 &&
-				tied.some((p) => Math.abs(p.x - tied[0].x) > 1e-6)
+				tied.some((p) => Math.abs(p.x - tied[0]!.x) > 1e-6)
 			) {
 				// Only the lower-x points: focusGroupX would still pick the higher one on float noise (|d| differs by ~1e-14).
 				const lowX = Math.min(...tied.map((p) => p.x))

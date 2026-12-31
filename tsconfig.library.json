@@ -1,0 +1,7 @@
+{
+	// The published source alone, under the strictest indexing a consumer may
+	// enable: apps type-check `src/` with their own options.
+	"extends": "./tsconfig.json",
+	"compilerOptions": { "noUncheckedIndexedAccess": true },
+	"include": ["src"]
+}

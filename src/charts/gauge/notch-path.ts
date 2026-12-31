@@ -22,7 +22,10 @@ export const notchPolygonCurve = (
 		if (right.length < 4) {
 			return ''
 		}
-		const [[x1, y1], [x2, y2], [x3, y3], [x4, y4]] = right
+		const [x1, y1] = right[0]!
+		const [x2, y2] = right[1]!
+		const [x3, y3] = right[2]!
+		const [x4, y4] = right[3]!
 		if (cornerRadius <= 0) {
 			return `M${x1} ${y1}L${x2} ${y2}L${x3} ${y3}L${x4} ${y4}Z`
 		}

@@ -7,12 +7,12 @@ type Point = readonly [number, number]
 const bumpPath = (points: readonly Point[]): string => {
 	let d = ''
 	for (let i = 0; i < points.length; i++) {
-		const [x, y] = points[i]
+		const [x, y] = points[i]!
 		if (i === 0) {
 			d = `M${x},${y}`
 			continue
 		}
-		const [px, py] = points[i - 1]
+		const [px, py] = points[i - 1]!
 		const mid = (px + x) / 2
 		d += `C${mid},${py},${mid},${y},${x},${y}`
 	}

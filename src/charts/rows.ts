@@ -8,7 +8,7 @@ export const sameRows = (a: Rows, b: Rows): boolean =>
 	a === b ||
 	(a.length === b.length &&
 		a.every((row, i) => {
-			const other = b[i]
+			const other = b[i]!
 			const keys = Object.keys(row)
 			return (
 				keys.length === Object.keys(other).length &&

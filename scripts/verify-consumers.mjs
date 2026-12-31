@@ -596,6 +596,7 @@ export type GradientContract = Assert<SameShape<ReturnType<typeof userGradients>
 				jsx: 'preserve',
 				jsxImportSource: '@solidjs/web',
 				strict: true,
+				noUncheckedIndexedAccess: true,
 				noUnusedLocals: true,
 				noUnusedParameters: true,
 				noEmit: true,

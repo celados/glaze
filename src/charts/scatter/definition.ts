@@ -183,7 +183,7 @@ function resolveScatterSeries(table: ChildTable): ScatterSeries[] {
 		// bklit paints the dot with a userSpaceOnUse gradient (y1 = innerHeight, y2 = 0) inside the dot's own translate(cx, cy),
 		// so every dot samples the gradient at local y of about 0: the `to` stop (measured: all dots `to`, no per-height colour).
 		const gradientTo = gradientEnd(p.yGradient)
-		const palette = CHART_PALETTE[index % CHART_PALETTE.length]
+		const palette = CHART_PALETTE[index % CHART_PALETTE.length]!
 		const tooltipColor = firstNonEmpty(p.fill, p.stroke) ?? palette
 		const fill = gradientTo ?? p.fill ?? p.stroke ?? palette
 		const stroke = p.stroke ?? fill

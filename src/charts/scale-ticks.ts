@@ -128,7 +128,9 @@ const range = (interval: TimeInterval, start: number, stop: number): Date[] => {
 function families(utc: boolean) {
 	const U = utc ? 'UTC' : ''
 	const get = (t: number, name: string): number =>
-		(new Date(t) as unknown as Record<string, () => number>)[`get${U}${name}`]()
+		(new Date(t) as unknown as Record<string, () => number>)[
+			`get${U}${name}`
+		]!()
 	const edit = (t: number, change: (d: Date) => void): number => {
 		const d = new Date(t)
 		change(d)
@@ -137,7 +139,7 @@ function families(utc: boolean) {
 	const set = (d: Date, name: string, ...args: number[]) =>
 		(d as unknown as Record<string, (...a: number[]) => void>)[
 			`set${U}${name}`
-		](...args)
+		]!(...args)
 	const clock = (parts: number) => (t: number) => {
 		// d3-time floors second/minute/hour as subtractions of the finer fields (local) or as `setUTC*` (UTC); the results coincide on a whole-second offset.
 		let r = t - get(t, 'Milliseconds')
@@ -234,12 +236,14 @@ function families(utc: boolean) {
 	): TimeInterval | null => {
 		const target = Math.abs(stop - start) / count
 		let i = 0
-		while (i < grid.length && grid[i][0] <= target) i++
+		while (i < grid.length && grid[i]![0] <= target) i++
 		if (i === grid.length)
 			return yearEvery(tickStep(start / YEAR, stop / YEAR, count))
 		if (i === 0)
 			return millisecondEvery(Math.max(tickStep(start, stop, count), 1))
-		return grid[target / grid[i - 1][0] < grid[i][0] / target ? i - 1 : i][1]()
+		return grid[
+			target / grid[i - 1]![0] < grid[i]![0] / target ? i - 1 : i
+		]![1]()
 	}
 	return tickInterval
 }
@@ -252,7 +256,7 @@ export const timeTickInterval = (
 	start: number,
 	stop: number,
 	count: number,
-): TimeInterval | null => intervalOf[+utc](start, stop, count)
+): TimeInterval | null => intervalOf[+utc]!(start, stop, count)
 
 /** d3-time `timeTicks` / `utcTicks`. */
 export function timeTicks(

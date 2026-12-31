@@ -93,7 +93,7 @@ export function useHoverHostSync(hostRef: {
 		let hi = g.times.length
 		while (lo < hi) {
 			const mid = (lo + hi) >> 1
-			if (g.times[mid] < time) {
+			if (g.times[mid]! < time) {
 				lo = mid + 1
 			} else {
 				hi = mid

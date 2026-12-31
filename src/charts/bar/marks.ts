@@ -66,7 +66,7 @@ function stopColor(
 	// bklit emits `offset={`${offset}%`}`: offsets are PERCENTAGES (0..100), so a 0..1 pair is ~flat (0% / 1%).
 	const scale = 100
 	const pos = Math.min(1, Math.max(0, t))
-	let prev = stops[0]
+	let prev = stops[0]!
 	if (pos <= prev.offset / scale) {
 		return prev.color
 	}

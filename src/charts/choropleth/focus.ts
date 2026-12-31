@@ -345,8 +345,8 @@ const createGeoContainmentFocus = <TDatum extends GeoPermissibleObjects>(
 			// Topmost first: the last painted feature wins, as the browser picks for overlapping SVG paths.
 			const candidates = own(rendered() ?? points)
 			for (let index = candidates.length - 1; index >= 0; index--) {
-				if (hits(candidates[index])) {
-					return [candidates[index]]
+				if (hits(candidates[index]!)) {
+					return [candidates[index]!]
 				}
 			}
 			return []

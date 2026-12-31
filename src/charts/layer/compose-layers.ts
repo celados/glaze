@@ -132,8 +132,8 @@ export const composeLayers = (defaultRenderer: Renderer): Renderer => {
 			let destroyed = false
 			const defaultSurface = (): Surface | undefined => {
 				for (let index = mounted.length - 1; index >= 0; index--) {
-					if (mounted[index].renderer === defaultRenderer) {
-						return mounted[index].surface
+					if (mounted[index]!.renderer === defaultRenderer) {
+						return mounted[index]!.surface
 					}
 				}
 				return undefined

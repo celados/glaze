@@ -72,13 +72,13 @@ function create(
 	}
 	scale.range = (...args: [ArrayLike<number>?]) => {
 		if (args.length === 0) return [r0, r1]
-		r0 = args[0]![0]
-		r1 = args[0]![1]
+		r0 = args[0]![0]!
+		r1 = args[0]![1]!
 		return scale
 	}
 	scale.rangeRound = (value: ArrayLike<number>) => {
-		r0 = value[0]
-		r1 = value[1]
+		r0 = value[0]!
+		r1 = value[1]!
 		rounded = true
 		return scale
 	}

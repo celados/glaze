@@ -38,7 +38,7 @@ type YDomains = Readonly<Record<string, readonly [number, number]>>
 /** bklit use-animated-y-domains.ts:50-79: the y domains tween only when some axis moves by at least the skip threshold (else onSettled fires at once). */
 export const yDomainsTween = (from: YDomains, to: YDomains): boolean =>
 	Object.entries(to).some(([id, b]) =>
-		shouldTweenYDomain(Object.hasOwn(from, id) ? from[id] : b, b),
+		shouldTweenYDomain(Object.hasOwn(from, id) ? from[id]! : b, b),
 	)
 
 interface LoadingPhaseOptions {

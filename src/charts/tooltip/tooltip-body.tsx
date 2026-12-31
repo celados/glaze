@@ -84,7 +84,7 @@ export function BklitTooltipBody(props: {
 		if (points.length === 0) {
 			return null
 		}
-		const [primary] = points
+		const primary = points[0]!
 		const date =
 			primary.xValue instanceof Date ? primary.xValue : new Date(primary.xValue)
 		const sorted = sortByOrder(

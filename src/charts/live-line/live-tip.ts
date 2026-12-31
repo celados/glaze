@@ -53,8 +53,8 @@ export function liveTip(
 			// No channels: the tip never influences either domain.
 			channels: {},
 			render: ({ scales, chart }) => {
-				const x = scales.x.map(new Date(time))
-				const y = scales.y.map(value)
+				const x = scales.x!.map(new Date(time))
+				const y = scales.y!.map(value)
 				if (!Number.isFinite(x) || !Number.isFinite(y)) {
 					return { nodes: [] }
 				}

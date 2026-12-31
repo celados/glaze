@@ -4,6 +4,8 @@ export default defineHarnessConfig({
 	typecheck: {
 		programs: [
 			{ project: 'tsconfig.json', slow: true },
+			// The published source, as strict as an app may be (noUncheckedIndexedAccess).
+			{ project: 'tsconfig.library.json' },
 			// The documentation site (docs/site.md): a Solid start-mode consumer.
 			{ project: 'site/tsconfig.json' },
 			// The site's gateway Worker (docs/site.md#edge-cache).

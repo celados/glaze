@@ -56,7 +56,7 @@ export function barFocusStrategy<TDatum>(
 		}
 		columns = new Map()
 		for (const [category, list] of candidates) {
-			let primary = list[0]
+			let primary = list[0]!
 			const firstOfGroup = new Map<string, AnyPoint>()
 			for (const candidate of list) {
 				if (byAlong(candidate, primary) < 0) {
@@ -111,7 +111,7 @@ export function barFocusStrategy<TDatum>(
 			)
 			// The representative is the point keyboard navigation walks (first in along / cross order), not the bar nearest the
 			// pointer, so an arrow key after a hover continues from the hovered category.
-			return columnsFor(points).get(categories[index])?.resolved ?? []
+			return columnsFor(points).get(categories[index]!)?.resolved ?? []
 		},
 		group: (points, { point }) => group(points, point),
 		navigation(points) {

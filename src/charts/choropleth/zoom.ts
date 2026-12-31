@@ -287,8 +287,8 @@ const useGeoZoom = (options: Readonly<UseGeoZoomOptions>): GeoZoomState => {
 			}
 			const spread = (touches: TouchList): Spread => {
 				// Both touches exist: the handler is entered only with two touches.
-				const a = touchPoint(touches[0])
-				const b = touchPoint(touches[1])
+				const a = touchPoint(touches[0]!)
+				const b = touchPoint(touches[1]!)
 				return {
 					distance: Math.hypot(a.x - b.x, a.y - b.y),
 					mid: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 },
@@ -317,7 +317,7 @@ const useGeoZoom = (options: Readonly<UseGeoZoomOptions>): GeoZoomState => {
 				if (event.touches.length === 1) {
 					setIsDragging(true)
 					dragAnchorPending = true
-					panLast = touchPoint(event.touches[0])
+					panLast = touchPoint(event.touches[0]!)
 					return
 				}
 				if (event.touches.length === 2) {
@@ -339,7 +339,7 @@ const useGeoZoom = (options: Readonly<UseGeoZoomOptions>): GeoZoomState => {
 					return
 				}
 				if (event.touches.length === 1 && panLast !== null) {
-					const point = touchPoint(event.touches[0])
+					const point = touchPoint(event.touches[0]!)
 					if (dragAnchorPending) {
 						dragAnchorPending = false
 					} else {

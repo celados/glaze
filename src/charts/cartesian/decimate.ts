@@ -88,7 +88,7 @@ function decimateTimeSeries(
 		previous = maxIndex
 	}
 	picked.push(len - 1)
-	return picked.map((index) => data[index])
+	return picked.map((index) => data[index]!)
 }
 
 interface RowSets {

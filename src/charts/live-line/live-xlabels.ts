@@ -33,7 +33,7 @@ export function liveXLabels(
 	return {
 		id,
 		resolve: ({ scales, chart }) => {
-			const { x } = scales
+			const x = scales.x!
 			const children = times.flatMap((time, i) => {
 				const at = x.map(new Date(time + rollMs))
 				if (!Number.isFinite(at)) {

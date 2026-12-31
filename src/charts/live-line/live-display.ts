@@ -8,7 +8,7 @@ let displayFrameMeasured = false
 const MEASURE_FRAMES = 8
 const REFRESH_HZ = [30, 48, 50, 60, 72, 75, 90, 100, 120, 144, 165, 240]
 function nearestRefreshMs(gap: number): number {
-	let pick = 1000 / REFRESH_HZ[0]
+	let pick = 1000 / REFRESH_HZ[0]!
 	for (const hz of REFRESH_HZ) {
 		const ms = 1000 / hz
 		if (Math.abs(ms - gap) < Math.abs(pick - gap)) {

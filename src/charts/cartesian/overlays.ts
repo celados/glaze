@@ -381,7 +381,7 @@ function eventMarkers({ id, mi, groups, set }: EventMarkerOptions): AnyMark {
 			channels: {},
 			render: ({ scales, chart }): OverlayScene => {
 				const nodes = groups.flatMap((g, gi) => {
-					const x = scales.x.map(g.date)
+					const x = scales.x!.map(g.date)
 					return Number.isFinite(x) ? [groupScene(g, gi, x, chart)] : []
 				})
 				return {
@@ -435,8 +435,8 @@ function referenceMarkers({
 			id,
 			channels: {},
 			render: ({ scales }): OverlayScene => {
-				const cx = scales.x.map(mid)
-				const yScale = scales[yScaleId] ?? scales.y
+				const cx = scales.x!.map(mid)
+				const yScale = scales[yScaleId] ?? scales.y!
 				const topY = yScale.map(top)
 				const bottomY = yScale.map(bottom)
 				if (
@@ -762,7 +762,7 @@ export function buildOverlays(
 		}
 		for (const [mi, m] of markers.entries()) {
 			const groups: MarkerGroup[] = groupMarkerItems(m.items).map((items) => ({
-				date: toDate(items[0].date),
+				date: toDate(items[0]!.date),
 				items,
 			}))
 			out.push(eventMarkers({ id: `evtmarker:${mi}`, mi, groups, set: m }))

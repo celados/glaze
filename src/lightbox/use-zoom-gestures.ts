@@ -248,13 +248,13 @@ function createZoomGestures(options: ZoomGesturesOptions): void {
 	/** Snapshot the two-finger origin so later moves can glue content to the centroid. */
 	const capturePinchOrigin = (pts: PointerEvent[]) => {
 		const d = distance(
-			pts[0].clientX,
-			pts[0].clientY,
-			pts[1].clientX,
-			pts[1].clientY,
+			pts[0]!.clientX,
+			pts[0]!.clientY,
+			pts[1]!.clientX,
+			pts[1]!.clientY,
 		)
-		const [c0x, c0y] = translateCoordinates(pts[0])
-		const [c1x, c1y] = translateCoordinates(pts[1])
+		const [c0x, c0y] = translateCoordinates(pts[0]!)
+		const [c1x, c1y] = translateCoordinates(pts[1]!)
 		const offsets = actions.getOffsets()
 		return {
 			initialDistance: Math.max(d, 1),
@@ -263,12 +263,12 @@ function createZoomGestures(options: ZoomGesturesOptions): void {
 			originCy: (c0y + c1y) / 2,
 			originOffsetX: offsets.x,
 			originOffsetY: offsets.y,
-			aId: pts[0].pointerId,
-			ax: pts[0].clientX,
-			ay: pts[0].clientY,
-			bId: pts[1].pointerId,
-			bx: pts[1].clientX,
-			by: pts[1].clientY,
+			aId: pts[0]!.pointerId,
+			ax: pts[0]!.clientX,
+			ay: pts[0]!.clientY,
+			bId: pts[1]!.pointerId,
+			bx: pts[1]!.clientX,
+			by: pts[1]!.clientY,
 			zoomEngaged: false,
 		}
 	}
@@ -557,15 +557,15 @@ function createZoomGestures(options: ZoomGesturesOptions): void {
 
 			const origin = pinchState.current
 			const currentDist = distance(
-				pointers[0].clientX,
-				pointers[0].clientY,
-				pointers[1].clientX,
-				pointers[1].clientY,
+				pointers[0]!.clientX,
+				pointers[0]!.clientY,
+				pointers[1]!.clientX,
+				pointers[1]!.clientY,
 			)
-			const [c0x, c0y] = translateCoordinates(pointers[0])
-			const [c1x, c1y] = translateCoordinates(pointers[1])
-			const a = pointers.find((p) => p.pointerId === origin.aId) ?? pointers[0]
-			const b = pointers.find((p) => p.pointerId === origin.bId) ?? pointers[1]
+			const [c0x, c0y] = translateCoordinates(pointers[0]!)
+			const [c1x, c1y] = translateCoordinates(pointers[1]!)
+			const a = pointers.find((p) => p.pointerId === origin.aId) ?? pointers[0]!
+			const b = pointers.find((p) => p.pointerId === origin.bId) ?? pointers[1]!
 			const alignment = pinchFingerAlignment(
 				origin.ax,
 				origin.ay,
@@ -616,11 +616,11 @@ function createZoomGestures(options: ZoomGesturesOptions): void {
 			const now = event.timeStamp
 			const tracker = velocityTracker.current
 			tracker.push({
-				x: (pointers[0].clientX + pointers[1].clientX) / 2,
-				y: (pointers[0].clientY + pointers[1].clientY) / 2,
+				x: (pointers[0]!.clientX + pointers[1]!.clientX) / 2,
+				y: (pointers[0]!.clientY + pointers[1]!.clientY) / 2,
 				t: now,
 			})
-			while (tracker.length > 0 && now - tracker[0].t > VELOCITY_WINDOW) {
+			while (tracker.length > 0 && now - tracker[0]!.t > VELOCITY_WINDOW) {
 				tracker.shift()
 			}
 			return
@@ -664,7 +664,7 @@ function createZoomGestures(options: ZoomGesturesOptions): void {
 				const tracker = velocityTracker.current
 				tracker.push({ x: event.clientX, y: event.clientY, t: now })
 				// Trim entries older than the velocity window
-				while (tracker.length > 0 && now - tracker[0].t > VELOCITY_WINDOW) {
+				while (tracker.length > 0 && now - tracker[0]!.t > VELOCITY_WINDOW) {
 					tracker.shift()
 				}
 			}

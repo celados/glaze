@@ -265,7 +265,7 @@ export function RingShell(props: RingShellProps) {
 		const custom = data()[index]?.color
 		return custom !== undefined && custom !== ''
 			? custom
-			: defaultRingColors[index % defaultRingColors.length]
+			: defaultRingColors[index % defaultRingColors.length]!
 	}
 
 	const configByIndex = createMemo(

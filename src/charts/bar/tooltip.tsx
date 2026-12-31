@@ -39,7 +39,7 @@ export function BarTooltipBody<TDatum>(props: {
 		)
 		return {
 			rows,
-			title: String(oriented[0].xValue),
+			title: String(oriented[0]!.xValue),
 		}
 	}
 	return (

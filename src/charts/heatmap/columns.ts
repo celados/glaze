@@ -56,12 +56,12 @@ export const getHeatmapColumnMonthAnchor = (
 			return bin.date
 		}
 	}
-	// First bin via array destructuring; the empty-bins guard below stays load-bearing.
+	// The empty-bins guard below stays load-bearing.
 	// Empty bins arrays are a real runtime case this function must handle.
 	if (column.bins.length === 0) {
 		return null
 	}
-	const [firstBin] = column.bins
+	const firstBin = column.bins[0]!
 	const firstDate = firstBin.date
 	return new Date(firstDate.getFullYear(), firstDate.getMonth(), 1)
 }
@@ -98,8 +98,8 @@ export const getHeatmapTimeExtent = (
 	if (columns.length === 0) {
 		return null
 	}
-	// Non-empty per the length check above, so destructuring always yields a column.
-	const [firstColumn] = columns
+	// Non-empty per the length check above, so there is a first column.
+	const firstColumn = columns[0]!
 	const start = getHeatmapColumnStartDate(firstColumn)
 	const end = readHeatmapLastColumnEnd(columns)
 	if (!(start && end)) {
@@ -176,7 +176,7 @@ export const inferHeatmapCalendarRangeStart = (
 	if (columns.length === 0) {
 		return null
 	}
-	const [firstColumn] = columns
+	const firstColumn = columns[0]!
 
 	const gridStart = getHeatmapColumnStartDate(firstColumn)
 	if (!gridStart) {
@@ -203,7 +203,7 @@ const readHeatmapDisplayGridBase = (
 	today.setHours(0, 0, 0, 0)
 
 	// Non-empty per the `columns.length === 0` check above.
-	const [firstColumn] = columns
+	const firstColumn = columns[0]!
 
 	const gridStart = getHeatmapColumnStartDate(firstColumn)
 	if (!gridStart) {

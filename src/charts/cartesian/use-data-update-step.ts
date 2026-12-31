@@ -21,7 +21,7 @@ const sameDeps = (a: readonly unknown[], b: readonly unknown[]): boolean =>
 
 const sameDomains = (a: YDomains, b: YDomains): boolean =>
 	Object.keys(a).every((id) => {
-		const x = a[id]
+		const x = a[id]!
 		const y = b[id] ?? x
 		return x[0] === y[0] && x[1] === y[1]
 	})

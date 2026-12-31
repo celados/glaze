@@ -16,7 +16,7 @@ export const toNumber = (value: unknown): number => {
 /** bklit builds every y scale with visx `nice: true` (d3 `.nice()`, count 10). */
 export const niced = (domain: readonly [number, number]): [number, number] => {
 	const [lo, hi] = scaleLinear().domain(domain).nice().domain()
-	return [lo, hi]
+	return [lo!, hi!]
 }
 
 /** bklit's y-domain rule: [0, max*1.1] for non-negative data, else 5% padded. */

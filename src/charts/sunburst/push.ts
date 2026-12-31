@@ -48,7 +48,7 @@ const subtractRow = (
 	factor: number,
 ): void => {
 	for (let k = col; k <= NORMAL_EQUATIONS; k += 1) {
-		m[row][k] = (m[row]?.[k] ?? 0) - factor * (m[col]?.[k] ?? 0)
+		m[row]![k] = (m[row]?.[k] ?? 0) - factor * (m[col]?.[k] ?? 0)
 	}
 }
 

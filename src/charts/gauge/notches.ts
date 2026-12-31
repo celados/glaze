@@ -45,7 +45,7 @@ const parseHex = (hex: string): [number, number, number] | null => {
 	if (!m) {
 		return null
 	}
-	const h = m[1].length === 3 ? m[1].replaceAll(/./gu, (c) => c + c) : m[1]
+	const h = m[1]!.length === 3 ? m[1]!.replaceAll(/./gu, (c) => c + c) : m[1]!
 	return [
 		Number.parseInt(h.slice(0, 2), 16),
 		Number.parseInt(h.slice(2, 4), 16),
@@ -58,7 +58,7 @@ const mixColor = (a: string, b: string, t: number): string => {
 	const pa = parseHex(a)
 	const pb = parseHex(b)
 	if (pa && pb) {
-		return `rgb(${pa.map((c, i) => Math.round(c + (pb[i] - c) * t)).join(',')})`
+		return `rgb(${pa.map((c, i) => Math.round(c + (pb[i]! - c) * t)).join(',')})`
 	}
 	return `color-mix(in oklab, ${a} ${Math.round((1 - t) * 100)}%, ${b})`
 }

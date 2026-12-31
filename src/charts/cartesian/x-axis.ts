@@ -42,10 +42,10 @@ export function dataTickValues(
 	const seen = new Set<string>()
 	const out: Date[] = []
 	for (const index of picked) {
-		const label = labels[index]
+		const label = labels[index]!
 		if (!seen.has(label)) {
 			seen.add(label)
-			out.push(new Date(times[index]))
+			out.push(new Date(times[index]!))
 		}
 	}
 	if (brushed) {

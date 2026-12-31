@@ -212,8 +212,8 @@ function fadePaint(
 	]
 	const opacityAt = (p: number): number => {
 		for (let i = 1; i < view.length; i += 1) {
-			const a = view[i - 1]
-			const b = view[i]
+			const a = view[i - 1]!
+			const b = view[i]!
 			if (p <= b.p) {
 				return a.o + ((b.o - a.o) * (p - a.p)) / (b.p - a.p)
 			}

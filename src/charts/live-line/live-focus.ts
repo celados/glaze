@@ -123,8 +123,8 @@ export function useLiveFocus(args: UseLiveFocusArgs): LiveFocus {
 				.sort((x, y) => x.x - y.x)
 			const { left: plotLeft } = boundsRef.current
 			for (let index = rows.length - 1; index >= 0; index--) {
-				if (rows[index].x <= plotLeft) {
-					return rows[index]
+				if (rows[index]!.x <= plotLeft) {
+					return rows[index]!
 				}
 			}
 			return rows.at(0) ?? null

@@ -310,8 +310,8 @@ function smoothRows(rows: readonly LiveRow[]): readonly LiveRow[] {
 	const tangents = rows.map((_, i) => monotoneTangent(rows, i))
 	const out: LiveRow[] = []
 	for (let i = 1; i < rows.length - 2; i += 1) {
-		const a = rows[i]
-		const b = rows[i + 1]
+		const a = rows[i]!
+		const b = rows[i + 1]!
 		const h = b.t - a.t
 		out.push(a)
 		for (let j = 1; j < SMOOTH_STEPS; j += 1) {
@@ -320,9 +320,9 @@ function smoothRows(rows: readonly LiveRow[]): readonly LiveRow[] {
 			const u3 = u2 * u
 			const v =
 				(2 * u3 - 3 * u2 + 1) * a.v +
-				(u3 - 2 * u2 + u) * h * tangents[i] +
+				(u3 - 2 * u2 + u) * h * tangents[i]! +
 				(-2 * u3 + 3 * u2) * b.v +
-				(u3 - u2) * h * tangents[i + 1]
+				(u3 - u2) * h * tangents[i + 1]!
 			// The interval out of the last pad row is cut with the pads (liveline.css starts the path at the first real sample).
 			out.push({ key: `${a.key}~${j}`, t: a.t + h * u, v, pad: a.pad })
 		}
@@ -354,14 +354,14 @@ export function drawnValueAt(rows: readonly LiveRow[], t: number): number {
 	let hi = pts.length - 1
 	while (hi - lo > 1) {
 		const mid = Math.floor((lo + hi) / 2)
-		if (pts[mid].t <= t) {
+		if (pts[mid]!.t <= t) {
 			lo = mid
 		} else {
 			hi = mid
 		}
 	}
-	const a = pts[lo]
-	const b = pts[hi]
+	const a = pts[lo]!
+	const b = pts[hi]!
 	return t >= b.t ? b.v : a.v + ((b.v - a.v) * (t - a.t)) / (b.t - a.t || 1)
 }
 

@@ -72,8 +72,8 @@ export function computePullVelocity(
 	samples: readonly { y: number; t: number }[],
 ): number {
 	if (samples.length < 2) return 0
-	const first = samples[0]
-	const last = samples[samples.length - 1]
+	const first = samples[0]!
+	const last = samples[samples.length - 1]!
 	const dt = last.t - first.t
 	if (dt === 0) return 0
 	return ((last.y - first.y) / dt) * 1000

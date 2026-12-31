@@ -81,7 +81,7 @@ const allIndexLayouts = (length: number, tickCount: number): number[][] => {
 const indexGaps = (indices: readonly number[]): number[] => {
 	const gaps: number[] = []
 	for (let i = 1; i < indices.length; i += 1) {
-		gaps.push(indices[i] - indices[i - 1])
+		gaps.push(indices[i]! - indices[i - 1]!)
 	}
 	return gaps
 }
@@ -111,7 +111,7 @@ const scoreLayout = (
 	}
 	const pixelGaps: number[] = []
 	for (let i = 1; i < indices.length; i += 1) {
-		pixelGaps.push(xPx(indices[i]) - xPx(indices[i - 1]))
+		pixelGaps.push(xPx(indices[i]!) - xPx(indices[i - 1]!))
 	}
 	const minGap = Math.min(...pixelGaps)
 	const maxGap = Math.max(...pixelGaps)
