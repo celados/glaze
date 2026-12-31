@@ -277,7 +277,7 @@ Import UI SDK primitives directly from `@ui-sdk/solid/<name>` (peer dependency; 
 - `primitives/icon`: The glyph contract (`IconComponent`, `IconComponentProps`) Glaze's components draw icons through.
 - `primitives/lightbox`: Lightbox: a fullscreen image viewer that morphs from its trigger, with zoom, pull to dismiss and thumbnails. Unstyled.
 - `primitives/markdown-html`: `renderMarkdown(text)`: finished Markdown as safe HTML for a `[data-markdown="root"]` element, on the server too.
-- `primitives/markdown`: `Markdown`: streaming Markdown rendered in the browser into an unstyled `<div data-markdown="root">`.
+- `primitives/markdown`: `Markdown` streams into an unstyled root. `attachMarkdownActions(root)` enables copy and download on static HTML.
 - `primitives/toc`: `createToc(options)`: the scroll spy and the click to a section; `createHeadings(container)`: a container's headings as items.
 
 To build a primitive of your own: `@ui-sdk/core` (`definePrimitive`, `createChange`, the behaviors) with `createParts` from `@ui-sdk/solid/primitive`, tested with `@ui-sdk/core/testing` ([a primitive of your own](../SKILL.md#a-primitive-of-your-own)).

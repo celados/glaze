@@ -3,9 +3,12 @@ import { createHtmlRenderer, type HtmlOptions } from '@pierre/words/html'
 // `@celados/glaze/primitives/markdown-html`: Markdown rendered once to an HTML
 // string, for content the server renders and caches (an article, docs, a
 // changelog). No Solid, no streaming, no islands: the page sets the string as
-// the inner HTML of its own root, which carries the look:
+// the inner HTML of its own root, which carries the look, and wires code
+// block copy/download in the browser with `attachMarkdownActions` from
+// `@celados/glaze/primitives/markdown` (or `@celados/glaze/markdown`):
 //
-//   <div {...markdown()} data-markdown="root" innerHTML={html} />
+//   <div {...markdown({ size: 'article' })} ref={root} data-markdown="root" innerHTML={html} />
+//   onSettled(() => { return attachMarkdownActions(root) })
 //
 // Interactive or streamed Markdown is `Markdown` from `primitives/markdown`,
 // rendered in the browser. This module imports words (and compiles its Wasm)

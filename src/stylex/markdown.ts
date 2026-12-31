@@ -10,9 +10,11 @@ import {
 export type MarkdownStyleOptions = {
 	/**
 	 * `compact` for dense surfaces (a chat widget, a side panel): 12px type
-	 * instead of 13px, the same 1.7 leading and `em` gaps. Default: `default`.
+	 * instead of 13px, the same 1.7 leading and `em` gaps. `article` for
+	 * long-form reading (articles, docs, changelogs): 16px type, 1.75 leading
+	 * and a roomier block rhythm. Default: `default`.
 	 */
-	size?: 'default' | 'compact'
+	size?: 'default' | 'compact' | 'article'
 }
 
 /**
@@ -23,9 +25,9 @@ export type MarkdownStyleOptions = {
 export function markdownStyleList(
 	options: MarkdownStyleOptions = {},
 ): Record<'root', StyleArg[]> {
-	return {
-		root: options.size === 'compact' ? [s.root, s.compact] : [s.root],
-	}
+	if (options.size === 'compact') return { root: [s.root, s.compact] }
+	if (options.size === 'article') return { root: [s.root, s.article] }
+	return { root: [s.root] }
 }
 
 /**

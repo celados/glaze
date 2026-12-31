@@ -2,10 +2,12 @@ import type { Meta } from 'storybook-solidjs-vite'
 
 import { previewStory } from '../previews/preview-story'
 import {
+	ArticleMarkdownExample,
 	FinishedMarkdownExample,
 	ChatMessageMarkdownExample,
 	ComponentInArticleExample,
 	IslandMarkdownExample,
+	ServerHtmlArticleExample,
 	ServerHtmlMarkdownExample,
 	ReplySizesExample,
 	StreamingMarkdownExample,
@@ -43,6 +45,14 @@ export const WideBlocksStreaming = previewStory(() => (
 
 /** Server content: `renderMarkdown`'s HTML string on the page's own root. */
 export const ServerHtml = previewStory(() => <ServerHtmlMarkdownExample />)
+
+/** Long-form article prose (`size="article"`): 16px type, 1.75 leading and roomier block rhythm. */
+export const Article = previewStory(() => <ArticleMarkdownExample />)
+
+/** Server-rendered article HTML with `markdown({ size: 'article' })` and `attachMarkdownActions`. */
+export const ServerHtmlArticle = previewStory(() => (
+	<ServerHtmlArticleExample />
+))
 
 /** A component inside an article: its own headings, lists and paragraphs keep its look. */
 export const ComponentInArticle = previewStory(() => (

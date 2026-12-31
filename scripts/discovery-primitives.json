@@ -5,6 +5,6 @@
 	"icon": "The glyph contract (`IconComponent`, `IconComponentProps`) Glaze's components draw icons through.",
 	"lightbox": "Lightbox: a fullscreen image viewer that morphs from its trigger, with zoom, pull to dismiss and thumbnails. Unstyled.",
 	"markdown-html": "`renderMarkdown(text)`: finished Markdown as safe HTML for a `[data-markdown=\"root\"]` element, on the server too.",
-	"markdown": "`Markdown`: streaming Markdown rendered in the browser into an unstyled `<div data-markdown=\"root\">`.",
+	"markdown": "`Markdown` streams into an unstyled root. `attachMarkdownActions(root)` enables copy and download on static HTML.",
 	"toc": "`createToc(options)`: the scroll spy and the click to a section; `createHeadings(container)`: a container's headings as items."
 }

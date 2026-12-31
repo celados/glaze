@@ -1,8 +1,8 @@
 import * as stylex from '@stylexjs/stylex'
-import { createSignal, onCleanup, onSettled } from 'solid-js'
+import { createEffect, createSignal, onCleanup, onSettled } from 'solid-js'
 
 import { ChatMessage } from '../../src/components/chat-message'
-import { Markdown } from '../../src/components/markdown'
+import { attachMarkdownActions, Markdown } from '../../src/components/markdown'
 import { renderMarkdown } from '../../src/primitives/markdown-html'
 import { colors, shape, size } from '../../src/styles/tokens.stylex'
 import { button } from '../../src/stylex/button'
@@ -85,6 +85,21 @@ const s = stylex.create({
 	article: { fontSize: 15 },
 	/** The article's first and last block bring their own margin. */
 	articleCard: { paddingBlock: 0 },
+	articleFrame: {
+		width: 'min(680px, calc(100vw - 32px))',
+		alignSelf: 'flex-start',
+		display: 'flex',
+		flexDirection: 'column',
+		gap: 16,
+	},
+	articleSurface: {
+		padding: 24,
+		borderRadius: shape.container,
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: colors.border,
+		backgroundColor: colors.card,
+	},
 	embed: {
 		marginBlock: 16,
 		padding: 12,
@@ -107,7 +122,7 @@ export function StreamingMarkdownExample(props: {
 	chunk?: number
 	interval?: number
 	animated?: boolean
-	size?: 'default' | 'compact'
+	size?: 'default' | 'compact' | 'article'
 }) {
 	const source = () => props.source ?? supportReply
 	const [length, setLength] = createSignal(0)
@@ -163,19 +178,106 @@ export function FinishedMarkdownExample(props: { text?: string }) {
 
 /**
  * Server content: `renderMarkdown` once, the string set on the page's own
- * root. Here it runs in the story; in an app it runs on the server.
+ * root, with `attachMarkdownActions` wiring code copy and download. Here it
+ * runs in the story; in an app `renderMarkdown` runs on the server.
  */
 export function ServerHtmlMarkdownExample() {
+	let root!: HTMLDivElement
+	onSettled(() => {
+		return attachMarkdownActions(root)
+	})
 	const html = renderMarkdown(supportReply)
 	return (
 		<div {...stylex.props(s.frame, s.card)}>
 			<div
 				{...markdown()}
+				ref={root}
 				data-testid="reply"
 				data-markdown="root"
 				// oxlint-disable-next-line solid/no-innerhtml -- renderMarkdown drops raw HTML and rejects unsafe URLs
 				innerHTML={html}
 			/>
+		</div>
+	)
+}
+
+const articleDoc = `# Designing long-form reading surfaces
+
+Long-form documents need more breathing room than a chat bubble. At 16px with a 1.75 line height, paragraphs hold a steady rhythm across both Latin and Chinese text.
+
+## Rhythm and hierarchy
+
+Headings open a new section with generous space above them while staying tied to the paragraph that follows. Lists keep items distinct without breaking the thread:
+
+- Body copy sits at \`16px\` on a \`1.75\` reading ratio
+- Paragraphs and blocks separate by \`1.25em\`
+- List items separate by \`0.5em\`
+
+### Code examples
+
+Code blocks keep line numbers out of the copied text and decode HTML entities cleanly:
+
+\`\`\`ts
+export function clamp(n: number, lo: number, hi: number) {
+  return n < lo ? lo : n > hi ? hi : n
+}
+\`\`\`
+
+> Good prose styling stays out of the reader's way and lets structure do the work.
+
+---
+
+| Size | Type | Leading | Surface |
+| --- | --- | --- | --- |
+| \`compact\` | 12px | 1.7 | Chat widget |
+| \`default\` | 13px | 1.7 | App replies |
+| \`article\` | 16px | 1.75 | Docs & posts |`
+
+/** Long-form article prose rendered with `<Markdown size="article" />`. */
+export function ArticleMarkdownExample() {
+	return (
+		<div {...stylex.props(s.articleFrame, s.articleSurface)}>
+			<Markdown data-testid="reply" size="article" text={articleDoc} />
+		</div>
+	)
+}
+
+/**
+ * Server-rendered article HTML styled with `markdown({ size: 'article' })` and
+ * wired with `attachMarkdownActions(root)`; the toggle exercises cleanup.
+ */
+export function ServerHtmlArticleExample() {
+	let root!: HTMLDivElement
+	const [attached, setAttached] = createSignal(true)
+	createEffect(
+		() => attached(),
+		(on) => {
+			if (!on) return
+			return attachMarkdownActions(root)
+		},
+	)
+	const html = renderMarkdown(articleDoc)
+	return (
+		<div {...stylex.props(s.articleFrame)}>
+			<div {...stylex.props(s.bar)}>
+				<button
+					type="button"
+					{...button({ variant: 'secondary', size: 'compact' })}
+					onClick={() => setAttached((on) => !on)}
+				>
+					{attached() ? 'Detach actions' : 'Attach actions'}
+				</button>
+			</div>
+			<div {...stylex.props(s.articleSurface)}>
+				<div
+					{...markdown({ size: 'article' })}
+					ref={root}
+					data-testid="reply"
+					data-markdown="root"
+					// oxlint-disable-next-line solid/no-innerhtml -- renderMarkdown drops raw HTML and rejects unsafe URLs
+					innerHTML={html}
+				/>
+			</div>
 		</div>
 	)
 }

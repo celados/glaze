@@ -59,6 +59,67 @@ let words: Promise<Words> | undefined
 /** words' module, fetched and compiled once per page, on the first mount. */
 const loadWords = () => (words ??= import('@pierre/words/html'))
 
+/**
+ * Enable the code buttons in a static `renderMarkdown` root without loading
+ * the parser in the browser. Return the cleanup from `onSettled`. The live
+ * `Markdown` component already handles its buttons through words.
+ */
+export function attachMarkdownActions(root: HTMLElement): () => void {
+	const feedback = new Map<HTMLButtonElement, ReturnType<typeof setTimeout>>()
+	let disposed = false
+
+	function reset(button: HTMLButtonElement) {
+		clearTimeout(feedback.get(button))
+		feedback.delete(button)
+		button.textContent = 'Copy'
+	}
+
+	function handleClick(event: MouseEvent) {
+		if (!(event.target instanceof Element)) return
+		const button = event.target.closest('button[data-code-action]')
+		if (!(button instanceof HTMLButtonElement) || button.disabled) return
+		if (button.closest('[data-markdown="root"]') !== root) return
+		const block = button.closest('[data-markdown="code-block"]')
+		const code = block?.querySelector('pre code')?.textContent
+		if (!block || code == null) return
+
+		if (button.dataset.codeAction === 'copy') {
+			void navigator.clipboard?.writeText(code).then(
+				() => {
+					if (disposed || !root.contains(button)) return
+					clearTimeout(feedback.get(button))
+					button.textContent = 'Copied'
+					feedback.set(
+						button,
+						setTimeout(() => reset(button), 2000),
+					)
+				},
+				() => {
+					// Permission denied. Leave Copy available for another attempt.
+				},
+			)
+		} else if (button.dataset.codeAction === 'download') {
+			const language = block.getAttribute('data-language') ?? ''
+			const link = root.ownerDocument.createElement('a')
+			link.download = `code.${/^[a-z0-9]+$/i.test(language) ? language : 'txt'}`
+			const url = URL.createObjectURL(
+				new Blob([code], { type: 'text/plain;charset=utf-8' }),
+			)
+			link.href = url
+			link.click()
+			// Let the browser claim the download even if the root unmounts.
+			setTimeout(() => URL.revokeObjectURL(url), 1000)
+		}
+	}
+
+	root.addEventListener('click', handleClick)
+	return () => {
+		disposed = true
+		root.removeEventListener('click', handleClick)
+		for (const button of feedback.keys()) reset(button)
+	}
+}
+
 /** A component words mounts from an `island-NAME` fence (or inline directive). */
 export type MarkdownIsland = Pick<
 	HtmlIsland,
