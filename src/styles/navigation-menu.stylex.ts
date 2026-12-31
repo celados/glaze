@@ -299,6 +299,7 @@ export const navigationMenuStyles = stylex.create({
 	 * down with `max-height: inherit` (UI SDK's variables do not inherit).
 	 */
 	scrollRoot: {
+		borderRadius: 'inherit',
 		display: 'flex',
 		flexDirection: 'column',
 		minHeight: 0,

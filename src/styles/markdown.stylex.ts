@@ -34,6 +34,8 @@ export const markdownStyles = stylex.create({
 		'--md-line-height': '1.7',
 		'--md-block-gap': '0.9em',
 		'--md-item-gap': '0.4em',
+		'--md-heading-gap': '1.4em',
+		'--md-hr-gap': '1.5em',
 		fontFamily: font.sans,
 	},
 	compact: {

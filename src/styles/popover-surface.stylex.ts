@@ -35,6 +35,7 @@ export const popoverSurfaceStyles = stylex.create({
 		outline: 'none',
 	},
 	scrollRoot: {
+		borderRadius: 'inherit',
 		display: 'flex',
 		flexDirection: 'column',
 		minHeight: 0,

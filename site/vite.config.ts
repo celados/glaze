@@ -64,6 +64,23 @@ export default defineConfig({
 	// The server's dependency scan reads the same entries (per environment: the
 	// top-level `ssr.optimizeDeps` no longer takes `entries`).
 	environments: {
+		client: {
+			build: {
+				// Inline small shared client chunks to cut per-page JS requests (~140 → ~62)
+				// and hydration latency; kept off SSR so Worker upload size stays flat.
+				rolldownOptions: {
+					preserveEntrySignatures: false,
+					output: {
+						format: 'es',
+						codeSplitting: {
+							inlineChunks: {
+								maxSize: 10 * 1024,
+							},
+						},
+					},
+				},
+			},
+		},
 		ssr: { optimizeDeps: { exclude: UNBUNDLED, entries: SCAN } },
 	},
 	server: { host: '127.0.0.1', port: 6020 },

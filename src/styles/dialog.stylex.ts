@@ -123,6 +123,7 @@ export const dialogStyles = stylex.create({
 		},
 	},
 	scrollRoot: {
+		borderRadius: 'inherit',
 		display: 'flex',
 		flexDirection: 'column',
 		minHeight: 0,

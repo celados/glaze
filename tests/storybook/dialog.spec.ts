@@ -326,6 +326,11 @@ test('Scrollable: the body scrolls inside the panel, which stays within the view
 	expect(panel.y).toBeGreaterThanOrEqual(15)
 	expect(panel.y + panel.height).toBeLessThanOrEqual(800 - 15)
 	const region = dialog.getByRole('region', { name: 'Terms of service' })
+	// The scroller fills the panel, so its inset focus ring follows the corners.
+	await expect(region).toHaveCSS(
+		'border-radius',
+		await dialog.evaluate((el) => getComputedStyle(el).borderRadius),
+	)
 	const scrolls = await region.evaluate(
 		(node) => node.scrollHeight > node.clientHeight,
 	)

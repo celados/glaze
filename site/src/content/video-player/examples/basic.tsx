@@ -4,6 +4,8 @@ import {
 	type VideoChapter,
 } from '@celados/glaze/video-player'
 
+import demoVideoUrl from './demo.mp4?inline'
+
 const chapters: readonly VideoChapter[] = [
 	{ time: 0, title: 'Opening' },
 	{ time: 3, title: 'Filmstrip Scrubber' },
@@ -37,7 +39,7 @@ const captions: readonly VideoCaption[] = [
 export default function Basic() {
 	return (
 		<VideoPlayer
-			src="/media/video-player/demo.mp4"
+			src={demoVideoUrl}
 			poster="/media/video-player/poster.jpg"
 			chapters={chapters}
 			captions={captions}

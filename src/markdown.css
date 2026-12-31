@@ -117,6 +117,13 @@
 			var(--md-border, color-mix(in oklab, currentColor 15%, transparent));
 		margin-block: var(--md-hr-gap, 1.5em);
 	}
+	/* Static HTML has no ScrollArea to paint a thumb. Keep wide content
+	   scrollable without reserving a platform scrollbar gutter. */
+	[data-markdown='table'],
+	[data-markdown='code-block'] > pre,
+	[data-markdown='mermaid'] {
+		scrollbar-width: none;
+	}
 	[data-markdown='table'] {
 		display: block;
 		overflow-x: auto;

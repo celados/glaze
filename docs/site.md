@@ -342,6 +342,23 @@ Over the wire (brotli) the gain is small, since highlighted HTML compresses well
 662 → 636 KB and document 74 → 45 KB. What it buys is parse and render work: a production
 miss renders in p50 42 ms CPU instead of 61 (p90 168 instead of 212).
 
+# Client chunk grouping
+
+The client build in `site/vite.config.ts` lets Rolldown inline shared chunks up to
+10 KiB. The Worker keeps its own chunk graph. In the [#7](https://github.com/celados/glaze/issues/7)
+trial, cold visits to Button, Switch, Sidebar and Area Chart went from 138–189 JS
+requests to 62–78. Brotli JS bytes grew by 8–10% on those pages and 14% on the
+home page. The 4 KiB limit saved fewer requests and was slower on all five pages.
+
+The comparison alternated production builds in fresh Chromium contexts on local
+workerd. Median time to `html[data-hydrated]` fell 34–53% over five local runs per
+page and 29–42% over three runs on Button, Sidebar and Home at 40 ms RTT and
+10 Mbps. Local HTTP/1.1 emphasizes request count. Recheck on the deployed protocol
+before extrapolating those timings to visitors.
+
+Keep the registry eager. The rail uses all page metadata on every page, so
+`import defer` added wrappers without skipping any of that work.
+
 # Follow-ups
 
 Recorded, not scheduled:
@@ -349,12 +366,7 @@ Recorded, not scheduled:
 - **`@pierre/words` and the Markdown highlighter at build time.** Prose Markdown is still
   highlighted in the client (`html-*.js`, 170 KB on every docs page); moving it to the build
   like examples would drop it.
-- **Chunk grouping.** About 140 JS files per docs page; grouping the shared ones is a build
-  setting to measure, not a rewrite.
-- **`import defer`** for the page registry's eager globs (`pages.ts`, about 5 ms of 10 ms
-  app startup): waits on Vite+ shipping a rolldown with `experimental.importDefer`.
-- **Solid's `link` header.** The handler sends a preload header of about 130 entries per
-  page.
+- **Solid's `link` header.** Recheck preload header size when changing client chunk grouping.
 - **Query strings.** Under `/docs` and `/sink`, `?utm_*` and other unknown parameters each
   render and cache their own copy; `/?…` misses the gateway's routes and renders uncached on
   the site Worker. If the hit rate shows it, the gateway can drop unknown parameters, and take
