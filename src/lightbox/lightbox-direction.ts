@@ -31,6 +31,16 @@ export function readInlineScroll(
 	return dir === 'rtl' ? -viewport.scrollLeft || 0 : viewport.scrollLeft
 }
 
+/** Glide to an inline-start distance, as a user scroll would. */
+export function glideInlineScroll(
+	viewport: HTMLElement,
+	dir: TextDirection,
+	inline: number,
+	behavior: 'smooth' | 'instant',
+): void {
+	viewport.scrollTo({ left: dir === 'rtl' ? -inline || 0 : inline, behavior })
+}
+
 /** Scroll to an inline-start distance. */
 export function writeInlineScroll(
 	viewport: HTMLElement,

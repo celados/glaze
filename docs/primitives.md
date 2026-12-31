@@ -27,7 +27,7 @@ Glaze's own primitives go here in two cases:
 
 Glaze's own primitives so far: `icon` (the
 `IconComponent` glyph contract a component's `icon` prop takes), `lightbox` (a fullscreen image
-viewer that morphs from its trigger: native-scroll swipe, pinch / wheel / double-tap zoom, pull to
+viewer that morphs from its trigger: native-scroll swipe, mouse-wheel paging, pinch / wheel / double-tap zoom, pull to
 dismiss, a scroll-linked thumbnail strip; ported from ramka, implementation in `src/lightbox/`,
 [provenance](provenance.md#ramka), demo Components/Lightbox) and `control-frame`
 (`ControlFrame`, `FrameAction` on UI SDK's button, `FrameTick`, `FieldFrameContext`: the box a

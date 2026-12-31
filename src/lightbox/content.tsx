@@ -11,6 +11,7 @@ import { useLightboxPortalContext } from './portal'
 import { createPullToDismiss } from './pull-to-dismiss'
 import { ref } from './ref'
 import { createTouchScrollContainment } from './touch-scroll-containment'
+import { createWheelPaging } from './wheel-paging'
 
 const TABBABLE_SELECTOR = [
 	'a[href]',
@@ -78,7 +79,8 @@ type LightboxContentProps = JSX.IntrinsicElements['div'] & {
 	/** Dialog contents (close, slides/items, chrome). */
 	children?: JSX.Element
 	/**
-	 * Enable pull-to-close on touch and trackpad wheel. Starts from anywhere in
+	 * Enable pull-to-close on touch and trackpad (a mouse wheel pages through
+	 * `LightboxSlides` instead, whatever this is set to). Starts from anywhere in
 	 * Stage (or Content when Stage is omitted), except interactive controls.
 	 * Publishes `data-pulling`, `data-pull-snapping`, `data-pull-dismissing`, and
 	 * `--lightbox-pull-progress` while active.
@@ -201,6 +203,17 @@ function LightboxContent(props: LightboxContentProps): JSX.Element {
 		isScrollingRef: ctx.navigationLockedRef,
 		slidesViewportRef: ctx.slidesViewportRef,
 		disabled: () => !(props.pullToClose ?? true) || !ctx.mounted(),
+	})
+
+	createWheelPaging({
+		contentRef,
+		stageRef: ctx.stageElementRef,
+		slidesViewportRef: ctx.slidesViewportRef,
+		slidesGeometryRef: ctx.slidesGeometryRef,
+		navigationLockedRef: ctx.navigationLockedRef,
+		getZoom: () => ctx.activeZoomRef.current?.getZoom() ?? 1,
+		dir: () => ctx.dir(),
+		disabled: () => !ctx.mounted(),
 	})
 
 	// Vertical touch drags that start on interactive chrome (Close / Prev /

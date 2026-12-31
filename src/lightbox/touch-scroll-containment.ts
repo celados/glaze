@@ -173,4 +173,4 @@ function createTouchScrollContainment({
 	)
 }
 
-export { createTouchScrollContainment }
+export { chainCanScrollVertically, createTouchScrollContainment }

@@ -129,33 +129,56 @@ for (const [device, event] of [
 	['Chrome on macOS', { deltaY: 4.000244140625, wheelDeltaY: -120 }],
 	['Safari', { deltaY: 28.00048828125, wheelDeltaY: -84 }],
 ] as const) {
-	test(`a mouse wheel leaves the viewer open: ${device}`, async ({ page }) => {
+	test(`a mouse wheel notch turns one photo: ${device}`, async ({ page }) => {
 		const errors = await open(page)
 		await tile(page, meadow).click()
 		await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
 		await settled(page)
-		await wheelStream(page, event, 40)
-		// Still open, and the gallery still takes input.
-		await page.keyboard.press('ArrowRight')
+		await wheelStream(page, event, 1)
 		await expect(caption(page, 'Seashells on the shore')).toBeVisible()
+		// The next notch of the same turn, after the glide has landed.
+		await page.waitForTimeout(700)
+		await wheelStream(page, event, 1)
+		await expect(caption(page, 'Beach walk, kid in tow')).toBeVisible()
 		expect(errors).toEqual([])
 	})
 }
 
-test('spinning the mouse wheel over the photo leaves the viewer open', async ({
+test('the mouse wheel pages back, and stops at the first photo without closing', async ({
 	page,
 }) => {
 	const errors = await open(page)
-	await tile(page, meadow).click()
-	await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
+	await tile(page, seashells).click()
+	await expect(caption(page, 'Seashells on the shore')).toBeVisible()
 	await settled(page)
 	const box = (await dialog(page).boundingBox())!
 	await page.mouse.move(box.width / 2, box.height / 2 - 60)
 	// Chrome's own event: 120px and a `wheelDelta` of 120, one notch.
-	for (let i = 0; i < 8; i++) await page.mouse.wheel(0, 120)
+	await page.mouse.wheel(0, -120)
+	await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
+	await page.waitForTimeout(700)
+	for (let i = 0; i < 8; i++) await page.mouse.wheel(0, -120)
 	await page.waitForTimeout(300)
-	await page.keyboard.press('ArrowRight')
+	await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
+	await page.mouse.wheel(0, 120)
 	await expect(caption(page, 'Seashells on the shore')).toBeVisible()
+	expect(errors).toEqual([])
+})
+
+test('zoomed in, the mouse wheel does not page', async ({ page }) => {
+	const errors = await open(page)
+	await tile(page, meadow).click()
+	await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
+	await settled(page)
+	await dialog(page).getByRole('button', { name: 'Zoom in' }).click()
+	await expect(zoomedIn(page)).toBeEnabled()
+	const box = (await dialog(page).boundingBox())!
+	await page.mouse.move(box.width / 2, box.height / 2 - 60)
+	await page.mouse.wheel(0, 120)
+	await page.waitForTimeout(700)
+	await zoomedIn(page).click()
+	await expect(zoomedIn(page)).toBeDisabled()
+	await expect(caption(page, 'Golden hour in the meadow')).toBeVisible()
 	expect(errors).toEqual([])
 })
 

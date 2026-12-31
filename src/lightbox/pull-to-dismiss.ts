@@ -11,9 +11,9 @@ import {
 	shouldDismissPull,
 	springEasingLinear,
 	wheelAxis,
-	isMouseWheel,
 } from './pull-math'
 import { ref } from './ref'
+import { createMouseWheelReader, WHEEL_STREAM_GAP } from './wheel-device'
 
 // ---------------------------------------------------------------------------
 // Constants
@@ -220,9 +220,7 @@ function createPullToDismiss({
 	// True while this wheel sequence was claimed by a Slides scroll. Outlives
 	// `scrollend` until the stream itself stops.
 	const wheelLockedByScrollRef = ref(false)
-	// Whether the current wheel stream comes from a mouse wheel; `null` until its
-	// first event that moves.
-	const wheelFromMouseRef = ref<boolean | null>(null)
+	const isFromMouse = createMouseWheelReader()
 	// Time of the previous wheel event; a gap marks a new trackpad gesture.
 	const lastWheelTimeRef = ref(0)
 	// The Slides scroller a trackpad pull locked, with the inline `overflow-x`
@@ -622,10 +620,6 @@ function createPullToDismiss({
 			// image with the swipe, then dismiss past the threshold or snap back.
 			// -----------------------------------------------------------------
 			const WHEEL_IDLE_END = 90
-			// Wheel silence that ends a stream: in-gesture and momentum events arrive
-			// a frame apart (~8–33ms, 30Hz included); fingers lifting and landing
-			// again take longer.
-			const WHEEL_STREAM_GAP = 50
 			// Trackpads emit many small events per swipe; one or two large ones are
 			// not a pull.
 			const MIN_WHEEL_EVENTS = 3
@@ -728,19 +722,8 @@ function createPullToDismiss({
 					scheduleSlidesUnlock()
 					return
 				}
-				// Only a trackpad swipe pulls; a mouse wheel does nothing at 1×. Decided
-				// once per stream: an accelerated notch can match a trackpad delta by
-				// chance. Some engines open a gesture with an all-zero event, which
-				// tells nothing. `isMouseWheel` runs first because it must read
-				// `deltaMode` before any delta.
-				if (wheelGap >= WHEEL_STREAM_GAP) wheelFromMouseRef.current = null
-				if (wheelFromMouseRef.current === null) {
-					const fromMouse = isMouseWheel(event)
-					if (event.deltaX !== 0 || event.deltaY !== 0) {
-						wheelFromMouseRef.current = fromMouse
-					}
-				}
-				if (wheelFromMouseRef.current) return
+				// Only a trackpad swipe pulls; a mouse wheel pages (wheel-paging.ts).
+				if (isFromMouse(event)) return
 				// Defer to zoom (owns the wheel when zoomed) and to an active touch pull.
 				if (getZoom() > 1 || el.hasAttribute('data-zooming')) return
 				if (pointerIdRef.current !== null) return
