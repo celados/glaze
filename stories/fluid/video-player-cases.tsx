@@ -14,7 +14,9 @@ import {
 } from '../../src/components/scroll-area'
 import { VideoPlayer } from '../../src/components/video-player'
 import { colors, shape, size } from '../../src/styles/tokens.stylex'
-import demoVideoUrl from '../assets/video-player/demo.mp4'
+// The static Storybook Worker returns 200 to byte-range requests. Keep the
+// small seekable fixture in this story chunk so scrubbing works there too.
+import demoVideoUrl from '../assets/video-player/demo.mp4?inline'
 import posterUrl from '../assets/video-player/poster.jpg'
 
 const styles = stylex.create({
