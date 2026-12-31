@@ -53,7 +53,7 @@ const styles = stylex.create({
 		flexDirection: 'column',
 		flexGrow: 1,
 		flexShrink: 1,
-		flexBasis: 0,
+		flexBasis: 'auto',
 		minHeight: 0,
 	},
 	scrollViewport: { flexGrow: 1, minHeight: 0 },
@@ -177,15 +177,15 @@ export function DrawerNoDismiss() {
 }
 
 const notes = Array.from(
-	{ length: 16 },
+	{ length: 32 },
 	(_, i) =>
 		`Note ${i + 1}. Dragging a list scrolls it until it reaches the top; then the same gesture moves the sheet.`,
 )
 
 /** Long content in a Glaze ScrollArea that fills the rest of the sheet. */
-export function DrawerScrollable() {
+export function DrawerScrollable(props: { side: Side }) {
 	return (
-		<Drawer>
+		<Drawer side={props.side}>
 			<Trigger label="Release notes" />
 			<DrawerBackdrop />
 			<DrawerContent initialFocus="content">

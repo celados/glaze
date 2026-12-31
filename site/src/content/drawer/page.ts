@@ -39,7 +39,7 @@ const page: DocPageData = {
 - A bottom or top sheet spans the width and stops 48px short of the visible viewport's height; a side sheet is the full height and 400px wide, never closer than 48px to the opposite edge.
 - 24px padding with a 16px gap between children; a bottom sheet tucks its handle in with 8px at the top and keeps the safe area clear at the bottom.
 - The handle is a 36×4 pill in a 48×24 press target that shows a focus ring for the keyboard.
-- UI SDK owns the movement: the drag, the fling and its spring, the backdrop dimming with the sheet's travel, and reduced motion. Long content goes in a Glaze \`ScrollArea\` with \`flex: 1; min-height: 0\`, which scrolls before the sheet drags.`,
+- UI SDK owns the movement: the drag, the fling and its spring, the backdrop dimming with the sheet's travel, and reduced motion. Long content goes in a Glaze \`ScrollArea\` with \`flex: 1 1 auto; min-height: 0\`, which scrolls before the sheet drags.`,
 	api: [
 		{
 			name: 'DrawerContent',

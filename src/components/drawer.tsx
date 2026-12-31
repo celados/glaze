@@ -122,7 +122,7 @@ export type DrawerContentProps<Payload = unknown> = Omit<
  * edge away from the screen's rounded, padded, its children in a column. A
  * bottom or top sheet spans the width (at most the viewport's height less
  * 48px), a side sheet the height. Long content goes in a Glaze `ScrollArea`
- * with `flex: 1; min-height: 0`: UI SDK scrolls it before it drags the sheet.
+ * with `flex: 1 1 auto; min-height: 0`: UI SDK scrolls it before it drags the sheet.
  * `children` may be a function of the content state.
  */
 export function DrawerContent<Payload = unknown>(

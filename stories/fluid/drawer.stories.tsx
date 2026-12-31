@@ -46,9 +46,19 @@ export const NoDismiss = reviewStory(() => <DrawerNoDismiss />, {
 	case: 'drawer-no-dismiss',
 })
 /** Long content in a ScrollArea that fills the sheet. */
-export const Scrollable = reviewStory(() => <DrawerScrollable />, {
-	case: 'drawer-scrollable',
-})
+export const Scrollable = reviewStory<{ side: Side }>(
+	(args) => <DrawerScrollable side={args.side} />,
+	{
+		case: 'drawer-scrollable',
+		args: { side: 'bottom' },
+		argTypes: {
+			side: {
+				control: 'inline-radio',
+				options: ['bottom', 'top', 'left', 'right'],
+			},
+		},
+	},
+)
 /** An action sheet: `createDrawerController()` and `open()`'s return value. */
 export const Controller = reviewStory(() => <DrawerController />, {
 	case: 'drawer-controller',
