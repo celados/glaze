@@ -1,0 +1,1085 @@
+import type { JSX } from '@solidjs/web'
+
+import {
+	createEffect,
+	createMemo,
+	createSignal,
+	For,
+	omit,
+	onSettled,
+	Show,
+} from 'solid-js'
+
+import type {
+	VideoCaption,
+	VideoChapter,
+	VideoPlayerMotionHandle,
+} from '../motion/fluid/video-player'
+import type { StyleArg } from '../stylex/compose'
+
+import {
+	attachVideoPlayer,
+	formatVideoClock,
+	parseVttCaptions,
+	playVideoUiSound,
+	VIDEO_PLAYER_SPEEDS,
+} from '../motion/fluid/video-player'
+import { chain, mergeStyle } from '../stylex/compose'
+import { videoPlayerStyle } from '../stylex/video-player'
+import {
+	IconCaptions,
+	IconMaximize,
+	IconMinimize,
+	IconPause,
+	IconPictureInPicture2,
+	IconPlay,
+	IconRotateCcw,
+	IconUndo2,
+	IconVolume2,
+	IconVolumeX,
+} from './icons'
+import { motion } from './motion'
+
+// Hairline-to-filmstrip optical video player.
+// Derived from Hairline UI `video-player` (MIT License, Copyright (c) 2026
+// Hairline UI; vendor/hairline-ui-LICENSE) and built on Glaze's public layers:
+// `stylex/video-player` (visuals), `motion/video-player` (filmstrip spring,
+// frame extraction, loupe, Bayer buffering veil, 60fps playhead sync, sounds).
+
+type VideoPlayerOwn = {
+	/** Video URL (MP4 / WebM). */
+	src: string
+	/** Optional poster image URL shown before first playback. */
+	poster?: string
+	/** Chapter markers rendered as hairline gaps along the timeline and named in the scrub loupe. */
+	chapters?: readonly VideoChapter[]
+	/** Inline timed captions rendered above the controls bar. */
+	captions?: readonly VideoCaption[]
+	/** Standard WebVTT (.vtt) captions URL (parsed client-side if CORS permits, plus native `<track>`). */
+	captionSrc?: string
+	/** Pre-generated thumbnail image URLs distributed across the timeline (fallback for non-CORS videos). */
+	thumbnails?: readonly string[]
+	/** Number of frames to extract into the client-side filmstrip cache. @default 10 */
+	filmstripFrames?: number
+	/** CSS aspect-ratio for the frame before metadata arrives. @default "16 / 10" */
+	aspectRatio?: string
+	/** Start muted (required by browsers when `autoPlay` is true). @default false */
+	muted?: boolean
+	/** Attempt automatic playback on mount. @default false */
+	autoPlay?: boolean
+	/** Loop playback at end. @default false */
+	loop?: boolean
+	/** Initial captions visibility when captions are provided. @default false */
+	defaultCaptions?: boolean
+	/** Accessible name describing the video region. @default "Video player" */
+	label?: string
+	/** Opt-in quiet Web Audio ticks on seek, bookmark return and speed change. @default false */
+	sound?: boolean
+	/** Called when playback starts, pauses or ends. */
+	onPlayChange?: (playing: boolean) => void
+	/** Called as playback time updates. */
+	onTimeChange?: (currentTime: number, duration: number) => void
+	/** Optional host retry handler when the video source fails to load. */
+	onRetry?: () => void
+	/** StyleX overrides for the root container, composed after Glaze's. */
+	styles?: StyleArg
+}
+
+/**
+ * Native attributes and handlers land on the root `<div>` region (`id`,
+ * `data-*`, `aria-*`, `class`, `style`, `onKeyDown`, …). Content is owned by
+ * the player's media props.
+ */
+export type VideoPlayerProps = Omit<
+	JSX.HTMLAttributes<HTMLDivElement>,
+	keyof VideoPlayerOwn | 'children' | 'onTimeUpdate' | 'onError'
+> &
+	VideoPlayerOwn
+
+type CenterCue = {
+	kind: 'play' | 'pause' | 'back' | 'fwd'
+	key: number
+}
+
+const clamp = (value: number, lo: number, hi: number) =>
+	value < lo ? lo : value > hi ? hi : value
+
+const clamp01 = (value: number) =>
+	Number.isFinite(value) ? clamp(value, 0, 1) : 0
+
+/**
+ * A hairline-to-filmstrip optical video player. At rest, a 3px hairline rail
+ * segmented by chapter micro-gaps; hovering or scrubbing springs it open into
+ * a 38px live filmstrip of extracted frames with a magnified preview loupe.
+ * Jumps over 2.5s leave an amber return-to-spot bookmark (`B` to jump back),
+ * and buffering breathes through an 8×8 Bayer optical veil that sleeps at 0%
+ * CPU when idle.
+ */
+export function VideoPlayer(props: VideoPlayerProps) {
+	const rest = omit(
+		props,
+		'src',
+		'poster',
+		'chapters',
+		'captions',
+		'captionSrc',
+		'thumbnails',
+		'filmstripFrames',
+		'aspectRatio',
+		'muted',
+		'autoPlay',
+		'loop',
+		'defaultCaptions',
+		'label',
+		'sound',
+		'onPlayChange',
+		'onTimeChange',
+		'onRetry',
+		'styles',
+		'class',
+		'style',
+		'ref',
+		'onKeyDown',
+		'onPointerMove',
+		'onPointerLeave',
+		'onClick',
+	)
+
+	let rootEl: HTMLDivElement | null = null
+	let videoEl: HTMLVideoElement | null = null
+	let handle: VideoPlayerMotionHandle | null = null
+
+	const [playing, setPlaying] = createSignal(false)
+	const [ended, setEnded] = createSignal(false)
+	const [buffering, setBuffering] = createSignal(false)
+	const [mediaError, setMediaError] = createSignal<string | null>(null)
+	const [ready, setReady] = createSignal(false)
+	const [duration, setDuration] = createSignal(0)
+	const [currentTime, setCurrentTime] = createSignal(0)
+	const [muted, setMuted] = createSignal(() =>
+		Boolean(props.muted || props.autoPlay),
+	)
+	const [volume, setVolume] = createSignal<number>(() =>
+		props.muted || props.autoPlay ? 0 : 0.85,
+	)
+	const [speedIdx, setSpeedIdx] = createSignal(1)
+	const [captionsOn, setCaptionsOn] = createSignal(() =>
+		Boolean(props.defaultCaptions),
+	)
+	const [vttCaptions, setVttCaptions] = createSignal<VideoCaption[]>([])
+	const [fullscreen, setFullscreen] = createSignal(false)
+	const [pipSupported, setPipSupported] = createSignal(false)
+	const [hudHidden, setHudHidden] = createSignal(false)
+	const [railActive, setRailActive] = createSignal(false)
+	const [scrubTime, setScrubTime] = createSignal<number | null>(null)
+	const [returnBookmark, setReturnBookmark] = createSignal<number | null>(null)
+	const [centerCue, setCenterCue] = createSignal<CenterCue | null>(null)
+	const [liveStatus, setLiveStatus] = createSignal('')
+	const [reducedMotion, setReducedMotion] = createSignal(false)
+
+	let scrubbing = false
+	let railHover = false
+	let controlsHover = false
+	let hudTimer = 0
+	let cueTimer = 0
+	let tapHistory: { time: number; side: 'left' | 'right' } | null = null
+	let durationCache = 0
+	let currentTimeCache = 0
+	let prevSeekStart: number | null = null
+
+	const hudVisible = createMemo(() => !playing() || !hudHidden())
+	const sortedChapters = createMemo(() =>
+		[...(props.chapters ?? [])].sort((a, b) => a.time - b.time),
+	)
+	const allCaptions = createMemo(() =>
+		props.captions?.length ? props.captions : vttCaptions(),
+	)
+	const hasCaptions = createMemo(() => allCaptions().length > 0)
+
+	const chapterAt = (t: number): VideoChapter | null => {
+		const list = sortedChapters()
+		if (list.length === 0) return null
+		let active: VideoChapter | null = null
+		for (const ch of list) {
+			if (t >= ch.time - 0.15) active = ch
+			else break
+		}
+		return active ?? list[0]!
+	}
+
+	const activeChapter = createMemo(() => chapterAt(currentTime()))
+	const loupeChapter = createMemo(() => {
+		const scrub = scrubTime()
+		return scrub !== null ? chapterAt(scrub) : activeChapter()
+	})
+	const activeCaption = createMemo(() => {
+		if (!captionsOn() || !hasCaptions()) return null
+		const t = currentTime()
+		return allCaptions().find((c) => t >= c.start && t <= c.end)?.text ?? null
+	})
+	const bookmarkPct = createMemo(() => {
+		const bm = returnBookmark()
+		const dur = duration()
+		return bm !== null && dur > 0 ? clamp01(bm / dur) * 100 : null
+	})
+
+	// Attach framework-neutral motion / canvas / filmstrip engine.
+	const attach = motion((element: HTMLDivElement) => {
+		rootEl = element
+		const motionHandle = attachVideoPlayer(element, {
+			src: props.src,
+			thumbnails: props.thumbnails,
+			filmstripFrames: props.filmstripFrames ?? 10,
+			chapters: sortedChapters(),
+		})
+		handle = motionHandle
+		motionHandle.setRailActive(railActive())
+		motionHandle.setBuffering(buffering())
+		motionHandle.setPlaying(playing())
+		motionHandle.syncProgress(currentTimeCache, durationCache)
+		return () => {
+			motionHandle.destroy()
+			if (handle === motionHandle) handle = null
+		}
+	})
+
+	// Reset playback error / state when `src` changes.
+	createEffect(
+		() => props.src,
+		() => {
+			setMediaError(null)
+			setBuffering(false)
+			setEnded(false)
+			setReady(false)
+			setDuration(0)
+			setCurrentTime(0)
+			setReturnBookmark(null)
+			durationCache = 0
+			currentTimeCache = 0
+			handle?.syncProgress(0, 0)
+		},
+		{ defer: true },
+	)
+
+	// Sync filmstrip source & chapters into the motion controller.
+	createEffect(
+		() => [props.src, props.thumbnails, props.filmstripFrames ?? 10] as const,
+		([src, thumbnails, filmstripFrames]) => {
+			handle?.syncSource(src, thumbnails, filmstripFrames)
+		},
+		{ defer: true },
+	)
+
+	createEffect(
+		() => sortedChapters(),
+		(chapters) => {
+			handle?.syncChapters(chapters)
+		},
+		{ defer: true },
+	)
+
+	createEffect(
+		() => railActive(),
+		(active) => {
+			handle?.setRailActive(active)
+		},
+	)
+
+	createEffect(
+		() => buffering(),
+		(active) => {
+			handle?.setBuffering(active)
+		},
+	)
+
+	createEffect(
+		() => playing(),
+		(isPlaying) => {
+			handle?.setPlaying(isPlaying)
+			window.clearTimeout(hudTimer)
+			if (!isPlaying) return
+			hudTimer = window.setTimeout(() => {
+				if (!controlsHover && !scrubbing) setHudHidden(true)
+			}, 2400)
+			return () => window.clearTimeout(hudTimer)
+		},
+	)
+
+	// Optional WebVTT fetch for `captionSrc`.
+	createEffect(
+		() => [props.captionSrc, Boolean(props.captions?.length)] as const,
+		([captionSrc, hasInline]) => {
+			if (!captionSrc || hasInline) {
+				setVttCaptions([])
+				return
+			}
+			let alive = true
+			fetch(captionSrc)
+				.then((r) => (r.ok ? r.text() : ''))
+				.then((txt) => {
+					if (alive && txt) setVttCaptions(parseVttCaptions(txt))
+				})
+				.catch(() => {})
+			return () => {
+				alive = false
+			}
+		},
+	)
+
+	// Sync playback rate, volume & mute to the `<video>` element.
+	createEffect(
+		() => VIDEO_PLAYER_SPEEDS[speedIdx()]!,
+		(rate) => {
+			if (videoEl) videoEl.playbackRate = rate
+		},
+	)
+
+	createEffect(
+		() => [muted(), volume()] as const,
+		([isMuted, vol]) => {
+			if (!videoEl) return
+			videoEl.muted = isMuted
+			videoEl.volume = clamp01(vol)
+		},
+	)
+
+	// Client-only capabilities, cached metadata sync, fullscreen & reduced motion.
+	onSettled(() => {
+		if (typeof document !== 'undefined') {
+			setPipSupported(Boolean(document.pictureInPictureEnabled))
+		}
+		if (
+			videoEl &&
+			videoEl.readyState >= 1 &&
+			Number.isFinite(videoEl.duration) &&
+			videoEl.duration > 0
+		) {
+			videoEl.dispatchEvent(new Event('durationchange'))
+		}
+		const onFullscreenChange = () =>
+			setFullscreen(document.fullscreenElement === rootEl)
+		document.addEventListener('fullscreenchange', onFullscreenChange)
+
+		const media =
+			typeof window !== 'undefined' && typeof window.matchMedia === 'function'
+				? window.matchMedia('(prefers-reduced-motion: reduce)')
+				: null
+		const syncReduced = () => setReducedMotion(media?.matches ?? false)
+		syncReduced()
+		media?.addEventListener('change', syncReduced)
+
+		return () => {
+			document.removeEventListener('fullscreenchange', onFullscreenChange)
+			media?.removeEventListener('change', syncReduced)
+			window.clearTimeout(hudTimer)
+			window.clearTimeout(cueTimer)
+		}
+	})
+
+	const bumpHud = (keepOpen = false) => {
+		setHudHidden(false)
+		window.clearTimeout(hudTimer)
+		if (keepOpen || !playing() || controlsHover || scrubbing) return
+		hudTimer = window.setTimeout(() => {
+			if (!controlsHover && !scrubbing) setHudHidden(true)
+		}, 2400)
+	}
+
+	const flashCenterCue = (kind: CenterCue['kind']) => {
+		setCenterCue({ kind, key: Date.now() })
+		window.clearTimeout(cueTimer)
+		cueTimer = window.setTimeout(() => setCenterCue(null), 540)
+	}
+
+	const syncProgress = (t: number, dur: number) => {
+		currentTimeCache = t
+		durationCache = dur
+		handle?.syncProgress(t, dur)
+	}
+
+	const togglePlay = (showCue = false) => {
+		const v = videoEl
+		if (!v) return
+		if (v.paused || v.ended) {
+			if (v.ended) v.currentTime = 0
+			void v.play().catch(() => {})
+			if (showCue) flashCenterCue('play')
+		} else {
+			v.pause()
+			if (showCue) flashCenterCue('pause')
+		}
+		bumpHud()
+	}
+
+	const seekTo = (targetTime: number, recordBookmark = true) => {
+		const v = videoEl
+		const dur = v?.duration || durationCache
+		if (!v || !Number.isFinite(dur) || dur <= 0) return
+		const clamped = clamp(targetTime, 0, dur)
+		if (recordBookmark && Math.abs(clamped - v.currentTime) >= 2.5) {
+			setReturnBookmark(v.currentTime)
+		}
+		v.currentTime = clamped
+		setCurrentTime(clamped)
+		syncProgress(clamped, dur)
+		if (ended() && clamped < dur - 0.1) setEnded(false)
+	}
+
+	const jumpBackToBookmark = () => {
+		const target = returnBookmark()
+		if (target === null) return
+		setReturnBookmark(null)
+		seekTo(target, false)
+		if (props.sound) playVideoUiSound('pop', 0.32)
+		setLiveStatus(`Returned to ${formatVideoClock(target)}`)
+	}
+
+	const cycleSpeed = () => {
+		const next = (speedIdx() + 1) % VIDEO_PLAYER_SPEEDS.length
+		setSpeedIdx(next)
+		if (props.sound) playVideoUiSound('tick', 0.3)
+		setLiveStatus(`Playback speed ${VIDEO_PLAYER_SPEEDS[next]}x`)
+	}
+
+	const toggleFullscreen = () => {
+		if (!rootEl) return
+		if (document.fullscreenElement === rootEl) {
+			void document.exitFullscreen?.().catch(() => {})
+		} else {
+			void rootEl.requestFullscreen?.().catch(() => {})
+		}
+	}
+
+	const togglePiP = () => {
+		if (!videoEl || !document.pictureInPictureEnabled) return
+		if (document.pictureInPictureElement === videoEl) {
+			void document.exitPictureInPicture?.().catch(() => {})
+		} else {
+			void videoEl.requestPictureInPicture?.().catch(() => {})
+		}
+	}
+
+	const updateHover = (clientX: number) => {
+		const t = handle?.updateHover(clientX) ?? 0
+		if (durationCache > 0 || (videoEl?.duration ?? 0) > 0) setScrubTime(t)
+		return t
+	}
+
+	const handleRailPointerMove = (e: PointerEvent) => {
+		railHover = true
+		setRailActive(true)
+		const t = updateHover(e.clientX)
+		if (scrubbing) seekTo(t, false)
+	}
+
+	const handleRailPointerDown = (
+		e: PointerEvent & { currentTarget: HTMLDivElement },
+	) => {
+		if (e.button !== 0) return
+		e.currentTarget.setPointerCapture(e.pointerId)
+		scrubbing = true
+		prevSeekStart = videoEl?.currentTime ?? currentTimeCache
+		setRailActive(true)
+		const t = updateHover(e.clientX)
+		seekTo(t, false)
+		if (props.sound) playVideoUiSound('tick', 0.28)
+	}
+
+	const handleRailPointerUp = (
+		e: PointerEvent & { currentTarget: HTMLDivElement },
+	) => {
+		if (!scrubbing) return
+		scrubbing = false
+		if (e.currentTarget.hasPointerCapture(e.pointerId)) {
+			e.currentTarget.releasePointerCapture(e.pointerId)
+		}
+		const startT = prevSeekStart
+		const endT = videoEl?.currentTime ?? currentTimeCache
+		if (startT !== null && Math.abs(endT - startT) >= 2.5) {
+			setReturnBookmark(startT)
+		}
+		prevSeekStart = null
+		if (!railHover) {
+			setRailActive(false)
+			setScrubTime(null)
+			handle?.hideNeedle()
+		}
+		bumpHud()
+	}
+
+	const handleRailPointerLeave = () => {
+		railHover = false
+		if (!scrubbing) {
+			setRailActive(false)
+			setScrubTime(null)
+			handle?.hideNeedle()
+		}
+	}
+
+	const handleStageClick = (
+		e: MouseEvent & { currentTarget: HTMLDivElement },
+	) => {
+		if (e.defaultPrevented) return
+		if (
+			(e.target as HTMLElement).closest('[data-slot="video-player-controls"]')
+		)
+			return
+		const now = Date.now()
+		const rect = e.currentTarget.getBoundingClientRect()
+		const relX = (e.clientX - rect.left) / Math.max(1, rect.width)
+		const side: 'left' | 'right' | null =
+			relX < 0.28 ? 'left' : relX > 0.72 ? 'right' : null
+
+		if (
+			side &&
+			tapHistory &&
+			tapHistory.side === side &&
+			now - tapHistory.time < 320
+		) {
+			tapHistory = null
+			const delta = side === 'left' ? -10 : 10
+			seekTo(currentTimeCache + delta, true)
+			flashCenterCue(side === 'left' ? 'back' : 'fwd')
+			if (props.sound) playVideoUiSound('tick', 0.3)
+			return
+		}
+		if (side) tapHistory = { time: now, side }
+		togglePlay(true)
+	}
+
+	const handleKeyDown = (e: KeyboardEvent) => {
+		if (e.defaultPrevented) return
+		const tag = (e.target as HTMLElement).tagName
+		if (tag === 'INPUT' || tag === 'TEXTAREA') return
+		const key = e.key.toLowerCase()
+
+		if (key === ' ' || key === 'k') {
+			e.preventDefault()
+			togglePlay(true)
+		} else if (key === 'j') {
+			e.preventDefault()
+			seekTo(currentTimeCache - 10, true)
+			flashCenterCue('back')
+		} else if (key === 'l') {
+			e.preventDefault()
+			seekTo(currentTimeCache + 10, true)
+			flashCenterCue('fwd')
+		} else if (e.key === 'ArrowLeft') {
+			e.preventDefault()
+			seekTo(currentTimeCache - 5, true)
+			flashCenterCue('back')
+		} else if (e.key === 'ArrowRight') {
+			e.preventDefault()
+			seekTo(currentTimeCache + 5, true)
+			flashCenterCue('fwd')
+		} else if (e.key === 'ArrowUp') {
+			e.preventDefault()
+			setMuted(false)
+			setVolume((v) => clamp01(v + 0.1))
+			bumpHud()
+		} else if (e.key === 'ArrowDown') {
+			e.preventDefault()
+			const next = clamp01(volume() - 0.1)
+			setVolume(next)
+			if (next === 0) setMuted(true)
+			bumpHud()
+		} else if (key === 'm') {
+			e.preventDefault()
+			setMuted((m) => !m)
+			bumpHud()
+		} else if (key === 'c' && hasCaptions()) {
+			e.preventDefault()
+			setCaptionsOn((c) => !c)
+			bumpHud()
+		} else if (key === 'f') {
+			e.preventDefault()
+			toggleFullscreen()
+		} else if (key === 'b' && returnBookmark() !== null) {
+			e.preventDefault()
+			jumpBackToBookmark()
+		} else if (e.key >= '0' && e.key <= '9' && durationCache > 0) {
+			e.preventDefault()
+			seekTo((Number(e.key) / 10) * durationCache, true)
+			bumpHud()
+		} else if (e.key === 'Home') {
+			e.preventDefault()
+			seekTo(0, true)
+			bumpHud()
+		} else if (e.key === 'End' && durationCache > 0) {
+			e.preventDefault()
+			seekTo(durationCache, true)
+			bumpHud()
+		} else if (e.key === '>') {
+			e.preventDefault()
+			setSpeedIdx((i) => Math.min(VIDEO_PLAYER_SPEEDS.length - 1, i + 1))
+			bumpHud()
+		} else if (e.key === '<') {
+			e.preventDefault()
+			setSpeedIdx((i) => Math.max(0, i - 1))
+			bumpHud()
+		}
+	}
+
+	const look = createMemo(() =>
+		videoPlayerStyle({
+			aspectRatio: props.aspectRatio ?? '16 / 10',
+			captionsOn: captionsOn(),
+		}),
+	)
+	const rootAttrs = () => look().root(props.styles)
+	const label = () => props.label ?? 'Video player'
+	const currentSpeed = () => VIDEO_PLAYER_SPEEDS[speedIdx()]!
+
+	return (
+		<div
+			role="region"
+			aria-label={label()}
+			tabindex={0}
+			{...rest}
+			ref={[props.ref, attach]}
+			data-slot="video-player"
+			data-hud-visible={hudVisible() ? 'true' : 'false'}
+			data-filmstrip-open={railActive() ? 'true' : 'false'}
+			onKeyDown={chain(props.onKeyDown, handleKeyDown)}
+			onPointerMove={chain(props.onPointerMove, () => bumpHud())}
+			onPointerLeave={chain(props.onPointerLeave, () => {
+				if (playing() && !scrubbing) setHudHidden(true)
+			})}
+			onClick={chain(props.onClick, handleStageClick)}
+			class={[rootAttrs().class, props.class]}
+			style={mergeStyle(rootAttrs().style, props.style)}
+		>
+			{/* Native HTML5 video surface */}
+			<video
+				ref={(el) => {
+					videoEl = el
+				}}
+				data-slot="video-player-video"
+				src={props.src}
+				poster={props.poster}
+				muted={muted()}
+				autoplay={props.autoPlay}
+				loop={props.loop}
+				playsinline
+				preload="metadata"
+				onLoadedMetadata={(e) => {
+					const v = e.currentTarget
+					const dur = Number.isFinite(v.duration) ? v.duration : 0
+					setMediaError(null)
+					setDuration(dur)
+					setReady(true)
+					syncProgress(v.currentTime, dur)
+					handle?.paintFilmstrip()
+				}}
+				onDurationChange={(e) => {
+					const v = e.currentTarget
+					const dur = Number.isFinite(v.duration) ? v.duration : 0
+					if (dur > 0) {
+						setDuration(dur)
+						setReady(true)
+						syncProgress(v.currentTime, dur)
+						handle?.paintFilmstrip()
+					}
+				}}
+				onCanPlay={() => {
+					setMediaError(null)
+					setReady(true)
+					setBuffering(false)
+				}}
+				onError={() => {
+					setBuffering(false)
+					setPlaying(false)
+					setMediaError('Video failed to load.')
+				}}
+				onWaiting={() => setBuffering(true)}
+				onPlaying={() => {
+					setBuffering(false)
+					setPlaying(true)
+					setEnded(false)
+					props.onPlayChange?.(true)
+				}}
+				onPause={() => {
+					setPlaying(false)
+					props.onPlayChange?.(false)
+				}}
+				onEnded={() => {
+					setPlaying(false)
+					setEnded(true)
+					props.onPlayChange?.(false)
+				}}
+				onTimeUpdate={(e) => {
+					const v = e.currentTarget
+					const dur = v.duration || durationCache
+					setCurrentTime(v.currentTime)
+					syncProgress(v.currentTime, dur)
+					props.onTimeChange?.(v.currentTime, dur)
+				}}
+				{...look().video()}
+			>
+				<Show when={props.captionSrc}>
+					{(captionSrc) => (
+						<track kind="captions" src={captionSrc()} label="Captions" />
+					)}
+				</Show>
+			</video>
+
+			{/* Optical 8×8 Bayer buffering veil (0% CPU when not buffering) */}
+			<canvas
+				data-slot="video-player-buffer"
+				data-buffering={buffering() ? 'true' : 'false'}
+				aria-hidden="true"
+				{...look().bufferCanvas()}
+			/>
+
+			{/* Media load error state with retry */}
+			<Show when={mediaError()}>
+				{(errorText) => (
+					<div
+						role="alert"
+						data-slot="video-player-error"
+						onClick={(e) => e.stopPropagation()}
+						{...look().errorOverlay()}
+					>
+						<p {...look().errorText()}>{errorText()}</p>
+						<button
+							type="button"
+							onClick={(e) => {
+								e.stopPropagation()
+								setMediaError(null)
+								if (props.onRetry) props.onRetry()
+								else videoEl?.load()
+							}}
+							{...look().retryButton()}
+						>
+							Retry
+						</button>
+					</div>
+				)}
+			</Show>
+
+			{/* Initial resting Play pill (yields cleanly when scrub loupe opens) */}
+			<Show
+				when={!mediaError() && !playing() && (currentTime() < 0.05 || ended())}
+			>
+				<div data-slot="video-player-play-overlay" {...look().playOverlay()}>
+					<span aria-hidden="true" {...look().playPill()}>
+						<Show
+							when={ended()}
+							fallback={
+								<IconPlay aria-hidden="true" {...look().playPillIcon()} />
+							}
+						>
+							<IconRotateCcw aria-hidden="true" {...look().replayPillIcon()} />
+						</Show>
+					</span>
+				</div>
+			</Show>
+
+			{/* Brief center optical feedback cue on click / J / L skip */}
+			<Show when={!reducedMotion() && centerCue()}>
+				{(cue) => (
+					<div
+						data-slot="video-player-cue"
+						aria-hidden="true"
+						{...look().cueOverlay()}
+					>
+						<span {...look().cuePill()}>
+							<Show
+								when={cue().kind === 'play'}
+								fallback={
+									<Show
+										when={cue().kind === 'pause'}
+										fallback={cue().kind === 'back' ? '-10s' : '+10s'}
+									>
+										<IconPause aria-hidden="true" {...look().cueIcon()} />
+									</Show>
+								}
+							>
+								<IconPlay aria-hidden="true" {...look().cuePlayIcon()} />
+							</Show>
+						</span>
+					</div>
+				)}
+			</Show>
+
+			{/* Live captions pill (fades cleanly while the magnified scrub loupe is active) */}
+			<Show when={activeCaption()}>
+				{(captionText) => (
+					<div data-slot="video-player-caption" {...look().captionWrap()}>
+						<p {...look().captionPill()}>{captionText()}</p>
+					</div>
+				)}
+			</Show>
+
+			{/* Ultra-minimal 2px bottom progress whisper when HUD hides during playback */}
+			<div
+				data-slot="video-player-whisper"
+				aria-hidden="true"
+				{...look().whisperTrack()}
+			>
+				<div data-slot="video-player-whisper-fill" {...look().whisperFill()} />
+			</div>
+
+			{/* Hairline optical HUD */}
+			<div
+				data-slot="video-player-controls"
+				onPointerEnter={() => {
+					controlsHover = true
+					bumpHud(true)
+				}}
+				onPointerLeave={() => {
+					controlsHover = false
+					bumpHud()
+				}}
+				{...look().controls()}
+			>
+				{/* Signature Hairline-to-Filmstrip Scrubber */}
+				<div
+					data-slot="video-player-rail"
+					role="slider"
+					tabindex={0}
+					aria-label="Seek timeline"
+					aria-valuemin={0}
+					aria-valuemax={Math.round(duration())}
+					aria-valuenow={Math.round(currentTime())}
+					aria-valuetext={`${formatVideoClock(currentTime())} of ${formatVideoClock(duration())}${activeChapter() ? `, ${activeChapter()!.title}` : ''}`}
+					data-filmstrip-open={railActive() ? 'true' : 'false'}
+					onPointerMove={handleRailPointerMove}
+					onPointerDown={handleRailPointerDown}
+					onPointerUp={handleRailPointerUp}
+					onPointerCancel={handleRailPointerUp}
+					onPointerLeave={handleRailPointerLeave}
+					{...look().railHit()}
+				>
+					{/* Floating Magnified Scrub Loupe (real frame + chapter title + timestamp) */}
+					<div
+						data-slot="video-player-loupe"
+						aria-hidden="true"
+						{...look().loupe()}
+					>
+						<canvas
+							data-slot="video-player-loupe-canvas"
+							{...look().loupeCanvas()}
+						/>
+						<div {...look().loupeMeta()}>
+							<span {...look().loupeTitle()}>
+								{loupeChapter()?.title ?? 'Preview'}
+							</span>
+							<span {...look().loupeTime()}>
+								{formatVideoClock(scrubTime() ?? currentTime())}
+							</span>
+						</div>
+					</div>
+
+					{/* Hairline rail -> springs vertically into 38px optical filmstrip */}
+					<div data-slot="video-player-rail-box" {...look().railBox()}>
+						<canvas
+							data-slot="video-player-filmstrip"
+							aria-hidden="true"
+							{...look().filmstripCanvas()}
+						/>
+
+						<div data-slot="video-player-played" {...look().playedBar()} />
+
+						<Show when={duration() > 0 && sortedChapters().length > 1}>
+							<For each={sortedChapters().slice(1)}>
+								{(chapter) => (
+									<span
+										aria-hidden="true"
+										{...look().chapterGap(
+											clamp01(chapter.time / duration()) * 100,
+										)}
+									/>
+								)}
+							</For>
+						</Show>
+
+						<Show when={bookmarkPct() !== null}>
+							<span
+								aria-hidden="true"
+								{...look().bookmarkNotch(bookmarkPct()!)}
+							/>
+						</Show>
+
+						<div
+							data-slot="video-player-needle"
+							aria-hidden="true"
+							{...look().needle()}
+						/>
+					</div>
+				</div>
+
+				{/* Hairline Control Row */}
+				<div {...look().controlRow()}>
+					{/* Left: Play/Pause, Volume, Clock, Chapter, Return Bookmark */}
+					<div {...look().controlGroupLeft()}>
+						<button
+							type="button"
+							aria-label={playing() ? 'Pause' : ended() ? 'Replay' : 'Play'}
+							onClick={() => togglePlay(false)}
+							{...look().iconButton()}
+						>
+							<span aria-hidden="true" {...look().iconLayer(!playing())}>
+								<Show
+									when={ended()}
+									fallback={
+										<IconPlay
+											aria-hidden="true"
+											{...look().controlPlayIcon()}
+										/>
+									}
+								>
+									<IconRotateCcw aria-hidden="true" {...look().controlIcon()} />
+								</Show>
+							</span>
+							<span aria-hidden="true" {...look().iconLayer(playing())}>
+								<IconPause aria-hidden="true" {...look().controlPauseIcon()} />
+							</span>
+						</button>
+
+						{/* Mute + hover-expanding hairline volume track */}
+						<div data-slot="video-player-volume" {...look().volumeGroup()}>
+							<button
+								type="button"
+								aria-label={muted() || volume() === 0 ? 'Unmute' : 'Mute'}
+								onClick={() => {
+									if (muted() || volume() === 0) {
+										setMuted(false)
+										if (volume() === 0) setVolume(0.75)
+									} else {
+										setMuted(true)
+									}
+								}}
+								{...look().iconButton()}
+							>
+								<Show
+									when={muted() || volume() === 0}
+									fallback={
+										<IconVolume2 aria-hidden="true" {...look().controlIcon()} />
+									}
+								>
+									<IconVolumeX aria-hidden="true" {...look().controlIcon()} />
+								</Show>
+							</button>
+							<div {...look().volumeTrack()}>
+								<input
+									type="range"
+									aria-label="Volume"
+									min={0}
+									max={1}
+									step={0.05}
+									value={muted() ? 0 : volume()}
+									onInput={(e) => {
+										const next = Number(e.currentTarget.value)
+										setVolume(next)
+										setMuted(next === 0)
+									}}
+									{...look().volumeRange()}
+								/>
+							</div>
+						</div>
+
+						{/* Tabular clock */}
+						<span {...look().clock()}>
+							{formatVideoClock(currentTime())}
+							<span {...look().clockDivider()}>/</span>
+							<span {...look().clockDuration()}>
+								{ready() ? formatVideoClock(duration()) : '0:00'}
+							</span>
+						</span>
+
+						{/* Current chapter name */}
+						<Show when={activeChapter()}>
+							{(chapter) => (
+								<span {...look().chapterTitle()}>{chapter().title}</span>
+							)}
+						</Show>
+
+						{/* One-tap Return-to-previous-spot pill */}
+						<Show when={returnBookmark() !== null}>
+							<button
+								type="button"
+								data-slot="video-player-bookmark"
+								aria-label={`Return to ${formatVideoClock(returnBookmark()!)}`}
+								onClick={jumpBackToBookmark}
+								{...look().bookmarkButton()}
+							>
+								<IconUndo2 aria-hidden="true" {...look().bookmarkIcon()} />
+								{formatVideoClock(returnBookmark()!)}
+							</button>
+						</Show>
+					</div>
+
+					{/* Right: Speed, Captions, PiP, Fullscreen */}
+					<div {...look().controlGroupRight()}>
+						<button
+							type="button"
+							aria-label={`Playback speed ${currentSpeed()}x`}
+							onClick={cycleSpeed}
+							{...look().speedButton()}
+						>
+							{currentSpeed()}×
+						</button>
+
+						<Show when={hasCaptions()}>
+							<button
+								type="button"
+								aria-label={captionsOn() ? 'Hide captions' : 'Show captions'}
+								aria-pressed={captionsOn() ? 'true' : 'false'}
+								onClick={() => setCaptionsOn((c) => !c)}
+								{...look().captionsButton()}
+							>
+								<IconCaptions aria-hidden="true" {...look().controlIcon()} />
+							</button>
+						</Show>
+
+						<Show when={pipSupported()}>
+							<button
+								type="button"
+								aria-label="Picture in picture"
+								onClick={togglePiP}
+								{...look().pipButton()}
+							>
+								<IconPictureInPicture2
+									aria-hidden="true"
+									{...look().controlIcon()}
+								/>
+							</button>
+						</Show>
+
+						<button
+							type="button"
+							aria-label={fullscreen() ? 'Exit fullscreen' : 'Enter fullscreen'}
+							onClick={toggleFullscreen}
+							{...look().iconButton()}
+						>
+							<Show
+								when={fullscreen()}
+								fallback={
+									<IconMaximize aria-hidden="true" {...look().controlIcon()} />
+								}
+							>
+								<IconMinimize aria-hidden="true" {...look().controlIcon()} />
+							</Show>
+						</button>
+					</div>
+				</div>
+			</div>
+
+			<span role="status" aria-live="polite" {...look().screenReader()}>
+				{liveStatus()}
+			</span>
+		</div>
+	)
+}
+
+export {
+	formatVideoClock,
+	parseVttCaptions,
+	VIDEO_PLAYER_SPEEDS,
+} from '../motion/fluid/video-player'
+export type {
+	VideoCaption,
+	VideoChapter,
+	VideoUiSound,
+} from '../motion/fluid/video-player'

@@ -198,7 +198,10 @@
 			"card": "Compositional card (header, media, image, footer) with selection and hover on clickable cards.",
 			"stylex/text": "Type roles (display … caption), tone and weight as a style function on any element.",
 			"stylex/card": "Card look as part functions on your own elements (e.g. an <a> root).",
-			"motion/card-group": "`attachCardGroup(container, …)`: the card group's hover highlight."
+			"motion/card-group": "`attachCardGroup(container, …)`: the card group's hover highlight.",
+			"video-player": "Optical video player: 3px hairline scrubber springing into a 38px live filmstrip with loupe, chapters, bookmark and Bayer veil.",
+			"stylex/video-player": "VideoPlayer's look as part functions (stage, optical HUD, filmstrip rail, loupe, captions, volume, bookmark).",
+			"motion/video-player": "`attachVideoPlayer(root, …)`: filmstrip spring, frame extractor, loupe painter, Bayer buffering veil, playhead sync and sounds."
 		}
 	},
 	{

@@ -1,0 +1,135 @@
+{
+	"$schema": "../dom-contract.schema.json",
+	"styled": "src/components/video-player.tsx",
+	"uiSdk": null,
+	"files": [],
+	"composes": [],
+	"parts": {},
+	"observed": [],
+	"glaze": [
+		{
+			"part": "root",
+			"element": "`<div>` region, named by `label` (default \"Video player\"), `tabindex=0`",
+			"slot": "video-player",
+			"attributes": {
+				"data-hud-visible": "`true` while paused or active, `false` after 2.4s idle during playback.",
+				"data-filmstrip-open": "`true` while the hairline scrubber is hovered or dragged into the 38px optical filmstrip."
+			},
+			"aria": "`role=\"region\"`, `aria-label` from `label`"
+		},
+		{
+			"part": "video",
+			"element": "`<video>` media element",
+			"slot": "video-player-video",
+			"attributes": {}
+		},
+		{
+			"part": "buffer canvas",
+			"element": "`aria-hidden` `<canvas>` drawing the 8×8 Bayer optical buffering veil (0% CPU when idle)",
+			"slot": "video-player-buffer",
+			"attributes": {
+				"data-buffering": "`true` while the video is waiting for frames, `false` otherwise."
+			}
+		},
+		{
+			"part": "error overlay",
+			"element": "`<div role=\"alert\">` shown when media loading fails, with a Retry button",
+			"slot": "video-player-error",
+			"attributes": {}
+		},
+		{
+			"part": "play overlay",
+			"element": "`<div>` holding the resting center play/replay glass pill before first playback or on end",
+			"slot": "video-player-play-overlay",
+			"attributes": {}
+		},
+		{
+			"part": "center cue",
+			"element": "`aria-hidden` `<div>` flashing brief play/pause/skip optical feedback",
+			"slot": "video-player-cue",
+			"attributes": {}
+		},
+		{
+			"part": "caption",
+			"element": "`<div>` rendering the active timed caption pill above the HUD",
+			"slot": "video-player-caption",
+			"attributes": {}
+		},
+		{
+			"part": "whisper track",
+			"element": "`aria-hidden` `<div>` 2px bottom progress whisper shown when HUD hides during playback",
+			"slot": "video-player-whisper",
+			"attributes": {}
+		},
+		{
+			"part": "whisper fill",
+			"element": "`<div>` width-synced progress fill inside the 2px whisper track",
+			"slot": "video-player-whisper-fill",
+			"attributes": {}
+		},
+		{
+			"part": "controls",
+			"element": "`<div>` bottom gradient optical HUD holding the scrubber and control row",
+			"slot": "video-player-controls",
+			"attributes": {}
+		},
+		{
+			"part": "scrubber rail",
+			"element": "`<div role=\"slider\">` hit target for seeking (`aria-label=\"Seek timeline\"`)",
+			"slot": "video-player-rail",
+			"attributes": {
+				"data-filmstrip-open": "`true` while hovered or scrubbing, `false` at rest."
+			},
+			"aria": "`role=\"slider\"`, `aria-valuemin`, `aria-valuemax`, `aria-valuenow`, `aria-valuetext`"
+		},
+		{
+			"part": "scrubber box",
+			"element": "`<div>` container that springs vertically between 3px hairline and 38px optical filmstrip",
+			"slot": "video-player-rail-box",
+			"attributes": {}
+		},
+		{
+			"part": "filmstrip canvas",
+			"element": "`aria-hidden` `<canvas>` painting extracted frames (or Bayer fallback) and chapter gaps",
+			"slot": "video-player-filmstrip",
+			"attributes": {}
+		},
+		{
+			"part": "played bar",
+			"element": "`<div>` resting hairline progress fill inside the scrubber box",
+			"slot": "video-player-played",
+			"attributes": {}
+		},
+		{
+			"part": "scrub needle",
+			"element": "`aria-hidden` `<div>` vertical white scrub line tracking the pointer",
+			"slot": "video-player-needle",
+			"attributes": {}
+		},
+		{
+			"part": "loupe",
+			"element": "`aria-hidden` `<div>` floating magnified frame preview with chapter title and timestamp",
+			"slot": "video-player-loupe",
+			"attributes": {}
+		},
+		{
+			"part": "loupe canvas",
+			"element": "`<canvas>` painting the magnified preview frame inside the loupe",
+			"slot": "video-player-loupe-canvas",
+			"attributes": {}
+		},
+		{
+			"part": "volume group",
+			"element": "`<div>` pairing the mute button with the hover/focus-expanding volume slider",
+			"slot": "video-player-volume",
+			"attributes": {}
+		},
+		{
+			"part": "bookmark pill",
+			"element": "`<button>` amber one-tap return-to-previous-spot pill shown after seeks >= 2.5s",
+			"slot": "video-player-bookmark",
+			"attributes": {}
+		}
+	],
+	"selectors": "`:focus-visible` on root, scrubber rail and buttons, `stylex.when.ancestor(...)` for HUD visibility, filmstrip open state, hover play pill scale and volume track reveal, `@media (forced-colors: active)`, `@media (prefers-reduced-motion: reduce)`."
+}

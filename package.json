@@ -22,7 +22,8 @@
 		"vendor/bklit-charts-LICENSE",
 		"vendor/effect-ui-LICENSE",
 		"vendor/ramka-LICENSE",
-		"vendor/radix-website-LICENSE"
+		"vendor/radix-website-LICENSE",
+		"vendor/hairline-ui-LICENSE"
 	],
 	"type": "module",
 	"exports": {
@@ -74,6 +75,7 @@
 		"./motion/thinking-indicator": "./src/motion/fluid/thinking-indicator.ts",
 		"./motion/thinking-steps": "./src/motion/fluid/thinking-steps.ts",
 		"./motion/toc": "./src/motion/fluid/toc.ts",
+		"./motion/video-player": "./src/motion/fluid/video-player.ts",
 		"./stylex/*": "./src/stylex/*.ts",
 		"./charts/kit": "./src/charts/kit.ts",
 		"./charts/number-flow": "./src/charts/number-flow.tsx",

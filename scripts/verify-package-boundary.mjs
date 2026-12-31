@@ -170,6 +170,7 @@ const allowed = new Set([
 	'./motion/thinking-indicator',
 	'./motion/thinking-steps',
 	'./motion/toc',
+	'./motion/video-player',
 	// Each component's style functions and the compose helpers.
 	'./stylex/*',
 	// Chart composition kit and per-family shells (custom overlays and new chart compositions).

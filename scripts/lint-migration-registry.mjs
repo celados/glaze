@@ -91,6 +91,7 @@ export const own = [
 	'thinking-steps',
 	'toc',
 	'file-thumbnail',
+	'video-player',
 	// The Steps pattern (patterns/blocks/steps): UI SDK has no stepper.
 	'steps',
 	// Not a component: `region()` (tokens/regions), server-rendered and hydrated

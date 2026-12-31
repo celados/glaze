@@ -203,6 +203,9 @@ Animated text, numbers, image layouts, carousel, decorative effects or theme con
 - `stylex/text`: Type roles (display … caption), tone and weight as a style function on any element. → `src/stylex/text.ts` `TextOptions`
 - `stylex/card`: Card look as part functions on your own elements (e.g. an <a> root). → `src/stylex/card.ts` `CardOptions` (+1 more) · `stories/fluid/card-docs.tsx`
 - `motion/card-group`: `attachCardGroup(container, …)`: the card group's hover highlight. → `src/motion/fluid/card-group.ts` `CardGroupOptions`
+- `video-player`: Optical video player: 3px hairline scrubber springing into a 38px live filmstrip with loupe, chapters, bookmark and Bayer veil. → `src/components/video-player.tsx` `VideoPlayerProps` · `stories/fluid/video-player.stories.tsx`
+- `stylex/video-player`: VideoPlayer's look as part functions (stage, optical HUD, filmstrip rail, loupe, captions, volume, bookmark). → `src/stylex/video-player.ts` `VideoPlayerStyleOptions` · `stories/fluid/video-player.stories.tsx`
+- `motion/video-player`: `attachVideoPlayer(root, …)`: filmstrip spring, frame extractor, loupe painter, Bayer buffering veil, playhead sync and sounds. → `src/motion/fluid/video-player.ts` `VideoPlayerMotionOptions` · `stories/fluid/video-player.stories.tsx`
 
 ## Charts and data visualization
 

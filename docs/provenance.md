@@ -210,3 +210,15 @@ JavaScript; the display-p3 outputs and surface colors are dropped (Glaze's scale
 hex). `scripts/palette.test.mjs` checks the port against scales copied from Radix's own tool.
 The stock scales are [`@radix-ui/colors`](https://github.com/radix-ui/colors) (MIT, WorkOS),
 read by `scripts/generate-scales.mjs`.
+
+# Hairline UI
+
+Source: [Hairline UI — Video player](https://hairlineui.com/ui/video-player)
+(`/r/video-player.json`, MIT License, Copyright (c) 2026 Hairline UI,
+[hairlineui.com/license#components](https://hairlineui.com/license#components)).
+MIT notice: [vendor/hairline-ui-LICENSE](../vendor/hairline-ui-LICENSE), shipped in the package.
+Derived Glaze surface: `src/motion/fluid/video-player.ts` (shared spring loop, client-side
+filmstrip frame extractor and cache, 8×8 Bayer optical buffering veil, loupe painter, WebVTT parser
+and optional Web Audio UI sounds), `src/styles/video-player.stylex.ts`, `src/stylex/video-player.ts`,
+and `src/components/video-player.tsx` (ported from React + Tailwind to Solid 2 + StyleX on Glaze's
+public layers).
