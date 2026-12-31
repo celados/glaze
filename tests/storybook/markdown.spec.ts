@@ -148,6 +148,13 @@ test('renderMarkdown HTML on its own root has the same look', async ({
 	await expect(reply.getByRole('table')).toContainText('专业版')
 	await expect(reply.locator('pre')).toContainText("format: 'pdf'")
 	await expect(reply).toHaveCSS('white-space', 'normal')
+	// A nested default root owns its spacing even inside an article.
+	await reply.evaluate((root) => {
+		root.parentElement!.style.setProperty('--md-heading-gap', '1.8em')
+		root.parentElement!.style.setProperty('--md-hr-gap', '2em')
+	})
+	await expect(reply).toHaveCSS('--md-heading-gap', '1.4em')
+	await expect(reply).toHaveCSS('--md-hr-gap', '1.5em')
 })
 
 test('a component inside an article keeps its own look', async ({ page }) => {
@@ -170,6 +177,7 @@ test('a table without a scroll frame keeps words whole and scrolls', async ({
 	await page.setViewportSize({ width: 360, height: 700 })
 	await openStory(page, 'fluid-markdown--server-html')
 	const table = page.getByTestId('reply').getByRole('table')
+	await expect(table).toHaveCSS('scrollbar-width', 'none')
 	await table.evaluate((node) => {
 		for (const cell of node.querySelectorAll('th'))
 			cell.textContent = 'Uninterruptedly'
@@ -373,6 +381,21 @@ for (const story of ['article', 'server-html-article']) {
 		expect(m.hrGap).toBeGreaterThanOrEqual(30)
 	})
 }
+
+test('static code scrolls across a narrow article without a platform scrollbar', async ({
+	page,
+}) => {
+	await page.setViewportSize({ width: 390, height: 844 })
+	await openStory(page, 'fluid-markdown--server-html-article')
+	const pre = page.getByTestId('reply').locator('pre')
+	await expect(pre).toHaveCSS('scrollbar-width', 'none')
+	expect(
+		await pre.evaluate((el) => {
+			el.scrollLeft = el.scrollWidth
+			return el.scrollLeft
+		}),
+	).toBeGreaterThan(0)
+})
 
 test('static code actions copy and download source without line numbers, and detach', async ({
 	page,
