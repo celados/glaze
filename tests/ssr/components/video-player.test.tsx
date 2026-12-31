@@ -8,7 +8,7 @@ import {
 } from '../../../src/components/video-player'
 
 describe('VideoPlayer SSR and helpers', () => {
-	test('server-renders the named region, video surface, scrubber slider and controls', () => {
+	test('default lazy mode server-renders static shell + poster with preload="none" and no eager src', () => {
 		const html = renderToString(() => (
 			<VideoPlayer
 				src="/demo.mp4"
@@ -25,17 +25,33 @@ describe('VideoPlayer SSR and helpers', () => {
 		expect(html).toContain('role="region"')
 		expect(html).toContain('aria-label="Release trailer"')
 		expect(html).toContain('data-slot="video-player"')
+		expect(html).toContain('data-activated="false"')
 		expect(html).toContain('data-hud-visible="true"')
 		expect(html).toContain('data-filmstrip-open="false"')
 		expect(html).toContain('<video')
-		expect(html).toContain('src="/demo.mp4"')
 		expect(html).toContain('poster="/poster.jpg"')
+		expect(html).toContain('preload="none"')
+		expect(html).not.toContain('src="/demo.mp4"')
 		expect(html).toContain('role="slider"')
 		expect(html).toContain('aria-label="Seek timeline"')
 		expect(html).toContain('Intro')
 		expect(html).toContain('Welcome to Glaze.')
 		expect(html).toContain('aria-label="Hide captions"')
 		expect(html).toContain('aria-label="Playback speed 1x"')
+	})
+
+	test('loading="eager" server-renders src and preload="metadata" immediately', () => {
+		const html = renderToString(() => (
+			<VideoPlayer
+				src="/hero.mp4"
+				poster="/hero.jpg"
+				loading="eager"
+				label="Hero video"
+			/>
+		))
+		expect(html).toContain('data-activated="true"')
+		expect(html).toContain('src="/hero.mp4"')
+		expect(html).toContain('preload="metadata"')
 	})
 
 	test('forwards native attributes and hides captions toggle when no captions are provided', () => {

@@ -2,6 +2,7 @@ import type { Meta } from 'storybook-solidjs-vite'
 
 import { reviewStory } from './review-stage'
 import {
+	VideoPlayerBelowFold,
 	VideoPlayerDefault,
 	VideoPlayerErrorState,
 	VideoPlayerMinimal,
@@ -36,4 +37,9 @@ export const Widescreen = reviewStory(() => <VideoPlayerMinimal />, {
 /** Media load error state with an alert overlay and Retry action. */
 export const LoadError = reviewStory(() => <VideoPlayerErrorState />, {
 	case: 'video-player-error',
+})
+
+/** Off-screen player stays idle with `preload="none"` and no `src` until scrolled near the viewport. */
+export const LazyBelowFold = reviewStory(() => <VideoPlayerBelowFold />, {
+	case: 'video-player-lazy',
 })

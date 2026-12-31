@@ -9,12 +9,16 @@ test('VideoPlayer: server-renders region and controls, hydrates without warnings
 	const html = await serverSection(request, 'video-player')
 	expect.soft(html).toContain('Hydrated clip')
 	expect.soft(html).toContain('data-slot="video-player"')
+	expect.soft(html).toContain('data-activated="false"')
+	expect.soft(html).toContain('preload="none"')
 	expect.soft(html).toContain('Opening')
 	await hydrated(page)
 	expect(await claimed(page, 'video-player')).toMatchObject({
 		connected: true,
 	})
 	const player = page.getByTestId('hydrated-video-player')
+	await player.scrollIntoViewIfNeeded()
+	await expect(player).toHaveAttribute('data-activated', 'true')
 	const speed = player.getByRole('button', { name: 'Playback speed 1x' })
 	await speed.click()
 	await expect(

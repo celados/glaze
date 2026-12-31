@@ -181,6 +181,28 @@ test('reduced motion opens the filmstrip rail immediately without spring wait', 
 	done()
 })
 
+test('lazy player stays unactivated below the fold until scrolled into view', async ({
+	page,
+}) => {
+	const done = await open(page, 'lazy-below-fold')
+	const region = page.getByRole('region', { name: 'Below the fold video' })
+	const video = region.locator('[data-slot="video-player-video"]')
+	await expect(region).toHaveAttribute('data-activated', 'false')
+	await expect(video).toHaveAttribute('preload', 'none')
+	expect(await video.getAttribute('src')).toBeNull()
+
+	// Scroll the player into view -> activates media + loads 12s metadata.
+	await region.scrollIntoViewIfNeeded()
+	await expect(region).toHaveAttribute('data-activated', 'true')
+	await expect(video).toHaveAttribute('preload', 'metadata')
+	expect(await video.getAttribute('src')).toBeTruthy()
+	const slider = region.getByRole('slider', { name: 'Seek timeline' })
+	await expect
+		.poll(async () => Number(await slider.getAttribute('aria-valuemax')))
+		.toBeGreaterThanOrEqual(11)
+	done()
+})
+
 test('an unmounted video player leaves no detached elements behind', async ({
 	page,
 }) => {

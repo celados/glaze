@@ -313,6 +313,7 @@ export type VideoPlayerMotionHandle = {
 	syncProgress(currentTime: number, duration: number): void
 	updateHover(clientX: number): number
 	hideNeedle(): void
+	ensureFilmstrip(): void
 	syncChapters(chapters: readonly VideoChapter[]): void
 	syncSource(
 		src: string,
@@ -381,6 +382,11 @@ export function attachVideoPlayer(
 	let frames: FrameSource[] = []
 	let extractToken = 0
 	let activeProbeCleanup: (() => void) | null = null
+	let currentSrc = options.src
+	let currentThumbnails = options.thumbnails
+	let currentFilmstripFrames = options.filmstripFrames ?? 10
+	let filmstripRequested = false
+	let filmstripStartedForKey: string | null = null
 
 	const isOnScreen = () => visible && !docHidden
 
@@ -639,20 +645,29 @@ export function attachVideoPlayer(
 		playRaf = requestAnimationFrame(step)
 	}
 
-	/* ── Client-side filmstrip extraction (hidden video or thumbnails fallback) ── */
-	const syncSource = (
+	/* ── Client-side filmstrip extraction (deferred until scrubber interaction or cached) ── */
+	const cacheKeyFor = (
 		src: string,
 		thumbnails: readonly string[] | undefined,
 		filmstripFrames: number,
-	) => {
+	) =>
+		thumbnails?.length
+			? `thumbs:${thumbnails.join('|')}`
+			: `video:${src}:${filmstripFrames}`
+
+	const startExtraction = () => {
+		const src = currentSrc
+		const thumbnails = currentThumbnails
+		const filmstripFrames = currentFilmstripFrames
+		const cacheKey = cacheKeyFor(src, thumbnails, filmstripFrames)
+		if (filmstripStartedForKey === cacheKey) return
+		filmstripStartedForKey = cacheKey
+
 		extractToken += 1
 		const token = extractToken
 		activeProbeCleanup?.()
 		activeProbeCleanup = null
 
-		const cacheKey = thumbnails?.length
-			? `thumbs:${thumbnails.join('|')}`
-			: `video:${src}:${filmstripFrames}`
 		const cached = filmstripCache.get(cacheKey)
 		if (cached && cached.length > 0) {
 			frames = cached
@@ -768,7 +783,7 @@ export function attachVideoPlayer(
 
 					collected.push(tile)
 					frames = [...collected]
-					if (i === 0 || i === count - 1) paintFilmstrip()
+					paintFilmstrip()
 				}
 				if (!destroyed && token === extractToken && collected.length > 0) {
 					filmstripCache.set(cacheKey, collected)
@@ -783,6 +798,40 @@ export function attachVideoPlayer(
 		}
 
 		void extract()
+	}
+
+	const ensureFilmstrip = () => {
+		filmstripRequested = true
+		startExtraction()
+	}
+
+	const syncSource = (
+		src: string,
+		thumbnails: readonly string[] | undefined,
+		filmstripFrames: number,
+	) => {
+		currentSrc = src
+		currentThumbnails = thumbnails
+		currentFilmstripFrames = filmstripFrames
+		const cacheKey = cacheKeyFor(src, thumbnails, filmstripFrames)
+		const cached = filmstripCache.get(cacheKey)
+		if (cached && cached.length > 0) {
+			filmstripStartedForKey = cacheKey
+			frames = cached
+			paintFilmstrip()
+			return
+		}
+		if (filmstripStartedForKey !== cacheKey) {
+			extractToken += 1
+			activeProbeCleanup?.()
+			activeProbeCleanup = null
+			filmstripStartedForKey = null
+			frames = []
+			paintFilmstrip()
+		}
+		if (filmstripRequested || (thumbnails && thumbnails.length > 0)) {
+			startExtraction()
+		}
 	}
 
 	/* ── Observers (visibility, viewport intersection, reduced motion, resize) ── */
@@ -825,7 +874,10 @@ export function attachVideoPlayer(
 	return {
 		setRailActive(active) {
 			railActive = active
-			if (active) paintFilmstrip()
+			if (active) {
+				ensureFilmstrip()
+				paintFilmstrip()
+			}
 			if (reduced) openSpring.jump(active ? 1 : 0)
 			else openSpring.set(active ? 1 : 0)
 		},
@@ -839,6 +891,7 @@ export function attachVideoPlayer(
 		},
 		syncProgress,
 		updateHover(clientX) {
+			ensureFilmstrip()
 			const dur = duration || video?.duration || 0
 			if (!railHit || dur <= 0) return 0
 			const rect = railHit.getBoundingClientRect()
@@ -863,6 +916,7 @@ export function attachVideoPlayer(
 		hideNeedle() {
 			if (needle) needle.style.opacity = '0'
 		},
+		ensureFilmstrip,
 		syncChapters(next) {
 			chapters = [...next].sort((a, b) => a.time - b.time)
 			paintFilmstrip()

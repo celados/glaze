@@ -14,16 +14,10 @@ import type {
 	VideoCaption,
 	VideoChapter,
 	VideoPlayerMotionHandle,
+	VideoUiSound,
 } from '../motion/fluid/video-player'
 import type { StyleArg } from '../stylex/compose'
 
-import {
-	attachVideoPlayer,
-	formatVideoClock,
-	parseVttCaptions,
-	playVideoUiSound,
-	VIDEO_PLAYER_SPEEDS,
-} from '../motion/fluid/video-player'
 import { chain, mergeStyle } from '../stylex/compose'
 import { videoPlayerStyle } from '../stylex/video-player'
 import {
@@ -38,19 +32,82 @@ import {
 	IconVolume2,
 	IconVolumeX,
 } from './icons'
-import { motion } from './motion'
 
 // Hairline-to-filmstrip optical video player.
 // Derived from Hairline UI `video-player` (MIT License, Copyright (c) 2026
 // Hairline UI; vendor/hairline-ui-LICENSE) and built on Glaze's public layers:
-// `stylex/video-player` (visuals), `motion/video-player` (filmstrip spring,
-// frame extraction, loupe, Bayer buffering veil, 60fps playhead sync, sounds).
+// `stylex/video-player` (visuals), `motion/video-player` (dynamically imported
+// on viewport activation: filmstrip spring, frame extractor, loupe, Bayer
+// buffering veil, 60fps playhead sync, Web Audio ticks).
+//
+// SSR & viewport-lazy model:
+//   - With `loading="lazy"` (default, unless `autoPlay` is true), SSR and
+//     initial hydration render the static visual shell + poster frame with
+//     `preload="none"` and no `src` on `<video>`, keeping 1:1 DOM parity with
+//     zero hydration mismatch, zero video network traffic and zero canvas/audio
+//     JS loaded while off-screen.
+//   - Entering the viewport (200px margin) or any direct user interaction
+//     activates media loading and dynamically imports `../motion/fluid/video-player`.
+//   - Client-side filmstrip extraction is deferred further until first HUD or
+//     scrubber interaction so simple playback never downloads the media twice.
+
+export const VIDEO_PLAYER_SPEEDS = [0.75, 1, 1.25, 1.5, 2] as const
+
+export function formatVideoClock(seconds: number): string {
+	if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
+	const whole = Math.floor(seconds)
+	const h = Math.floor(whole / 3600)
+	const m = Math.floor((whole % 3600) / 60)
+	const s = whole % 60
+	if (h > 0)
+		return `${h}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`
+	return `${m}:${String(s).padStart(2, '0')}`
+}
+
+function parseVttTime(raw: string): number {
+	const parts = raw.trim().replace(',', '.').split(':').map(Number)
+	if (parts.some((n) => !Number.isFinite(n))) return 0
+	if (parts.length === 3) return parts[0]! * 3600 + parts[1]! * 60 + parts[2]!
+	if (parts.length === 2) return parts[0]! * 60 + parts[1]!
+	return parts[0] ?? 0
+}
+
+export function parseVttCaptions(vtt: string): VideoCaption[] {
+	const blocks = vtt.replace(/\r\n/g, '\n').split(/\n{2,}/)
+	const cues: VideoCaption[] = []
+	for (const block of blocks) {
+		const lines = block.trim().split('\n')
+		const timeIdx = lines.findIndex((line) => line.includes('-->'))
+		if (timeIdx === -1) continue
+		const [startRaw = '0', endRaw = '0'] = lines[timeIdx]!.split('-->')
+		const start = parseVttTime(startRaw)
+		const end = parseVttTime((endRaw.trim().split(/\s+/)[0] ?? '0').trim())
+		const text = lines
+			.slice(timeIdx + 1)
+			.join(' ')
+			.replace(/<[^>]+>/g, '')
+			.trim()
+		if (text && end > start) cues.push({ start, end, text })
+	}
+	return cues
+}
+
+type VideoPlayerMotionModule = typeof import('../motion/fluid/video-player')
 
 type VideoPlayerOwn = {
 	/** Video URL (MP4 / WebM). */
 	src: string
 	/** Optional poster image URL shown before first playback. */
 	poster?: string
+	/**
+	 * When media and the client-side motion/canvas engine activate.
+	 * `'lazy'` (default, unless `autoPlay` is true) renders the static shell and
+	 * poster during SSR and defers media loading + dynamic engine import until
+	 * the player nears the viewport (200px) or receives interaction; `'eager'`
+	 * attaches immediately.
+	 * @default "lazy"
+	 */
+	loading?: 'lazy' | 'eager'
 	/** Chapter markers rendered as hairline gaps along the timeline and named in the scrub loupe. */
 	chapters?: readonly VideoChapter[]
 	/** Inline timed captions rendered above the controls bar. */
@@ -65,7 +122,7 @@ type VideoPlayerOwn = {
 	aspectRatio?: string
 	/** Start muted (required by browsers when `autoPlay` is true). @default false */
 	muted?: boolean
-	/** Attempt automatic playback on mount. @default false */
+	/** Attempt automatic playback on mount (implies `loading="eager"`). @default false */
 	autoPlay?: boolean
 	/** Loop playback at end. @default false */
 	loop?: boolean
@@ -120,6 +177,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		props,
 		'src',
 		'poster',
+		'loading',
 		'chapters',
 		'captions',
 		'captionSrc',
@@ -143,11 +201,20 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		'onPointerMove',
 		'onPointerLeave',
 		'onClick',
+		'onFocusIn',
 	)
 
 	let rootEl: HTMLDivElement | null = null
 	let videoEl: HTMLVideoElement | null = null
 	let handle: VideoPlayerMotionHandle | null = null
+	let motionMod: VideoPlayerMotionModule | null = null
+	let lastHoverClientX: number | null = null
+
+	const eager = createMemo(
+		() => props.loading === 'eager' || Boolean(props.autoPlay),
+	)
+	const [viewportActivated, setViewportActivated] = createSignal(false)
+	const isActive = createMemo(() => eager() || viewportActivated())
 
 	const [playing, setPlaying] = createSignal(false)
 	const [ended, setEnded] = createSignal(false)
@@ -223,25 +290,54 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		return bm !== null && dur > 0 ? clamp01(bm / dur) * 100 : null
 	})
 
-	// Attach framework-neutral motion / canvas / filmstrip engine.
-	const attach = motion((element: HTMLDivElement) => {
-		rootEl = element
-		const motionHandle = attachVideoPlayer(element, {
-			src: props.src,
-			thumbnails: props.thumbnails,
-			filmstripFrames: props.filmstripFrames ?? 10,
-			chapters: sortedChapters(),
-		})
-		handle = motionHandle
-		motionHandle.setRailActive(railActive())
-		motionHandle.setBuffering(buffering())
-		motionHandle.setPlaying(playing())
-		motionHandle.syncProgress(currentTimeCache, durationCache)
-		return () => {
-			motionHandle.destroy()
-			if (handle === motionHandle) handle = null
-		}
-	})
+	const activate = () => {
+		if (!viewportActivated()) setViewportActivated(true)
+	}
+
+	const playSound = (name: VideoUiSound, vol: number) => {
+		if (props.sound) motionMod?.playVideoUiSound(name, vol)
+	}
+
+	// Lazily load and attach the canvas/spring/filmstrip engine only once active
+	// (client-side apply phase only: never runs during SSR or hydration compute).
+	createEffect(
+		() => isActive(),
+		(active) => {
+			if (!active || !rootEl) return
+			let cancelled = false
+			let attached: VideoPlayerMotionHandle | null = null
+			const target = rootEl
+
+			void import('../motion/fluid/video-player').then((mod) => {
+				if (cancelled) return
+				motionMod = mod
+				attached = mod.attachVideoPlayer(target, {
+					src: props.src,
+					thumbnails: props.thumbnails,
+					filmstripFrames: props.filmstripFrames ?? 10,
+					chapters: sortedChapters(),
+				})
+				handle = attached
+				attached.setBuffering(buffering())
+				attached.setPlaying(playing())
+				attached.syncProgress(currentTimeCache, durationCache)
+				if (railActive()) {
+					attached.setRailActive(true)
+					if (lastHoverClientX !== null) {
+						const t = attached.updateHover(lastHoverClientX)
+						if (durationCache > 0 || (videoEl?.duration ?? 0) > 0)
+							setScrubTime(t)
+					}
+				}
+			})
+
+			return () => {
+				cancelled = true
+				attached?.destroy()
+				if (handle === attached) handle = null
+			}
+		},
+	)
 
 	// Reset playback error / state when `src` changes.
 	createEffect(
@@ -261,11 +357,17 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		{ defer: true },
 	)
 
-	// Sync filmstrip source & chapters into the motion controller.
+	// Sync filmstrip source & chapters into the motion controller once attached.
 	createEffect(
-		() => [props.src, props.thumbnails, props.filmstripFrames ?? 10] as const,
-		([src, thumbnails, filmstripFrames]) => {
-			handle?.syncSource(src, thumbnails, filmstripFrames)
+		() =>
+			[
+				isActive(),
+				props.src,
+				props.thumbnails,
+				props.filmstripFrames ?? 10,
+			] as const,
+		([active, src, thumbnails, filmstripFrames]) => {
+			if (active) handle?.syncSource(src, thumbnails, filmstripFrames)
 		},
 		{ defer: true },
 	)
@@ -305,12 +407,13 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		},
 	)
 
-	// Optional WebVTT fetch for `captionSrc`.
+	// Optional WebVTT fetch for `captionSrc` — deferred until active.
 	createEffect(
-		() => [props.captionSrc, Boolean(props.captions?.length)] as const,
-		([captionSrc, hasInline]) => {
-			if (!captionSrc || hasInline) {
-				setVttCaptions([])
+		() =>
+			[isActive(), props.captionSrc, Boolean(props.captions?.length)] as const,
+		([active, captionSrc, hasInline]) => {
+			if (!active || !captionSrc || hasInline) {
+				if (!captionSrc || hasInline) setVttCaptions([])
 				return
 			}
 			let alive = true
@@ -343,7 +446,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		},
 	)
 
-	// Client-only capabilities, cached metadata sync, fullscreen & reduced motion.
+	// Client-only capabilities, viewport activation observer, fullscreen & reduced motion.
 	onSettled(() => {
 		if (typeof document !== 'undefined') {
 			setPipSupported(Boolean(document.pictureInPictureEnabled))
@@ -356,6 +459,26 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		) {
 			videoEl.dispatchEvent(new Event('durationchange'))
 		}
+
+		let activationObserver: IntersectionObserver | null = null
+		if (!isActive() && rootEl) {
+			if (typeof IntersectionObserver !== 'undefined') {
+				activationObserver = new IntersectionObserver(
+					(entries) => {
+						if (entries.some((entry) => entry.isIntersecting)) {
+							activate()
+							activationObserver?.disconnect()
+							activationObserver = null
+						}
+					},
+					{ rootMargin: '200px 0px' },
+				)
+				activationObserver.observe(rootEl)
+			} else {
+				activate()
+			}
+		}
+
 		const onFullscreenChange = () =>
 			setFullscreen(document.fullscreenElement === rootEl)
 		document.addEventListener('fullscreenchange', onFullscreenChange)
@@ -369,6 +492,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		media?.addEventListener('change', syncReduced)
 
 		return () => {
+			activationObserver?.disconnect()
 			document.removeEventListener('fullscreenchange', onFullscreenChange)
 			media?.removeEventListener('change', syncReduced)
 			window.clearTimeout(hudTimer)
@@ -400,6 +524,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	const togglePlay = (showCue = false) => {
 		const v = videoEl
 		if (!v) return
+		if (!isActive()) {
+			// Assign `src` synchronously inside the user gesture so browsers allow unmuted play.
+			v.src = props.src
+			activate()
+		}
 		if (v.paused || v.ended) {
 			if (v.ended) v.currentTime = 0
 			void v.play().catch(() => {})
@@ -430,14 +559,14 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		if (target === null) return
 		setReturnBookmark(null)
 		seekTo(target, false)
-		if (props.sound) playVideoUiSound('pop', 0.32)
+		playSound('pop', 0.32)
 		setLiveStatus(`Returned to ${formatVideoClock(target)}`)
 	}
 
 	const cycleSpeed = () => {
 		const next = (speedIdx() + 1) % VIDEO_PLAYER_SPEEDS.length
 		setSpeedIdx(next)
-		if (props.sound) playVideoUiSound('tick', 0.3)
+		playSound('tick', 0.3)
 		setLiveStatus(`Playback speed ${VIDEO_PLAYER_SPEEDS[next]}x`)
 	}
 
@@ -460,12 +589,14 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	}
 
 	const updateHover = (clientX: number) => {
+		lastHoverClientX = clientX
 		const t = handle?.updateHover(clientX) ?? 0
 		if (durationCache > 0 || (videoEl?.duration ?? 0) > 0) setScrubTime(t)
 		return t
 	}
 
 	const handleRailPointerMove = (e: PointerEvent) => {
+		activate()
 		railHover = true
 		setRailActive(true)
 		const t = updateHover(e.clientX)
@@ -476,13 +607,14 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		e: PointerEvent & { currentTarget: HTMLDivElement },
 	) => {
 		if (e.button !== 0) return
+		activate()
 		e.currentTarget.setPointerCapture(e.pointerId)
 		scrubbing = true
 		prevSeekStart = videoEl?.currentTime ?? currentTimeCache
 		setRailActive(true)
 		const t = updateHover(e.clientX)
 		seekTo(t, false)
-		if (props.sound) playVideoUiSound('tick', 0.28)
+		playSound('tick', 0.28)
 	}
 
 	const handleRailPointerUp = (
@@ -502,6 +634,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		if (!railHover) {
 			setRailActive(false)
 			setScrubTime(null)
+			lastHoverClientX = null
 			handle?.hideNeedle()
 		}
 		bumpHud()
@@ -512,6 +645,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		if (!scrubbing) {
 			setRailActive(false)
 			setScrubTime(null)
+			lastHoverClientX = null
 			handle?.hideNeedle()
 		}
 	}
@@ -540,7 +674,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			const delta = side === 'left' ? -10 : 10
 			seekTo(currentTimeCache + delta, true)
 			flashCenterCue(side === 'left' ? 'back' : 'fwd')
-			if (props.sound) playVideoUiSound('tick', 0.3)
+			playSound('tick', 0.3)
 			return
 		}
 		if (side) tapHistory = { time: now, side }
@@ -636,10 +770,17 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			aria-label={label()}
 			tabindex={0}
 			{...rest}
-			ref={[props.ref, attach]}
+			ref={[
+				props.ref,
+				(el: HTMLDivElement) => {
+					rootEl = el
+				},
+			]}
 			data-slot="video-player"
+			data-activated={isActive() ? 'true' : 'false'}
 			data-hud-visible={hudVisible() ? 'true' : 'false'}
 			data-filmstrip-open={railActive() ? 'true' : 'false'}
+			onFocusIn={chain(props.onFocusIn, () => activate())}
 			onKeyDown={chain(props.onKeyDown, handleKeyDown)}
 			onPointerMove={chain(props.onPointerMove, () => bumpHud())}
 			onPointerLeave={chain(props.onPointerLeave, () => {
@@ -649,19 +790,19 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			class={[rootAttrs().class, props.class]}
 			style={mergeStyle(rootAttrs().style, props.style)}
 		>
-			{/* Native HTML5 video surface */}
+			{/* Native HTML5 video surface (no src / preload="none" until viewport or interaction when lazy) */}
 			<video
 				ref={(el) => {
 					videoEl = el
 				}}
 				data-slot="video-player-video"
-				src={props.src}
+				src={isActive() ? props.src : undefined}
 				poster={props.poster}
 				muted={muted()}
 				autoplay={props.autoPlay}
 				loop={props.loop}
 				playsinline
-				preload="metadata"
+				preload={isActive() ? 'metadata' : 'none'}
 				onLoadedMetadata={(e) => {
 					const v = e.currentTarget
 					const dur = Number.isFinite(v.duration) ? v.duration : 0
@@ -716,7 +857,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 				}}
 				{...look().video()}
 			>
-				<Show when={props.captionSrc}>
+				<Show when={isActive() && props.captionSrc}>
 					{(captionSrc) => (
 						<track kind="captions" src={captionSrc()} label="Captions" />
 					)}
@@ -825,6 +966,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
 				data-slot="video-player-controls"
 				onPointerEnter={() => {
 					controlsHover = true
+					activate()
+					handle?.ensureFilmstrip()
 					bumpHud(true)
 				}}
 				onPointerLeave={() => {
@@ -844,6 +987,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
 					aria-valuenow={Math.round(currentTime())}
 					aria-valuetext={`${formatVideoClock(currentTime())} of ${formatVideoClock(duration())}${activeChapter() ? `, ${activeChapter()!.title}` : ''}`}
 					data-filmstrip-open={railActive() ? 'true' : 'false'}
+					onFocus={() => {
+						activate()
+						handle?.ensureFilmstrip()
+					}}
 					onPointerMove={handleRailPointerMove}
 					onPointerDown={handleRailPointerDown}
 					onPointerUp={handleRailPointerUp}
@@ -1073,11 +1220,6 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	)
 }
 
-export {
-	formatVideoClock,
-	parseVttCaptions,
-	VIDEO_PLAYER_SPEEDS,
-} from '../motion/fluid/video-player'
 export type {
 	VideoCaption,
 	VideoChapter,

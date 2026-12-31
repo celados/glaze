@@ -6,7 +6,14 @@ import type {
 	VideoChapter,
 } from '../../src/components/video-player'
 
+import {
+	ScrollArea,
+	ScrollAreaContent,
+	ScrollAreaScrollbar,
+	ScrollAreaViewport,
+} from '../../src/components/scroll-area'
 import { VideoPlayer } from '../../src/components/video-player'
+import { colors, shape, size } from '../../src/styles/tokens.stylex'
 import demoVideoUrl from '../assets/video-player/demo.mp4'
 import posterUrl from '../assets/video-player/poster.jpg'
 
@@ -14,6 +21,28 @@ const styles = stylex.create({
 	frame: {
 		width: 640,
 		maxWidth: '100%',
+	},
+	scrollBox: {
+		width: 640,
+		maxWidth: '100%',
+		height: 460,
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: colors.border,
+		borderRadius: shape.panel,
+		backgroundColor: colors.card,
+	},
+	scrollContent: {
+		padding: 16,
+	},
+	scrollHint: {
+		margin: 0,
+		fontSize: size.body,
+		lineHeight: size.bodyLine,
+		color: colors.mutedForeground,
+	},
+	spacer: {
+		height: 1200,
 	},
 })
 
@@ -99,5 +128,30 @@ export function VideoPlayerErrorState() {
 				onRetry={() => setSrc(demoVideoUrl)}
 			/>
 		</div>
+	)
+}
+
+export function VideoPlayerBelowFold() {
+	return (
+		<ScrollArea styles={styles.scrollBox}>
+			<ScrollAreaViewport role="region" aria-label="Lazy video scroll demo">
+				<ScrollAreaContent styles={styles.scrollContent}>
+					<p {...stylex.props(styles.scrollHint)}>
+						Scroll down to bring the lazy VideoPlayer into view. Until it nears
+						the viewport, the player keeps preload="none" and loads no media or
+						motion engine.
+					</p>
+					<div aria-hidden="true" {...stylex.props(styles.spacer)} />
+					<VideoPlayer
+						src={demoVideoUrl}
+						poster={posterUrl}
+						chapters={DEMO_CHAPTERS}
+						muted
+						label="Below the fold video"
+					/>
+				</ScrollAreaContent>
+			</ScrollAreaViewport>
+			<ScrollAreaScrollbar />
+		</ScrollArea>
 	)
 }

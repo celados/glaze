@@ -12,6 +12,7 @@
 			"element": "`<div>` region, named by `label` (default \"Video player\"), `tabindex=0`",
 			"slot": "video-player",
 			"attributes": {
+				"data-activated": "`false` while a lazy player stays off-screen (static poster shell, no media src); `true` once within 200px of viewport, interacted with, or `loading=\"eager\"`.",
 				"data-hud-visible": "`true` while paused or active, `false` after 2.4s idle during playback.",
 				"data-filmstrip-open": "`true` while the hairline scrubber is hovered or dragged into the 38px optical filmstrip."
 			},
