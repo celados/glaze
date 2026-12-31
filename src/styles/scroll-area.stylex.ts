@@ -39,11 +39,11 @@ const ink = (percent: number) =>
 export const scrollAreaStyles = stylex.create({
 	/**
 	 * UI SDK's root `<div>`: the frame (FF `relative overflow-hidden`); give it a
-	 * size. It never grows with its content: that is what scrolls.
+	 * size. A flush frame can opt into its parent's radius; inset scrollers
+	 * must not clip their content to the surrounding surface's corners.
 	 */
 	root: {
 		overflow: 'hidden',
-		borderRadius: 'inherit',
 	},
 	/** The scroller: the root's full size, a ring inside it while focused. */
 	viewport: {
