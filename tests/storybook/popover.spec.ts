@@ -264,6 +264,11 @@ test('Tall: the body scrolls inside the panel and the frame stays put', async ({
 		page.viewportSize()!.height,
 	)
 	const scroller = panel.locator('[data-slot="scroll-area-viewport"]')
+	// The scroller fills the panel, so its inset focus ring follows the corners.
+	await expect(scroller).toHaveCSS(
+		'border-radius',
+		await panel.evaluate((el) => getComputedStyle(el).borderRadius),
+	)
 	const sizes = await scroller.evaluate((e: HTMLElement) => ({
 		scroll: e.scrollHeight,
 		client: e.clientHeight,

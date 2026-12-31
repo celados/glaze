@@ -326,6 +326,7 @@ export const selectStyles = stylex.create({
 		outline: 'none',
 	},
 	scrollRoot: {
+		borderRadius: 'inherit',
 		position: 'relative',
 		overflow: 'hidden',
 		minHeight: 0,
