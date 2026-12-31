@@ -86,7 +86,13 @@ outside the slots, replace its ref and pin the old name with \`as\`. Never
 \`untitled-ui\` in a published package: its license forbids redistribution.
 
 The glyphs a component draws on its own (a Select's chevron, a Banner's dismiss
-cross, a Checkbox's check) stay Glaze's. Only the \`icon\` props swap.`,
+cross, a Checkbox's check) stay Glaze's. Only the \`icon\` props swap.
+
+For icons drawn specifically to match Fluid Functionalism, check out
+[Fluid Functionalism Icons](https://icons.fluidfunctionalism.com) (see
+[Credits](/docs/credits)): Micka Touillaud's commercial set of 1,000+ optically
+adjusted icons in Sharp, Rounded, and Pill corner styles, plus the
+\`/fluid-functionalism-icons\` skill for drawing matching additions.`,
 		},
 	],
 	api: [
