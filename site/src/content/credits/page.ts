@@ -14,9 +14,17 @@ The pinned revisions and the files each one became are in
 [mickadesign/fluid-functionalism](https://github.com/mickadesign/fluid-functionalism) ·
 MIT © Micka Touillaud.
 
-The design foundation: tokens, surfaces and shadows, sizes, shapes, the type
-scale, the spring motion system, the fluid hover, and the look and feel of
-every component it ships. Most of this site's writing about them is FF's.`,
+Glaze owes its entire visual craft to Fluid Functionalism: the tokens, surfaces
+and shadows, sizes, shapes, type scale, spring motion system, fluid hover, and
+the look and feel of every component it ships. Most of this site's writing about
+them is FF's. Deepest thanks to Micka Touillaud for open-sourcing design work
+of this caliber.
+
+If you want to support his work and pair it with matching icons, take a look at
+[Fluid Functionalism Icons](https://icons.fluidfunctionalism.com): Micka's
+commercial set of 1,000+ optically adjusted icons in Sharp, Rounded, and Pill
+corner styles, with the \`/fluid-functionalism-icons\` skill that teaches your
+coding agent to draw new ones to match.`,
 		},
 		{
 			title: 'UI SDK',
