@@ -752,7 +752,10 @@ export function attachVideoPlayer(
 		probe.preload = 'auto'
 		if (!isSameOriginUrl(src)) probe.crossOrigin = 'anonymous'
 
+		let cancelPendingSeek: (() => void) | null = null
 		const cleanupProbe = () => {
+			cancelPendingSeek?.()
+			cancelPendingSeek = null
 			probe.onloadeddata = null
 			probe.onerror = null
 			probe.pause()
@@ -780,11 +783,16 @@ export function attachVideoPlayer(
 							? dur * 0.5
 							: (i / (count - 1)) * Math.max(0.05, dur - 0.14) + 0.06
 					await new Promise<void>((resolve) => {
+						let settled = false
 						const done = () => {
+							if (settled) return
+							settled = true
 							window.clearTimeout(timer)
 							probe.removeEventListener('seeked', done)
+							if (cancelPendingSeek === done) cancelPendingSeek = null
 							resolve()
 						}
+						cancelPendingSeek = done
 						const timer = window.setTimeout(done, 1500)
 						probe.addEventListener('seeked', done, { once: true })
 						try {
