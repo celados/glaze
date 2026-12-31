@@ -335,6 +335,72 @@ test.describe('NavigationMenu', () => {
 		done()
 	})
 
+	test('bar styles change resting ink without retinting the panel', async ({
+		page,
+	}) => {
+		const done = await open(page, 'bar-styles')
+		const guides = trigger(page, 'Guides')
+		const docs = page.getByRole('link', { name: 'Docs' })
+		const color = (locator: typeof guides) =>
+			locator.evaluate((node) => getComputedStyle(node).color)
+		const foreground = await color(page.getByRole('link', { name: 'Blog' }))
+		const resting = await color(guides)
+		expect(await color(docs)).toBe(resting)
+		expect(resting).not.toBe(foreground)
+		await docs.hover()
+		await expect.poll(() => color(docs)).toBe(foreground)
+		await guides.click()
+		const intro = page.getByRole('link', { name: /Introduction/ })
+		await intro.hover()
+		await expect.poll(() => color(guides)).toBe(foreground)
+		expect(await color(intro)).toBe(foreground)
+		expect(await color(intro.locator('span').last())).not.toBe(resting)
+		done()
+	})
+
+	test('featured card shares the panel highlight and closes on same-page navigation', async ({
+		page,
+	}) => {
+		const done = await open(page, 'featured-card')
+		const guides = trigger(page, 'Guides')
+		await guides.click()
+		const featured = page.getByRole('link', { name: /Fluid Functionalism/ })
+		const intro = page.getByRole('link', { name: /Introduction/ })
+		const highlight = page.locator(
+			`[data-slot="navigation-menu-content"] ${HIGHLIGHT}`,
+		)
+		for (const link of [featured, intro, featured]) {
+			await link.hover()
+			await expect(highlight).toHaveCSS('opacity', '1')
+			await expect
+				.poll(async () => {
+					const a = (await highlight.boundingBox())!
+					const b = (await link.boundingBox())!
+					return Math.max(
+						Math.abs(a.x - b.x),
+						Math.abs(a.y - b.y),
+						Math.abs(a.width - b.width),
+						Math.abs(a.height - b.height),
+					)
+				})
+				.toBeLessThanOrEqual(1)
+		}
+
+		await featured.click()
+		await expect(page).toHaveURL(/#featured-design-system$/)
+		await expect(guides).toHaveAttribute('aria-expanded', 'false')
+		await expect(featured).toBeHidden()
+		await guides.focus()
+		await page.keyboard.press('Enter')
+		await page.keyboard.press('Tab')
+		await expect(featured).toBeFocused()
+		await page.keyboard.press('ArrowDown')
+		await expect(intro).toBeFocused()
+		await page.keyboard.press('Escape')
+		await expect(guides).toBeFocused()
+		done()
+	})
+
 	test('composed from the layers: the same landmark, trigger and link as the pre-bound menu', async ({
 		page,
 	}) => {

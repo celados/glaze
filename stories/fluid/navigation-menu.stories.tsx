@@ -1,11 +1,13 @@
 import type { Meta } from 'storybook-solidjs-vite'
 
 import {
+	NavigationMenuBarStyles,
 	NavigationMenuCentered,
 	NavigationMenuController,
 	NavigationMenuCurrentSection,
 	NavigationMenuDefault,
 	NavigationMenuDisabledItem,
+	NavigationMenuFeaturedCard,
 	NavigationMenuKeepMounted,
 	NavigationMenuNoViewport,
 	NavigationMenuOpen,
@@ -56,6 +58,20 @@ export const CurrentSection = reviewStory(
 /** `controller` from `createNavigationMenuController()`. */
 export const Controller = reviewStory(() => <NavigationMenuController />, {
 	case: 'navigation-menu-controller',
+})
+/**
+ * Custom resting bar ink via `styles` on `NavigationMenuTrigger` and top-level
+ * `NavigationMenuLink`, preserving hover/open feedback and panel styling.
+ */
+export const BarStyles = reviewStory(() => <NavigationMenuBarStyles />, {
+	case: 'navigation-menu-bar-styles',
+})
+/**
+ * Featured card composed with UI SDK's `NavigationMenuLink` and Glaze style
+ * functions inside `NavigationMenuContent`.
+ */
+export const FeaturedCard = reviewStory(() => <NavigationMenuFeaturedCard />, {
+	case: 'navigation-menu-featured-card',
 })
 /**
  * Composed from the layers: a navigation menu from `primitives/navigation-menu`

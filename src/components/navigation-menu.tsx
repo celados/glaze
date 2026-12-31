@@ -301,8 +301,12 @@ type NavigationMenuLinkOwn = {
 /**
  * UI SDK's `NavigationMenuLink` props verbatim (`current`, `closeOnSelect`,
  * `render` for a router link, and the `<a>`'s attributes, `href` included).
- * Glaze adds the row's data; `children` is withheld: the row's structure is
- * Glaze's.
+ * Glaze adds the row's data and `styles` (merged after Glaze's); `children` is
+ * withheld because the row's structure is Glaze's. For free-form panel items
+ * such as a featured card, render `NavigationMenuLink` from
+ * `@ui-sdk/solid/navigation-menu` with `navigationMenuStyle().link(...)` inside
+ * `NavigationMenuContent` so it keeps `data-slot="navigation-menu-link"`,
+ * closes on same-page selection, and joins the panel's sliding hover surface.
  */
 export type NavigationMenuLinkProps = Omit<
 	ComponentProps<typeof Sdk.NavigationMenuLink>,
