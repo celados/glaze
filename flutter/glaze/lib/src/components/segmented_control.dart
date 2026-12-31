@@ -41,7 +41,8 @@ class GlazeSegment<T> {
 /// Look: `src/stylex/segmented-control.ts` and
 /// `src/styles/segmented-control.stylex.ts`. The track is `colors.muted` with
 /// `size.segmentPad` padding and radius `shape.bg + segmentPad`; the pill is
-/// `layer.indicator` with `layer.indicatorShadow` (three levels above the
+/// `layer.indicator` with `shadows.indicator` (a soft shadow in light, an
+/// inner hairline and shadow in dark; pill fill is three levels above the
 /// surface the control sits on, [GlazeElevation]), and travels on the
 /// `moderate` spring (it lands at once under reduced motion). Labels are muted;
 /// foreground on hover, keyboard focus and while checked; semibold while
@@ -252,7 +253,7 @@ class _SegmentedLookState<T> extends State<_SegmentedLook<T>>
         track: t.colors.muted,
         border: t.colors.border,
         pill: t.surface(level),
-        shadow: t.shadow(level),
+        shadow: t.shadowLadder.indicator,
         radius: t.shape.bg,
         pad: t.size.segmentPad,
         rect: _rect.value,
@@ -300,8 +301,8 @@ class _TrackPainter extends ReactivePainter {
     paintInnerBorder(canvas, bounds, border);
     if (!show.value) return;
     final box = rrectOf(rect.value, radius);
-    paintBoxShadows(canvas, box, shadow);
     canvas.drawRRect(box, Paint()..color = pill);
+    paintBoxShadows(canvas, box, shadow);
   }
 }
 

@@ -39,6 +39,12 @@ Not to be confused with `nav-menu` (Glaze's vertical list of route links, not re
   part: the soft pill under the open trigger, from `--active-item-*`).
 - The trigger withholds `children` (`label`, Glaze's chevron); the link is a designed row
   (`label`, `description`, `icon`); the content is the app's region (`columns` for two).
+- To change the bar's resting ink, scope `[colors.mutedForeground]` to the trigger and
+  top-level link via `styles`. Hover, focus, open and current colors still come from Glaze
+  and the panel keeps its own palette (story `BarStyles`).
+- For a featured card, use UI SDK's `NavigationMenuLink` with
+  `navigationMenuStyle().link(...)` inside `NavigationMenuContent`. This retains the panel's
+  sliding highlight and closes it on same-page navigation (story `FeaturedCard`).
 - Motion is CSS on UI SDK's attributes: the viewport resizes and moves on the `moderate` spring
   (`--viewport-width` / `--viewport-height`), enters from 96% and leaves on `moderateExit`; panels
   slide on `data-motion`. Reduced motion keeps the fades. No motion module.

@@ -131,19 +131,26 @@ test('NoDismiss: Escape is refused and reported; Done closes', async ({
 	await expect(sheet).toBeHidden()
 })
 
-test('Scrollable: the notes scroll inside the sheet, which stays within the viewport', async ({
-	page,
-}) => {
-	await openStory(page, 'fluid-drawer--scrollable')
-	await page.getByRole('button', { name: 'Release notes' }).click()
-	await rest(page)
-	const box = await rect(page, content)
-	expect(box.y).toBeGreaterThanOrEqual(47)
-	const region = page.getByRole('region', { name: 'Notes' })
-	expect(
-		await region.evaluate((node) => node.scrollHeight > node.clientHeight),
-	).toBe(true)
-})
+for (const side of ['bottom', 'right']) {
+	test(`Scrollable: the notes stay visible inside the ${side} sheet`, async ({
+		page,
+	}) => {
+		await openStory(page, 'fluid-drawer--scrollable', {}, { side })
+		await page.getByRole('button', { name: 'Release notes' }).click()
+		await rest(page)
+		const box = await rect(page, content)
+		if (side === 'bottom') expect(box.y).toBeGreaterThanOrEqual(47)
+		else expect(box.x).toBeGreaterThanOrEqual(47)
+		const region = page.getByRole('region', { name: 'Notes' })
+		// A collapsed flex item can overflow even with no visible content.
+		await expect(region.getByText(/^Note 1\./)).toBeInViewport({ ratio: 1 })
+		await expect(region).toHaveCSS('border-top-left-radius', '0px')
+		await expect(region).toHaveCSS('border-bottom-left-radius', '0px')
+		expect(
+			await region.evaluate((node) => node.scrollHeight > node.clientHeight),
+		).toBe(true)
+	})
+}
 
 test('Controller: an action sheet resolves open() with the chosen value', async ({
 	page,

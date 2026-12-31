@@ -7,7 +7,7 @@ import type { StyleArg } from '../stylex/compose'
 import type { TabsStyleOptions, TabsVariant } from '../stylex/tabs'
 
 import { attachFluidHover } from '../motion/fluid/fluid-hover'
-import { withStyleX } from '../stylex/compose'
+import { chain, withStyleX } from '../stylex/compose'
 import { tabsStyle } from '../stylex/tabs'
 import { motion } from './motion'
 
@@ -151,15 +151,42 @@ function forwardRef<T>(ref: unknown, element: T) {
 	}
 }
 
+const revealFocusedTab = {
+	block: 'nearest',
+	inline: 'nearest',
+	container: 'nearest',
+} as const
+
 /** The tablist: a row of tabs (a column, vertical) with the indicator. */
 export function TabsList(props: TabsListProps) {
 	const look = useContext(TabsLookContext)
-	const rest = omit(props, 'styles', 'class', 'style', 'children', 'ref')
+	const rest = omit(
+		props,
+		'styles',
+		'class',
+		'style',
+		'children',
+		'ref',
+		'onFocusIn',
+	)
 	const t = () => tabsStyle(look.options())
 	return (
 		<Sdk.TabsList
 			{...rest}
 			{...withStyleX(() => t().list(props.styles), props)}
+			onFocusIn={chain(props.onFocusIn, (event) => {
+				// UI SDK reveals selection. Manual activation can leave keyboard
+				// focus on a partially visible tab until Enter (glaze#15).
+				const tab = event.target
+				const list = event.currentTarget
+				if (
+					tab instanceof Element &&
+					tab.matches('[role="tab"]:focus-visible') &&
+					list.scrollWidth > list.clientWidth
+				) {
+					tab.scrollIntoView(revealFocusedTab)
+				}
+			})}
 			ref={[
 				(element: HTMLElement) => forwardRef(props.ref, element),
 				motion(

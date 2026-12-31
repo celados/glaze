@@ -8,12 +8,13 @@ import { brand, colors, font, shape, size } from './tokens.stylex'
  * hands it values.
  *
  * Markdown is prose, so its leading is a reading ratio, not a UI role's line
- * box: one unitless 1.7 at both sizes (compact shrinks the type, not the
- * leading). 1.7 suits Latin and CJK alike, and a reply's language is rarely
- * the page's (an English page, a Chinese reply) nor known to the caller, so
- * there is no `:lang()` switch to get wrong. Gaps are in `em` and scale with
- * the size: a paragraph gap reads clearly above the 0.7em between lines, a
- * list item gap clearly above nothing.
+ * box: unitless 1.7 at `default` and `compact` (compact shrinks the type, not
+ * the leading), and 1.75 at `article` (16px long-form prose with roomier block,
+ * list, heading and rule rhythm). These ratios suit Latin and CJK alike, and a
+ * reply's language is rarely the page's (an English page, a Chinese reply) nor
+ * known to the caller, so there is no `:lang()` switch to get wrong. Gaps are
+ * in `em` and scale with the size: a paragraph gap reads clearly above the
+ * leading between lines, a list item gap clearly above nothing.
  */
 export const markdownStyles = stylex.create({
 	root: {
@@ -37,6 +38,14 @@ export const markdownStyles = stylex.create({
 	},
 	compact: {
 		'--md-font-size': size.caption,
+	},
+	article: {
+		'--md-font-size': size.title,
+		'--md-line-height': '1.75',
+		'--md-block-gap': '1.25em',
+		'--md-item-gap': '0.5em',
+		'--md-heading-gap': '1.8em',
+		'--md-hr-gap': '2em',
 	},
 })
 

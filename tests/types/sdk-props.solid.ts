@@ -896,13 +896,13 @@ export const sdkPropsGate: {
 		Props<typeof sdk_collapsible.Collapsible>,
 		Props<typeof glaze_collapsible.Collapsible>,
 		never,
-		'highlight' | 'size' | 'styles'
+		'highlight' | 'size' | 'flush' | 'styles'
 	>
 	'collapsible#CollapsibleProps': Gate<
 		Props<typeof sdk_collapsible.Collapsible>,
 		import('../../src/components/collapsible').CollapsibleProps,
 		never,
-		'highlight' | 'size' | 'styles'
+		'highlight' | 'size' | 'flush' | 'styles'
 	>
 	'collapsible#CollapsibleTrigger': Gate<
 		Props<typeof sdk_collapsible.CollapsibleTrigger>,

@@ -1,4 +1,5 @@
 import * as stylex from '@stylexjs/stylex'
+import { NavigationMenuLink as PrimitiveNavigationMenuLink } from '@ui-sdk/solid/navigation-menu'
 import { createSignal, For } from 'solid-js'
 
 import {
@@ -17,8 +18,9 @@ import {
 	NavigationMenuTrigger,
 	NavigationMenuViewport,
 } from '../../src/components/navigation-menu'
-import { size } from '../../src/styles/tokens.stylex'
+import { brand, colors, font, size } from '../../src/styles/tokens.stylex'
 import { button } from '../../src/stylex/button'
+import { navigationMenuStyle } from '../../src/stylex/navigation-menu'
 import { Readout } from './input-story'
 
 // NavigationMenu on UI SDK (docs/ui-sdk-migration/components/navigation-menu.md):
@@ -39,6 +41,46 @@ const s = stylex.create({
 		gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
 		width: 800,
 		maxWidth: 'calc(100vw - 32px)',
+	},
+	// Scope the ink to each bar control. The panel keeps its own colors.
+	barInk: {
+		[colors.mutedForeground]: `color-mix(in oklab, ${colors.foreground} 55%, ${brand.accent} 45%)`,
+	},
+	// Two-column panel with a free-form featured card beside standard rows.
+	featuredPanel: {
+		gridTemplateColumns: {
+			default: '200px 1fr',
+			'@media (max-width: 560px)': '1fr',
+		},
+		columnGap: size.gap,
+		rowGap: 2,
+		width: 520,
+		maxWidth: 'calc(100vw - 64px)',
+	},
+	featuredCard: {
+		gridRow: { default: '1 / span 3', '@media (max-width: 560px)': 'auto' },
+		display: 'flex',
+		flexDirection: 'column',
+		justifyContent: 'flex-end',
+		alignItems: 'flex-start',
+		rowGap: 6,
+		minHeight: 168,
+		paddingBlock: size.px,
+		borderWidth: 1,
+		borderStyle: 'solid',
+		borderColor: colors.border,
+	},
+	featuredBadge: {
+		display: 'inline-flex',
+		alignItems: 'center',
+		gap: 6,
+		marginBottom: 'auto',
+		color: colors.mutedForeground,
+		fontSize: size.caption,
+		lineHeight: size.captionLine,
+	},
+	featuredTitle: {
+		fontVariationSettings: font.semibold,
 	},
 })
 
@@ -324,5 +366,78 @@ export function NavigationMenuWidePanel() {
 				<NavigationMenuViewport />
 			</NavigationMenu>
 		</div>
+	)
+}
+
+/** Give the bar a stronger resting color without changing its panels. */
+export function NavigationMenuBarStyles() {
+	return (
+		<NavigationMenu aria-label="Custom bar">
+			<NavigationMenuList>
+				<NavigationMenuItem value="guides">
+					<NavigationMenuTrigger label="Guides" styles={s.barInk} />
+					<NavigationMenuContent>
+						<For each={guides}>
+							{(page) => (
+								<NavigationMenuLink
+									href={`#${page.label.toLowerCase()}`}
+									label={page.label}
+									description={page.description}
+									icon={page.icon}
+								/>
+							)}
+						</For>
+					</NavigationMenuContent>
+				</NavigationMenuItem>
+				<NavigationMenuItem value="docs">
+					<NavigationMenuLink href="#docs" label="Docs" styles={s.barInk} />
+				</NavigationMenuItem>
+				<NavigationMenuItem value="blog">
+					<NavigationMenuLink href="#blog" label="Blog" current />
+				</NavigationMenuItem>
+			</NavigationMenuList>
+			<NavigationMenuViewport />
+		</NavigationMenu>
+	)
+}
+
+/** A UI SDK link can share the panel's hover surface with the styled rows. */
+export function NavigationMenuFeaturedCard() {
+	const n = navigationMenuStyle()
+	return (
+		<NavigationMenu aria-label="Featured">
+			<NavigationMenuList>
+				<NavigationMenuItem value="guides">
+					<NavigationMenuTrigger label="Guides" />
+					<NavigationMenuContent styles={s.featuredPanel}>
+						<PrimitiveNavigationMenuLink
+							href="#featured-design-system"
+							{...n.link(s.featuredCard)}
+						>
+							<span {...stylex.props(s.featuredBadge)}>
+								<IconSwatchBook aria-hidden="true" {...n.glyph()} />
+								Featured
+							</span>
+							<span {...n.linkLabel(s.featuredTitle)}>Fluid Functionalism</span>
+							<span {...n.linkDescription()}>
+								Tokens, StyleX recipes, and UI SDK primitives composed into one
+								design system.
+							</span>
+						</PrimitiveNavigationMenuLink>
+						<For each={guides}>
+							{(page) => (
+								<NavigationMenuLink
+									href={`#${page.label.toLowerCase()}`}
+									label={page.label}
+									description={page.description}
+									icon={page.icon}
+								/>
+							)}
+						</For>
+					</NavigationMenuContent>
+				</NavigationMenuItem>
+			</NavigationMenuList>
+			<NavigationMenuViewport />
+		</NavigationMenu>
 	)
 }

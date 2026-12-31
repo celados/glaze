@@ -16,7 +16,7 @@
 		"Collapsible": {
 			"props": "Collapsible",
 			"propsType": "CollapsibleProps",
-			"own": ["highlight", "size", "styles"],
+			"own": ["highlight", "size", "flush", "styles"],
 			"withheld": {}
 		},
 		"CollapsibleTrigger": {
@@ -123,6 +123,7 @@
 		{ "from": "getRootNode", "to": null, "kind": "dropped" },
 		{ "from": "highlight", "to": "highlight", "kind": "same" },
 		{ "from": "size", "to": "size", "kind": "same" },
+		{ "from": null, "to": "flush", "kind": "new" },
 		{ "from": "styles", "to": "styles", "kind": "same" },
 		{
 			"from": "Trigger children",

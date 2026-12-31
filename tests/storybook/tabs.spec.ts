@@ -654,6 +654,10 @@ test.describe('Tabs', () => {
 		await page.keyboard.press('Enter')
 		await settledOn(page, 'Members')
 		await page.keyboard.press('ArrowLeft')
+		// Manual activation reveals focus before Enter changes the panel.
+		await expect(tasks).toBeFocused()
+		await expect(tab(page, 'Members')).toHaveAttribute('aria-selected', 'true')
+		await expect(tasks).toBeInViewport({ ratio: 0.99 })
 		await page.keyboard.press('Enter')
 		await settledOn(page, 'Tasks assigned to me')
 		await expect

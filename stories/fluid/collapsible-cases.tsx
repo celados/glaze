@@ -22,6 +22,12 @@ const s = stylex.create({
 	stage: { width: 320, maxWidth: '100%' },
 	column: { display: 'flex', flexDirection: 'column', gap: size.gap },
 	line: { margin: 0 },
+	guide: {
+		margin: 0,
+		color: colors.foreground,
+		fontSize: size.text,
+		lineHeight: size.bodyLine,
+	},
 	// An app's StyleX override on the root (`styles`).
 	wide: { minWidth: 240 },
 	field: {
@@ -70,6 +76,33 @@ export function CollapsibleBasic(props: {
 				</CollapsiblePanel>
 			</Collapsible>
 			<Readout name="complete">{done()}</Readout>
+		</div>
+	)
+}
+
+/**
+ * `flush`: removes horizontal padding from both the trigger and the panel body
+ * so both align flush with surrounding copy; a default disclosure sits below
+ * for comparison.
+ */
+export function CollapsibleFlush() {
+	return (
+		<div {...stylex.props(s.stage, s.column)}>
+			<p data-testid="flush-guide" {...stylex.props(s.guide)}>
+				Aligned section copy
+			</p>
+			<Collapsible defaultOpen flush>
+				<CollapsibleTrigger label="Flush details" />
+				<CollapsiblePanel>
+					<Lines />
+				</CollapsiblePanel>
+			</Collapsible>
+			<Collapsible defaultOpen>
+				<CollapsibleTrigger label="Default details" />
+				<CollapsiblePanel>
+					<Lines />
+				</CollapsiblePanel>
+			</Collapsible>
 		</div>
 	)
 }

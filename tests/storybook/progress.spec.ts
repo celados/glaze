@@ -1045,3 +1045,18 @@ test.describe('composed from the layers', () => {
 		done()
 	})
 })
+
+test('progress mounts under reactive Show and Match without owner diagnostics', async ({
+	page,
+}) => {
+	const done = await open(page, 'conditional')
+	for (const action of ['Pause', 'Resume', 'Pause', 'Resume']) {
+		await page.getByRole('button', { name: action }).click()
+		await expect(
+			page.getByRole('progressbar', {
+				name: action === 'Pause' ? 'Paused' : 'Uploading',
+			}),
+		).toHaveAttribute('aria-valuenow', '0.5')
+	}
+	done()
+})

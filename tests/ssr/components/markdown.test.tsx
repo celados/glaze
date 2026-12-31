@@ -8,7 +8,9 @@ import { renderMarkdown } from '../../../src/primitives/markdown-html'
 // sends an empty root, `renderMarkdown` the finished HTML.
 
 test('Markdown sends an empty, busy root from the server', () => {
-	const html = renderToString(() => <Markdown text="# Server text" />)
+	const html = renderToString(() => (
+		<Markdown size="article" text="# Server text" />
+	))
 	expect(html).toMatch(/<div[^>]*data-markdown="root"[^>]*><\/div>/)
 	expect(html).toContain('aria-busy="true"')
 	expect(html).not.toContain('Server text')

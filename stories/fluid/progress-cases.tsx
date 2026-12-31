@@ -1,7 +1,7 @@
 import type { JSX } from '@solidjs/web'
 
 import * as stylex from '@stylexjs/stylex'
-import { createSignal, For, omit } from 'solid-js'
+import { createSignal, For, Match, omit, Show, Switch } from 'solid-js'
 
 import {
 	Progress,
@@ -279,6 +279,35 @@ export function ProgressNativeProps() {
 					<ProgressIndicator />
 				</ProgressTrack>
 			</Progress>
+		</ProgressColumn>
+	)
+}
+
+export function ProgressConditional() {
+	const [uploading, setUploading] = createSignal(true)
+	return (
+		<ProgressColumn>
+			<div {...stylex.props(layout.buttons)}>
+				<button
+					type="button"
+					onClick={() => setUploading((active) => !active)}
+					{...button({ variant: 'secondary' })}
+				>
+					{uploading() ? 'Pause' : 'Resume'}
+				</button>
+			</div>
+			<Show when={uploading()}>
+				<Bar label="Uploading" value={0.5} max={1} />
+			</Show>
+			<Switch>
+				<Match when={!uploading()}>
+					<Progress value={0.5} max={1} inline>
+						<ProgressCircle />
+						<ProgressLabel>Paused</ProgressLabel>
+						<ProgressValue />
+					</Progress>
+				</Match>
+			</Switch>
 		</ProgressColumn>
 	)
 }

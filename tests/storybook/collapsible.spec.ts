@@ -178,6 +178,50 @@ test.describe('Collapsible', () => {
 		done()
 	})
 
+	test('flush: removes horizontal padding from both the trigger and the panel body while default keeps it', async ({
+		page,
+	}) => {
+		const done = await open(page, 'flush')
+		const guide = page.getByTestId('flush-guide')
+		const flushTrigger = page.getByRole('button', { name: 'Flush details' })
+		const defaultTrigger = page.getByRole('button', { name: 'Default details' })
+		const flushPanelInner = page.locator(
+			`#${await flushTrigger.getAttribute('aria-controls')} > div`,
+		)
+		const defaultPanelInner = page.locator(
+			`#${await defaultTrigger.getAttribute('aria-controls')} > div`,
+		)
+		await expect(flushPanelInner).toBeVisible()
+		await expect(defaultPanelInner).toBeVisible()
+
+		// Flush drops inline padding on both trigger and panel body, keeping block padding.
+		expect(await css(flushTrigger, 'padding-inline-start')).toBe('0px')
+		expect(await css(flushTrigger, 'padding-inline-end')).toBe('0px')
+		expect(await css(flushTrigger, 'padding-block-start')).toBe('8px')
+		expect(await css(flushTrigger, 'padding-block-end')).toBe('8px')
+		expect(await css(flushPanelInner, 'padding-inline-start')).toBe('0px')
+		expect(await css(flushPanelInner, 'padding-inline-end')).toBe('0px')
+		expect(await css(flushPanelInner, 'padding-top')).toBe('4px')
+		expect(await css(flushPanelInner, 'padding-bottom')).toBe('12px')
+
+		// Flush trigger label and panel line align with surrounding copy.
+		const guideBox = (await guide.boundingBox())!
+		const triggerLabelBox = (await flushTrigger.locator('span').boundingBox())!
+		const panelLineBox = (await flushPanelInner
+			.locator('p')
+			.first()
+			.boundingBox())!
+		expect(Math.abs(triggerLabelBox.x - guideBox.x)).toBeLessThanOrEqual(1)
+		expect(Math.abs(panelLineBox.x - guideBox.x)).toBeLessThanOrEqual(1)
+
+		// Default stays padded horizontally on both trigger and panel body.
+		expect(await css(defaultTrigger, 'padding-inline-start')).toBe('12px')
+		expect(await css(defaultTrigger, 'padding-inline-end')).toBe('12px')
+		expect(await css(defaultPanelInner, 'padding-inline-start')).toBe('12px')
+		expect(await css(defaultPanelInner, 'padding-inline-end')).toBe('12px')
+		done()
+	})
+
 	test('motion: the height grows from 0 on the spring with the opacity on a shorter time, and the exit plays to 0 before the panel leaves', async ({
 		page,
 	}) => {

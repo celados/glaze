@@ -4,6 +4,8 @@ import Basic from './examples/basic'
 import basic from './examples/basic.tsx?code'
 import Controlled from './examples/controlled'
 import controlled from './examples/controlled.tsx?code'
+import FeaturedCard from './examples/featured-card'
+import featuredCard from './examples/featured-card.tsx?code'
 import NoViewport from './examples/no-viewport'
 import noViewport from './examples/no-viewport.tsx?code'
 
@@ -25,6 +27,15 @@ const page: DocPageData = {
 			title: 'Controlled',
 			text: '`value` and `onValueChange` hold the open item (`null` when closed); a controller from `createNavigationMenuController()` opens one from outside.',
 			example: { Component: Controlled, code: controlled },
+		},
+		{
+			title: 'Bar color',
+			text: 'For a bar over a photo, pass a StyleX style such as `{ [colors.mutedForeground]: colors.foreground }` to the `styles` prop on each trigger and top-level link. This keeps the panel colors and the built-in hover, focus and open styles.',
+		},
+		{
+			title: 'Featured card',
+			text: 'For a custom layout, use `NavigationMenuLink` from `@ui-sdk/solid/navigation-menu` with `navigationMenuStyle().link(...)`. The card shares the sliding highlight with the other links and closes the panel even when it points to the same page.',
+			example: { Component: FeaturedCard, code: featuredCard },
 		},
 	],
 	design: `- Triggers are ghost buttons with a chevron that turns over while their panel is open. Hover is one soft pill that slides along the bar; the open trigger keeps a pill of its own that travels on the \`moderate\` spring.
@@ -60,6 +71,12 @@ const page: DocPageData = {
 					name: 'label',
 					type: 'string',
 					description: "The trigger's text; it names the button.",
+				},
+				{
+					name: 'styles',
+					type: 'StyleArg',
+					description:
+						"StyleX overrides for the trigger, composed after Glaze's.",
 				},
 				{
 					name: 'children',
@@ -110,9 +127,15 @@ const page: DocPageData = {
 					description: 'A leading glyph.',
 				},
 				{
+					name: 'styles',
+					type: 'StyleArg',
+					description: "StyleX overrides for the link, composed after Glaze's.",
+				},
+				{
 					name: 'children',
 					type: '—',
-					description: "Withheld: the row's structure is Glaze's.",
+					description:
+						"Withheld: the row's structure is Glaze's; for free-form panel items use `NavigationMenuLink` from `@ui-sdk/solid/navigation-menu` with `@celados/glaze/stylex/navigation-menu`.",
 				},
 			],
 		},

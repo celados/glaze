@@ -3,6 +3,7 @@ import { omit } from 'solid-js'
 import type { StyleArg } from '../stylex/compose'
 
 import {
+	attachMarkdownActions,
 	Markdown as MarkdownPrimitive,
 	type MarkdownProps as MarkdownPrimitiveProps,
 	type MarkdownScrollFrameProps,
@@ -20,6 +21,8 @@ import {
 	ScrollAreaScrollbar,
 	ScrollAreaViewport,
 } from './scroll-area'
+
+export { attachMarkdownActions }
 
 export type MarkdownProps = MarkdownPrimitiveProps &
 	MarkdownStyleOptions & {

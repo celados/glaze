@@ -35,10 +35,10 @@ const page: DocPageData = {
 		},
 		{
 			title: 'Server-rendered Markdown',
-			text: 'Content the server renders and caches (an article, a changelog) needs no streaming: `renderMarkdown(text)` from `@celados/glaze/primitives/markdown-html` returns a safe HTML string (raw HTML dropped, unsafe URLs rejected). Set it on your own root, which carries the look: `<div {...markdown()} data-markdown="root" innerHTML={html} />`, with `markdown` from `@celados/glaze/stylex/markdown`. That module compiles words when it loads: import it from server code.',
+			text: 'Call `renderMarkdown(text)` from `@celados/glaze/primitives/markdown-html` on the server. It drops raw HTML and rejects unsafe URLs. Render the result in `<div {...markdown({ size: \'article\' })} ref={root} data-markdown="root" innerHTML={html} />` using `markdown` from `@celados/glaze/stylex/markdown`. In the browser, `onSettled(() => attachMarkdownActions(root))` enables copy and download and cleans up on unmount. The live `Markdown` component already handles these buttons.',
 		},
 	],
-	design: `- Type follows the body step: 13px at a 1.7 line height, 12px in \`compact\` with the same leading. Block gaps are 0.9em and list item gaps 0.4em, so they scale with the type.
+	design: `- Type follows the body step: 13px at a 1.7 line height, 12px in \`compact\` with the same leading (0.9em block gaps, 0.4em list item gaps), and 16px in \`article\` at a 1.75 line height with roomier block (1.25em), list (0.5em), heading (1.8em) and rule (2em) rhythm for long-form reading.
 - Links take the brand's text color; inline code sits on the muted fill with the mark radius, code blocks on a 45% muted fill with the container radius, in the mono face.
 - Headings and bold use the semibold axis of the variable font rather than a heavier weight.
 - The caret has zero width, so a blinking caret never changes a line's width or reflows a long code block; its glyph is CSS content and never ends up in copied text.
@@ -87,10 +87,10 @@ const page: DocPageData = {
 				},
 				{
 					name: 'size',
-					type: "'default' | 'compact'",
+					type: "'default' | 'compact' | 'article'",
 					default: "'default'",
 					description:
-						'`compact` is 12px type instead of 13px, for dense surfaces.',
+						'`compact` is 12px type for dense surfaces; `article` is 16px with 1.75 leading and roomier block rhythm for long-form prose.',
 				},
 				{
 					name: 'styles',
@@ -101,6 +101,19 @@ const page: DocPageData = {
 					name: 'children',
 					type: '—',
 					description: 'Withheld: the content is `text`.',
+				},
+			],
+		},
+		{
+			name: 'attachMarkdownActions',
+			description:
+				'Wires `[data-code-action]` copy and download buttons inside a Markdown root rendered by `renderMarkdown`, returning an idempotent cleanup function. Loads no Wasm. Import it from `@celados/glaze/markdown` and `@celados/glaze/primitives/markdown`.',
+			props: [
+				{
+					name: 'root',
+					type: 'HTMLElement',
+					description:
+						'The `data-markdown="root"` element containing the static HTML.',
 				},
 			],
 		},

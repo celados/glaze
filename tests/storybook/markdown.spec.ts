@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test'
+import { readFileSync } from 'node:fs'
 
 import { openStory } from './story'
 
@@ -335,3 +336,74 @@ for (const story of ['wide-blocks', 'wide-blocks-streaming']) {
 		)
 	})
 }
+
+// `size="article"` gives long-form prose 16px type, 1.75 leading and a roomier
+// block, list and heading rhythm on both `<Markdown size="article" />` and
+// `markdown({ size: 'article' })` static HTML, leaving default/compact untouched.
+for (const story of ['article', 'server-html-article']) {
+	test(`${story}: article size sets 16px, 1.75 leading and roomier block rhythm`, async ({
+		page,
+	}) => {
+		await openStory(page, `fluid-markdown--${story}`)
+		const reply = page.getByTestId('reply')
+		await expect(reply).not.toHaveAttribute('aria-busy', 'true', {
+			timeout: 20_000,
+		})
+		await expect(reply.locator('li').first()).toBeVisible()
+		const m = await reply.evaluate((root) => {
+			const style = getComputedStyle(root)
+			const p = root.querySelector('p')!
+			const li = root.querySelector('li + li')!
+			const h2 = root.querySelector('h2')!
+			const hr = root.querySelector('hr')!
+			return {
+				size: parseFloat(style.fontSize),
+				line: parseFloat(style.lineHeight),
+				block: parseFloat(getComputedStyle(p).marginBlockEnd),
+				item: parseFloat(getComputedStyle(li).marginBlockStart),
+				headingTop: parseFloat(getComputedStyle(h2).marginBlockStart),
+				hrGap: parseFloat(getComputedStyle(hr).marginBlockStart),
+			}
+		})
+		expect(m.size).toBe(16)
+		expect(m.line / m.size).toBeCloseTo(1.75, 2)
+		expect(m.block).toBeCloseTo(20, 0)
+		expect(m.item).toBeCloseTo(8, 0)
+		expect(m.headingTop).toBeGreaterThanOrEqual(32)
+		expect(m.hrGap).toBeGreaterThanOrEqual(30)
+	})
+}
+
+test('static code actions copy and download source without line numbers, and detach', async ({
+	page,
+	context,
+}) => {
+	await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+	await openStory(page, 'fluid-markdown--server-html-article')
+	const reply = page.getByTestId('reply')
+	const copy = reply.getByRole('button', { name: 'Copy code' }).first()
+	const code =
+		'export function clamp(n: number, lo: number, hi: number) {\n  return n < lo ? lo : n > hi ? hi : n\n}\n'
+	await copy.click()
+	await expect(copy).toHaveText('Copied')
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(code)
+
+	const download = page.waitForEvent('download')
+	await reply.getByRole('button', { name: 'Download code' }).first().click()
+	const file = await download
+	expect(file.suggestedFilename()).toBe('code.ts')
+	expect(readFileSync(await file.path(), 'utf8')).toBe(code)
+
+	await copy.click()
+	await expect(copy).toHaveText('Copied')
+	await page.getByRole('button', { name: 'Detach actions' }).click()
+	await expect(copy).toHaveText('Copy')
+	await page.evaluate(() => navigator.clipboard.writeText('sentinel'))
+	await copy.click()
+	expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+		'sentinel',
+	)
+	await page.getByRole('button', { name: 'Attach actions' }).click()
+	await copy.click()
+	await expect(copy).toHaveText('Copied')
+})

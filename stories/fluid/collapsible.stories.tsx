@@ -5,6 +5,7 @@ import {
 	CollapsibleCanceled,
 	CollapsibleController,
 	CollapsibleDisabled,
+	CollapsibleFlush,
 	CollapsibleHiddenUntilFound,
 	CollapsibleKeepMounted,
 	CollapsibleNativeProps,
@@ -41,6 +42,10 @@ export const NoHighlight = reviewStory(
 		case: 'collapsible-none',
 	},
 )
+/** `flush`: removes horizontal padding from the trigger and panel body. */
+export const Flush = reviewStory(() => <CollapsibleFlush />, {
+	case: 'collapsible-flush',
+})
 /** `disabled`: focusable, `aria-disabled`, never opens. */
 export const Disabled = reviewStory(() => <CollapsibleDisabled />, {
 	case: 'collapsible-disabled',

@@ -4,6 +4,7 @@ import {
 	Bar,
 	Column,
 	ProgressColumn,
+	ProgressConditional,
 	ProgressFormats,
 	ProgressNativeProps,
 	ProgressOutsideValue,
@@ -104,4 +105,8 @@ export const NativeProps = reviewStory(() => <ProgressNativeProps />, {
 export const ComposedFromTheLayers = reviewStory(() => <ProgressComposed />, {
 	case: 'progress-composed',
 	name: 'Composed from the layers',
+})
+
+export const Conditional = reviewStory(() => <ProgressConditional />, {
+	case: 'progress-conditional',
 })
