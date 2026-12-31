@@ -58,6 +58,17 @@ its `rootScope` patch was dropped in `0.1.0-beta.13-celados.1`.
 | Server HTML: `Button` with `render={(p) => <a {...p} href="…" />}` emits `type="button"` and `disabled` (without `tabindex="-1"`) on the `<a>` before hydration, so a disabled link stays focusable and navigable until client bind corrects it (0.1.0-beta.25 removes `type="button"` after client bind, still in SSR HTML before bind) | (not filed)                                            |
 | Server HTML: ScrollArea writes its six `--scroll-area-*` variables as `initial` on every content element (`contentShield`) so nested areas do not inherit them, about 0% of a page after brotli but repeated per area; an `@property … { inherits: false }` registration would do it once in CSS (0.1.0-beta.24)                         | (not filed)                                            |
 
+## Recheck on the next UI SDK release
+
+Both cases reproduce with the Solid parts alone in a production build of 0.1.0-beta.26.
+
+- [Select](https://github.com/celados/glaze/issues/5) ([upstream #2242](https://github.com/vercel-labs/ui/issues/2242)).
+  Render an open Select in a detached element, then connect it in a later task.
+  Check the native popover, Escape, outside press and focus after selection.
+- [Dialog and Drawer](https://github.com/celados/glaze/issues/16) ([upstream #2623](https://github.com/vercel-labs/ui/issues/2623)).
+  Mount a Checkbox before a controlled Dialog and open the Dialog in the same update.
+  Check that stacking terminates and Escape and backdrop press dismiss it.
+
 ## At an upgrade
 
 Check the issue state (`gh issue view <n> -R vercel-labs/ui`), not the reproductions. Re-run a
