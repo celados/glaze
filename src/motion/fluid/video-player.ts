@@ -269,7 +269,27 @@ function packRgba(r: number, g: number, b: number, a: number): number {
 
 type FrameSource = HTMLCanvasElement | HTMLImageElement
 
+const MAX_FILMSTRIP_CACHE = 16
 const filmstripCache = new Map<string, FrameSource[]>()
+
+function getCachedFilmstrip(key: string): FrameSource[] | undefined {
+	const hit = filmstripCache.get(key)
+	if (!hit) return undefined
+	// Refresh recency for bounded LRU eviction.
+	filmstripCache.delete(key)
+	filmstripCache.set(key, hit)
+	return hit
+}
+
+function setCachedFilmstrip(key: string, value: FrameSource[]) {
+	filmstripCache.delete(key)
+	filmstripCache.set(key, value)
+	while (filmstripCache.size > MAX_FILMSTRIP_CACHE) {
+		const oldest = filmstripCache.keys().next().value
+		if (oldest === undefined) break
+		filmstripCache.delete(oldest)
+	}
+}
 
 function isSameOriginUrl(src: string): boolean {
 	if (typeof window === 'undefined') return true
@@ -668,7 +688,7 @@ export function attachVideoPlayer(
 		activeProbeCleanup?.()
 		activeProbeCleanup = null
 
-		const cached = filmstripCache.get(cacheKey)
+		const cached = getCachedFilmstrip(cacheKey)
 		if (cached && cached.length > 0) {
 			frames = cached
 			paintFilmstrip()
@@ -680,23 +700,44 @@ export function attachVideoPlayer(
 
 		if (thumbnails && thumbnails.length > 0) {
 			const loaded: FrameSource[] = []
+			const pendingImages: HTMLImageElement[] = []
 			let done = 0
-			thumbnails.forEach((url, idx) => {
-				const img = new Image()
-				img.decoding = 'async'
-				img.onload = () => {
-					if (destroyed || token !== extractToken) return
-					loaded[idx] = img
-					done++
-					if (done === thumbnails.length) {
-						const clean = loaded.filter(Boolean)
+			const finish = () => {
+				if (destroyed || token !== extractToken) return
+				done += 1
+				if (done === thumbnails.length) {
+					const clean = loaded.filter(Boolean)
+					if (clean.length > 0) {
 						frames = clean
-						filmstripCache.set(cacheKey, clean)
+						setCachedFilmstrip(cacheKey, clean)
 						paintFilmstrip()
 					}
+					if (activeProbeCleanup === cleanupImages) activeProbeCleanup = null
+				}
+			}
+			const cleanupImages = () => {
+				for (const img of pendingImages) {
+					img.onload = null
+					img.onerror = null
+				}
+				pendingImages.length = 0
+			}
+			activeProbeCleanup = cleanupImages
+			thumbnails.forEach((url, idx) => {
+				const img = new Image()
+				pendingImages.push(img)
+				img.decoding = 'async'
+				img.onload = () => {
+					img.onload = null
+					img.onerror = null
+					if (destroyed || token !== extractToken) return
+					loaded[idx] = img
+					finish()
 				}
 				img.onerror = () => {
-					done++
+					img.onload = null
+					img.onerror = null
+					finish()
 				}
 				img.src = url
 			})
@@ -786,7 +827,7 @@ export function attachVideoPlayer(
 					paintFilmstrip()
 				}
 				if (!destroyed && token === extractToken && collected.length > 0) {
-					filmstripCache.set(cacheKey, collected)
+					setCachedFilmstrip(cacheKey, collected)
 					paintFilmstrip()
 				}
 			} catch {
@@ -814,18 +855,22 @@ export function attachVideoPlayer(
 		currentThumbnails = thumbnails
 		currentFilmstripFrames = filmstripFrames
 		const cacheKey = cacheKeyFor(src, thumbnails, filmstripFrames)
-		const cached = filmstripCache.get(cacheKey)
+		// Always invalidate any in-flight extraction from a previous source before
+		// checking the cache, so a late completion can never overwrite a cached hit.
+		if (filmstripStartedForKey !== cacheKey) {
+			extractToken += 1
+			activeProbeCleanup?.()
+			activeProbeCleanup = null
+			filmstripStartedForKey = null
+		}
+		const cached = getCachedFilmstrip(cacheKey)
 		if (cached && cached.length > 0) {
 			filmstripStartedForKey = cacheKey
 			frames = cached
 			paintFilmstrip()
 			return
 		}
-		if (filmstripStartedForKey !== cacheKey) {
-			extractToken += 1
-			activeProbeCleanup?.()
-			activeProbeCleanup = null
-			filmstripStartedForKey = null
+		if (filmstripStartedForKey === null) {
 			frames = []
 			paintFilmstrip()
 		}

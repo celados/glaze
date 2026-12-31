@@ -206,9 +206,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
 
 	let rootEl: HTMLDivElement | null = null
 	let videoEl: HTMLVideoElement | null = null
+	let railHitEl: HTMLDivElement | null = null
 	let handle: VideoPlayerMotionHandle | null = null
 	let motionMod: VideoPlayerMotionModule | null = null
 	let lastHoverClientX: number | null = null
+	let pendingSeekRatio: number | null = null
 
 	const eager = createMemo(
 		() => props.loading === 'eager' || Boolean(props.autoPlay),
@@ -237,6 +239,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	const [fullscreen, setFullscreen] = createSignal(false)
 	const [pipSupported, setPipSupported] = createSignal(false)
 	const [hudHidden, setHudHidden] = createSignal(false)
+	const [controlsFocused, setControlsFocused] = createSignal(false)
 	const [railActive, setRailActive] = createSignal(false)
 	const [scrubTime, setScrubTime] = createSignal<number | null>(null)
 	const [returnBookmark, setReturnBookmark] = createSignal<number | null>(null)
@@ -247,14 +250,24 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	let scrubbing = false
 	let railHover = false
 	let controlsHover = false
+	let controlsFocus = false
 	let hudTimer = 0
 	let cueTimer = 0
-	let tapHistory: { time: number; side: 'left' | 'right' } | null = null
+	let tapHistory: {
+		time: number
+		side: 'left' | 'right'
+		wasPlaying: boolean
+	} | null = null
 	let durationCache = 0
 	let currentTimeCache = 0
+	let currentSpeedRate: number = VIDEO_PLAYER_SPEEDS[1]
+	let currentMuted = false
+	let currentVolume = 0.85
 	let prevSeekStart: number | null = null
 
-	const hudVisible = createMemo(() => !playing() || !hudHidden())
+	const hudVisible = createMemo(
+		() => !playing() || !hudHidden() || controlsFocused(),
+	)
 	const sortedChapters = createMemo(() =>
 		[...(props.chapters ?? [])].sort((a, b) => a.time - b.time),
 	)
@@ -291,12 +304,93 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	})
 
 	const activate = () => {
-		if (!viewportActivated()) setViewportActivated(true)
+		setViewportActivated(true)
 	}
 
 	const playSound = (name: VideoUiSound, vol: number) => {
 		if (props.sound) motionMod?.playVideoUiSound(name, vol)
 	}
+
+	const syncProgress = (t: number, dur: number) => {
+		currentTimeCache = t
+		durationCache = dur
+		handle?.syncProgress(t, dur)
+	}
+
+	const seekTo = (targetTime: number, recordBookmark = true) => {
+		const v = videoEl
+		const dur = v?.duration || durationCache
+		if (!v || !Number.isFinite(dur) || dur <= 0) return
+		const clamped = clamp(targetTime, 0, dur)
+		if (recordBookmark && Math.abs(clamped - v.currentTime) >= 2.5) {
+			setReturnBookmark(v.currentTime)
+		}
+		v.currentTime = clamped
+		setCurrentTime(clamped)
+		syncProgress(clamped, dur)
+		if (ended() && clamped < dur - 0.1) setEnded(false)
+	}
+
+	/** Synchronizes reactive UI state and media settings from a live `<video>` element. */
+	const syncFromVideo = (v: HTMLVideoElement) => {
+		v.playbackRate = VIDEO_PLAYER_SPEEDS[speedIdx()]!
+		v.muted = muted()
+		v.volume = clamp01(volume())
+
+		if (v.error) {
+			setBuffering(false)
+			setPlaying(false)
+			setMediaError('Video failed to load.')
+			return
+		}
+		const dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 0
+		if (dur > 0) {
+			setMediaError(null)
+			setDuration(dur)
+			setReady(true)
+			if (pendingSeekRatio !== null) {
+				const target = pendingSeekRatio * dur
+				pendingSeekRatio = null
+				seekTo(target, false)
+			} else {
+				setCurrentTime(v.currentTime)
+				syncProgress(v.currentTime, dur)
+			}
+			handle?.paintFilmstrip()
+		}
+		setEnded(v.ended)
+		setPlaying(!v.paused && !v.ended)
+	}
+
+	// Reactively attach the viewport activation observer whenever inactive
+	// (handles dynamic `loading="eager"` -> `"lazy"` transitions cleanly).
+	createEffect(
+		() => isActive(),
+		(active) => {
+			if (active) {
+				// Latch activation so dynamically switching eager -> lazy never drops src.
+				setViewportActivated(true)
+				return
+			}
+			const target = rootEl
+			if (!target) return
+			if (typeof IntersectionObserver === 'undefined') {
+				activate()
+				return
+			}
+			const observer = new IntersectionObserver(
+				(entries) => {
+					if (entries.some((entry) => entry.isIntersecting)) {
+						activate()
+						observer.disconnect()
+					}
+				},
+				{ rootMargin: '200px 0px' },
+			)
+			observer.observe(target)
+			return () => observer.disconnect()
+		},
+	)
 
 	// Lazily load and attach the canvas/spring/filmstrip engine only once active
 	// (client-side apply phase only: never runs during SSR or hydration compute).
@@ -339,10 +433,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		},
 	)
 
-	// Reset playback error / state when `src` changes.
+	// Reset playback state when `src` changes.
 	createEffect(
 		() => props.src,
 		() => {
+			setPlaying(false)
 			setMediaError(null)
 			setBuffering(false)
 			setEnded(false)
@@ -350,9 +445,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			setDuration(0)
 			setCurrentTime(0)
 			setReturnBookmark(null)
+			pendingSeekRatio = null
 			durationCache = 0
 			currentTimeCache = 0
 			handle?.syncProgress(0, 0)
+			if (videoEl) {
+				videoEl.playbackRate = currentSpeedRate
+				videoEl.muted = currentMuted
+				videoEl.volume = currentVolume
+			}
 		},
 		{ defer: true },
 	)
@@ -401,30 +502,35 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			window.clearTimeout(hudTimer)
 			if (!isPlaying) return
 			hudTimer = window.setTimeout(() => {
-				if (!controlsHover && !scrubbing) setHudHidden(true)
+				if (!controlsHover && !scrubbing && !controlsFocus) setHudHidden(true)
 			}, 2400)
 			return () => window.clearTimeout(hudTimer)
 		},
 	)
 
-	// Optional WebVTT fetch for `captionSrc` — deferred until active.
+	// Optional WebVTT fetch for `captionSrc` — deferred until active, aborted on change/cleanup.
 	createEffect(
 		() =>
 			[isActive(), props.captionSrc, Boolean(props.captions?.length)] as const,
 		([active, captionSrc, hasInline]) => {
-			if (!active || !captionSrc || hasInline) {
-				if (!captionSrc || hasInline) setVttCaptions([])
+			if (!captionSrc || hasInline) {
+				setVttCaptions([])
 				return
 			}
-			let alive = true
-			fetch(captionSrc)
+			setVttCaptions([])
+			if (!active) return
+			const controller = new AbortController()
+			fetch(captionSrc, { signal: controller.signal })
 				.then((r) => (r.ok ? r.text() : ''))
 				.then((txt) => {
-					if (alive && txt) setVttCaptions(parseVttCaptions(txt))
+					if (!controller.signal.aborted)
+						setVttCaptions(txt ? parseVttCaptions(txt) : [])
 				})
-				.catch(() => {})
+				.catch(() => {
+					if (!controller.signal.aborted) setVttCaptions([])
+				})
 			return () => {
-				alive = false
+				controller.abort()
 			}
 		},
 	)
@@ -433,6 +539,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	createEffect(
 		() => VIDEO_PLAYER_SPEEDS[speedIdx()]!,
 		(rate) => {
+			currentSpeedRate = rate
 			if (videoEl) videoEl.playbackRate = rate
 		},
 	)
@@ -440,44 +547,20 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	createEffect(
 		() => [muted(), volume()] as const,
 		([isMuted, vol]) => {
+			currentMuted = isMuted
+			currentVolume = clamp01(vol)
 			if (!videoEl) return
 			videoEl.muted = isMuted
-			videoEl.volume = clamp01(vol)
+			videoEl.volume = currentVolume
 		},
 	)
 
-	// Client-only capabilities, viewport activation observer, fullscreen & reduced motion.
+	// Client-only capabilities, pre-hydration media state sync, fullscreen & reduced motion.
 	onSettled(() => {
 		if (typeof document !== 'undefined') {
 			setPipSupported(Boolean(document.pictureInPictureEnabled))
 		}
-		if (
-			videoEl &&
-			videoEl.readyState >= 1 &&
-			Number.isFinite(videoEl.duration) &&
-			videoEl.duration > 0
-		) {
-			videoEl.dispatchEvent(new Event('durationchange'))
-		}
-
-		let activationObserver: IntersectionObserver | null = null
-		if (!isActive() && rootEl) {
-			if (typeof IntersectionObserver !== 'undefined') {
-				activationObserver = new IntersectionObserver(
-					(entries) => {
-						if (entries.some((entry) => entry.isIntersecting)) {
-							activate()
-							activationObserver?.disconnect()
-							activationObserver = null
-						}
-					},
-					{ rootMargin: '200px 0px' },
-				)
-				activationObserver.observe(rootEl)
-			} else {
-				activate()
-			}
-		}
+		if (videoEl) syncFromVideo(videoEl)
 
 		const onFullscreenChange = () =>
 			setFullscreen(document.fullscreenElement === rootEl)
@@ -492,7 +575,6 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		media?.addEventListener('change', syncReduced)
 
 		return () => {
-			activationObserver?.disconnect()
 			document.removeEventListener('fullscreenchange', onFullscreenChange)
 			media?.removeEventListener('change', syncReduced)
 			window.clearTimeout(hudTimer)
@@ -503,9 +585,16 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	const bumpHud = (keepOpen = false) => {
 		setHudHidden(false)
 		window.clearTimeout(hudTimer)
-		if (keepOpen || !playing() || controlsHover || scrubbing) return
+		if (
+			keepOpen ||
+			!playing() ||
+			controlsHover ||
+			scrubbing ||
+			controlsFocused()
+		)
+			return
 		hudTimer = window.setTimeout(() => {
-			if (!controlsHover && !scrubbing) setHudHidden(true)
+			if (!controlsHover && !scrubbing && !controlsFocused()) setHudHidden(true)
 		}, 2400)
 	}
 
@@ -515,10 +604,13 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		cueTimer = window.setTimeout(() => setCenterCue(null), 540)
 	}
 
-	const syncProgress = (t: number, dur: number) => {
-		currentTimeCache = t
-		durationCache = dur
-		handle?.syncProgress(t, dur)
+	const toggleMute = () => {
+		if (muted() || volume() === 0) {
+			setMuted(false)
+			if (volume() === 0) setVolume(0.75)
+		} else {
+			setMuted(true)
+		}
 	}
 
 	const togglePlay = (showCue = false) => {
@@ -538,20 +630,6 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			if (showCue) flashCenterCue('pause')
 		}
 		bumpHud()
-	}
-
-	const seekTo = (targetTime: number, recordBookmark = true) => {
-		const v = videoEl
-		const dur = v?.duration || durationCache
-		if (!v || !Number.isFinite(dur) || dur <= 0) return
-		const clamped = clamp(targetTime, 0, dur)
-		if (recordBookmark && Math.abs(clamped - v.currentTime) >= 2.5) {
-			setReturnBookmark(v.currentTime)
-		}
-		v.currentTime = clamped
-		setCurrentTime(clamped)
-		syncProgress(clamped, dur)
-		if (ended() && clamped < dur - 0.1) setEnded(false)
 	}
 
 	const jumpBackToBookmark = () => {
@@ -588,19 +666,45 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		}
 	}
 
-	const updateHover = (clientX: number) => {
+	/** Computes normalized rail ratio [0, 1] directly from DOM geometry (independent of lazy motion chunk). */
+	const ratioFromClientX = (clientX: number): number | null => {
+		if (!railHitEl) return null
+		const rect = railHitEl.getBoundingClientRect()
+		if (rect.width <= 0) return null
+		return clamp01((clientX - rect.left) / rect.width)
+	}
+
+	const updateHover = (
+		clientX: number,
+	): { ratio: number | null; time: number | null } => {
 		lastHoverClientX = clientX
-		const t = handle?.updateHover(clientX) ?? 0
-		if (durationCache > 0 || (videoEl?.duration ?? 0) > 0) setScrubTime(t)
-		return t
+		const ratio = ratioFromClientX(clientX)
+		handle?.updateHover(clientX)
+		const dur = durationCache || videoEl?.duration || 0
+		if (ratio !== null && Number.isFinite(dur) && dur > 0) {
+			const t = ratio * dur
+			setScrubTime(t)
+			return { ratio, time: t }
+		}
+		return { ratio, time: null }
+	}
+
+	const seekFromPointer = (clientX: number) => {
+		const { ratio, time } = updateHover(clientX)
+		if (time !== null) {
+			pendingSeekRatio = null
+			seekTo(time, false)
+		} else if (ratio !== null) {
+			pendingSeekRatio = ratio
+		}
 	}
 
 	const handleRailPointerMove = (e: PointerEvent) => {
 		activate()
 		railHover = true
 		setRailActive(true)
-		const t = updateHover(e.clientX)
-		if (scrubbing) seekTo(t, false)
+		if (scrubbing) seekFromPointer(e.clientX)
+		else updateHover(e.clientX)
 	}
 
 	const handleRailPointerDown = (
@@ -612,8 +716,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		scrubbing = true
 		prevSeekStart = videoEl?.currentTime ?? currentTimeCache
 		setRailActive(true)
-		const t = updateHover(e.clientX)
-		seekTo(t, false)
+		seekFromPointer(e.clientX)
 		playSound('tick', 0.28)
 	}
 
@@ -654,8 +757,12 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		e: MouseEvent & { currentTarget: HTMLDivElement },
 	) => {
 		if (e.defaultPrevented) return
+		// Ignore clicks originating from interactive HUD controls; transparent
+		// gradient padding remains click-through so narrow players can toggle play.
 		if (
-			(e.target as HTMLElement).closest('[data-slot="video-player-controls"]')
+			(e.target as HTMLElement).closest(
+				'button, input, a, [data-slot="video-player-rail"], [data-slot="video-player-error"]',
+			)
 		)
 			return
 		const now = Date.now()
@@ -670,22 +777,69 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			tapHistory.side === side &&
 			now - tapHistory.time < 320
 		) {
+			const prevPlaying = tapHistory.wasPlaying
 			tapHistory = null
 			const delta = side === 'left' ? -10 : 10
 			seekTo(currentTimeCache + delta, true)
+			// Restore playback state from before the first tap so double-tap seek
+			// never leaves the video accidentally paused/playing.
+			if (videoEl) {
+				if (prevPlaying && videoEl.paused) void videoEl.play().catch(() => {})
+				else if (!prevPlaying && !videoEl.paused) videoEl.pause()
+			}
 			flashCenterCue(side === 'left' ? 'back' : 'fwd')
 			playSound('tick', 0.3)
 			return
 		}
-		if (side) tapHistory = { time: now, side }
+		const wasPlaying = videoEl ? !videoEl.paused && !videoEl.ended : playing()
+		if (side) tapHistory = { time: now, side, wasPlaying }
 		togglePlay(true)
 	}
 
 	const handleKeyDown = (e: KeyboardEvent) => {
 		if (e.defaultPrevented) return
-		const tag = (e.target as HTMLElement).tagName
-		if (tag === 'INPUT' || tag === 'TEXTAREA') return
+		const target = e.target as HTMLElement
+		const tag = target.tagName
+		if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return
+
+		// Preserve native Space / Enter activation on buttons and links inside the player.
+		const onButtonOrLink = Boolean(target.closest('button, a'))
+		const onSlider = target === railHitEl
 		const key = e.key.toLowerCase()
+
+		if (onButtonOrLink && (key === ' ' || e.key === 'Enter')) return
+
+		// APG Slider keyboard contract when focus is on the seek timeline slider.
+		if (onSlider) {
+			if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') {
+				e.preventDefault()
+				seekTo(currentTimeCache - 5, true)
+				flashCenterCue('back')
+				bumpHud()
+				return
+			}
+			if (e.key === 'ArrowRight' || e.key === 'ArrowUp') {
+				e.preventDefault()
+				seekTo(currentTimeCache + 5, true)
+				flashCenterCue('fwd')
+				bumpHud()
+				return
+			}
+			if (e.key === 'PageDown') {
+				e.preventDefault()
+				seekTo(currentTimeCache - 10, true)
+				flashCenterCue('back')
+				bumpHud()
+				return
+			}
+			if (e.key === 'PageUp') {
+				e.preventDefault()
+				seekTo(currentTimeCache + 10, true)
+				flashCenterCue('fwd')
+				bumpHud()
+				return
+			}
+		}
 
 		if (key === ' ' || key === 'k') {
 			e.preventDefault()
@@ -719,7 +873,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			bumpHud()
 		} else if (key === 'm') {
 			e.preventDefault()
-			setMuted((m) => !m)
+			toggleMute()
 			bumpHud()
 		} else if (key === 'c' && hasCaptions()) {
 			e.preventDefault()
@@ -780,11 +934,14 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			data-activated={isActive() ? 'true' : 'false'}
 			data-hud-visible={hudVisible() ? 'true' : 'false'}
 			data-filmstrip-open={railActive() ? 'true' : 'false'}
-			onFocusIn={chain(props.onFocusIn, () => activate())}
+			onFocusIn={chain(props.onFocusIn, () => {
+				activate()
+				bumpHud()
+			})}
 			onKeyDown={chain(props.onKeyDown, handleKeyDown)}
 			onPointerMove={chain(props.onPointerMove, () => bumpHud())}
 			onPointerLeave={chain(props.onPointerLeave, () => {
-				if (playing() && !scrubbing) setHudHidden(true)
+				if (playing() && !scrubbing && !controlsFocused()) setHudHidden(true)
 			})}
 			onClick={chain(props.onClick, handleStageClick)}
 			class={[rootAttrs().class, props.class]}
@@ -804,23 +961,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
 				playsinline
 				preload={isActive() ? 'metadata' : 'none'}
 				onLoadedMetadata={(e) => {
-					const v = e.currentTarget
-					const dur = Number.isFinite(v.duration) ? v.duration : 0
-					setMediaError(null)
-					setDuration(dur)
-					setReady(true)
-					syncProgress(v.currentTime, dur)
-					handle?.paintFilmstrip()
+					syncFromVideo(e.currentTarget)
 				}}
 				onDurationChange={(e) => {
-					const v = e.currentTarget
-					const dur = Number.isFinite(v.duration) ? v.duration : 0
-					if (dur > 0) {
-						setDuration(dur)
-						setReady(true)
-						syncProgress(v.currentTime, dur)
-						handle?.paintFilmstrip()
-					}
+					syncFromVideo(e.currentTarget)
 				}}
 				onCanPlay={() => {
 					setMediaError(null)
@@ -964,6 +1108,19 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			{/* Hairline optical HUD */}
 			<div
 				data-slot="video-player-controls"
+				onFocusIn={() => {
+					controlsFocus = true
+					setControlsFocused(true)
+					bumpHud(true)
+				}}
+				onFocusOut={(e) => {
+					const next = e.relatedTarget as Node | null
+					if (!next || !e.currentTarget.contains(next)) {
+						controlsFocus = false
+						setControlsFocused(false)
+						bumpHud()
+					}
+				}}
 				onPointerEnter={() => {
 					controlsHover = true
 					activate()
@@ -978,6 +1135,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			>
 				{/* Signature Hairline-to-Filmstrip Scrubber */}
 				<div
+					ref={(el) => {
+						railHitEl = el
+					}}
 					data-slot="video-player-rail"
 					role="slider"
 					tabindex={0}
@@ -1089,14 +1249,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 							<button
 								type="button"
 								aria-label={muted() || volume() === 0 ? 'Unmute' : 'Mute'}
-								onClick={() => {
-									if (muted() || volume() === 0) {
-										setMuted(false)
-										if (volume() === 0) setVolume(0.75)
-									} else {
-										setMuted(true)
-									}
-								}}
+								onClick={toggleMute}
 								{...look().iconButton()}
 							>
 								<Show

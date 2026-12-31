@@ -6,6 +6,7 @@ import {
 	parseVttCaptions,
 	VideoPlayer,
 } from '../../../src/components/video-player'
+import { attachVideoPlayer } from '../../../src/motion/fluid/video-player'
 
 describe('VideoPlayer SSR and helpers', () => {
 	test('default lazy mode server-renders static shell + poster with preload="none" and no eager src', () => {
@@ -92,5 +93,121 @@ continues here
 			{ start: 1, end: 3.5, text: 'Hello world' },
 			{ start: 4, end: 6.25, text: 'Second line continues here' },
 		])
+	})
+
+	test('attachVideoPlayer invalidates in-flight thumbnails on cached source switch and handles partial thumbnail failures', () => {
+		const originalDocument = globalThis.document
+		const originalWindow = globalThis.window
+		const originalImage = globalThis.Image
+		const originalCanvas = globalThis.HTMLCanvasElement
+		const drawn: unknown[] = []
+
+		class FakeImage {
+			decoding = ''
+			naturalWidth = 160
+			naturalHeight = 100
+			onload: (() => void) | null = null
+			onerror: (() => void) | null = null
+			#src = ''
+			set src(value: string) {
+				this.#src = value
+				createdImages.push(this)
+			}
+			get src() {
+				return this.#src
+			}
+		}
+
+		const createdImages: FakeImage[] = []
+		const fakeCtx = {
+			setTransform() {},
+			clearRect() {},
+			fillRect() {},
+			createLinearGradient: () => ({ addColorStop() {} }),
+			drawImage(img: unknown) {
+				drawn.push(img)
+			},
+			fillStyle: '',
+		}
+		const fakeStrip = {
+			width: 0,
+			height: 0,
+			style: { opacity: '' },
+			getBoundingClientRect: () => ({ width: 320, height: 38 }),
+			getContext: () => fakeCtx,
+		}
+		const fakeRoot = {
+			querySelector(selector: string) {
+				if (selector === '[data-slot="video-player-filmstrip"]')
+					return fakeStrip
+				return null
+			},
+		} as unknown as HTMLElement
+
+		Object.assign(globalThis, {
+			document: {
+				hidden: false,
+				addEventListener() {},
+				removeEventListener() {},
+			},
+			window: {
+				devicePixelRatio: 1,
+				location: { href: 'https://example.com/' },
+				matchMedia: () => ({
+					matches: true,
+					addEventListener() {},
+					removeEventListener() {},
+				}),
+			},
+			Image: FakeImage,
+			HTMLCanvasElement: class FakeCanvas {},
+		})
+
+		try {
+			// Load source B into cache (with 2nd image failing -> partial success must still commit).
+			const handle = attachVideoPlayer(fakeRoot, {
+				src: 'https://example.com/b.mp4',
+				thumbnails: [
+					'https://example.com/b1.jpg',
+					'https://example.com/b2.jpg',
+				],
+			})
+			expect(createdImages).toHaveLength(2)
+			createdImages[0]!.onload?.()
+			createdImages[1]!.onerror?.()
+			expect(drawn.some((img) => img === createdImages[0])).toBe(true)
+			expect(createdImages[0]!.onload).toBeNull()
+			expect(createdImages[1]!.onerror).toBeNull()
+
+			// Switch to source A (starts loading), then immediately switch back to cached B.
+			handle.syncSource(
+				'https://example.com/a.mp4',
+				['https://example.com/a1.jpg'],
+				6,
+			)
+			const imgA = createdImages[2]!
+			expect(imgA.src).toBe('https://example.com/a1.jpg')
+			drawn.length = 0
+
+			handle.syncSource(
+				'https://example.com/b.mp4',
+				['https://example.com/b1.jpg', 'https://example.com/b2.jpg'],
+				6,
+			)
+			// Switching back to cached B must clear imgA's handlers so late A load never overwrites B.
+			expect(imgA.onload).toBeNull()
+			expect(imgA.onerror).toBeNull()
+			imgA.onload?.()
+			expect(drawn.every((img) => img === createdImages[0])).toBe(true)
+
+			handle.destroy()
+		} finally {
+			Object.assign(globalThis, {
+				document: originalDocument,
+				window: originalWindow,
+				Image: originalImage,
+				HTMLCanvasElement: originalCanvas,
+			})
+		}
 	})
 })

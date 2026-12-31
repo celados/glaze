@@ -134,16 +134,75 @@ test('keyboard shortcuts seek, toggle mute, toggle captions and jump to percenta
 		region.getByRole('button', { name: 'Return to 0:00' }),
 	).toBeVisible()
 
-	// Press 'm' -> toggles mute (starts muted in story -> unmutes).
-	await expect(region.getByRole('button', { name: 'Unmute' })).toBeVisible()
+	// Press 'm' -> toggles mute (starts muted with volume 0 -> restores audible volume).
+	await expect(
+		region.getByRole('button', { name: 'Unmute', exact: true }),
+	).toBeVisible()
 	await page.keyboard.press('m')
-	await expect(region.getByRole('button', { name: 'Mute' })).toBeVisible()
+	await expect(
+		region.getByRole('button', { name: 'Mute', exact: true }),
+	).toBeVisible()
+	const audioState = await region
+		.locator('[data-slot="video-player-video"]')
+		.evaluate((el: HTMLVideoElement) => ({
+			muted: el.muted,
+			volume: el.volume,
+		}))
+	expect(audioState.muted).toBe(false)
+	expect(audioState.volume).toBeGreaterThan(0)
 
 	// Press 'c' -> enables captions.
 	await page.keyboard.press('c')
 	await expect(
 		region.getByRole('button', { name: 'Hide captions' }),
 	).toHaveAttribute('aria-pressed', 'true')
+	done()
+})
+
+test('keyboard focus preserves native button Space and APG slider arrows, and narrow 320px center click plays', async ({
+	page,
+}) => {
+	const done = await open(page, 'default')
+	const region = page.getByRole('region', { name: 'Product walkthrough' })
+	const slider = region.getByRole('slider', { name: 'Seek timeline' })
+
+	await expect
+		.poll(async () => Number(await slider.getAttribute('aria-valuemax')))
+		.toBeGreaterThanOrEqual(11)
+
+	// Space on Captions button toggles captions without starting playback.
+	const ccBtn = region.getByRole('button', { name: 'Show captions' })
+	await ccBtn.focus()
+	await page.keyboard.press(' ')
+	await expect(
+		region.getByRole('button', { name: 'Hide captions' }),
+	).toHaveAttribute('aria-pressed', 'true')
+	await expect(
+		region.getByRole('button', { name: 'Play', exact: true }),
+	).toBeVisible()
+
+	// ArrowUp on the seek slider seeks forward (+5s) instead of unmuting volume.
+	await slider.focus()
+	await page.keyboard.press('ArrowUp')
+	await expect
+		.poll(async () => Number(await slider.getAttribute('aria-valuenow')))
+		.toBeGreaterThanOrEqual(4)
+	await expect(
+		region.getByRole('button', { name: 'Unmute', exact: true }),
+	).toBeVisible()
+
+	// Narrow 320px player: center click still reaches stage and starts playback.
+	await region.evaluate((el) => {
+		const host = el.parentElement as HTMLElement | null
+		if (host) host.style.width = '320px'
+	})
+	const box = await region.boundingBox()
+	expect(box).not.toBeNull()
+	expect(box!.width).toBeLessThanOrEqual(322)
+	await page.mouse.click(box!.x + box!.width * 0.5, box!.y + box!.height * 0.5)
+	await expect(
+		region.getByRole('button', { name: 'Pause', exact: true }),
+	).toBeVisible()
 	done()
 })
 

@@ -298,10 +298,10 @@ export const videoPlayerStyles = stylex.create({
 				[reduced]: 'translateY(0)',
 			},
 		},
-		pointerEvents: {
-			default: 'auto',
-			[stylex.when.ancestor(hudHidden, playerMarker)]: 'none',
-		},
+		// The gradient overlay stays click-through so narrow players never block
+		// tapping the centered play pill; only the interactive scrubber & control
+		// row receive pointers while the HUD is visible.
+		pointerEvents: 'none',
 		transitionProperty: 'opacity, transform',
 		transitionDuration: { default: motion.slowDuration, [reduced]: '0ms' },
 		transitionTimingFunction: 'cubic-bezier(0.16, 1, 0.3, 1)',
@@ -315,6 +315,10 @@ export const videoPlayerStyles = stylex.create({
 		paddingTop: 16,
 		paddingBottom: 4,
 		touchAction: 'none',
+		pointerEvents: {
+			default: 'auto',
+			[stylex.when.ancestor(hudHidden, playerMarker)]: 'none',
+		},
 		outline: focusOutlineForced(),
 		borderRadius: 6,
 		boxShadow: { default: 'none', ':focus-visible': focusRing() },
@@ -434,6 +438,10 @@ export const videoPlayerStyles = stylex.create({
 		alignItems: 'center',
 		justifyContent: 'space-between',
 		gap: 8,
+		pointerEvents: {
+			default: 'auto',
+			[stylex.when.ancestor(hudHidden, playerMarker)]: 'none',
+		},
 	},
 	controlGroupLeft: {
 		display: 'flex',
