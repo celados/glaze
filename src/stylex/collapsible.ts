@@ -51,6 +51,11 @@ export type CollapsibleStyleOptions = {
 	highlight?: CollapsibleHighlight
 	/** Pins it to one density step; omitted, the region's size theme. */
 	size?: SizeName
+	/**
+	 * Removes horizontal padding from the trigger and panel body
+	 * (`paddingInline: 0`), aligning both flush with surrounding content.
+	 */
+	flush?: boolean
 }
 
 type CollapsiblePart =
@@ -80,11 +85,12 @@ export function collapsibleStyleList(
 			collapsibleTriggerMarker,
 			s.trigger,
 			highlight === 'trigger' && s.tintTrigger,
+			options.flush && s.flush,
 		] as StyleXStyles[],
 		label: [s.label] as StyleXStyles[],
 		chevron: [s.chevron] as StyleXStyles[],
 		panel: [s.panel] as StyleXStyles[],
-		body: [s.inner] as StyleXStyles[],
+		body: [s.inner, options.flush && s.flush] as StyleXStyles[],
 	}
 }
 

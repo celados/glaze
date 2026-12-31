@@ -51,6 +51,13 @@ const page: DocPageData = {
 						'Pins it to one density step; omitted, it follows the size theme.',
 				},
 				{
+					name: 'flush',
+					type: 'boolean',
+					default: 'false',
+					description:
+						'Removes horizontal padding from both the trigger and the panel body so their content aligns flush with surrounding copy.',
+				},
+				{
 					name: 'styles',
 					type: 'StyleArg',
 					description: "StyleX overrides for the root, composed after Glaze's.",

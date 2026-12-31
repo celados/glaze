@@ -30,8 +30,8 @@ export {
 
 export type { CollapsibleHighlight } from '../stylex/collapsible'
 
-// The root's options, read by the trigger (conventions §2, look context); the
-// open state is read from UI SDK's attributes, never mirrored.
+// The root's options, read by the trigger and panel (conventions §2, look
+// context); the open state is read from UI SDK's attributes, never mirrored.
 const CollapsibleLookContext = createContext<{
 	options: () => CollapsibleStyleOptions
 }>({ options: () => ({}) })
@@ -47,6 +47,13 @@ type CollapsibleOwn = {
 	highlight?: CollapsibleStyleOptions['highlight']
 	/** Pins it to one density step; omitted, it follows the size theme. */
 	size?: CollapsibleStyleOptions['size']
+	/**
+	 * Removes horizontal padding from both the trigger and the panel body so
+	 * their content aligns flush with surrounding copy.
+	 *
+	 * @default false
+	 */
+	flush?: CollapsibleStyleOptions['flush']
 	/** StyleX overrides for the root, composed after Glaze's. */
 	styles?: StyleArg
 }
@@ -65,7 +72,7 @@ export type CollapsibleProps = Omit<
 > &
 	CollapsibleOwn
 
-const own = ['highlight', 'size', 'styles'] as const
+const own = ['highlight', 'size', 'flush', 'styles'] as const
 
 /**
  * A disclosure in Fluid Functionalism's language: the row fills on hover, the
@@ -77,6 +84,7 @@ export function Collapsible(props: CollapsibleProps) {
 	const options = (): CollapsibleStyleOptions => ({
 		highlight: props.highlight,
 		size: props.size,
+		flush: props.flush,
 	})
 	return (
 		<CollapsibleLookContext value={{ options }}>
@@ -150,15 +158,18 @@ export type CollapsiblePanelProps = Omit<
 
 /** The panel the trigger shows and hides; its height animates. */
 export function CollapsiblePanel(props: CollapsiblePanelProps) {
+	const look = useContext(CollapsibleLookContext)
+	const rest = omit(props, 'styles', 'class', 'style', 'children')
+	const c = () => collapsibleStyle(look.options())
 	return (
 		<Sdk.CollapsiblePanel
-			{...omit(props, 'styles', 'class', 'style', 'children')}
-			{...withStyleX(() => collapsibleStyle().panel(props.styles), props)}
+			{...rest}
+			{...withStyleX(() => c().panel(props.styles), props)}
 		>
 			{(state: Sdk.CollapsiblePanelState): JSX.Element => {
 				const children = props.children
 				return (
-					<div {...collapsibleStyle().body()}>
+					<div {...c().body()}>
 						{typeof children === 'function' ? children(state) : children}
 					</div>
 				)

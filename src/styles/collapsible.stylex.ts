@@ -264,6 +264,8 @@ export const collapsibleStyles = stylex.create({
 		fontSize: size.text,
 		lineHeight: size.bodyLine,
 	},
+	/** `flush`: removes horizontal padding from the trigger and panel body. */
+	flush: { paddingInline: 0 },
 })
 
 /**
