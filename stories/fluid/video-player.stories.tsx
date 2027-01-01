@@ -5,7 +5,9 @@ import {
 	VideoPlayerBelowFold,
 	VideoPlayerDefault,
 	VideoPlayerErrorState,
+	VideoPlayerLocalized,
 	VideoPlayerMinimal,
+	VideoPlayerWithController,
 } from './video-player-cases'
 
 // Hairline-to-filmstrip optical video player (`@celados/glaze/video-player`).
@@ -42,4 +44,17 @@ export const LoadError = reviewStory(() => <VideoPlayerErrorState />, {
 /** Off-screen player stays idle with `preload="none"` and no `src` until scrolled near the viewport. */
 export const LazyBelowFold = reviewStory(() => <VideoPlayerBelowFold />, {
 	case: 'video-player-lazy',
+})
+
+/** External chapter buttons driving playback through `createVideoPlayerController()`. */
+export const ExternalController = reviewStory(
+	() => <VideoPlayerWithController />,
+	{
+		case: 'video-player-controller',
+	},
+)
+
+/** Localized control, screen-reader and error strings via the `labels` prop. */
+export const Localized = reviewStory(() => <VideoPlayerLocalized />, {
+	case: 'video-player-localized',
 })

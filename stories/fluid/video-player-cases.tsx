@@ -1,18 +1,24 @@
 import * as stylex from '@stylexjs/stylex'
-import { createSignal } from 'solid-js'
+import { createSignal, For } from 'solid-js'
 
 import type {
 	VideoCaption,
 	VideoChapter,
+	VideoPlayerLabels,
 } from '../../src/components/video-player'
 
+import { Button } from '../../src/components/button'
 import {
 	ScrollArea,
 	ScrollAreaContent,
 	ScrollAreaScrollbar,
 	ScrollAreaViewport,
 } from '../../src/components/scroll-area'
-import { VideoPlayer } from '../../src/components/video-player'
+import {
+	createVideoPlayerController,
+	formatVideoClock,
+	VideoPlayer,
+} from '../../src/components/video-player'
 import { colors, shape, size } from '../../src/styles/tokens.stylex'
 // The static Storybook Worker returns 200 to byte-range requests. Keep the
 // small seekable fixture in this story chunk so scrubbing works there too.
@@ -45,6 +51,17 @@ const styles = stylex.create({
 	},
 	spacer: {
 		height: 1200,
+	},
+	stack: {
+		display: 'flex',
+		flexDirection: 'column',
+		gap: 12,
+	},
+	chapterBar: {
+		display: 'flex',
+		flexWrap: 'wrap',
+		alignItems: 'center',
+		gap: 8,
 	},
 })
 
@@ -155,5 +172,81 @@ export function VideoPlayerBelowFold() {
 			</ScrollAreaViewport>
 			<ScrollAreaScrollbar />
 		</ScrollArea>
+	)
+}
+
+export function VideoPlayerWithController() {
+	const controller = createVideoPlayerController()
+	const [playing, setPlaying] = createSignal(false)
+	return (
+		<div {...stylex.props(styles.frame, styles.stack)}>
+			<VideoPlayer
+				controller={controller}
+				src={demoVideoUrl}
+				poster={posterUrl}
+				chapters={DEMO_CHAPTERS}
+				muted
+				label="Controlled walkthrough"
+				onPlayChange={setPlaying}
+			/>
+			<div {...stylex.props(styles.chapterBar)}>
+				<For each={DEMO_CHAPTERS}>
+					{(chapter) => (
+						<Button
+							size="compact"
+							variant="secondary"
+							label={`${formatVideoClock(chapter.time)} ${chapter.title}`}
+							onClick={() => controller.seekTo(chapter.time, { play: true })}
+						/>
+					)}
+				</For>
+				<Button
+					size="compact"
+					variant="ghost"
+					label={playing() ? 'Pause' : 'Play'}
+					onClick={() => (playing() ? controller.pause() : controller.play())}
+				/>
+			</div>
+		</div>
+	)
+}
+
+const ZH_LABELS: Partial<VideoPlayerLabels> = {
+	region: '产品演示视频',
+	play: '播放',
+	pause: '暂停',
+	replay: '重播',
+	mute: '静音',
+	unmute: '取消静音',
+	volume: '音量',
+	seekTimeline: '播放进度',
+	seekValueText: (current, total, chapter) =>
+		`${current} / ${total}${chapter ? `，${chapter}` : ''}`,
+	preview: '预览',
+	captions: '字幕',
+	showCaptions: '开启字幕',
+	hideCaptions: '关闭字幕',
+	playbackSpeed: (speed) => `播放倍速 ${speed}×`,
+	pictureInPicture: '画中画',
+	enterFullscreen: '进入全屏',
+	exitFullscreen: '退出全屏',
+	returnToBookmark: (time) => `返回 ${time}`,
+	returnedToBookmark: (time) => `已返回 ${time}`,
+	loadError: '视频加载失败。',
+	retry: '重试',
+}
+
+export function VideoPlayerLocalized() {
+	return (
+		<div {...stylex.props(styles.frame)}>
+			<VideoPlayer
+				src={demoVideoUrl}
+				poster={posterUrl}
+				chapters={DEMO_CHAPTERS}
+				captions={DEMO_CAPTIONS}
+				labels={ZH_LABELS}
+				muted
+			/>
+		</div>
 	)
 }

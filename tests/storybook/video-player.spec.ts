@@ -240,15 +240,18 @@ test('reduced motion opens the filmstrip rail immediately without spring wait', 
 	done()
 })
 
-test('lazy player stays unactivated below the fold until scrolled into view', async ({
+test('lazy player stays unactivated below the fold with lazy img poster until scrolled into view', async ({
 	page,
 }) => {
 	const done = await open(page, 'lazy-below-fold')
 	const region = page.getByRole('region', { name: 'Below the fold video' })
 	const video = region.locator('[data-slot="video-player-video"]')
+	const poster = region.locator('[data-slot="video-player-poster"]')
 	await expect(region).toHaveAttribute('data-activated', 'false')
 	await expect(video).toHaveAttribute('preload', 'none')
 	expect(await video.getAttribute('src')).toBeNull()
+	expect(await video.getAttribute('poster')).toBeNull()
+	await expect(poster).toHaveAttribute('loading', 'lazy')
 
 	// Scroll the player into view -> activates media + loads 12s metadata.
 	await region.scrollIntoViewIfNeeded()
@@ -259,6 +262,67 @@ test('lazy player stays unactivated below the fold until scrolled into view', as
 	await expect
 		.poll(async () => Number(await slider.getAttribute('aria-valuemax')))
 		.toBeGreaterThanOrEqual(11)
+
+	// Playing dismisses the poster overlay cleanly.
+	await region.getByRole('button', { name: 'Play', exact: true }).click()
+	await expect(poster).toHaveCount(0)
+	done()
+})
+
+test('external controller seeks and plays chapters, creates bookmark, and pauses playback', async ({
+	page,
+}) => {
+	const done = await open(page, 'external-controller')
+	const region = page.getByRole('region', { name: 'Controlled walkthrough' })
+	const slider = region.getByRole('slider', { name: 'Seek timeline' })
+	const poster = region.locator('[data-slot="video-player-poster"]')
+	await expect(poster).toBeVisible()
+
+	// Click external chapter button ("0:06 Return Bookmark") -> seeks to 6s and starts playing.
+	await page.getByRole('button', { name: '0:06 Return Bookmark' }).click()
+	await expect
+		.poll(async () => Number(await slider.getAttribute('aria-valuenow')))
+		.toBeGreaterThanOrEqual(5)
+	await expect(poster).toHaveCount(0)
+	await expect(
+		region.getByRole('button', { name: 'Pause', exact: true }),
+	).toBeVisible()
+	await expect(
+		region.getByRole('button', { name: 'Return to 0:00' }),
+	).toBeVisible()
+
+	// Pause via external Play/Pause button (last Pause button outside region).
+	const externalPause = page.locator('button', { hasText: /^Pause$/ }).first()
+	await externalPause.click()
+	await expect(
+		region.getByRole('button', { name: 'Play', exact: true }),
+	).toBeVisible()
+	done()
+})
+
+test('localized labels apply to controls, scrubber, captions and speed', async ({
+	page,
+}) => {
+	const done = await open(page, 'localized')
+	const region = page.getByRole('region', { name: '产品演示视频' })
+	await expect(region).toBeVisible()
+	const slider = region.getByRole('slider', { name: '播放进度' })
+	await expect
+		.poll(async () => Number(await slider.getAttribute('aria-valuemax')))
+		.toBeGreaterThanOrEqual(11)
+
+	await region.getByRole('button', { name: '开启字幕' }).click()
+	await expect(
+		region.getByRole('button', { name: '关闭字幕' }),
+	).toHaveAttribute('aria-pressed', 'true')
+	await region.getByRole('button', { name: '播放倍速 1×' }).click()
+	await expect(
+		region.getByRole('button', { name: '播放倍速 1.25×' }),
+	).toBeVisible()
+	await region.getByRole('button', { name: '播放', exact: true }).click()
+	await expect(
+		region.getByRole('button', { name: '暂停', exact: true }),
+	).toBeVisible()
 	done()
 })
 

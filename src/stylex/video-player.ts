@@ -22,6 +22,7 @@ export type VideoPlayerStyleOptions = {
 type VideoPlayerPart =
 	| 'root'
 	| 'video'
+	| 'poster'
 	| 'bufferCanvas'
 	| 'errorOverlay'
 	| 'errorText'
@@ -81,6 +82,7 @@ export function videoPlayerStyleList(
 			s.aspectRatio(options.aspectRatio ?? '16 / 10'),
 		] as StyleXStyles[],
 		video: [s.video],
+		poster: [s.poster],
 		bufferCanvas: [s.bufferCanvas],
 		errorOverlay: [s.errorOverlay],
 		errorText: [s.errorText],

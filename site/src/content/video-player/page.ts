@@ -20,7 +20,8 @@ const page: DocPageData = {
 			example: { Component: Minimal, code: minimal },
 		},
 	],
-	design: `- **Three-tier SSR & viewport-lazy activation**: with \`loading="lazy"\` (default unless \`autoPlay\` is true), SSR and initial hydration emit the static frame and \`poster\` with \`preload="none"\` and no \`src\`. Entering within 200px of the viewport (or direct user interaction) attaches \`src\` and dynamically imports \`@celados/glaze/motion/video-player\`; client-side filmstrip extraction stays deferred until first HUD or scrubber interaction so normal playback never double-downloads the media.
+	design: `- **Three-tier SSR & viewport-lazy activation**: with \`loading="lazy"\` (default unless \`autoPlay\` is true), SSR and initial hydration emit the static frame and a native \`<img loading="lazy">\` poster with \`preload="none"\` and no \`src\` on \`<video>\`, keeping off-screen players at zero bytes before scroll while preserving instant SSR LCP above the fold. Entering within 200px of the viewport (or direct user interaction / \`controller.play()\` / \`controller.seekTo()\`) attaches \`src\` and dynamically imports \`@celados/glaze/motion/video-player\`; client-side filmstrip extraction stays deferred until first HUD or scrubber interaction so normal playback never double-downloads the media.
+- **Imperative controller & localization**: \`createVideoPlayerController()\` exposes \`play()\`, \`pause()\`, \`togglePlay()\`, \`seekTo(time, { bookmark, play })\` and \`returnToBookmark()\` for external chapter indexes without DOM queries; \`labels\` overrides every control, screen-reader, live-status and error string while keeping \`label\` as a shorthand for the root region name.
 - **Hairline-to-filmstrip spring**: a damped spring drives the rail height (3px → 38px), corner radius, filmstrip opacity and preview loupe together. Real frames are extracted client-side into a bounded 16-entry LRU cache (or loaded from \`thumbnails\` for non-CORS CDNs), falling back cleanly to a Bayer rail.
 - **8×8 Bayer buffering veil**: while waiting for frames, a fine optical scan breathes over the stage and sleeps at 0% CPU once frames arrive, when off-screen or under reduced motion.
 - **Keyboard & focus**: native \`Space\`/\`Enter\` stay intact on buttons, the seek rail follows the APG Slider arrow/PageUp/PageDown/Home/End contract, and keyboard focus inside the HUD keeps controls visible.`,
@@ -39,14 +40,14 @@ const page: DocPageData = {
 					name: 'poster',
 					type: 'string',
 					description:
-						'Poster image URL shown during SSR and before first playback.',
+						'Poster image URL rendered as `<img loading="lazy">` (or `eager` when `loading="eager"` / `autoPlay`) until playback or seek starts.',
 				},
 				{
 					name: 'loading',
 					type: "'lazy' | 'eager'",
 					default: "'lazy'",
 					description:
-						'Defers media `src`, VTT fetch and dynamic motion engine import until within 200px of the viewport or user interaction (`autoPlay` implies `eager`).',
+						'Defers poster image loading, media `src`, VTT fetch and dynamic motion engine import until near the viewport or interaction (`autoPlay` implies `eager`).',
 				},
 				{
 					name: 'chapters',
@@ -110,7 +111,21 @@ const page: DocPageData = {
 					name: 'label',
 					type: 'string',
 					default: "'Video player'",
-					description: 'Accessible name for the player `region`.',
+					description:
+						'Accessible name for the player `region` (overrides `labels.region`).',
+				},
+				{
+					name: 'labels',
+					type: 'Partial<VideoPlayerLabels>',
+					default: 'DEFAULT_VIDEO_PLAYER_LABELS',
+					description:
+						'Localized overrides for every control, screen-reader, live-status and error string.',
+				},
+				{
+					name: 'controller',
+					type: 'VideoPlayerController',
+					description:
+						'Imperative handle from `createVideoPlayerController()` for external chapter indexes (`play`, `pause`, `togglePlay`, `seekTo`, `returnToBookmark`).',
 				},
 				{
 					name: 'onPlayChange / onTimeChange / onRetry',

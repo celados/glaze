@@ -53,6 +53,154 @@ import {
 
 export const VIDEO_PLAYER_SPEEDS = [0.75, 1, 1.25, 1.5, 2] as const
 
+/** Options for {@link VideoPlayerController.seekTo}. */
+export type VideoPlayerSeekOptions = {
+	/**
+	 * Record a return-to-spot bookmark when the jump exceeds 2.5 seconds.
+	 * @default true
+	 */
+	bookmark?: boolean
+	/**
+	 * Start playback after seeking (activates lazy media synchronously so it
+	 * works inside an external button's click gesture).
+	 * @default false
+	 */
+	play?: boolean
+}
+
+/**
+ * Imperative handle created by {@link createVideoPlayerController} and passed
+ * to `<VideoPlayer controller={…} />`. Safe to create and call during SSR or
+ * before mount (unattached calls are no-ops).
+ */
+export type VideoPlayerController = {
+	/** Start or resume playback (activates lazy media synchronously if needed). */
+	play(): Promise<void>
+	/** Pause playback. */
+	pause(): void
+	/** Toggle between playing and paused. */
+	togglePlay(): void
+	/**
+	 * Seek to `time` in seconds. If media metadata has not arrived yet, the
+	 * seek is queued and applied as soon as metadata loads.
+	 */
+	seekTo(time: number, options?: VideoPlayerSeekOptions): void
+	/** Jump back to the active return-to-spot bookmark, if any. */
+	returnToBookmark(): void
+	/** Current playback position in seconds (non-reactive snapshot). */
+	readonly currentTime: number
+	/** Media duration in seconds, or `0` before metadata loads (non-reactive snapshot). */
+	readonly duration: number
+	/** Whether playback is currently active (non-reactive snapshot). */
+	readonly isPlaying: boolean
+}
+
+type VideoPlayerControllerTarget = {
+	play: () => Promise<void>
+	pause: () => void
+	togglePlay: () => void
+	seekTo: (time: number, options?: VideoPlayerSeekOptions) => void
+	returnToBookmark: () => void
+	getCurrentTime: () => number
+	getDuration: () => number
+	getIsPlaying: () => boolean
+}
+
+const controllerTargets = new WeakMap<
+	VideoPlayerController,
+	VideoPlayerControllerTarget
+>()
+
+/**
+ * Creates an imperative controller for `<VideoPlayer controller={…} />`.
+ * Mirrors Glaze's `create<Name>Controller()` convention so external chapter
+ * lists or custom controls can seek, play and pause without querying the DOM.
+ */
+export function createVideoPlayerController(): VideoPlayerController {
+	const controller: VideoPlayerController = {
+		play: () => controllerTargets.get(controller)?.play() ?? Promise.resolve(),
+		pause: () => {
+			controllerTargets.get(controller)?.pause()
+		},
+		togglePlay: () => {
+			controllerTargets.get(controller)?.togglePlay()
+		},
+		seekTo: (time, options) => {
+			controllerTargets.get(controller)?.seekTo(time, options)
+		},
+		returnToBookmark: () => {
+			controllerTargets.get(controller)?.returnToBookmark()
+		},
+		get currentTime() {
+			return controllerTargets.get(controller)?.getCurrentTime() ?? 0
+		},
+		get duration() {
+			return controllerTargets.get(controller)?.getDuration() ?? 0
+		},
+		get isPlaying() {
+			return controllerTargets.get(controller)?.getIsPlaying() ?? false
+		},
+	}
+	return controller
+}
+
+/** Localizable UI, screen-reader and error labels for `<VideoPlayer>`. */
+export type VideoPlayerLabels = {
+	/** Fallback accessible name for the root region when `label` is omitted. */
+	region: string
+	play: string
+	pause: string
+	replay: string
+	mute: string
+	unmute: string
+	volume: string
+	seekTimeline: string
+	/** Formats the seek slider's `aria-valuetext` from formatted timestamps and optional chapter title. */
+	seekValueText: (current: string, duration: string, chapter?: string) => string
+	/** Fallback loupe heading when no chapters are supplied. */
+	preview: string
+	/** `<track>` label for WebVTT captions. */
+	captions: string
+	showCaptions: string
+	hideCaptions: string
+	/** Accessible label and live announcement for playback speed (e.g. `"Playback speed 1.25x"`). */
+	playbackSpeed: (speed: number) => string
+	pictureInPicture: string
+	enterFullscreen: string
+	exitFullscreen: string
+	/** Accessible label for the return-to-spot bookmark pill (e.g. `"Return to 0:04"`). */
+	returnToBookmark: (time: string) => string
+	/** Live-region announcement after jumping back to the bookmark. */
+	returnedToBookmark: (time: string) => string
+	loadError: string
+	retry: string
+}
+
+export const DEFAULT_VIDEO_PLAYER_LABELS: Readonly<VideoPlayerLabels> = {
+	region: 'Video player',
+	play: 'Play',
+	pause: 'Pause',
+	replay: 'Replay',
+	mute: 'Mute',
+	unmute: 'Unmute',
+	volume: 'Volume',
+	seekTimeline: 'Seek timeline',
+	seekValueText: (current, duration, chapter) =>
+		`${current} of ${duration}${chapter ? `, ${chapter}` : ''}`,
+	preview: 'Preview',
+	captions: 'Captions',
+	showCaptions: 'Show captions',
+	hideCaptions: 'Hide captions',
+	playbackSpeed: (speed) => `Playback speed ${speed}x`,
+	pictureInPicture: 'Picture in picture',
+	enterFullscreen: 'Enter fullscreen',
+	exitFullscreen: 'Exit fullscreen',
+	returnToBookmark: (time) => `Return to ${time}`,
+	returnedToBookmark: (time) => `Returned to ${time}`,
+	loadError: 'Video failed to load.',
+	retry: 'Retry',
+}
+
 export function formatVideoClock(seconds: number): string {
 	if (!Number.isFinite(seconds) || seconds < 0) return '0:00'
 	const whole = Math.floor(seconds)
@@ -128,8 +276,12 @@ type VideoPlayerOwn = {
 	loop?: boolean
 	/** Initial captions visibility when captions are provided. @default false */
 	defaultCaptions?: boolean
-	/** Accessible name describing the video region. @default "Video player" */
+	/** Accessible name describing the video region (shorthand overriding `labels.region`). @default "Video player" */
 	label?: string
+	/** Partial override map for all control, screen-reader and error labels (defaults to English). */
+	labels?: Partial<VideoPlayerLabels>
+	/** Optional imperative controller created via {@link createVideoPlayerController}. */
+	controller?: VideoPlayerController
 	/** Opt-in quiet Web Audio ticks on seek, bookmark return and speed change. @default false */
 	sound?: boolean
 	/** Called when playback starts, pauses or ends. */
@@ -189,6 +341,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		'loop',
 		'defaultCaptions',
 		'label',
+		'labels',
+		'controller',
 		'sound',
 		'onPlayChange',
 		'onTimeChange',
@@ -211,6 +365,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	let motionMod: VideoPlayerMotionModule | null = null
 	let lastHoverClientX: number | null = null
 	let pendingSeekRatio: number | null = null
+	let pendingSeekTime: number | null = null
+	let pendingSeekBookmark = true
 
 	const eager = createMemo(
 		() => props.loading === 'eager' || Boolean(props.autoPlay),
@@ -221,7 +377,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	const [playing, setPlaying] = createSignal(false)
 	const [ended, setEnded] = createSignal(false)
 	const [buffering, setBuffering] = createSignal(false)
-	const [mediaError, setMediaError] = createSignal<string | null>(null)
+	const [mediaError, setMediaError] = createSignal(false)
+	const [posterDismissed, setPosterDismissed] = createSignal(false)
 	const [ready, setReady] = createSignal(false)
 	const [duration, setDuration] = createSignal(0)
 	const [currentTime, setCurrentTime] = createSignal(0)
@@ -260,10 +417,25 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	} | null = null
 	let durationCache = 0
 	let currentTimeCache = 0
+	let playingCache = false
+	let currentSrc = ''
 	let currentSpeedRate: number = VIDEO_PLAYER_SPEEDS[1]
 	let currentMuted = false
 	let currentVolume = 0.85
 	let prevSeekStart: number | null = null
+
+	const labels = createMemo<VideoPlayerLabels>(() => {
+		const custom = props.labels
+		if (!custom) return DEFAULT_VIDEO_PLAYER_LABELS
+		const merged: VideoPlayerLabels = { ...DEFAULT_VIDEO_PLAYER_LABELS }
+		for (const key of Object.keys(custom) as (keyof VideoPlayerLabels)[]) {
+			const val = custom[key]
+			if (val !== undefined) {
+				;(merged as Record<string, unknown>)[key] = val
+			}
+		}
+		return merged
+	})
 
 	const hudVisible = createMemo(
 		() => !playing() || !hudHidden() || controlsFocused(),
@@ -307,6 +479,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		setViewportActivated(true)
 	}
 
+	const ensureMediaSrc = () => {
+		const v = videoEl
+		if (v && currentSrc && !v.getAttribute('src')) {
+			// Assign `src` synchronously inside a user gesture so browsers allow unmuted play.
+			v.src = currentSrc
+		}
+		activate()
+	}
+
 	const playSound = (name: VideoUiSound, vol: number) => {
 		if (props.sound) motionMod?.playVideoUiSound(name, vol)
 	}
@@ -328,7 +509,49 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		v.currentTime = clamped
 		setCurrentTime(clamped)
 		syncProgress(clamped, dur)
+		if (clamped > 0.05) setPosterDismissed(true)
 		if (ended() && clamped < dur - 0.1) setEnded(false)
+	}
+
+	const playMedia = (): Promise<void> => {
+		const v = videoEl
+		if (!v) return Promise.resolve()
+		ensureMediaSrc()
+		if (v.ended) v.currentTime = 0
+		bumpHud()
+		return v.play().catch(() => {})
+	}
+
+	const pauseMedia = () => {
+		const v = videoEl
+		if (!v) return
+		v.pause()
+		bumpHud()
+	}
+
+	const seekImperative = (
+		targetTime: number,
+		options?: VideoPlayerSeekOptions,
+	) => {
+		const v = videoEl
+		if (!v || !Number.isFinite(targetTime)) return
+		const recordBookmark = options?.bookmark ?? true
+		const shouldPlay = options?.play ?? false
+		ensureMediaSrc()
+		const dur = v.duration || durationCache
+		if (Number.isFinite(dur) && dur > 0) {
+			pendingSeekTime = null
+			pendingSeekRatio = null
+			seekTo(targetTime, recordBookmark)
+		} else {
+			pendingSeekRatio = null
+			pendingSeekTime = Math.max(0, targetTime)
+			pendingSeekBookmark = recordBookmark
+		}
+		if (shouldPlay) {
+			void v.play().catch(() => {})
+		}
+		bumpHud()
 	}
 
 	/** Synchronizes reactive UI state and media settings from a live `<video>` element. */
@@ -340,26 +563,36 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		if (v.error) {
 			setBuffering(false)
 			setPlaying(false)
-			setMediaError('Video failed to load.')
+			playingCache = false
+			setMediaError(true)
 			return
 		}
 		const dur = Number.isFinite(v.duration) && v.duration > 0 ? v.duration : 0
 		if (dur > 0) {
-			setMediaError(null)
+			setMediaError(false)
 			setDuration(dur)
 			setReady(true)
-			if (pendingSeekRatio !== null) {
+			if (pendingSeekTime !== null) {
+				const target = pendingSeekTime
+				const bookmark = pendingSeekBookmark
+				pendingSeekTime = null
+				pendingSeekRatio = null
+				seekTo(target, bookmark)
+			} else if (pendingSeekRatio !== null) {
 				const target = pendingSeekRatio * dur
 				pendingSeekRatio = null
 				seekTo(target, false)
 			} else {
 				setCurrentTime(v.currentTime)
 				syncProgress(v.currentTime, dur)
+				if (!v.paused || v.currentTime > 0.05) setPosterDismissed(true)
 			}
 			handle?.paintFilmstrip()
 		}
+		const isNowPlaying = !v.paused && !v.ended
+		playingCache = isNowPlaying
 		setEnded(v.ended)
-		setPlaying(!v.paused && !v.ended)
+		setPlaying(isNowPlaying)
 	}
 
 	// Reactively attach the viewport activation observer whenever inactive
@@ -433,12 +666,22 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		},
 	)
 
+	// Keep a plain mirror of `props.src` for synchronous gesture activation.
+	createEffect(
+		() => props.src,
+		(src) => {
+			currentSrc = src
+		},
+	)
+
 	// Reset playback state when `src` changes.
 	createEffect(
 		() => props.src,
 		() => {
+			playingCache = false
 			setPlaying(false)
-			setMediaError(null)
+			setMediaError(false)
+			setPosterDismissed(false)
 			setBuffering(false)
 			setEnded(false)
 			setReady(false)
@@ -446,6 +689,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			setCurrentTime(0)
 			setReturnBookmark(null)
 			pendingSeekRatio = null
+			pendingSeekTime = null
 			durationCache = 0
 			currentTimeCache = 0
 			handle?.syncProgress(0, 0)
@@ -616,11 +860,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	const togglePlay = (showCue = false) => {
 		const v = videoEl
 		if (!v) return
-		if (!isActive()) {
-			// Assign `src` synchronously inside the user gesture so browsers allow unmuted play.
-			v.src = props.src
-			activate()
-		}
+		ensureMediaSrc()
 		if (v.paused || v.ended) {
 			if (v.ended) v.currentTime = 0
 			void v.play().catch(() => {})
@@ -638,15 +878,44 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		setReturnBookmark(null)
 		seekTo(target, false)
 		playSound('pop', 0.32)
-		setLiveStatus(`Returned to ${formatVideoClock(target)}`)
+		setLiveStatus(labels().returnedToBookmark(formatVideoClock(target)))
 	}
 
 	const cycleSpeed = () => {
 		const next = (speedIdx() + 1) % VIDEO_PLAYER_SPEEDS.length
 		setSpeedIdx(next)
 		playSound('tick', 0.3)
-		setLiveStatus(`Playback speed ${VIDEO_PLAYER_SPEEDS[next]}x`)
+		setLiveStatus(labels().playbackSpeed(VIDEO_PLAYER_SPEEDS[next]!))
 	}
+
+	// Bind optional external imperative controller (`createVideoPlayerController()`).
+	const controllerTarget: VideoPlayerControllerTarget = {
+		play: playMedia,
+		pause: pauseMedia,
+		togglePlay: () => togglePlay(false),
+		seekTo: seekImperative,
+		returnToBookmark: jumpBackToBookmark,
+		getCurrentTime: () => videoEl?.currentTime ?? currentTimeCache,
+		getDuration: () =>
+			videoEl && Number.isFinite(videoEl.duration) && videoEl.duration > 0
+				? videoEl.duration
+				: durationCache,
+		getIsPlaying: () =>
+			videoEl ? !videoEl.paused && !videoEl.ended : playingCache,
+	}
+
+	createEffect(
+		() => props.controller,
+		(ctrl) => {
+			if (!ctrl) return
+			controllerTargets.set(ctrl, controllerTarget)
+			return () => {
+				if (controllerTargets.get(ctrl) === controllerTarget) {
+					controllerTargets.delete(ctrl)
+				}
+			}
+		},
+	)
 
 	const toggleFullscreen = () => {
 		if (!rootEl) return
@@ -693,8 +962,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		const { ratio, time } = updateHover(clientX)
 		if (time !== null) {
 			pendingSeekRatio = null
+			pendingSeekTime = null
 			seekTo(time, false)
 		} else if (ratio !== null) {
+			pendingSeekTime = null
 			pendingSeekRatio = ratio
 		}
 	}
@@ -915,7 +1186,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 		}),
 	)
 	const rootAttrs = () => look().root(props.styles)
-	const label = () => props.label ?? 'Video player'
+	const label = () => props.label ?? labels().region
 	const currentSpeed = () => VIDEO_PLAYER_SPEEDS[speedIdx()]!
 
 	return (
@@ -954,7 +1225,6 @@ export function VideoPlayer(props: VideoPlayerProps) {
 				}}
 				data-slot="video-player-video"
 				src={isActive() ? props.src : undefined}
-				poster={props.poster}
 				muted={muted()}
 				autoplay={props.autoPlay}
 				loop={props.loop}
@@ -967,27 +1237,32 @@ export function VideoPlayer(props: VideoPlayerProps) {
 					syncFromVideo(e.currentTarget)
 				}}
 				onCanPlay={() => {
-					setMediaError(null)
+					setMediaError(false)
 					setReady(true)
 					setBuffering(false)
 				}}
 				onError={() => {
+					playingCache = false
 					setBuffering(false)
 					setPlaying(false)
-					setMediaError('Video failed to load.')
+					setMediaError(true)
 				}}
 				onWaiting={() => setBuffering(true)}
 				onPlaying={() => {
+					playingCache = true
 					setBuffering(false)
+					setPosterDismissed(true)
 					setPlaying(true)
 					setEnded(false)
 					props.onPlayChange?.(true)
 				}}
 				onPause={() => {
+					playingCache = false
 					setPlaying(false)
 					props.onPlayChange?.(false)
 				}}
 				onEnded={() => {
+					playingCache = false
 					setPlaying(false)
 					setEnded(true)
 					props.onPlayChange?.(false)
@@ -1003,10 +1278,27 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			>
 				<Show when={isActive() && props.captionSrc}>
 					{(captionSrc) => (
-						<track kind="captions" src={captionSrc()} label="Captions" />
+						<track
+							kind="captions"
+							src={captionSrc()}
+							label={labels().captions}
+						/>
 					)}
 				</Show>
 			</video>
+
+			{/* Poster image: native loading="lazy" prevents off-screen eager downloads while keeping SSR LCP */}
+			<Show when={props.poster && !posterDismissed() && !mediaError()}>
+				<img
+					data-slot="video-player-poster"
+					src={props.poster}
+					alt=""
+					aria-hidden="true"
+					loading={eager() ? 'eager' : 'lazy'}
+					decoding="async"
+					{...look().poster()}
+				/>
+			</Show>
 
 			{/* Optical 8×8 Bayer buffering veil (0% CPU when not buffering) */}
 			<canvas
@@ -1018,28 +1310,26 @@ export function VideoPlayer(props: VideoPlayerProps) {
 
 			{/* Media load error state with retry */}
 			<Show when={mediaError()}>
-				{(errorText) => (
-					<div
-						role="alert"
-						data-slot="video-player-error"
-						onClick={(e) => e.stopPropagation()}
-						{...look().errorOverlay()}
+				<div
+					role="alert"
+					data-slot="video-player-error"
+					onClick={(e) => e.stopPropagation()}
+					{...look().errorOverlay()}
+				>
+					<p {...look().errorText()}>{labels().loadError}</p>
+					<button
+						type="button"
+						onClick={(e) => {
+							e.stopPropagation()
+							setMediaError(false)
+							if (props.onRetry) props.onRetry()
+							else videoEl?.load()
+						}}
+						{...look().retryButton()}
 					>
-						<p {...look().errorText()}>{errorText()}</p>
-						<button
-							type="button"
-							onClick={(e) => {
-								e.stopPropagation()
-								setMediaError(null)
-								if (props.onRetry) props.onRetry()
-								else videoEl?.load()
-							}}
-							{...look().retryButton()}
-						>
-							Retry
-						</button>
-					</div>
-				)}
+						{labels().retry}
+					</button>
+				</div>
 			</Show>
 
 			{/* Initial resting Play pill (yields cleanly when scrub loupe opens) */}
@@ -1141,11 +1431,15 @@ export function VideoPlayer(props: VideoPlayerProps) {
 					data-slot="video-player-rail"
 					role="slider"
 					tabindex={0}
-					aria-label="Seek timeline"
+					aria-label={labels().seekTimeline}
 					aria-valuemin={0}
 					aria-valuemax={Math.round(duration())}
 					aria-valuenow={Math.round(currentTime())}
-					aria-valuetext={`${formatVideoClock(currentTime())} of ${formatVideoClock(duration())}${activeChapter() ? `, ${activeChapter()!.title}` : ''}`}
+					aria-valuetext={labels().seekValueText(
+						formatVideoClock(currentTime()),
+						formatVideoClock(duration()),
+						activeChapter()?.title,
+					)}
 					data-filmstrip-open={railActive() ? 'true' : 'false'}
 					onFocus={() => {
 						activate()
@@ -1170,7 +1464,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 						/>
 						<div {...look().loupeMeta()}>
 							<span {...look().loupeTitle()}>
-								{loupeChapter()?.title ?? 'Preview'}
+								{loupeChapter()?.title ?? labels().preview}
 							</span>
 							<span {...look().loupeTime()}>
 								{formatVideoClock(scrubTime() ?? currentTime())}
@@ -1222,7 +1516,13 @@ export function VideoPlayer(props: VideoPlayerProps) {
 					<div {...look().controlGroupLeft()}>
 						<button
 							type="button"
-							aria-label={playing() ? 'Pause' : ended() ? 'Replay' : 'Play'}
+							aria-label={
+								playing()
+									? labels().pause
+									: ended()
+										? labels().replay
+										: labels().play
+							}
 							onClick={() => togglePlay(false)}
 							{...look().iconButton()}
 						>
@@ -1248,7 +1548,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
 						<div data-slot="video-player-volume" {...look().volumeGroup()}>
 							<button
 								type="button"
-								aria-label={muted() || volume() === 0 ? 'Unmute' : 'Mute'}
+								aria-label={
+									muted() || volume() === 0 ? labels().unmute : labels().mute
+								}
 								onClick={toggleMute}
 								{...look().iconButton()}
 							>
@@ -1264,7 +1566,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 							<div {...look().volumeTrack()}>
 								<input
 									type="range"
-									aria-label="Volume"
+									aria-label={labels().volume}
 									min={0}
 									max={1}
 									step={0.05}
@@ -1300,7 +1602,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
 							<button
 								type="button"
 								data-slot="video-player-bookmark"
-								aria-label={`Return to ${formatVideoClock(returnBookmark()!)}`}
+								aria-label={labels().returnToBookmark(
+									formatVideoClock(returnBookmark()!),
+								)}
 								onClick={jumpBackToBookmark}
 								{...look().bookmarkButton()}
 							>
@@ -1314,7 +1618,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 					<div {...look().controlGroupRight()}>
 						<button
 							type="button"
-							aria-label={`Playback speed ${currentSpeed()}x`}
+							aria-label={labels().playbackSpeed(currentSpeed())}
 							onClick={cycleSpeed}
 							{...look().speedButton()}
 						>
@@ -1324,7 +1628,9 @@ export function VideoPlayer(props: VideoPlayerProps) {
 						<Show when={hasCaptions()}>
 							<button
 								type="button"
-								aria-label={captionsOn() ? 'Hide captions' : 'Show captions'}
+								aria-label={
+									captionsOn() ? labels().hideCaptions : labels().showCaptions
+								}
 								aria-pressed={captionsOn() ? 'true' : 'false'}
 								onClick={() => setCaptionsOn((c) => !c)}
 								{...look().captionsButton()}
@@ -1336,7 +1642,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 						<Show when={pipSupported()}>
 							<button
 								type="button"
-								aria-label="Picture in picture"
+								aria-label={labels().pictureInPicture}
 								onClick={togglePiP}
 								{...look().pipButton()}
 							>
@@ -1349,7 +1655,11 @@ export function VideoPlayer(props: VideoPlayerProps) {
 
 						<button
 							type="button"
-							aria-label={fullscreen() ? 'Exit fullscreen' : 'Enter fullscreen'}
+							aria-label={
+								fullscreen()
+									? labels().exitFullscreen
+									: labels().enterFullscreen
+							}
 							onClick={toggleFullscreen}
 							{...look().iconButton()}
 						>

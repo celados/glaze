@@ -2,6 +2,7 @@ import { renderToString } from '@solidjs/web'
 import { describe, expect, test } from 'vitest'
 
 import {
+	createVideoPlayerController,
 	formatVideoClock,
 	parseVttCaptions,
 	VideoPlayer,
@@ -30,7 +31,10 @@ describe('VideoPlayer SSR and helpers', () => {
 		expect(html).toContain('data-hud-visible="true"')
 		expect(html).toContain('data-filmstrip-open="false"')
 		expect(html).toContain('<video')
-		expect(html).toContain('poster="/poster.jpg"')
+		expect(html).not.toContain('poster="/poster.jpg"')
+		expect(html).toContain('data-slot="video-player-poster"')
+		expect(html).toContain('src="/poster.jpg"')
+		expect(html).toContain('loading="lazy"')
 		expect(html).toContain('preload="none"')
 		expect(html).not.toContain('src="/demo.mp4"')
 		expect(html).toContain('role="slider"')
@@ -53,6 +57,54 @@ describe('VideoPlayer SSR and helpers', () => {
 		expect(html).toContain('data-activated="true"')
 		expect(html).toContain('src="/hero.mp4"')
 		expect(html).toContain('preload="metadata"')
+		expect(html).toContain('data-slot="video-player-poster"')
+		expect(html).toContain('loading="eager"')
+	})
+
+	test('supports localized labels prop while keeping label as region shorthand', () => {
+		const html = renderToString(() => (
+			<VideoPlayer
+				src="/demo.mp4"
+				captions={[{ start: 0, end: 2, text: '你好' }]}
+				labels={{
+					region: '演示播放器',
+					play: '播放',
+					seekTimeline: '进度条',
+					showCaptions: '开启字幕',
+					playbackSpeed: (speed) => `倍速 ${speed}×`,
+				}}
+			/>
+		))
+		expect(html).toContain('aria-label="演示播放器"')
+		expect(html).toContain('aria-label="播放"')
+		expect(html).toContain('aria-label="进度条"')
+		expect(html).toContain('aria-label="开启字幕"')
+		expect(html).toContain('aria-label="倍速 1×"')
+
+		const withOverride = renderToString(() => (
+			<VideoPlayer
+				src="/demo.mp4"
+				label="首页主视频"
+				labels={{ region: '演示播放器' }}
+			/>
+		))
+		expect(withOverride).toContain('aria-label="首页主视频"')
+	})
+
+	test('createVideoPlayerController is safe to create and call unattached during SSR', async () => {
+		const controller = createVideoPlayerController()
+		expect(controller.currentTime).toBe(0)
+		expect(controller.duration).toBe(0)
+		expect(controller.isPlaying).toBe(false)
+		controller.seekTo(5, { play: true })
+		controller.pause()
+		controller.togglePlay()
+		controller.returnToBookmark()
+		await expect(controller.play()).resolves.toBeUndefined()
+		const html = renderToString(() => (
+			<VideoPlayer controller={controller} src="/demo.mp4" />
+		))
+		expect(html).toContain('data-slot="video-player"')
 	})
 
 	test('forwards native attributes and hides captions toggle when no captions are provided', () => {

@@ -25,6 +25,12 @@
 			"attributes": {}
 		},
 		{
+			"part": "poster",
+			"element": "`aria-hidden` `<img loading=\"lazy\" decoding=\"async\">` holding the poster frame before playback so off-screen lazy players fetch zero poster bytes",
+			"slot": "video-player-poster",
+			"attributes": {}
+		},
+		{
 			"part": "buffer canvas",
 			"element": "`aria-hidden` `<canvas>` drawing the 8×8 Bayer optical buffering veil (0% CPU when idle)",
 			"slot": "video-player-buffer",

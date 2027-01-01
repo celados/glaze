@@ -73,6 +73,16 @@ export const videoPlayerStyles = stylex.create({
 		cursor: 'pointer',
 		objectFit: 'cover',
 	},
+	poster: {
+		pointerEvents: 'none',
+		position: 'absolute',
+		inset: 0,
+		zIndex: 5,
+		display: 'block',
+		width: '100%',
+		height: '100%',
+		objectFit: 'cover',
+	},
 	bufferCanvas: {
 		pointerEvents: 'none',
 		position: 'absolute',
