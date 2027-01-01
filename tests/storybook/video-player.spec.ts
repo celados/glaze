@@ -340,3 +340,19 @@ test('an unmounted video player leaves no detached elements behind', async ({
 		.toBe(0)
 	done()
 })
+
+test('the controls hide again after keyboard focus leaves them during playback', async ({
+	page,
+}) => {
+	const done = await open(page, 'default')
+	const region = page.getByRole('region', { name: 'Product walkthrough' })
+	await region.getByRole('button', { name: 'Play', exact: true }).focus()
+	await page.keyboard.press('Enter')
+	const pause = region.getByRole('button', { name: 'Pause', exact: true })
+	await expect(pause).toBeFocused()
+	await expect(region).toHaveAttribute('data-hud-visible', 'true')
+
+	await pause.evaluate((button: HTMLElement) => button.blur())
+	await expect(region).toHaveAttribute('data-hud-visible', 'false')
+	done()
+})

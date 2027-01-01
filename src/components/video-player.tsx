@@ -407,6 +407,8 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	let scrubbing = false
 	let railHover = false
 	let controlsHover = false
+	// What handlers and timers ask. The signal is for rendering: in the handler
+	// that writes it, it still gives the old answer.
 	let controlsFocus = false
 	let hudTimer = 0
 	let cueTimer = 0
@@ -829,16 +831,10 @@ export function VideoPlayer(props: VideoPlayerProps) {
 	const bumpHud = (keepOpen = false) => {
 		setHudHidden(false)
 		window.clearTimeout(hudTimer)
-		if (
-			keepOpen ||
-			!playing() ||
-			controlsHover ||
-			scrubbing ||
-			controlsFocused()
-		)
+		if (keepOpen || !playing() || controlsHover || scrubbing || controlsFocus)
 			return
 		hudTimer = window.setTimeout(() => {
-			if (!controlsHover && !scrubbing && !controlsFocused()) setHudHidden(true)
+			if (!controlsHover && !scrubbing && !controlsFocus) setHudHidden(true)
 		}, 2400)
 	}
 
@@ -1212,7 +1208,7 @@ export function VideoPlayer(props: VideoPlayerProps) {
 			onKeyDown={chain(props.onKeyDown, handleKeyDown)}
 			onPointerMove={chain(props.onPointerMove, () => bumpHud())}
 			onPointerLeave={chain(props.onPointerLeave, () => {
-				if (playing() && !scrubbing && !controlsFocused()) setHudHidden(true)
+				if (playing() && !scrubbing && !controlsFocus) setHudHidden(true)
 			})}
 			onClick={chain(props.onClick, handleStageClick)}
 			class={[rootAttrs().class, props.class]}
