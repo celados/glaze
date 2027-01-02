@@ -1,5 +1,5 @@
 import * as stylex from '@stylexjs/stylex'
-import { For, createSignal, createEffect, onCleanup } from 'solid-js'
+import { For, createSignal, onCleanup } from 'solid-js'
 
 import { PullToRefresh } from '../../patterns/effects/pull-to-refresh'
 import { WheelPicker } from '../../patterns/effects/wheel-picker'
@@ -140,24 +140,22 @@ const MONTHS = [
 export function WheelPickerPreview() {
 	const [month, setMonth] = createSignal('June'),
 		[year, setYear] = createSignal('2004'),
-		[day, setDay] = createSignal('9'),
 		[sound, setSound] = createSignal(false)
 	// The day wheel keeps 31 options; the days the month lacks are disabled,
 	// so the wheel passes over them and glides back when the month shortens.
 	const dayCount = () =>
 			new Date(Number(year()), MONTHS.indexOf(month()) + 1, 0).getDate(),
+		[day, setDay] = createSignal<string>((prev) => {
+			const current = prev ?? '9'
+			const count = dayCount()
+			return Number(current) > count ? String(count) : current
+		}),
 		days = () =>
 			DAYS.map((value) => ({
 				label: value,
 				value,
 				disabled: Number(value) > dayCount(),
 			}))
-	createEffect(
-		() => ({ day: day(), count: dayCount() }),
-		(value) => {
-			if (Number(value.day) > value.count) setDay(String(value.count))
-		},
-	)
 	return (
 		<div {...stylex.props(s.wheelOuter)}>
 			<span {...stylex.props(s.born)}>

@@ -610,6 +610,7 @@ export function BarShell(props: BarShellProps) {
 				)}
 			/>
 			<GuidePaintHost
+				// solid-guard-ignore hidden-state: one-shot initial snapshot before GuidePaintHost binds imperative updateGuidePaint
 				initial={latestGuidePaint}
 				bind={(update) => {
 					updateGuidePaint = update

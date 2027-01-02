@@ -230,9 +230,9 @@ export function AskUserQuestions(props: AskUserQuestionsProps) {
 	// freeText commits through the same bottom button as multi-select.
 	const showSubmit = () => isMulti() || isFreeText()
 	const showFooter = () => showBack() || showSkip() || showSubmit()
-	const [freeTextError, setFreeTextError] = createSignal<string | null>(null)
-	createEffect(safeIndex, () => {
-		setFreeTextError(null)
+	const [freeTextError, setFreeTextError] = createSignal<string | null>(() => {
+		safeIndex()
+		return null
 	})
 
 	// --- keyboard focus across questions ------------------------------------

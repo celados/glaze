@@ -9,7 +9,13 @@ import {
 } from '@celados/glaze/scroll-area'
 import { button, buttonStyle } from '@celados/glaze/stylex/button'
 import * as stylex from '@stylexjs/stylex'
-import { createEffect, createSignal, For, onSettled } from 'solid-js'
+import {
+	createEffect,
+	createMemo,
+	createSignal,
+	For,
+	onSettled,
+} from 'solid-js'
 
 import type { Playground, PlaygroundValues } from '../types'
 
@@ -60,14 +66,12 @@ function Demo(props: { values: PlaygroundValues }) {
 		{ from: 'user', text: 'Make my input box feel less stiff', files: [] },
 	])
 	const [files, setFiles] = createSignal<File[]>([])
-	const [status, setStatus] = createSignal<'idle' | 'streaming'>('idle')
+	const controlStatus = createMemo(() => props.values.status as Status)
 	// The controls set the starting point; the demo moves on from there.
-	createEffect(
-		() => props.values.status as Status,
-		(value) => {
-			if (value !== 'off') setStatus(value)
-		},
-	)
+	const [status, setStatus] = createSignal<'idle' | 'streaming'>((prev) => {
+		const value = controlStatus()
+		return value !== 'off' ? value : (prev ?? 'idle')
+	})
 	createEffect(
 		() => on('attachments'),
 		(value) => {

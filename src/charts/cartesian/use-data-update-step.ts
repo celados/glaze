@@ -59,6 +59,7 @@ export function createDataUpdateStep(
 			return {
 				data,
 				deps,
+				// solid-guard-ignore hidden-state: applied is an intentionally non-reactive last-drawn Y domain snapshot; seq only re-derives on data/deps/xWindow changes
 				step: changed && applied ? 'snap' : undefined,
 				from: changed ? applied : undefined,
 				xWindow,

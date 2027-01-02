@@ -1,13 +1,6 @@
 import { Menu, MenuContent, MenuItem, MenuTrigger } from '@celados/glaze/menu'
 import * as stylex from '@stylexjs/stylex'
-import {
-	createEffect,
-	createMemo,
-	createSignal,
-	For,
-	Show,
-	untrack,
-} from 'solid-js'
+import { createMemo, createSignal, For, Show } from 'solid-js'
 
 import {
 	Sidebar,
@@ -104,40 +97,30 @@ export function SidebarPlaygroundDemo(props: {
 	values: Record<string, string | boolean | number>
 }) {
 	const st = createMemo(() => playState(props.values))
+	const stState = createMemo(() => st().state)
+	const calloutKey = createMemo(
+		() => `${st().footerCallout}:${st().footerCalloutStacked}`,
+	)
+	const l1Primary = createMemo(() => st().l1Primary)
 	// Which row the visitor last clicked: leaf and sub rows are selectable, so
 	// the active highlight follows the pointer. Null falls back to the data's own
 	// active row.
-	const [selected, setSelected] = createSignal<string | null>(null)
+	const [selected, setSelected] = createSignal<string | null>(() => {
+		l1Primary()
+		return null
+	})
 	const [closedRows, setClosedRows] = createSignal<Record<string, boolean>>({})
 	const isRowOpen = (key: string) => !closedRows()[key]
 	const toggleRow = (key: string) =>
 		setClosedRows((prev) => ({ ...prev, [key]: !prev[key] }))
 	// The trigger, rail and shortcut collapse it on their own; the State control
 	// sets it again.
-	const [open, setOpen] = createSignal(untrack(() => st().state !== 'closed'))
-	createEffect(
-		() => st().state,
-		(state) => {
-			setOpen(state !== 'closed')
-		},
-		{ defer: true },
-	)
+	const [open, setOpen] = createSignal(() => stState() !== 'closed')
 	// Dismissing a callout drops it until the callout controls change.
-	const [calloutGone, setCalloutGone] = createSignal(false)
-	createEffect(
-		() => `${st().footerCallout}:${st().footerCalloutStacked}`,
-		() => {
-			setCalloutGone(false)
-		},
-		{ defer: true },
-	)
-	createEffect(
-		() => st().l1Primary,
-		() => {
-			setSelected(null)
-		},
-		{ defer: true },
-	)
+	const [calloutGone, setCalloutGone] = createSignal(() => {
+		calloutKey()
+		return false
+	})
 
 	const loading = () => st().state === 'loading'
 	const headerHorizontal = () => st().headerStack === 'horizontal'

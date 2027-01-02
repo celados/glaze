@@ -208,9 +208,8 @@ export function SidebarProvider(props: SidebarProviderProps) {
 	const [isMobile, setIsMobile] = createSignal(false)
 	const [openMobile, setOpenMobile] = createSignal(false)
 	const [side, setSide] = createSignal<SidebarSide>('left')
-	const [width, setWidth] = createSignal(
-		untrack(() => props.width ?? SIDEBAR_WIDTH),
-	)
+	// The prop is the starting point; the rail's drag-resize updates it live.
+	const [width, setWidth] = createSignal(() => props.width ?? SIDEBAR_WIDTH)
 	const [isResizing, setIsResizing] = createSignal(false)
 	const [internalOpen, setInternalOpen] = createSignal(
 		untrack(() => props.defaultOpen ?? true),
@@ -241,15 +240,6 @@ export function SidebarProvider(props: SidebarProviderProps) {
 			if (index !== -1) mountedProviders.splice(index, 1)
 		}
 	})
-
-	// The prop is the starting point; the rail's drag-resize updates it live.
-	createEffect(
-		() => props.width ?? SIDEBAR_WIDTH,
-		(next) => {
-			setWidth(next)
-		},
-		{ defer: true },
-	)
 
 	// Default shortcut mirrors the sidebar's edge: "[" left, "]" right.
 	const shortcut = () =>

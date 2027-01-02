@@ -10,7 +10,7 @@ import {
 import { LineChart } from '@celados/glaze/line-chart'
 import { LineChartLoading } from '@celados/glaze/line-chart-loading'
 import { buildProjectionPath } from '@celados/glaze/projection-path'
-import { createEffect, createMemo, createSignal, Show } from 'solid-js'
+import { createMemo, createSignal, onSettled, Show } from 'solid-js'
 
 import {
 	areaRows,
@@ -363,9 +363,15 @@ export const LoadingPlaceholder: Story = {
 
 export const SegmentOverlay: Story = {
 	render: () => {
-		const [range, setRange] = createSignal<{ start: number; end: number }>({
-			start: 0,
-			end: ROWS.length - 1,
+		const [selectionSource, setSelectionSource] =
+			createSignal<
+				() => { active: boolean; startIndex: number; endIndex: number } | null
+			>()
+		const range = createMemo(() => {
+			const sel = selectionSource()?.()
+			return sel?.active
+				? { start: sel.startIndex, end: sel.endIndex }
+				: { start: 0, end: ROWS.length - 1 }
 		})
 		const stats = createMemo(() => {
 			const { start, end } = range()
@@ -413,12 +419,8 @@ export const SegmentOverlay: Story = {
 					segment
 					table={table()}
 					overlay={(chart) => {
-						createEffect(chart.selection, (sel) => {
-							if (sel?.active) {
-								setRange({ start: sel.startIndex, end: sel.endIndex })
-							} else {
-								setRange({ start: 0, end: ROWS.length - 1 })
-							}
+						onSettled(() => {
+							setSelectionSource(() => chart.selection)
 						})
 						const activeSelection = () => {
 							const sel = chart.selection()

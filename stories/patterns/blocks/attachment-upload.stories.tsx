@@ -47,7 +47,14 @@ const initialAttachments: AttachmentUploadItem[] = [
 ]
 function AttachmentUploadPreview() {
 	const [items, setItems] = createSignal(initialAttachments),
-		[playing, setPlaying] = createSignal<string>(),
+		[playing, setPlaying] = createSignal<string | undefined>((prev) => {
+			const list = items()
+			if (!prev) return undefined
+			const item = list.find((entry) => entry.id === prev)
+			return item?.duration && (item.currentTime ?? 0) >= item.duration
+				? undefined
+				: prev
+		}),
 		timers = new Set<ReturnType<typeof setTimeout>>()
 	const later = (fn: () => void, ms: number) => {
 		const timer = setTimeout(() => {
@@ -77,13 +84,6 @@ function AttachmentUploadPreview() {
 		)
 		return () => clearInterval(timer)
 	})
-	createEffect(
-		() => items().find((item) => item.id === playing()),
-		(item) => {
-			if (item?.duration && (item.currentTime ?? 0) >= item.duration)
-				setPlaying(undefined)
-		},
-	)
 	onCleanup(() => {
 		for (const timer of timers) clearTimeout(timer)
 	})

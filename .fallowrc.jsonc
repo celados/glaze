@@ -92,6 +92,8 @@
 		// Peer of @solid-primitives/keyed, which imports it without declaring it as
 		// a dependency; removing it breaks every module that imports keyed.
 		"@solid-primitives/utils",
+		// Invoked dynamically by `harness solid-guard`, not imported from source.
+		"@celados/solid-guard",
 	],
 	"rules": {
 		// Shipped src imports only dependencies and optional peers (checked by

@@ -98,6 +98,7 @@ export const tasks: Record<string, Task> = {
 	// The site's route types are generated (site/file-routes.d.ts, ignored):
 	// write them first, or a fresh checkout fails on `virtual:file-routes`.
 	typecheck: cached('bun tooling/site-routes.ts && harness typecheck'),
+	'solid-guard': cached('harness solid-guard', ['typecheck']),
 	'skill:check': cached('bun scripts/generate-discovery.mjs --check'),
 	'test:stylex-vars': cached(`node --test ${stylexVarTests.join(' ')}`),
 	'test:site-gateway': cached('bun test tests/site-edge-cache.test.ts'),
@@ -106,6 +107,7 @@ export const tasks: Record<string, Task> = {
 		dependsOn: [
 			'lint',
 			'typecheck',
+			'solid-guard',
 			'skill:check',
 			'test:stylex-vars',
 			'test:site-gateway',

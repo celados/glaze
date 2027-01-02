@@ -287,27 +287,20 @@ export function FooterCalloutStack(props: {
 	// The front card's measured height drives the pile: a banner's follows the
 	// rail's width.
 	const wrappers = new Map<string, HTMLDivElement>()
-	const [front, setFront] = createSignal<HTMLDivElement | undefined>()
 	createEffect(
 		() => cards()[0]?.id,
 		(id) => {
-			setFront(id ? wrappers.get(id) : undefined)
+			const element = id ? wrappers.get(id) : undefined
+			if (!element) return
+			const measure = () => {
+				if (element.offsetHeight) setCardH(element.offsetHeight)
+			}
+			measure()
+			const observer = new ResizeObserver(measure)
+			observer.observe(element)
+			return () => observer.disconnect()
 		},
 	)
-	createEffect(front, (element) => {
-		if (!element) return
-		const measure = () => {
-			if (element.offsetHeight) setCardH(element.offsetHeight)
-		}
-		measure()
-		const observer = new ResizeObserver(measure)
-		observer.observe(element)
-		return () => observer.disconnect()
-	})
-	onSettled(() => {
-		const element = wrappers.get(cards()[0]?.id ?? '')
-		if (element) setFront(element)
-	})
 
 	const collapsedHeight = () =>
 		cardH() +
@@ -358,7 +351,6 @@ export function FooterCalloutStack(props: {
 						<div
 							ref={(node: HTMLDivElement) => {
 								wrappers.set(card.id, node)
-								if (untrack(index) === 0) setFront(node)
 							}}
 							{...stylex.props(s.layer)}
 							style={`z-index:${100 - index()};transform:${transform()};opacity:${opacity()}`}

@@ -81,7 +81,9 @@ export function ExpandableActionBar(props: ExpandableActionBarProps) {
 	)
 	const expanded = () => props.expanded ?? internal()
 	const [hovered, setHovered] = createSignal<string | null>(null)
-	const [tapExpanded, setTapExpanded] = createSignal(false)
+	const [tapExpanded, setTapExpanded] = createSignal<boolean>((prev) =>
+		expanded() ? (prev ?? false) : false,
+	)
 	const hover = createHoverGesture(),
 		tap = createTapGesture<boolean>()
 	let timer: ReturnType<typeof setTimeout> | undefined,
@@ -107,9 +109,6 @@ export function ExpandableActionBar(props: ExpandableActionBarProps) {
 		}, props.collapseDelay ?? 90)
 	}
 	onCleanup(clear)
-	createEffect(expanded, (value, previous) => {
-		if (previous && !value) setTapExpanded(false)
-	})
 	createEffect(
 		() => tapExpanded() && expanded(),
 		(enabled) => {

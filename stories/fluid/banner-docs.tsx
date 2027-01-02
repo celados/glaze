@@ -1,7 +1,7 @@
 import type { JSX } from '@solidjs/web'
 
 import * as stylex from '@stylexjs/stylex'
-import { createEffect, createSignal, For, Show } from 'solid-js'
+import { createSignal, For, Show } from 'solid-js'
 
 import {
 	Banner,
@@ -174,14 +174,11 @@ export const bannerPlaygroundArgTypes = {
 } as const
 
 export function BannerPlayground(props: BannerDocsArgs) {
-	const [open, setOpen] = createSignal(true)
 	// FF's Dismissible switch brings a dismissed banner back.
-	createEffect(
-		() => props.dismissible,
-		() => {
-			setOpen(true)
-		},
-	)
+	const [open, setOpen] = createSignal(() => {
+		void props.dismissible
+		return true
+	})
 	const copy = () => bannerDocsCopyByStatus[props.status]
 	const banner = () => (
 		<Banner

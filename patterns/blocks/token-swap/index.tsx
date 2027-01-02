@@ -309,7 +309,9 @@ function TokenPicker(props: {
 	finalFocus: () => HTMLButtonElement | undefined
 }) {
 	const [chain, setChain] = createSignal('all'),
-		[query, setQuery] = createSignal(''),
+		[query, setQuery] = createSignal<string>((prev) =>
+			props.open ? '' : (prev ?? ''),
+		),
 		chainById = createMemo(
 			() => new Map(props.chains.map((chain) => [chain.id, chain])),
 		),
@@ -332,12 +334,6 @@ function TokenPicker(props: {
 			})
 		})
 	let search: HTMLInputElement | undefined
-	createEffect(
-		() => props.open,
-		(open) => {
-			if (open) setQuery('')
-		},
-	)
 	return (
 		<Dialog
 			open={props.open}

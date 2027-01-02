@@ -183,6 +183,7 @@ export function Lightbox(props: LightboxProps): JSX.Element {
 	const itemIndexById = new Map<string, number>()
 	const itemIdByIndex = new Map<number, string>()
 	const indexOfItemId = (itemId: string) => itemIndexById.get(itemId)
+	// solid-guard-ignore hidden-state: itemIdByIndex mutations always bump registryVersion, which reactive readers (activeItemId, morphTargetElement) track
 	const itemIdAt = (index: number) => itemIdByIndex.get(index)
 
 	const [position, setPosition] = createSignal(
@@ -457,6 +458,7 @@ export function Lightbox(props: LightboxProps): JSX.Element {
 	// ── Scroll the page to the trigger ───────────────────────────────────────
 	let openRevealAbort: AbortController | null = null
 	const itemCountForClose = () =>
+		// solid-guard-ignore hidden-state: itemIdByIndex mutations always bump registryVersion, which morphTargetElement tracks before calling resolveCloseTriggerElement
 		Math.max(untrack(itemCount), itemIdByIndex.size)
 	const resolveCloseTriggerIndex = () =>
 		resolveTriggerIndex(

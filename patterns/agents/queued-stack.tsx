@@ -167,7 +167,10 @@ export function QueuedStack(props: QueuedStackProps) {
 	const [draggingId, setDraggingId] = createSignal<string | null>(null)
 	const [dragY, setDragY] = createSignal(0)
 	const [touch, setTouch] = createSignal(false)
-	const [tapExpanded, setTapExpanded] = createSignal(false)
+	const count = () => props.queue.length
+	const [tapExpanded, setTapExpanded] = createSignal<boolean>((prev) =>
+		count() === 0 ? false : (prev ?? false),
+	)
 	const [ghosts, setGhosts] = createSignal<Ghost[]>([])
 	const [available, setAvailable] = createSignal<number>(
 		Number.POSITIVE_INFINITY,
@@ -188,7 +191,6 @@ export function QueuedStack(props: QueuedStackProps) {
 		}
 	})
 
-	const count = () => props.queue.length
 	const expanded = () =>
 		hovered() ||
 		focused() ||
@@ -250,9 +252,6 @@ export function QueuedStack(props: QueuedStackProps) {
 			)
 		},
 	)
-	createEffect(count, (next) => {
-		if (next === 0) setTapExpanded(false)
-	})
 
 	// Recoil on enqueue: once the collapsed stack hits its peek cap a new
 	// message lands out of sight with no visible change, so the whole stack
