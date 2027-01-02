@@ -28,7 +28,6 @@ export type StatusColor = 'danger' | 'success' | 'warning' | 'info'
  * of the active mode): a theme value, never an id, so naming a color imports
  * only that brand's CSS.
  */
-// oxlint-disable-next-line typescript/no-explicit-any -- any var group
 export type ColorBundle = Theme<any> | readonly Theme<any>[]
 
 /**

@@ -12,7 +12,6 @@ class NumberFlowElement extends NumberFlowLite {}
 define('number-flow-solid', NumberFlowElement)
 
 declare module '@solidjs/web' {
-	// eslint-disable-next-line @typescript-eslint/no-namespace -- Solid's JSX namespace is extended this way
 	namespace JSX {
 		interface IntrinsicElements {
 			'number-flow-solid': JSX.HTMLAttributes<HTMLElement>

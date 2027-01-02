@@ -20,7 +20,6 @@ import {
 /** The mode a region's bundles are taken for. */
 export type RegionMode = 'light' | 'dark' | 'system'
 
-// oxlint-disable-next-line typescript/no-explicit-any -- any var group
 type Bundle = readonly (Theme<any> | StyleXStyles)[]
 
 /**
@@ -35,7 +34,6 @@ export type RegionBundles = {
 	readonly system: Bundle
 }
 
-// oxlint-disable-next-line typescript/no-explicit-any -- any var group
 type ScaleBundle = readonly [
 	Theme<typeof brandScale>,
 	...(Theme<any> | StyleXStyles)[],

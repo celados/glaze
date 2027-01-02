@@ -185,7 +185,6 @@ const buildFunnelGradients = (
 				id: funnelGradientId(index),
 				stops: stops.map((stop) => ({
 					color: stop.color,
-					// oxlint-disable-next-line unicorn/prefer-number-coercion -- offsets like "50%" need parseFloat; Number("50%") is NaN.
 					offset:
 						typeof stop.offset === 'string'
 							? Number.parseFloat(stop.offset) / 100

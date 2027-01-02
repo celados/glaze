@@ -182,7 +182,6 @@ export const waterfallStyles = stylex.create({
 		minWidth: 0,
 		paddingInlineStart: `calc(${size.itemPx} + (var(--waterfall-level, 1) - 1) * ${size.icon})`,
 		paddingInlineEnd: size.itemPx,
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- a focused cell draws the keyboard ring as an inset shadow, like the row
 		outline: 'none',
 		boxShadow: { default: null, ':focus-visible': ring(brand.focusRing) },
 	},
@@ -220,7 +219,6 @@ export const waterfallStyles = stylex.create({
 		color: { default: colors.mutedForeground, [forced]: 'inherit' },
 		fontVariantNumeric: 'tabular-nums',
 		whiteSpace: 'nowrap',
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- a focused cell draws the keyboard ring as an inset shadow, like the row
 		outline: 'none',
 		boxShadow: { default: null, ':focus-visible': ring(brand.focusRing) },
 	},

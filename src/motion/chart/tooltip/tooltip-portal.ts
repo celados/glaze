@@ -34,7 +34,6 @@ const bklitTooltipPortal: ChartTooltipPortalExtension = {
 	id: 'bklit-tooltip-portal',
 	create: ({ element }, initialOptions) => {
 		// SAFETY: `use: bklitTooltipPortal` is only reachable through `bklitTooltipPlacement`, which supplies BklitPortalOptions.
-		// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- see SAFETY above
 		let options = initialOptions as BklitPortalOptions
 		// bklit TooltipBox places the first render with the default size and picks the entrance side, then its layout effect retargets
 		// the spring to the measured size (the glide); the side stays the first decision until the next pointer move.

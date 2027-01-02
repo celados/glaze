@@ -127,6 +127,7 @@ Object.assign(globalThis, {
 
 // `theme: system` follows the viewer's scheme, live.
 const darkQuery = matchMedia('(prefers-color-scheme: dark)')
+// oxlint-disable-next-line solid/no-module-scope-reactive-primitive -- Storybook preview runs client-only in the browser iframe, never under SSR
 const [prefersDark, setPrefersDark] = createSignal(darkQuery.matches)
 darkQuery.addEventListener('change', (event) => setPrefersDark(event.matches))
 

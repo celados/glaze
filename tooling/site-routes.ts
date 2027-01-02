@@ -38,7 +38,6 @@ if (typeof configResolved !== 'function' || typeof buildStart !== 'function') {
 }
 // Both hooks read only the plugin's options and the root, never the plugin
 // context or the rest of the config.
-// oxlint-disable-next-line typescript/no-explicit-any -- the hooks' contexts and arguments are Vite's and Rollup's; these two read only `root`
 const call = (hook: (...args: any[]) => unknown, ...args: unknown[]) =>
 	hook.call({}, ...args)
 await call(configResolved, { root })

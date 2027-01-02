@@ -46,7 +46,6 @@ const alignEntranceStart = (
 		(clocks) => {
 			// Second frame: CSS animations exist after the style recalc (motion-dom AsyncMotionValueAnimation.mjs:20, see the header).
 			second = requestAnimationFrame(() => {
-				// oxlint-disable-next-line no-restricted-properties -- one subtree getAnimations() per alignment pass, never per element (AGENTS.md exception)
 				for (const animation of (typeof host === 'function'
 					? host()
 					: host

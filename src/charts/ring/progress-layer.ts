@@ -172,7 +172,6 @@ const paintNode = (
 	state.groups.set(id, group)
 	setOrRemove(group, 'class', node.className)
 	setOrRemove(group, 'transform', translateOf(node))
-	// eslint-disable-next-line no-use-before-define -- mutual recursion with paintNodes
 	paintNodes(state, node.children, group, id)
 	return group
 }

@@ -135,7 +135,6 @@ export const bklitTooltipOptions = (
 	const { rows, content, footer } = tooltip ?? {}
 	const className = tooltip?.class
 	// SAFETY: bklit tooltips are authored over data rows, and a point's datum is the row it was built from.
-	// oxlint-disable-next-line typescript/no-unsafe-type-assertion -- see SAFETY above
 	const rowOf = (point: Point): Datum =>
 		sourceRow?.(point) ?? (point.datum as Datum)
 	return {

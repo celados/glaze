@@ -117,7 +117,6 @@ export type ColumnLines = 1 | 2 | 'wrap'
 
 declare module '@tanstack/table-core' {
 	// Glaze's column meta, read by DataTable's parts.
-	// oxlint-disable-next-line no-unused-vars -- merged declarations repeat the parameters
 	interface ColumnMeta<
 		in out TFeatures extends TableFeatures,
 		in out TData extends RowData,

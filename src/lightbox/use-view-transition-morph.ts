@@ -259,7 +259,6 @@ function warnUnwiredItemMorph(itemEl: HTMLElement, target: HTMLElement) {
 		return
 	}
 	warnedUnwiredItems.add(itemEl)
-	// eslint-disable-next-line no-console -- a dev hint about a misconfigured gallery, as ramka logs it
 	console.warn(
 		'[ramka] Lightbox.Item is morphing into its own element (the full ' +
 			'<Lightbox.Item> box) because no morph target was designated. Wrap ' +
@@ -283,7 +282,6 @@ function warnCollapsedMediaMorph(target: HTMLElement | null) {
 	if (!media || warnedCollapsedMedia.has(media)) return
 	if (isMorphTargetSizeResolvable(target)) return
 	warnedCollapsedMedia.add(media)
-	// eslint-disable-next-line no-console -- a dev hint about a misconfigured gallery, as ramka logs it
 	console.warn(
 		'[ramka] Lightbox.Media morph target has no resolvable size (0×0). ' +
 			'Pass `width`/`height` on Media (or HTML width/height on the child <img>) ' +

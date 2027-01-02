@@ -193,7 +193,6 @@ function watchSecondClose(viewport: HTMLElement, closeLabel: string) {
 			...viewport.querySelectorAll<HTMLElement>('[data-slot="dialog-close"]'),
 		].find(isSecond)
 		if (!second) return false
-		// eslint-disable-next-line no-console -- a dev hint about a misconfigured dialog
 		console.warn(
 			'[glaze] DialogContent draws its own close ✕ (closeButton defaults to ' +
 				'true), and its content has another ✕ (an icon-only DialogClose ' +

@@ -168,7 +168,6 @@ export const tocStyles = stylex.create({
 		transitionDuration: motion.colorFade,
 		transitionTimingFunction: tailwindEase,
 		translate: `0 calc((1 - ${spread}) * ${rest()})`,
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- an open row's focus indicator is the hover highlight and a closed row's its bar (`--toc-bar-ink`), as in FF's menus; forced colors restore a system outline
 		outline: {
 			default: 'none',
 			':focus-visible': {

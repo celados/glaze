@@ -49,7 +49,6 @@ export const dateInputStyles = stylex.create({
 		fontVariantNumeric: 'tabular-nums',
 		textAlign: 'center',
 		caretColor: 'transparent',
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- the frame around the segments draws the focus ring (its group mode, `:has(:focus-visible)`); the segment fills
 		outline: 'none',
 		fieldSizing: 'content',
 		cursor: { default: 'text', ':disabled': 'default' },

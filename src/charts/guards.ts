@@ -1,6 +1,5 @@
 // Ported from bklit-tanstack-charts (MIT) migrated/charts/kit/guards.ts at 9bdabac.
 // The one place unknown values are narrowed by `typeof`; callers branch on the typed result.
-/* oxlint-disable anti-slop/no-runtime-typeof -- these predicates are the narrowing boundary the rule asks for */
 
 export const isNumber = (value: unknown): value is number =>
 	typeof value === 'number'
@@ -27,7 +26,6 @@ export const isFiniteNumber = <T>(value: T): value is T & number =>
 	isNumber(value) && Number.isFinite(value)
 
 /** `parseFloat`, which tolerates trailing units ("300ms", "1.5x"); `Number()` would reject them. */
-// oxlint-disable-next-line unicorn/prefer-number-coercion -- the partial parse is the point
 export const leadingFloat = (text: string): number => Number.parseFloat(text)
 
 /** Non-null object (arrays included). */

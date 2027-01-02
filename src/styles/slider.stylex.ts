@@ -790,7 +790,6 @@ export const sliderStyles = stylex.create({
 			[forced]: { default: 'CanvasText', [disabled]: 'GrayText' },
 		},
 		cursor: 'inherit',
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- the row's outline is the focus ring (row), and the line darkens
 		outlineStyle: 'none',
 		transitionDuration: motion.fastSpringDuration,
 		transitionTimingFunction: motion.fastSpringEasing,

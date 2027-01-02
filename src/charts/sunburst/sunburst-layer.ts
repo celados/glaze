@@ -345,7 +345,6 @@ export const createSectorLayer = (
 					if (state === null) {
 						setOrRemove(element, 'transform', translateOf(node))
 					}
-					// eslint-disable-next-line no-use-before-define -- mutual recursion with paintNodes
 					paintNodes(node.children, element, id, introPending, now)
 				}
 			}

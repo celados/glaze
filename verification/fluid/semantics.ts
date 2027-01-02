@@ -20,7 +20,6 @@ async function open(page: Page, url: string) {
 }
 
 // Playwright's TestType generics differ per config; only `test(name, fn)` is used.
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
 export function defineFluidSemantics(test: TestType<any, any>, url: Url) {
 	test('Fluid Button keeps native semantics, focus ring and loading state', async ({
 		page,

@@ -91,7 +91,6 @@ export const toastStyles = stylex.create({
 		borderColor: { default: 'transparent', [forced]: 'CanvasText' },
 		borderRadius: shape.container,
 		userSelect: 'none',
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- a toast is focused by F6 and Tab; the ring is the outline below
 		outline: {
 			default: 'none',
 			':focus-visible': `2px solid ${colors.foreground}`,

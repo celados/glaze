@@ -19,7 +19,6 @@ export const bouncyAccordionStyles = stylex.create({
 		gap: 16,
 		paddingInline: 20,
 		textAlign: 'left',
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- the focused row tints instead (backgroundColor :focus-visible)
 		outline: 'none',
 		backgroundColor: {
 			default: 'transparent',

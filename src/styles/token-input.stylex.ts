@@ -60,7 +60,6 @@ export const tokenInputStyles = stylex.create({
 			},
 		},
 		opacity: { default: 1, ':is([data-disabled])': 0.5 },
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- a token is never focused: the caret moves past it in the editor, whose border shows focus
 		outline: {
 			default: 'none',
 			[forced]: { default: null, ':focus': '2px solid Highlight' },

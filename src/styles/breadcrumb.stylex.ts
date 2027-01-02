@@ -107,7 +107,6 @@ export const breadcrumbStyles = stylex.create({
 			default: 'transparent',
 			':is([aria-haspopup][aria-expanded="true"])': colors.hover,
 		},
-		// eslint-disable-next-line glaze-stylex/focus-outline -- the ring is the 1px outline below, as FF's ring-1
 		outline: 'none',
 		outlineStyle: { default: null, ':focus-visible': 'solid' },
 		outlineWidth: { default: null, ':focus-visible': 1 },

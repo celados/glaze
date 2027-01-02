@@ -262,7 +262,6 @@ const solid = (fill: string | undefined, fallback: string): string =>
 	fill === undefined || DEFAULT_GRADIENT_FILLS.has(fill) ? fallback : fill
 
 // A per-point colour function has no single paint here, so it falls back like an unset value.
-// oxlint-disable-next-line anti-slop/no-runtime-typeof -- the carrier prop is bklit's public `string | function` union, discriminated at its only boundary.
 const colorOr = (
 	value: string | ((...args: never[]) => string) | undefined,
 	fallback: string,

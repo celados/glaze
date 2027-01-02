@@ -1,12 +1,10 @@
 // Ported from bklit-tanstack-charts (MIT) migrated/charts/composed/narrow.ts at 9bdabac.
 /** The one place `unknown` data cells are narrowed: every reader parses through these. */
 export function numberValue(value: unknown): number | undefined {
-	// oxlint-disable-next-line anti-slop/no-runtime-typeof -- this is the parse boundary the rule asks for; callers branch on the typed result.
 	return typeof value === 'number' ? value : undefined
 }
 
 export function stringValue(value: unknown): string | undefined {
-	// oxlint-disable-next-line anti-slop/no-runtime-typeof -- the parse boundary, as above.
 	return typeof value === 'string' ? value : undefined
 }
 

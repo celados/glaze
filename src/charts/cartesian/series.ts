@@ -23,7 +23,6 @@ export type Row = Record<string, unknown>
 
 /** A row's x value as a Date: the chart data contract is a Date, an ISO string or epoch milliseconds (bklit `new Date(row[xKey])`). */
 export function toDate(value: unknown): Date {
-	// oxlint-disable-next-line typescript/no-unsafe-type-assertion, anti-slop/require-safety-comment-for-type-assertion -- Date | string | number is the documented x contract
 	return value instanceof Date ? value : new Date(value as string | number)
 }
 

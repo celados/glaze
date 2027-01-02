@@ -43,7 +43,6 @@ const enteringElements = (host: HTMLElement): ReadonlySet<Element | null> => {
 	if (settledHosts.has(host)) {
 		return new Set()
 	}
-	// oxlint-disable-next-line no-restricted-properties -- one subtree read per hover change until the entrance ends, not per element after bulk mutations (AGENTS.md exception)
 	const running = new Set(
 		host
 			.getAnimations({ subtree: true })

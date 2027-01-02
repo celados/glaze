@@ -67,7 +67,6 @@ export const menubarStyles = stylex.create({
 			default: null,
 			':focus-visible': `inset 0 0 0 1px ${brand.focusRing}`,
 		},
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- the keyboard ring is the inset box-shadow above (an outline under forced colors)
 		outline: {
 			default: 'none',
 			[forced]: { default: 'none', ':focus-visible': '2px solid CanvasText' },

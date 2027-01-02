@@ -190,7 +190,6 @@ const s = stylex.create({
 		fontFamily: font.mono,
 		fontSize: typography.fontSize4,
 		color: colors.foreground,
-		// oxlint-disable-next-line glaze-stylex/focus-outline -- the read-only link text; the box is the visible control
 		outline: 'none',
 	},
 	actions: { display: 'flex', justifyContent: 'flex-end', gap: 8 },
