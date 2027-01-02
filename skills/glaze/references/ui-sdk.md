@@ -127,14 +127,14 @@ Prefer a Solid example when one exists; otherwise `examples/behaviors` for one b
 sink for a composition.
 
 ```sh
-ctx read "$R/apps/docs/app/sink/bento/uses.generated.ts" --grep '"createSpans"'   # tiles that use a name
-ctx read "$R/apps/docs/app/sink/tiles/motion.tsx" --grep 'id: "motion-day"'        # the tile; its Demo names the component
-ctx read "$R/apps/docs/app/sink/tiles/motion.tsx" --grep 'createSpans'             # the primitive that uses it
+ctx read "$R/apps/docs/app/sink/bento/uses.generated.ts" --search 'createSpans'    # tiles that use a name
+ctx read "$R/apps/docs/app/sink/tiles/motion.tsx" --search '"motion-day"'          # the tile; its Demo names the component
+ctx read "$R/apps/docs/app/sink/tiles/motion.tsx" --search 'createSpans'           # the primitive that uses it
 ctx read "$R/examples/behaviors/react"                                             # file list
 ```
 
-A tile file runs to thousands of lines and folds into an outline; navigate it with `--grep` and
-`-s` rather than reading it whole. For a search across many files, clone the tag into `.scratch/`
+A tile file runs to thousands of lines and folds into an outline; navigate it with `--search` and
+`--section` rather than reading it whole. For a search across many files, clone the tag into `.scratch/`
 (`git -c advice.detachedHead=false clone -q --depth 1 --branch "@ui-sdk/core@<v>" https://github.com/vercel-labs/ui`).
 A tile id from this page can be missing at an older tag: find the name in that tag's
 `uses.generated.ts`. To watch a surface work before reading it, the live sink filters by name,
